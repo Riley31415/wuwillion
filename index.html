@@ -9,6 +9,29 @@
 </head>
 <body>
 <main id="app"></main>
+<script>
+  // any uncaught error, a load-time data check's included, shows in a red box with its stack; a click copies and
+  // selects it
+  (function () {
+    const list = document.createElement("div");
+    list.className = "errors";
+    function show(error) {
+      const text = error && error.stack ? String(error.stack) : String(error);
+      const box = document.createElement("pre");
+      box.className = "error-box";
+      box.textContent = text;
+      box.title = "Click to copy";
+      box.addEventListener("click", () => {
+        void navigator.clipboard.writeText(text);
+        getSelection().selectAllChildren(box);
+      });
+      list.append(box);
+      if (!list.isConnected) document.body.append(list);
+    }
+    addEventListener("error", (e) => show(e.error || e.message));
+    addEventListener("unhandledrejection", (e) => show(e.reason));
+  })();
+</script>
 <!-- built by `npm run build`; `python tools/dev.py` rebuilds, serves and hot-reloads at 127.0.0.1:8732 -->
 <script type="module" src="./dist/main.js"></script>
 <script>

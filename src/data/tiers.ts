@@ -1,6 +1,18 @@
-import { Rarity } from "./tags.js";
+/** How readily players name an answer: its stars are its place here, its points and colour in tiers.ts. */
+export enum Rarity {
+  /** no answer: time ran out */
+  Miss = "miss",
+  Common = "common",
+  Uncommon = "uncommon",
+  Rare = "rare",
+  // merged into Legendary: back in, the scale is 6★ again and the 6★ reveal and cue play for a Wuwillion
+  // Epic = "epic",
+  Legendary = "legendary",
+  Wuwillion = "wuwillion",
+}
 
 export interface TierInfo {
+  /** its place in Rarity, the miss 0 */
   stars: number;
   label: string;
   /** how far a hit at this rarity takes the peeb down: a dive's score is its depth */
@@ -13,18 +25,19 @@ export interface TierInfo {
   share: number;
 }
 
-// 1★ is what everyone says, 6★ is one answer per question; colours follow the game's rarities, the 6★ the redder
-// gold of its convene reveal
-export const TIERS: Record<Rarity, TierInfo> = {
-  [Rarity.Miss]: { stars: 0, label: "Time's up", metres: 0, color: "#8f95a3", emoji: "⬛", share: 0.07 },
-  [Rarity.Common]: { stars: 1, label: "Common", metres: 10, color: "#a3a9b4", emoji: "⬜", share: 0.12 },
-  [Rarity.Uncommon]: { stars: 2, label: "Too Clever", metres: 20, color: "#6fc795", emoji: "🟩", share: 0.22 },
-  [Rarity.Rare]: { stars: 3, label: "Rare", metres: 35, color: "#62a4ee", emoji: "🟦", share: 0.24 },
-  [Rarity.Epic]: { stars: 4, label: "Epic", metres: 60, color: "#b98cf0", emoji: "🟪", share: 0.18 },
-  [Rarity.Legendary]: { stars: 5, label: "Legendary", metres: 85, color: "#ecbd55", emoji: "🟨", share: 0.12 },
-  [Rarity.Wuwillion]: {
-    stars: 6, label: "One in a Wuwillion", metres: 100, color: "#ff7048", emoji: "🟧", share: 0.05,
-  },
+// 1★ is what everyone says, the top one answer per question; colours follow the game's 1★ to 5★
+const INFO: Record<Rarity, Omit<TierInfo, "stars">> = {
+  [Rarity.Miss]: { label: "Time's up", metres: 0, color: "#8f95a3", emoji: "⬛", share: 0.08 },
+  [Rarity.Common]: { label: "Common", metres: 10, color: "#a3a9b4", emoji: "⬜", share: 0.23 },
+  [Rarity.Uncommon]: { label: "Too Clever", metres: 30, color: "#6fc795", emoji: "🟩", share: 0.22 },
+  [Rarity.Rare]: { label: "Rare", metres: 50, color: "#62a4ee", emoji: "🟦", share: 0.25 },
+  // [Rarity.Epic]: { label: "Epic", metres: 60, color: "#b98cf0", emoji: "🟪", share: 0.18 },
+  [Rarity.Legendary]: { label: "Legendary", metres: 80, color: "#b98cf0", emoji: "🟪", share: 0.17 },
+  [Rarity.Wuwillion]: { label: "One in a Wuwillion", metres: 100, color: "#ecbd55", emoji: "🟨", share: 0.05 },
 };
+
+export const TIERS = Object.fromEntries(
+  Object.values(Rarity).map((r, stars) => [r, { ...INFO[r], stars }]),
+) as Record<Rarity, TierInfo>;
 
 export const starText = (rarity: Rarity): string => "★".repeat(TIERS[rarity].stars);

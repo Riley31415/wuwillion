@@ -39,21 +39,11 @@ BACKDROPS = {
     "shorekeeper": ("T_LuckdrawBgShouanren_R", (0.3, 1.0)),
     "sigrika": ("T_LuckdrawBgXiGeLiKa_R", (0.2, 0.74)),
     "cantarella": ("T_LuckdrawBgKanteleila_R", (0.2, 1.0)),
-    "brant": ("T_LuckdrawBgBulante_R", (0.25, 0.97)),
-    "phoebe": ("T_LuckdrawBgFeibi_R", (0.25, 0.98)),
-    "roccia": ("T_LuckdrawBgLuokeke_R", (0.2, 0.95)),
-    "aemeath": ("T_LuckdrawBgAiMiSi_R", (0.2, 0.9)),
-    "dusk": ("Activity/Activity32/RhythmShip/T_RhythmShipLevelBg", (0.2, 1.0)),
     "night": ("T_T_ViewSwitchBg", (0.25, 1.0)),
 }
 # the same from the loading screens: name under <loading>, band
 LOADING = {
     "moon": ("T_BgloadingDamaobosszhan", (0.1, 0.6)),
-    "crescent": ("T_BgloadingUGC_LNXT_03", (0.0, 0.55)),
-    "meteors": ("T_Dungeon_Linaxita016_UI", (0.1, 0.68)),
-    "rift": ("T_BgloadingMengjing02", (0.0, 0.6)),
-    "galaxy": ("T_Dungeon_Lahailuo25", (0.1, 0.85)),
-    "clouds": ("T_BgloadingLianxita04", (0.0, 0.4)),
 }
 BACKDROP_PX = 830  # a backdrop sky's height in the saved image, as tall as Mornye's
 TRIM = 8  # px cut off every side of a backdrop first: some have a frame round them

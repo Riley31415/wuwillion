@@ -1,497 +1,201 @@
 import type { Answer } from "../answer.js";
-import { Misc, Rarity, Resonator, SkillTrait, SkillType } from "../tags.js";
+import { Action } from "./actions.js";
+import { ActionType } from "./action-types.js";
+import { Rarity } from "../tiers.js";
+import { Resonator } from "./resonators.js";
+import { MotionValue } from "./motion-values.js";
 
 export const ATTACKS: Answer[] = [
   // the Normal Attack tab's title for each (nanoka 4.0.3, all in the 3.8 text), and its named Basic and Mid-air
   // Attacks as their own answers; the One in a Wuwillion is the starter Rover's again
   {
-    name: "Wooly Attack",
-    tags: [[Misc.Skill, Rarity.Common], [SkillType.BasicAttack, Rarity.Common], [Resonator.Encore, Rarity.Common]],
+    name: Action.WoolyAttack,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Encore]],
     aliases: ["Wooly Strike"],
   },
-  {
-    name: "POW POW",
-    tags: [[Misc.Skill, Rarity.Common], [SkillType.BasicAttack, Rarity.Common], [Resonator.Chixia, Rarity.Common]],
-  },
-  {
-    name: "Tuneslayer",
-    tags: [[Misc.Skill, Rarity.Common], [SkillType.BasicAttack, Rarity.Common], [Resonator.RoverHavoc, Rarity.Common]],
-  },
-  {
-    name: "Wind Cutter",
-    tags: [[Misc.Skill, Rarity.Common], [SkillType.BasicAttack, Rarity.Common], [Resonator.RoverAero, Rarity.Common]],
-  },
-  {
-    name: "Lone Lance",
-    tags: [[Misc.Skill, Rarity.Common], [SkillType.BasicAttack, Rarity.Common], [Resonator.Jiyan, Rarity.Common]],
-  },
-  {
-    name: "Slash of Breaking Dawn",
-    tags: [[Misc.Skill, Rarity.Common], [SkillType.BasicAttack, Rarity.Common], [Resonator.Jinhsi, Rarity.Common]],
-  },
+  { name: Action.POWPOW, base: Rarity.Common, tags: [[ActionType.BasicAttack], [Resonator.Chixia]] },
+  { name: Action.Tuneslayer, base: Rarity.Common, tags: [[ActionType.BasicAttack], [Resonator.RoverHavoc]] },
+  { name: Action.WindCutter, base: Rarity.Common, tags: [[ActionType.BasicAttack], [Resonator.RoverAero]] },
+  { name: Action.LoneLance, base: Rarity.Common, tags: [[ActionType.BasicAttack], [Resonator.Jiyan]] },
+  { name: Action.SlashOfBreakingDawn, base: Rarity.Common, tags: [[ActionType.BasicAttack], [Resonator.Jinhsi]] },
 
   {
-    name: "Origin Calculus",
+    name: Action.OriginCalculus,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Shorekeeper, Rarity.Uncommon]],
+  },
+  {
+    name: Action.Burgeoning,
+    base: Rarity.Common,
     tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Shorekeeper, Rarity.Uncommon],
+      [ActionType.BasicAttack], [Resonator.Camellya, Rarity.Uncommon],
+      [MotionValue.Over500, Rarity.Legendary, "with buff Sweet Dream"],
     ],
   },
   {
-    name: "Burgeoning",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Camellya, Rarity.Uncommon],
-      [SkillTrait.BigHit, Rarity.Legendary, "with buff Sweet Dream"],
-    ],
+    name: Action.BlazingEnlightment,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Changli, Rarity.Uncommon]],
   },
   {
-    name: "Blazing Enlightment",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Changli, Rarity.Uncommon],
-    ],
+    name: Action.Deterrence,
+    base: Rarity.Rare,
+    tags: [[ActionType.BasicAttack], [Resonator.RoverElectro, Rarity.Uncommon]],
   },
   {
-    name: "Deterrence",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Rare],
-      [Resonator.RoverElectro, Rarity.Uncommon],
-    ],
+    name: Action.SilentExecution,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Carlotta, Rarity.Uncommon]],
   },
   {
-    name: "Silent Execution",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Carlotta, Rarity.Uncommon],
-    ],
+    name: Action.ZapstringsDance,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Yinlin, Rarity.Uncommon]],
   },
   {
-    name: "Zapstring's Dance",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Yinlin, Rarity.Uncommon],
-    ],
+    name: Action.Cultivation,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Verina, Rarity.Uncommon]],
   },
   {
-    name: "Cultivation",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Verina, Rarity.Uncommon],
-    ],
+    name: Action.MovementOfLifeAndDeath,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [Resonator.Phrolova, Rarity.Uncommon]],
   },
   {
-    name: "Movement of Life and Death",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Common],
-      [Resonator.Phrolova, Rarity.Uncommon],
-    ],
+    name: Action.CaptainsRhapsody,
+    base: Rarity.Rare,
+    tags: [[ActionType.BasicAttack], [Resonator.Brant, Rarity.Uncommon]],
   },
-  {
-    name: "Captain's Rhapsody",
-    tags: [[Misc.Skill, Rarity.Uncommon], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Brant, Rarity.Uncommon]],
-  },
-  {
-    name: "Majestic Fists",
-    tags: [
-      [Misc.Skill, Rarity.Uncommon],
-      [SkillType.BasicAttack, Rarity.Uncommon],
-      [Resonator.Lingyang, Rarity.Uncommon],
-    ],
-  },
+  { name: Action.MajesticFists, base: Rarity.Uncommon, tags: [[ActionType.BasicAttack], [Resonator.Lingyang]] },
 
-  {
-    name: "Sword to Carve My Forms",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Cartethyia, Rarity.Rare]],
-  },
-  {
-    name: "Routine Negotiation",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Zani, Rarity.Rare]],
-  },
-  {
-    name: "Hunter's Path",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Augusta, Rarity.Rare]],
-  },
-  {
-    name: "Moon Steps",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Iuno, Rarity.Rare]],
-  },
-  {
-    name: "Reign of Silence",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Chisa, Rarity.Rare]],
-  },
-  {
-    name: "Locked Thread",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Lucy, Rarity.Rare]],
-  },
-  {
-    name: "Dimming Brush",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Zhezhi, Rarity.Rare]],
-  },
-  {
-    name: "O Come Divine Light",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Phoebe, Rarity.Rare]],
-  },
-  {
-    name: "Probe",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.XiangliYao, Rarity.Rare]],
-  },
-  {
-    name: "Pero, Easy",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Roccia, Rarity.Rare]],
-  },
-  {
-    name: "Illusion Collapse",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Cantarella, Rarity.Rare]],
-  },
-  {
-    name: "Frigid Light",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Sanhua, Rarity.Rare]],
-  },
-  {
-    name: "Gnawing Fangs",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Calcharo, Rarity.Rare]],
-  },
-  {
-    name: "Feather as Blade",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Yangyang, Rarity.Rare]],
-  },
-  {
-    name: "Execution",
-    tags: [[Misc.Skill, Rarity.Rare], [SkillType.BasicAttack, Rarity.Rare], [Resonator.Danjin, Rarity.Rare]],
-  },
+  { name: Action.SwordToCarveMyForms, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Cartethyia]] },
+  { name: Action.RoutineNegotiation, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Zani]] },
+  { name: Action.HuntersPath, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Augusta]] },
+  { name: Action.MoonSteps, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Iuno]] },
+  { name: Action.ReignOfSilence, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Chisa]] },
+  { name: Action.LockedThread, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Lucy]] },
+  { name: Action.DimmingBrush, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Zhezhi]] },
+  { name: Action.OComeDivineLight, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Phoebe]] },
+  { name: Action.Probe, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.XiangliYao]] },
+  { name: Action.PeroEasy, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Roccia]] },
+  { name: Action.IllusionCollapse, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Cantarella]] },
+  { name: Action.FrigidLight, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Sanhua]] },
+  { name: Action.GnawingFangs, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Calcharo]] },
+  { name: Action.FeatherAsBlade, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Yangyang]] },
+  { name: Action.Execution, base: Rarity.Rare, tags: [[ActionType.BasicAttack], [Resonator.Danjin]] },
 
+  { name: Action.QuadrupleTimeSteps, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Ciaccona]] },
+  { name: Action.ImpromptuShow, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Mortefi]] },
+  { name: Action.InfinityCalibration, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Aemeath]] },
+  { name: Action.MixNMatch, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Rebecca]] },
+  { name: Action.FlamingStar, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lupa]] },
+  { name: Action.SlayersTrigger, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Galbrena]] },
+  { name: Action.GroundStateCalibration, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Mornye]] },
+  { name: Action.DestinedPromise, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Baizhi]] },
+  { name: Action.ChromaDrift, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lynae]] },
+  { name: Action.Inkwash, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Qiuyuan]] },
+  { name: Action.OneTwoThree, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Sigrika]] },
+  { name: Action.DreamweaversBanquet, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Denia]] },
+  { name: Action.FlamingSakuraBladeArt, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Hiyuki]] },
   {
-    name: "Quadruple Time Steps",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Ciaccona, Rarity.Epic]],
+    name: Action.SuccorAndSmite,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.YangyangXuanling]],
+  },
+  { name: Action.DeathSnip, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Chisa]] },
+  { name: Action.NecessaryMeasures, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Carlotta]] },
+  { name: Action.FeralRoars, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lingyang]] },
+  {
+    name: Action.BannerOfTriumph,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Jiyan], [ActionType.MidAirAttack]],
   },
   {
-    name: "Impromptu Show",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Mortefi, Rarity.Epic]],
+    name: Action.AshfallBarrage,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Galbrena], [ActionType.MidAirAttack]],
   },
+  { name: Action.Breakthrough, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Zani]] },
   {
-    name: "Infinity Calibration",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Aemeath, Rarity.Epic]],
-  },
-  {
-    name: "Mix-'n'-Match",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Rebecca, Rarity.Epic]],
-  },
-  {
-    name: "Flaming Star",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Lupa, Rarity.Epic]],
-  },
-  {
-    name: "Slayer's Trigger",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Galbrena, Rarity.Epic]],
-  },
-  {
-    name: "Ground State Calibration",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Mornye, Rarity.Epic]],
-  },
-  {
-    name: "Destined Promise",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Baizhi, Rarity.Epic]],
-  },
-  {
-    name: "Chroma Drift",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Lynae, Rarity.Epic]],
-  },
-  {
-    name: "Inkwash",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Qiuyuan, Rarity.Epic]],
-  },
-  {
-    name: "One, Two, Three",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Sigrika, Rarity.Epic]],
-  },
-  {
-    name: "Dreamweaver's Banquet",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Denia, Rarity.Epic]],
-  },
-  {
-    name: "Flaming Sakura Blade Art",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Hiyuki, Rarity.Epic]],
-  },
-  {
-    name: "Succor and Smite",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.YangyangXuanling, Rarity.Epic]],
-  },
-  {
-    name: "Death Snip",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Chisa, Rarity.Epic]],
-  },
-  {
-    name: "Necessary Measures",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Carlotta, Rarity.Epic]],
-  },
-  {
-    name: "Feral Roars",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Lingyang, Rarity.Epic]],
-  },
-  {
-    name: "Banner of Triumph",
-    tags: [
-      [Misc.Skill, Rarity.Epic],
-      [SkillType.BasicAttack, Rarity.Epic],
-      [Resonator.Jiyan, Rarity.Epic],
-      [SkillTrait.MidAir, Rarity.Epic],
-    ],
-  },
-  {
-    name: "Ashfall Barrage",
-    tags: [
-      [Misc.Skill, Rarity.Epic],
-      [SkillType.BasicAttack, Rarity.Epic],
-      [Resonator.Galbrena, Rarity.Epic],
-      [SkillTrait.MidAir, Rarity.Epic],
-    ],
-  },
-  {
-    name: "Breakthrough",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Zani, Rarity.Epic]],
-  },
-  {
-    name: "Riposte Strike",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.RoverElectro, Rarity.Epic]],
+    name: Action.RiposteStrike,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.RoverElectro]],
     aliases: ["Riposte Strike: Crumble"],
   },
-  {
-    name: "Thread Shredding",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Lucy, Rarity.Epic]],
-  },
-  {
-    name: "Spark Collision",
-    tags: [[Misc.Skill, Rarity.Epic], [SkillType.BasicAttack, Rarity.Epic], [Resonator.Lynae, Rarity.Epic]],
-  },
+  { name: Action.ThreadShredding, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lucy]] },
+  { name: Action.SparkCollision, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lynae]] },
 
+  { name: Action.HalfTruths, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Aalto]] },
+  { name: Action.ConcealedEdge, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Taoqi]] },
   {
-    name: "Half Truths",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Aalto, Rarity.Legendary],
-    ],
+    name: Action.Fengyiquan,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack, Rarity.Uncommon], [Resonator.Jianxin]],
+  },
+  { name: Action.SuchIsLight, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.LuukHerssen]] },
+  { name: Action.FurledCanopy, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Suoming]] },
+  {
+    name: Action.HexagramCallsLightningFalls,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Buling]],
+  },
+  { name: Action.StringsToSteel, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Qingxiao]] },
+  { name: Action.EdgeOfLifeAndDeath, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Jingran]] },
+  { name: Action.UnraveledSpring, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Suisui]] },
+  { name: Action.FrostyPunches, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Youhu]] },
+  { name: Action.NavigationSupport, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lumi]] },
+  { name: Action.Snapshot, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lucilla]] },
+  { name: Action.MendAndCleanse, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lily]] },
+  { name: Action.ManifoldBloom, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Hsin]] },
+  {
+    name: Action.Leihuangquan,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack, Rarity.Uncommon], [Resonator.Yuanwu]],
   },
   {
-    name: "Concealed Edge",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Taoqi, Rarity.Legendary],
-    ],
+    name: Action.CustomaryGreetings,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Carlotta], [ActionType.MidAirAttack]],
   },
   {
-    name: "Fengyiquan",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Jianxin, Rarity.Legendary],
-    ],
+    name: Action.Firestrike,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Lupa], [ActionType.MidAirAttack]],
   },
+  { name: Action.Starfall, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Lupa]] },
+  { name: Action.RendingLunge, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Chisa]] },
+  { name: Action.ThreadWithdrawn, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Chisa]] },
+  { name: Action.Elucidated, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Sigrika]] },
+  { name: Action.DrinkSoul, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Jingran]] },
+  { name: Action.DevilsBane, base: Rarity.Legendary, tags: [[ActionType.BasicAttack], [Resonator.Jingran]] },
   {
-    name: "Such is Light",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.LuukHerssen, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Furled Canopy",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Suoming, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Hexagram Calls, Lightning Falls",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Buling, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Strings to Steel",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Qingxiao, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Edge of Life and Death",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Jingran, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Unraveled Spring",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Suisui, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Frosty Punches",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Youhu, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Navigation Support",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Lumi, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Snapshot",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Lucilla, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Mend and Cleanse",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Lily, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Manifold Bloom",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Hsin, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Leihuangquan",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Yuanwu, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Customary Greetings",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Carlotta, Rarity.Legendary],
-      [SkillTrait.MidAir, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Firestrike",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Lupa, Rarity.Legendary],
-      [SkillTrait.MidAir, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Starfall",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Lupa, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Rending Lunge",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Chisa, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Thread Withdrawn",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Chisa, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Elucidated",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Sigrika, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Drink Soul",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Jingran, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Devil's Bane",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Jingran, Rarity.Legendary],
-    ],
-  },
-  {
-    name: "Unfurled Canopy",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Suoming, Rarity.Legendary],
-    ],
+    name: Action.UnfurledCanopy,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Suoming]],
     aliases: ["Whirling Thunder"],
   },
   {
-    name: "Pillars Aligned",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Hsin, Rarity.Legendary],
-    ],
+    name: Action.PillarsAligned,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Hsin], [MotionValue.Over500, Rarity.Rare]],
+    aliases: ["Illumining Form: Pillars Aligned"],
   },
   {
-    name: "Reign at Ease",
-    tags: [
-      [Misc.Skill, Rarity.Legendary],
-      [SkillType.BasicAttack, Rarity.Legendary],
-      [Resonator.Hsin, Rarity.Legendary],
-      [SkillTrait.MidAir, Rarity.Legendary],
-    ],
+    name: Action.ReignAtEase,
+    base: Rarity.Legendary,
+    tags: [[ActionType.BasicAttack], [Resonator.Hsin], [ActionType.MidAirAttack]],
   },
 
   {
-    name: "Vibration Manifestation",
-    tags: [
-      [Misc.Skill, Rarity.Wuwillion],
-      [SkillType.BasicAttack, Rarity.Wuwillion],
-      [Resonator.RoverSpectro, Rarity.Wuwillion],
-    ],
+    name: Action.VibrationManifestation,
+    base: Rarity.Wuwillion,
+    tags: [[ActionType.BasicAttack], [Resonator.RoverSpectro]],
+  },
+  {
+    name: Action.ScarletCoda,
+    base: Rarity.Common,
+    tags: [[ActionType.BasicAttack], [MotionValue.Over500, Rarity.Rare], [Resonator.Phrolova, Rarity.Rare]],
   },
 ];

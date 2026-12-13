@@ -1,29 +1,53 @@
 import type { Answer } from "../answer.js";
-import { Misc, Rarity, Resonator } from "../tags.js";
+import { Rarity } from "../tiers.js";
+import { Resonator } from "./resonators.js";
+
+/** the beings a kit names that act on their own */
+export enum Companion {
+  Youtan = "You'tan",
+  Cloudy = "Cloudy",
+  Cosmos = "Cosmos",
+  Zapstring = "Zapstring",
+  Pero = "Pero",
+  EnsembleSylph = "Ensemble Sylph",
+  Dreamweaver = "Dreamweaver",
+  IvoryHerald = "Ivory Herald",
+  InklitSpirit = "Inklit Spirit",
+  ChimeiWangliang = "Chimei Wangliang",
+  XuanfangMechanism = "Xuanfang Mechanism",
+  Dreambind = "Dreambind",
+  HoverCannon = "Hover Cannon",
+  Phantom = "Phantom",
+  DimStarButterfly = "Dim Star Butterfly",
+  Squeakie = "Squeakie",
+  Hecate = "Hecate",
+}
 
 // a being the kit names that acts on its own (encore.moe's kit text): a form of the Resonator (Aemeath's Mech,
-// Hsin's Moon Fox), a field, projectile or object is not one; Hecate is an echo in overlords.ts, tagged there
-const companion = (name: string, rarity: Rarity, owner: Resonator, aliases?: string[]): Answer => ({
-  name, tags: [[Misc.Companion, rarity], [owner, rarity]], ...(aliases ? { aliases } : {}),
+// Hsin's Moon Fox), a field, projectile or object is not one; Hecate is an echo too (overlords.ts)
+const companion = (name: Companion, base: Rarity, owner: Resonator, aliases?: string[]): Answer => ({
+  name, base, tags: [[owner]], ...(aliases ? { aliases } : {}),
 });
 
 export const COMPANIONS: Answer[] = [
-  companion("You'tan", Rarity.Common, Resonator.Baizhi),
-  companion("Cloudy", Rarity.Common, Resonator.Encore),
-  companion("Cosmos", Rarity.Common, Resonator.Encore),
-  companion("Zapstring", Rarity.Common, Resonator.Yinlin),
-  companion("Pero", Rarity.Uncommon, Resonator.Roccia),
-  companion("Ensemble Sylph", Rarity.Rare, Resonator.Ciaccona, ["Ensemble Sylphs", "Sylph"]),
-  companion("Dreamweaver", Rarity.Epic, Resonator.Cantarella, ["Dreamweavers"]),
-  companion("Ivory Herald", Rarity.Epic, Resonator.Zhezhi),
-  companion("Inklit Spirit", Rarity.Legendary, Resonator.Zhezhi, ["Inklit Spirits"]),
-  companion("Chimei Wangliang", Rarity.Legendary, Resonator.Jingran),
-  companion("Xuanfang Mechanism", Rarity.Legendary, Resonator.Hsin,
+  companion(Companion.Youtan, Rarity.Common, Resonator.Baizhi),
+  companion(Companion.Cloudy, Rarity.Common, Resonator.Encore),
+  companion(Companion.Cosmos, Rarity.Common, Resonator.Encore),
+  companion(Companion.Zapstring, Rarity.Common, Resonator.Yinlin),
+  companion(Companion.Pero, Rarity.Uncommon, Resonator.Roccia),
+  companion(Companion.EnsembleSylph, Rarity.Rare, Resonator.Ciaccona, ["Ensemble Sylphs", "Sylph"]),
+  companion(Companion.Dreamweaver, Rarity.Legendary, Resonator.Cantarella, ["Dreamweavers"]),
+  companion(Companion.IvoryHerald, Rarity.Legendary, Resonator.Zhezhi),
+  companion(Companion.InklitSpirit, Rarity.Legendary, Resonator.Zhezhi, ["Inklit Spirits"]),
+  companion(Companion.ChimeiWangliang, Rarity.Legendary, Resonator.Jingran),
+  companion(Companion.XuanfangMechanism, Rarity.Legendary, Resonator.Hsin,
     ["Xuanfang Mechanisms", "Colossal Xuanfang Mechanism"]),
-  companion("Dreambind", Rarity.Legendary, Resonator.Lily),
-  companion("Hover Cannon", Rarity.Legendary, Resonator.Mornye, ["Hover Cannons"]),
-  companion("Phantom", Rarity.Legendary, Resonator.Calcharo, ["Phantoms"]),
-  companion("Dim Star Butterfly", Rarity.Legendary, Resonator.Shorekeeper, ["Dim Star Butterflies"]),
+  companion(Companion.Dreambind, Rarity.Legendary, Resonator.Lily),
+  companion(Companion.HoverCannon, Rarity.Legendary, Resonator.Mornye, ["Hover Cannons"]),
+  companion(Companion.Phantom, Rarity.Legendary, Resonator.Calcharo, ["Phantoms"]),
+  companion(Companion.DimStarButterfly, Rarity.Legendary, Resonator.Shorekeeper, ["Dim Star Butterflies"]),
   // a 4★ few play, but her Liberation throws a giant one and it has its own plushie
-  companion("Squeakie", Rarity.Wuwillion, Resonator.Lumi),
+  companion(Companion.Squeakie, Rarity.Wuwillion, Resonator.Lumi),
+  // an echo too (overlords.ts)
+  companion(Companion.Hecate, Rarity.Common, Resonator.Phrolova),
 ];

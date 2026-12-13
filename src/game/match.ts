@@ -43,23 +43,30 @@ function closeness(key: string, target: string): number {
   return !numbers(key) || numbers(key) === numbers(target) ? distance(key, target) : Infinity;
 }
 
-// an exact name is taken as typed; otherwise the closest answer within 40% of its letters, a tie to the lower scorer,
-// unless a decoy is closer still
+// whether rank `a` comes before `b`: the first place they differ, lower first
+function before(a: number[], b: number[]): boolean {
+  const i = a.findIndex((x, j) => x !== b[j]);
+  return i >= 0 && a[i]! < b[i]!;
+}
+
+// an exact name is taken as typed; otherwise the closest answer within 40% of its letters, unless a decoy is closer
+// still; a tie to an answer's own name over another's alias ("Crownless" over Nightmare: Crownless's), then the
+// lower scorer
 export function findAnswer(input: string, question: Question): Match | undefined {
   const key = normalize(input);
   if (!key) return undefined;
   let best: Match | undefined;
-  let bestDistance = Infinity;
+  let bestRank = [Infinity, 0, 0];
   for (const answer of question.answers) {
-    for (const name of [answer.name, ...(answer.aliases ?? [])]) {
+    for (const [i, name] of [answer.name, ...(answer.aliases ?? [])].entries()) {
       const target = normalize(name);
       const d = closeness(key, target);
-      if (d > Math.floor(target.length * 0.4) || d > bestDistance) continue;
-      if (best && d === bestDistance && TIERS[answer.rarity].metres >= TIERS[best.answer.rarity].metres) continue;
+      const rank = [d, i ? 1 : 0, TIERS[answer.rarity].metres];
+      if (d > Math.floor(target.length * 0.4) || !before(rank, bestRank)) continue;
       best = { answer, name, exact: d === 0 };
-      bestDistance = d;
+      bestRank = rank;
     }
   }
-  if (question.decoys?.some((name) => closeness(key, normalize(name)) < bestDistance)) return undefined;
+  if (question.decoys?.some((name) => closeness(key, normalize(name)) < bestRank[0]!)) return undefined;
   return best;
 }

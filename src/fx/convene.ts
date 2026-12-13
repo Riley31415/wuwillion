@@ -1,6 +1,7 @@
-// The 4★ to 6★ reveal after the convene's white-out, rebuilt from the game's textures and the reference video
-// (res/convene, tools/convene_assets.py): the gold line, drawn with the stars' tacet mark, draws out, flares,
-// bursts, and the stars land on it. Sizes are in the video's 1280x720 pixels, times in seconds from its cut to black.
+// The 4★ to 6★ reveal after the convene's white-out (6★ unused while Rarity tops out at 5★), rebuilt from the game's
+// textures and the reference video (res/convene, tools/convene_assets.py): the gold line, drawn with the stars'
+// tacet mark, draws out, flares, bursts, and the stars land on it.
+// Sizes are in the video's 1280x720 pixels, times in seconds from its cut to black.
 
 /** the fewest stars a hit needs for a reveal */
 export const REVEAL_STARS = 4;

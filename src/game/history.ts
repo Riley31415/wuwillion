@@ -1,4 +1,4 @@
-import { Rarity } from "../data/tags.js";
+import { Rarity } from "../data/tiers.js";
 
 export type Mode = "daily" | "endless";
 
@@ -25,14 +25,15 @@ export interface Run {
 }
 
 const KEY = "wuwillion.history";
+/** rarities saved before a change: a miss as null, the merged Epic */
+const SAVED_AS: Record<string, Rarity> = { null: Rarity.Miss, epic: Rarity.Legendary };
 
 /** every scored dive in this browser, the oldest first */
 export function runs(): Run[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
-    // a miss saved before it had a rarity has a null one
     return Array.isArray(saved) ? (saved as Run[]).map((run) => ({ ...run,
-      answers: run.answers.map((a) => ({ ...a, rarity: a.rarity ?? Rarity.Miss })) })) : [];
+      answers: run.answers.map((a) => ({ ...a, rarity: SAVED_AS[String(a.rarity)] ?? a.rarity })) })) : [];
   } catch {
     return []; // an unreadable history starts over
   }

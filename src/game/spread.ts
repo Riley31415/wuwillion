@@ -1,5 +1,4 @@
-import { Rarity } from "../data/tags.js";
-import { TIERS } from "../data/tiers.js";
+import { Rarity, TIERS } from "../data/tiers.js";
 
 const SVG = "http://www.w3.org/2000/svg";
 /** the curve's smoothing, in metres either side: a dive's totals come in steps of 5 */

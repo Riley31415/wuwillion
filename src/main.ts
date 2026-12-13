@@ -5,12 +5,12 @@ import { findAnswer } from "./game/match.js";
 import { Ocean } from "./sea/ocean.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, eraOf, peebSrc, type Peeb } from "./sea/peebs.js";
 import { MODE_SKIES, SKIES, skySrc } from "./sea/skies.js";
-import { Difficulty, Family, type Question, type Rated } from "./data/answer.js";
+import { Difficulty, Family, baseOf, type Answer, type Clause, type Question, type Rated } from "./data/answer.js";
 import { ANSWERS, QUESTIONS } from "./data/questions.js";
 import { conveneCue, ding, preloadSound, soundControls, splash, startAmbience, wrong } from "./fx/sound.js";
 import { spread } from "./game/spread.js";
-import { Rarity, TAG_FAMILIES, type Tag } from "./data/tags.js";
-import { TIERS, starText } from "./data/tiers.js";
+import { ENUMS_OF, FAMILY_NAMES, type Tag, type TagFamily } from "./data/tags.js";
+import { Rarity, starText, TIERS } from "./data/tiers.js";
 
 const SECONDS = 25;
 /** linked from a shared result: a placeholder until the site has a home */
@@ -178,8 +178,55 @@ picker.addEventListener("click", (e) => {
 });
 document.body.append(picker);
 
+
+// dev's boxes: a click picks one for Ctrl+C, a double click opens what it names on the Answers tab
+let devPick: string | undefined;
+function pickText(text: string | undefined, chip?: HTMLElement): void {
+  devPick = text;
+  dev.querySelectorAll(".dev-pick.on").forEach((c) => c.classList.remove("on"));
+  chip?.classList.add("on");
+}
+function devChip(text: string, color: string, open: () => void, ...extra: Node[]): HTMLElement {
+  const chip = box("dev-answer-tag dev-pick", text, ...extra);
+  chip.style.setProperty("--tc", color);
+  chip.addEventListener("click", () => pickText(text, chip));
+  chip.addEventListener("dblclick", open);
+  return chip;
+}
+const familyChip = (f: TagFamily): HTMLElement => devChip(FAMILY_NAMES.get(f)!, "var(--gold)", () => openFamily(f));
+const tagChip = (t: Tag | TagFamily): HTMLElement =>
+  typeof t === "string" ? devChip(t, "var(--sea)", () => openTag(t)) : familyChip(t);
+// a clause as boxes: its family, then its any, all (a list in it reads "A or B"), none and count ("3+ Main Quest")
+function clauseBoxes(c: Clause): HTMLElement {
+  const part = (label: string, tags: HTMLElement[]): HTMLElement[] => (tags.length ? [el("span", label), ...tags] : []);
+  return box("dev-clause", c.family ? familyChip(c.family) : el("span", "no family"),
+    ...part("any", (c.any ?? []).map(tagChip)),
+    ...part("all", (c.all ?? []).flatMap((t) => (Array.isArray(t)
+      ? t.flatMap((u, i) => (i ? [el("span", "or"), tagChip(u)] : [tagChip(u)])) : [tagChip(t)]))),
+    ...part("none", (c.none ?? []).map(tagChip)),
+    ...part("count", (c.count ?? []).flatMap(([f, least]) => [el("span", `${least}+`), familyChip(f)])),
+    ...part("tagged by", (c.tagged ?? []).map(familyChip)));
+}
+/** boxes under a header for each rarity, the common first, those of none first of all in grey */
+function raritySections(items: [Rarity | undefined, (color: string) => HTMLElement][]): HTMLElement[] {
+  const groups = [
+    { title: "Unassigned", color: "var(--dim)", rarity: undefined as Rarity | undefined },
+    ...Object.values(Rarity).map((rarity) => ({
+      title: `${TIERS[rarity].label} ${starText(rarity)}`, color: TIERS[rarity].color, rarity,
+    })),
+  ];
+  return groups.flatMap(({ title, color, rarity }) => {
+    const chips = items.filter(([r]) => r === rarity).map(([, chip]) => chip(color));
+    const head = box("era", el("span", `${title} (${chips.length})`));
+    head.style.setProperty("--tc", color);
+    return chips.length ? [head, box("dev-tags", ...chips)] : [];
+  });
+}
+const detailLine = (label: string, ...value: (string | Node)[]): HTMLElement =>
+  box("dev-detail-line", el("b", label), ...value);
+
 // dev: every question on the left by family (those of none last), the hard ones last in each, a row opening its
-// answers on the right as the results show them
+// answers on the right; under its prompt, the clauses it answers from as boxes
 const devSections = [...Object.values(Family), undefined].map((family) => ({
   title: family ?? "No family",
   questions: QUESTIONS.filter((q) => q.family === family)
@@ -187,114 +234,213 @@ const devSections = [...Object.values(Family), undefined].map((family) => ({
 })).filter((section) => section.questions.length);
 const devOrder = devSections.flatMap((section) => section.questions);
 const devRows = devOrder.map((q) => box("row", box("row-prompt", q.prompt),
-  box("row-answer", el("span", difficultyOf(q)), `${q.answers.length} answers`)));
-const devList = box("dev-rows", ...devSections.flatMap((section) => [
-  box("era", el("span", `${section.title} (${section.questions.length})`)),
-  ...section.questions.map((q) => devRows[devOrder.indexOf(q)]!),
-]));
-const devPanel = box("answers");
+  box("row-answer", el("span", difficultyOf(q)), `${q.answers.length} answers`),
+  box("dev-from", ...(q.from ?? []).flatMap((c, i) => (i ? [el("span", "+"), clauseBoxes(c)] : [clauseBoxes(c)])))));
+/** a family in a dev list: its header's label, what hides with it, and each item by the texts a search finds it by */
+interface DevGroup {
+  name: string;
+  label: HTMLElement;
+  parts: HTMLElement[];
+  items: [string[], HTMLElement][];
+}
+/** shows what a search finds in a dev list: each item with a text that has it, or, where names count, all of a
+ * family whose name has it; a family with nothing shown hides, its count what shows */
+function searchGroups(groups: DevGroup[], query: string, names: boolean): void {
+  const has = (text: string): boolean => text.toLowerCase().includes(query.trim().toLowerCase());
+  for (const g of groups) {
+    const all = names && has(g.name);
+    const shown = g.items.filter(([texts, node]) => !(node.hidden = !all && !texts.some(has))).length;
+    for (const part of g.parts) part.hidden = !shown;
+    g.label.textContent = `${g.name} (${shown})`;
+  }
+}
+const questionGroups: DevGroup[] = devSections.map((section) => {
+  const label = el("span");
+  const items = section.questions.map((q): [string[], HTMLElement] => [[q.prompt], devRows[devOrder.indexOf(q)]!]);
+  return { name: section.title, label, parts: [box("era", label)], items };
+});
+const devList = box("dev-rows", ...questionGroups.flatMap((g) => [...g.parts, ...g.items.map(([, row]) => row)]));
+const devPanel = box("dev-rows dev-detail");
 let devOpen: Question | undefined;
 
-// dev's Answers tab: each tag family on the left with its tags in use, how many answers have each; a tag opening on
-// the right every answer with it, at the tag's rarity, with its first tag's note and its own (as a question shows)
-const tagCount = new Map<Tag, number>();
-for (const [t] of ANSWERS.flatMap((a) => a.tags)) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
-const tagChips = new Map<Tag, HTMLButtonElement>();
-const tagList = box("dev-rows", ...Object.entries(TAG_FAMILIES).flatMap(([family, tags]) => {
-  const used = (Object.values(tags) as Tag[]).filter((t) => tagCount.has(t));
-  return used.length ? [
-    box("era", el("span", `${family.replace(/(?<=[a-z])(?=[A-Z])/g, " ")} (${used.length})`)),
-    box("dev-tags", ...used.map((t) => {
-      const chip = button(t, "dev-tag", () => {
-        pickTag(t);
-        saveDev();
-      });
-      chip.append(el("span", String(tagCount.get(t))));
-      tagChips.set(t, chip);
-      return chip;
-    })),
-  ] : [];
-}));
-const tagPanel = box("answers");
-let devTag: Tag | undefined;
-function pickTag(tag: Tag): void {
-  devTag = tag;
-  tagChips.forEach((chip, t) => chip.classList.toggle("on", t === tag));
-  const tagged = ANSWERS.flatMap((a) => a.tags.filter(([t]) => t === tag).map(([, rarity, note]) => ({
-    answer: { ...a, rarity },
-    note: [...new Set([a.tags[0]![2], note])].filter(Boolean).join(", "),
-  })));
-  tagPanel.replaceChildren(answerList({
-    prompt: tag, answers: tagged.map((x) => x.answer), decoys: [],
-    explains: Object.fromEntries(tagged.map((x) => [x.answer.name, x.note])),
-  }, undefined));
+// dev's Answers tab: on the left each family's answers, the families by name, each answer with its default rarity;
+// one opens on the right its aliases, note and default rarity, its tags by their rarity, then the answers it tags
+const groupOf = (a: Answer): string => FAMILY_NAMES.get(a.family!)!;
+const keyOf = (group: string, name: string): string => `${group}|${name}`;
+/** an answer on the Answers tab: its name, its box on the left, and what it shows on the right */
+interface DevEntry {
+  name: string;
+  chip: HTMLButtonElement;
+  show: () => void;
+}
+const entries = new Map<string, DevEntry>();
+function entryChip(group: string, name: string, show: () => void, ...extra: Node[]): HTMLButtonElement {
+  const key = keyOf(group, name);
+  const chip = button(name, "dev-tag", () => {
+    pickEntry(key);
+    saveDev();
+  });
+  chip.append(...extra);
+  entries.set(key, { name, chip, show });
+  return chip;
+}
+const devGroup = (name: string, items: [string[], HTMLElement][]): DevGroup => {
+  const label = el("span");
+  return { name, label, parts: [box("era", label), box("dev-tags", ...items.map(([, chip]) => chip))], items };
+};
+// an answer is found by its name or any of its tags ("model" finds every Resonator with a body model)
+const answerItem = (a: Answer): [string[], HTMLElement] => [[a.name, ...a.tags.map(([t]) => t)],
+  entryChip(groupOf(a), a.name, () => showAnswer(a), tinted(el("span", starText(baseOf(a))), baseOf(a)))];
+const answerGroups = new Map<string, Answer[]>();
+for (const a of ANSWERS) answerGroups.set(groupOf(a), [...(answerGroups.get(groupOf(a)) ?? []), a]);
+const answerFamilies: DevGroup[] = [...answerGroups].sort(([a], [b]) => a.localeCompare(b))
+  .map(([g, answers]) => devGroup(g, answers.map(answerItem)));
+const answerRows = box("dev-rows", ...answerFamilies.flatMap((g) => g.parts));
+const answerPanel = box("dev-rows dev-detail");
+let devEntry: string | undefined;
+function pickEntry(key: string): void {
+  devEntry = key;
+  entries.forEach((e, k) => e.chip.classList.toggle("on", k === key));
+  entries.get(key)!.show();
+}
+function showAnswer(a: Answer): void {
+  const base = baseOf(a);
+  answerPanel.replaceChildren(
+    box("dev-detail-name", a.name),
+    detailLine("Aliases", a.aliases?.join(", ") || "none"),
+    ...(a.note ? [detailLine("Note", a.note)] : []),
+    detailLine("Rarity", tinted(box("dev-answer-tag", TIERS[base].label, el("b", starText(base))), base)),
+    ...raritySections(a.tags.map(([t, r, note]) => [r, (color) =>
+      devChip(t, color, () => openTag(t), ...(note ? [el("span", note)] : []))])),
+    ...taggedOn(a),
+  );
+}
+// the answers that take `a` as a tag, each in the colour of the rarity it rates them
+function taggedOn(a: Answer): HTMLElement[] {
+  const on = ANSWERS.flatMap((b) => b.tags.filter(([t]) => t === a.name && ENUMS_OF.get(t)!.includes(a.family!))
+    .map(([, r, note]) => devChip(b.name, TIERS[r ?? baseOf(b)].color, () => openAnswer(b),
+      ...(note ? [el("span", note)] : []))));
+  return on.length ? [box("era", el("span", `Tagged on (${on.length})`)), box("dev-tags", ...on)] : [];
+}
+
+// opening on the Answers tab, its search cleared: an answer, a tag (the answer it is), or a family's section
+function openOnAnswers(show: () => HTMLElement): void {
+  searches.Answers.value = "";
+  searchGroups(answerFamilies, "", true);
+  showTab("Answers");
+  show().scrollIntoView({ block: "center" });
+  saveDev();
+}
+const openEntry = (key: string): void => openOnAnswers(() => (pickEntry(key), entries.get(key)!.chip));
+const openAnswer = (a: Answer): void => openEntry(keyOf(groupOf(a), a.name));
+function openTag(t: string): void {
+  const key = (ENUMS_OF.get(t) ?? []).map((f) => keyOf(FAMILY_NAMES.get(f)!, t)).find((k) => entries.has(k));
+  if (key) openEntry(key);
+}
+function openFamily(f: object): void {
+  const group = answerFamilies.find((g) => g.name === FAMILY_NAMES.get(f));
+  if (group) openOnAnswers(() => group.parts[0]!);
 }
 
 const TABS = ["Questions", "Answers"] as const;
 type DevTab = (typeof TABS)[number];
-const tabBodies = { Questions: box("dev-body", devList, devPanel), Answers: box("dev-body", tagList, tagPanel) };
-const tabButtons = TABS.map((tab) => button(`${tab} (${tab === "Questions" ? QUESTIONS.length : ANSWERS.length})`,
+const tabBodies = {
+  Questions: box("dev-body", devList, devPanel),
+  Answers: box("dev-body", answerRows, answerPanel),
+};
+const tabCounts: Record<DevTab, number> = { Questions: QUESTIONS.length, Answers: entries.size };
+const tabButtons = TABS.map((tab) => button(`${tab} (${tabCounts[tab]})`,
   "picker-title dev-tab", () => {
     showTab(tab);
+    searches[tab].focus();
     saveDev();
   }));
+// each tab's search, shown with it: Questions by prompt, Answers by answer, by tag, or by family (then all of it)
+const devGroups: Record<DevTab, [DevGroup[], boolean]> = {
+  Questions: [questionGroups, false],
+  Answers: [answerFamilies, true],
+};
+const searches = Object.fromEntries(TABS.map((tab) => {
+  const input = el("input");
+  input.type = "search";
+  input.className = "dev-search";
+  input.placeholder = `Search ${tab.toLowerCase()}`;
+  input.addEventListener("input", () => {
+    searchGroups(devGroups[tab][0], input.value, devGroups[tab][1]);
+    saveDev();
+  });
+  return [tab, input];
+})) as Record<DevTab, HTMLInputElement>;
 const dev = el("dialog");
 dev.className = "picker dev";
 dev.append(
-  box("picker-head", ...tabButtons, button("×", "picker-close", () => dev.close())),
+  box("picker-head", ...tabButtons, ...Object.values(searches), button("×", "picker-close", () => dev.close())),
   ...Object.values(tabBodies),
 );
 
-/** the dev menu as last left, kept between visits: open or not, its tab, question and tag, and each list's scroll */
+/** the dev menu as last left, kept between visits: open or not, its tab, question and answer or tag, and each
+ * list's scroll */
 interface DevState {
   open: boolean;
   tab: DevTab;
   prompt?: string;
-  tag?: string;
+  answer?: string;
   rows: number;
   answers: number;
-  tags: number;
-  tagged: number;
+  listed: number;
+  detail: number;
+  search: Partial<Record<DevTab, string>>;
 }
 const DEV_KEY = "wuwillion.dev";
-let devState: DevState = { open: false, tab: "Questions", rows: 0, answers: 0, tags: 0, tagged: 0 };
+let devState: DevState = { open: false, tab: "Questions", rows: 0, answers: 0, listed: 0, detail: 0, search: {} };
 try {
   devState = { ...devState, ...(JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as Partial<DevState>) };
 } catch {
   // an unreadable save just means the menu starts closed
 }
-const listOf = (panel: HTMLElement): HTMLElement | null => panel.querySelector(".list-scroll");
 // only the shown tab has scroll to read: a closed menu, or the hidden tab, keeps its last
 function saveDev(): void {
   const scrolled = !dev.open ? {}
-    : devState.tab === "Questions" ? { rows: devList.scrollTop, answers: listOf(devPanel)?.scrollTop ?? 0 }
-    : { tags: tagList.scrollTop, tagged: listOf(tagPanel)?.scrollTop ?? 0 };
-  devState = { ...devState, ...scrolled, open: dev.open, prompt: devOpen?.prompt, tag: devTag };
+    : devState.tab === "Questions" ? { rows: devList.scrollTop, answers: devPanel.scrollTop }
+    : { listed: answerRows.scrollTop, detail: answerPanel.scrollTop };
+  const search = { Questions: searches.Questions.value, Answers: searches.Answers.value };
+  devState = { ...devState, ...scrolled, open: dev.open, prompt: devOpen?.prompt, answer: devEntry, search };
   localStorage.setItem(DEV_KEY, JSON.stringify(devState));
 }
 function showTab(tab: DevTab): void {
   devState.tab = tab;
+  pickText(undefined);
   TABS.forEach((t, i) => {
     tabBodies[t].hidden = t !== tab;
+    searches[t].hidden = t !== tab;
     tabButtons[i]!.classList.toggle("on", t === tab);
   });
   devList.scrollTop = devState.rows;
-  listOf(devPanel)?.scrollTo({ top: devState.answers });
-  tagList.scrollTop = devState.tags;
-  listOf(tagPanel)?.scrollTo({ top: devState.tagged });
+  devPanel.scrollTop = devState.answers;
+  answerRows.scrollTop = devState.listed;
+  answerPanel.scrollTop = devState.detail;
 }
 function openDev(): void {
   dev.showModal();
   showTab(devState.tab);
+  searches[devState.tab].focus();
   saveDev();
 }
 function pickDev(i: number): void {
   devOpen = devOrder[i]!;
   devRows.forEach((r, j) => r.classList.toggle("on", j === i));
-  devPanel.replaceChildren(answerList(devOpen, undefined));
+  const q = devOpen;
+  devPanel.replaceChildren(
+    box("dev-detail-name", q.prompt),
+    detailLine("Difficulty", difficultyOf(q)),
+    ...raritySections(q.answers.map((a) => [a.rarity, (color) =>
+      devChip(a.name, color, () => openAnswer(a), ...(q.explains[a.name] ? [el("span", q.explains[a.name]!)] : []))])),
+  );
 }
-devRows.forEach((row, i) => row.addEventListener("click", () => {
+// a row's own click picks its prompt for Ctrl+C, one on a box in it that box
+devRows.forEach((row, i) => row.addEventListener("click", (e) => {
   pickDev(i);
+  if (!(e.target as Element).closest(".dev-pick")) pickText(undefined);
   saveDev();
 }));
 // the lists' scrolling does not bubble: caught on the way down
@@ -303,11 +449,14 @@ dev.addEventListener("close", saveDev);
 dev.addEventListener("click", (e) => {
   if (e.target === dev) dev.close();
 });
-// Ctrl+C copies the open question's prompt, unless some text is selected to copy instead
+// Ctrl+C copies the picked box, else the open question's prompt or answer's name, unless some text is selected
 dev.addEventListener("keydown", (e) => {
-  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "c" || !devOpen || getSelection()?.toString()) return;
+  const copy = devPick ?? (devState.tab === "Questions" ? devOpen?.prompt : devEntry && entries.get(devEntry)!.name);
+  // text selected in the search box is not the page's selection
+  const typed = e.target instanceof HTMLInputElement && e.target.selectionStart !== e.target.selectionEnd;
+  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "c" || !copy || typed || getSelection()?.toString()) return;
   e.preventDefault();
-  void navigator.clipboard.writeText(devOpen.prompt);
+  void navigator.clipboard.writeText(copy);
 });
 // the sky picker beside Dev: each mode's own sky (the daily's, the endless dive's) unless one is picked, kept
 const SKY_KEY = "wuwillion.sky";
@@ -324,8 +473,11 @@ skyPick.addEventListener("change", () => {
 document.body.append(dev, box("dev-bar", button("Dev", "dev-open", openDev), skyPick));
 const devAt = devOrder.findIndex((q) => q.prompt === devState.prompt);
 if (devAt >= 0) pickDev(devAt);
-const savedTag = [...tagChips.keys()].find((t) => t === devState.tag);
-if (savedTag) pickTag(savedTag);
+if (devState.answer && entries.has(devState.answer)) pickEntry(devState.answer);
+for (const tab of TABS) {
+  searches[tab].value = devState.search[tab] ?? "";
+  searchGroups(devGroups[tab][0], searches[tab].value, devGroups[tab][1]);
+}
 showTab(TABS.includes(devState.tab) ? devState.tab : "Questions");
 if (devState.open) openDev();
 

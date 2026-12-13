@@ -12,18 +12,8 @@ export const SKIES: Sky[] = [
   { file: "shorekeeper", name: "Shorekeeper" },
   { file: "sigrika", name: "Sigrika" },
   { file: "cantarella", name: "Cantarella" },
-  { file: "brant", name: "Brant" },
-  { file: "phoebe", name: "Phoebe" },
-  { file: "roccia", name: "Roccia" },
-  { file: "aemeath", name: "Aemeath" },
-  { file: "dusk", name: "Dusk" },
   { file: "night", name: "Night" },
   { file: "moon", name: "Moon" },
-  { file: "crescent", name: "Crescent" },
-  { file: "meteors", name: "Meteors" },
-  { file: "rift", name: "Rift" },
-  { file: "galaxy", name: "Galaxy" },
-  { file: "clouds", name: "Clouds" },
 ];
 
 /** each mode's own sky, unless another is picked */
