@@ -25,7 +25,7 @@ import { SONATAS } from "./answers/sonatas.js";
 import { TOPICS } from "./answers/topics.js";
 import { VERSIONS } from "./answers/versions.js";
 import { WEAPONS } from "./answers/weapons.js";
-import { Album, BannerCount, Body, CharacterTrait, CollabType, CosmeticType, Country, CraftType, EchoClass, EchoTrait, Element, Endgame, EventType, ExploreType, Kind, LivingRegion, MapRegion, MaterialType, MatrixVersion, MechanicType, Misc, MusicType, OriginRegion, Quest, Rarity, Resonator, ResonatorTrait, Season, SkillTrait, SkillType, Source, Stars, Version, WeaponClass, WeaponType } from "./tags.js";
+import { BannerCount, CharacterTrait, CosmeticType, Country, CraftType, EchoClass, EchoTrait, Element, Endgame, EventType, ExploreType, Faction, LivingRegion, MapRegion, MaterialType, MatrixVersion, Misc, Model, MusicType, OriginRegion, Quest, Rarity, Resonator, ResonatorTrait, Season, SkillTrait, SkillType, Stars, Version, WeaponClass, WeaponType } from "./tags.js";
 import { TIERS } from "./tiers.js";
 
 // rarity everywhere is how readily players name it: Dec 2026 popularity, launch and free units, signatures;
@@ -46,8 +46,8 @@ for (const a of ANSWERS) {
 
 // a Resonator has a skin or accessory when a skin names it: a tier commoner than the commonest skin that does
 const RARITIES: Rarity[] = Object.values(Rarity).filter((r) => r !== Rarity.Miss);
-for (const resonator of ANSWERS.filter((a) => a.tags.some(([t]) => t === Kind.Resonator))) {
-  const tiers = ANSWERS.filter((a) => a.tags.some(([t]) => t === Kind.Skin))
+for (const resonator of ANSWERS.filter((a) => a.tags.some(([t]) => t === Misc.Resonator))) {
+  const tiers = ANSWERS.filter((a) => a.tags.some(([t]) => t === Misc.Skin))
     .flatMap((skin) => skin.tags.filter(([t]) => t === resonator.name).map(([, r]) => RARITIES.indexOf(r)));
   if (tiers.length) resonator.tags.push([ResonatorTrait.Skinned, RARITIES[Math.max(0, Math.min(...tiers) - 1)]!]);
 }
@@ -69,7 +69,7 @@ const ELEMENTS = [Element.Havoc, Element.Fusion, Element.Aero, Element.Electro, 
 // the element pairs and the resonator weapon pairs are one family, the weapon type pairs another: one of each a dive
 const elementPair = (a: Element, b: Element): QuestionSpec => ({
   prompt: `Name ${article(a)} ${a} or ${b} Resonator`, family: Family.ResonatorPair,
-  group: { any: [a, b], all: [Kind.Resonator] },
+  group: { any: [a, b], all: [Misc.Resonator] },
 });
 
 // a weapon of either of two types: the first type's One in a Wuwillion (each type's own: Beguiling Melody's for
@@ -79,7 +79,7 @@ function weaponPair(a: WeaponType, b: WeaponType): QuestionSpec {
   const [one, other] = [a, b].map((type) => type.replace(/s$/, ""));
   return {
     prompt: `Name ${article(one!)} ${one} or ${other} weapon`, family: Family.WeaponPair,
-    group: { any: [a, b], all: [Kind.Weapon] },
+    group: { any: [a, b], all: [Misc.Weapon] },
   };
 }
 
@@ -89,7 +89,7 @@ function wielderPair(a: WeaponType, b: WeaponType): QuestionSpec {
   const [one, other] = [a, b].map((type) => type.replace(/([^s])$/, "$1s"));
   return {
     prompt: `Name a Resonator who uses ${one} or ${other}`, family: Family.ResonatorPair,
-    group: { any: [a, b], all: [Kind.Resonator] },
+    group: { any: [a, b], all: [Misc.Resonator] },
   };
 }
 
@@ -108,37 +108,37 @@ const SPECS: QuestionSpec[] = [
   },
   // a resonator, an Outro's own name, a Shield (no Outro gives one) or a buff without its value is refused
   {
-    prompt: "Name an Outro buff or effect", group: { any: [Kind.OutroEffect] }, refuse: [Kind.Resonator],
+    prompt: "Name an Outro buff or effect", group: { any: [Misc.OutroEffect] }, refuse: [Misc.Resonator],
     shows: [Resonator],
-    decoys: [...OUTRO_NAMES, "Shield", ...withoutNumbers(query(ANSWERS, { any: [Kind.OutroEffect] }))],
+    decoys: [...OUTRO_NAMES, "Shield", ...withoutNumbers(query(ANSWERS, { any: [Misc.OutroEffect] }))],
   },
   ...pairs(ELEMENTS).map(([a, b]) => elementPair(a, b)),
   {
-    prompt: "Name a 4★ weapon in Wuthering Waves", group: { any: [Stars.Four], all: [Kind.Weapon] },
+    prompt: "Name a 4★ weapon in Wuthering Waves", group: { any: [Stars.Four], all: [Misc.Weapon] },
     shows: [WeaponType],
   },
   { prompt: "Name a 5★ signature weapon", group: { any: [WeaponClass.Signature] }, shows: [Resonator, WeaponType] },
   // a passive's title or a buff its text names, told by its weapon alone; the weapon's own name is refused
   {
-    prompt: "Name a weapon's passive or buff", refuse: [Kind.Weapon],
-    group: { any: [Kind.Passive] },
+    prompt: "Name a weapon's passive or buff", refuse: [Misc.Weapon],
+    group: { any: [Misc.Passive] },
     difficulty: Difficulty.Hard, shows: [],
   },
   ...turns(Object.values(WeaponType)).map(([a, b]) => weaponPair(a, b)),
   ...turns(Object.values(WeaponType)).map(([a, b]) => wielderPair(a, b)),
-  { prompt: "Name an Echo Sonata set", group: { any: [Kind.Sonata] } },
+  { prompt: "Name an Echo Sonata set", group: { any: [Misc.Sonata] } },
   {
     prompt: "Name a Tactical Hologram or endgame boss",
-    group: { any: [Kind.Boss] }, shows: [Endgame, Season, MatrixVersion],
+    group: { any: [Misc.Boss] }, shows: [Endgame, Season, MatrixVersion],
   },
   {
-    prompt: "Name a past or present Whimpering Wastes token", group: { any: [Kind.Token] },
+    prompt: "Name a past or present Whimpering Wastes token", group: { any: [Misc.Token] },
     difficulty: Difficulty.Hard, shows: [Season],
   },
   // its answers are bosses too, so a boss with no echo (Scar, Voidworm) is refused
   {
     prompt: "Name a Calamity or Overlord echo", family: Family.EchoCost,
-    group: { any: [EchoClass.Overlord, EchoClass.Calamity] }, refuse: [Kind.Boss],
+    group: { any: [EchoClass.Overlord, EchoClass.Calamity] }, refuse: [Misc.Boss],
   },
   {
     prompt: "Name a 1 Cost Tacet Discord", group: { any: [EchoClass.Common] }, family: Family.EchoCost,
@@ -166,15 +166,12 @@ const SPECS: QuestionSpec[] = [
     group: { any: [EchoTrait.Transforms] },
     shows: [],
   },
-  { prompt: "Name a region in Wuthering Waves", group: { any: [Kind.Place] }, shows: [MapRegion] },
+  { prompt: "Name a region in Wuthering Waves", group: { any: [Misc.Place] }, shows: [MapRegion] },
   {
     prompt: "Name a damage type in Wuthering Waves", family: Family.Mechanic,
-    group: { any: [Kind.DamageType] },
+    group: { any: [Misc.DamageType] },
   },
-  {
-    prompt: "Name a combat or kit mechanic", family: Family.Mechanic,
-    group: { any: [Kind.Mechanic] }, shows: [MechanicType],
-  },
+  { prompt: "Name a combat or kit mechanic", family: Family.Mechanic, group: { any: [Misc.Mechanic] } },
   {
     prompt: "Name a Resonator with a movement or exploration mechanic",
     group: { any: [ResonatorTrait.Movement] }, shows: [],
@@ -204,12 +201,13 @@ const SPECS: QuestionSpec[] = [
   // a being the kit names that acts on its own; a form (the transform question's) is not one
   {
     prompt: "Name a Resonator's companion or summon, or a Resonator with one",
-    group: { any: [ResonatorTrait.Companion, Kind.Companion] }, shows: [Resonator],
+    group: { any: [ResonatorTrait.Companion, Misc.Companion] }, shows: [Resonator],
   },
   // a named non-playable character the story gives a Forte, or a Resonator dead in the story
   {
     prompt: "Name an NPC Resonator or dead Resonator",
-    group: { any: [CharacterTrait.NpcResonator, CharacterTrait.Dead] }, shows: [CharacterTrait, MapRegion],
+    group: { any: [CharacterTrait.NpcResonator, CharacterTrait.Dead] },
+    shows: [CharacterTrait, Faction, MapRegion],
   },
   // two casts in one rotation: two variants of which only one is cast (Buling's) do not count
   {
@@ -217,55 +215,55 @@ const SPECS: QuestionSpec[] = [
     group: { any: [ResonatorTrait.MultiLiberation] }, shows: [],
   },
   {
-    prompt: "Name a faction or organization", group: { any: [Kind.Organization] },
+    prompt: "Name a faction or organization", group: { any: [Misc.Organization] },
     shows: [Resonator, Version],
   },
   {
     prompt: "Name a skin, accessory, or a Resonator who has one", family: Family.Cosmetic,
-    group: { any: [ResonatorTrait.Skinned, Kind.Skin] }, shows: [Resonator, CosmeticType],
-    refuse: [Kind.Resonator],
+    group: { any: [ResonatorTrait.Skinned, Misc.Skin] }, shows: [Resonator, CosmeticType],
+    refuse: [Misc.Resonator],
   },
   // outfits default ones included, weapon projections, bike parts and liveries, gliders, stickers, photo mode
-  { prompt: "Name a cosmetic item", family: Family.Cosmetic, group: { any: [Kind.Cosmetic] },
+  { prompt: "Name a cosmetic item", family: Family.Cosmetic, group: { any: [Misc.Cosmetic] },
     shows: [Resonator, CosmeticType],
   },
   // a free skin (Perpetual Spark) or another currency (Shell Credit) is a wrong answer
   {
-    prompt: "Name a purchasable item or bundle 🐋", group: { any: [Kind.Purchase] }, difficulty: Difficulty.Hard,
-    refuse: [Kind.Skin, Kind.Currency], shows: [Resonator, CosmeticType],
+    prompt: "Name a purchasable item or bundle 🐋", group: { any: [Misc.Purchase] }, difficulty: Difficulty.Hard,
+    refuse: [Misc.Skin, Misc.Currency], shows: [Resonator, CosmeticType],
   },
   {
     prompt: "Name a Resonator combat or menu stat", family: Family.Stat,
-    group: { any: [Kind.ResonatorStat] }, shows: [],
+    group: { any: [Misc.ResonatorStat] }, shows: [],
   },
   {
     prompt: "Name an Enemy combat stat", family: Family.Stat,
-    group: { any: [Kind.EnemyStat] }, shows: [],
+    group: { any: [Misc.EnemyStat] }, shows: [],
   },
   {
-    prompt: "Name a Wuthering Waves debuff", group: { any: [Kind.Debuff] },
+    prompt: "Name a Wuthering Waves debuff", group: { any: [Misc.Debuff] },
     shows: [Resonator],
     // the general names: each element's RES cut and each Tune variant are the answers
     decoys: ["RES Reduction", "Tune Shifting", "Tune Interfered"],
   },
   {
-    prompt: "Name a Wuthering Waves currency", group: { any: [Kind.Currency] },
-    shows: [Source, Endgame, MatrixVersion, MapRegion],
+    prompt: "Name a Wuthering Waves currency", group: { any: [Misc.Currency] },
+    shows: [Endgame, MatrixVersion, MapRegion],
   },
-  { prompt: "Name a Wuthering Waves game mode", group: { any: [Kind.GameMode] }, shows: [Version] },
+  { prompt: "Name a Wuthering Waves game mode", group: { any: [Misc.GameMode] }, shows: [Version] },
   // a reward claimed with Waveplates (the 3.8 data's claim costs); Nightmare Nests, Holograms and the Tower are free,
   // and the items that give Waveplates are refused
   {
     prompt: "Name a place you can spend Waveplates", group: { any: [Misc.Waveplates] }, shows: [Version],
-    decoys: ["Crystal Solvent", "Waveplate Crystal"],
+    refuse: [Misc.GameMode], decoys: ["Crystal Solvent", "Waveplate Crystal"],
   },
-  { prompt: "Name an exploration tool or utility", group: { any: [Kind.Tool] }, shows: [Version] },
+  { prompt: "Name an exploration tool or utility", group: { any: [Misc.Tool] }, shows: [Version] },
   {
-    prompt: "Name an exploration minigame or collectable", group: { any: [Kind.Exploration] }, refuse: [Kind.Tool],
+    prompt: "Name an exploration minigame or collectable", group: { any: [Misc.Exploration] }, refuse: [Misc.Tool],
     shows: [ExploreType, MapRegion],
   },
   {
-    prompt: "Name an ascension or synthesis material", group: { any: [Kind.Material] }, difficulty: Difficulty.Hard,
+    prompt: "Name an ascension or synthesis material", group: { any: [Misc.Material] }, difficulty: Difficulty.Hard,
     shows: [MaterialType],
   },
   // Cooking's processed ingredients (Tofu) are food; the other kind of craftable is refused in each
@@ -278,17 +276,17 @@ const SPECS: QuestionSpec[] = [
     group: { any: [CraftType.Medicine, CraftType.BuffItem, CraftType.Gadget] },
   },
   {
-    prompt: "Name a company or IP Wuthering Waves has collabed with", group: { any: [Kind.Collab] },
-    shows: [CollabType, CosmeticType, Country],
+    prompt: "Name a company or IP Wuthering Waves has collabed with", group: { any: [Misc.Collab] },
+    shows: [CosmeticType, Country],
   },
   {
     prompt: "Name a Wuthering Waves version update's title",
-    group: { any: [Kind.VersionTitle] },
+    group: { any: [Misc.VersionTitle] },
     difficulty: Difficulty.Hard, shows: [Version],
   },
   {
-    prompt: "Name a Wuthering Waves radio song, EP, or OST", group: { any: [Kind.Music] },
-    difficulty: Difficulty.Hard, shows: [MusicType, Album, Version],
+    prompt: "Name a Wuthering Waves radio song, EP, or OST", group: { any: [Misc.Music] },
+    difficulty: Difficulty.Hard, shows: [MusicType, Version],
   },
   {
     prompt: "Name a permanent event in Wuthering Waves", group: { any: [EventType.Permanent] }, family: Family.Event,
@@ -297,7 +295,7 @@ const SPECS: QuestionSpec[] = [
   // the standard and new players' Convenes count too; a resonator or weapon named alone is refused, and the
   // standard weapon one is a choice of banners, not one
   {
-    prompt: "Name a banner in Wuthering Waves", group: { any: [Kind.Banner] }, refuse: [Kind.Resonator, Kind.Weapon],
+    prompt: "Name a banner in Wuthering Waves", group: { any: [Misc.Banner] }, refuse: [Misc.Resonator, Misc.Weapon],
     decoys: ["Standard Weapon Convene"], shows: [Resonator, Version],
   },
   {
@@ -305,20 +303,20 @@ const SPECS: QuestionSpec[] = [
     difficulty: Difficulty.Hard, shows: [EventType, Version],
   },
   {
-    prompt: "Name an NPC from the story or world", group: { any: [Kind.Npc] }, refuse: [Kind.Resonator],
-    shows: [CharacterTrait, MapRegion],
+    prompt: "Name an NPC from the story or world", group: { any: [Misc.Npc] }, refuse: [Misc.Resonator],
+    shows: [CharacterTrait, Faction, MapRegion],
   },
   // a size is the bodies a player would call it: small takes the MS one too
   ...([
-    ["short", [Body.FemaleS, Body.FemaleMS, Body.MaleS]],
-    ["medium", [Body.FemaleM, Body.MaleM]],
-    ["tall", [Body.FemaleXL, Body.MaleXL, Body.FemaleZ, Body.FemaleZ2]],
+    ["short", [Model.FemaleS, Model.FemaleMS, Model.MaleS]],
+    ["medium", [Model.FemaleM, Model.MaleM]],
+    ["tall", [Model.FemaleXL, Model.MaleXL, Model.FemaleZ, Model.FemaleZ2]],
   ] as const).map(([size, bodies]): QuestionSpec => ({
     prompt: `Name a Resonator with a ${size} model`, group: { any: [...bodies] }, family: Family.Model,
   })),
   // an event's own quests are not story ones
   {
-    prompt: "Name a main story, companion, or daily quest", group: { any: [Kind.Quest] }, refuse: [Kind.Event],
+    prompt: "Name a main story, companion, or daily quest", group: { any: [Misc.Quest] }, refuse: [Misc.Event],
     difficulty: Difficulty.Hard, shows: [Quest, Resonator],
   },
   ...([

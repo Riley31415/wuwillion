@@ -1,5 +1,5 @@
 import type { Answer } from "../answer.js";
-import { BannerCount, Body, CharacterTrait, EchoClass, Element, Endgame, Kind, LivingRegion, MatrixVersion, OriginRegion, Rarity, ResonatorTrait, Version, WeaponType } from "../tags.js";
+import { BannerCount, CharacterTrait, EchoClass, Element, Endgame, Faction, LivingRegion, MatrixVersion, Misc, Model, OriginRegion, Rarity, ResonatorTrait, Version, WeaponType } from "../tags.js";
 
 // resonators by nation: from there or living there (the fandom list's Affiliation and Faction, encore.moe's Country);
 // Mengzhou is the 3.5-3.7 six and Buling, not Huanglong; Septimont is Augusta, Iuno, Lupa and Galbrena
@@ -12,10 +12,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Carlotta",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Glacio, Rarity.Common],
       [WeaponType.Pistols, Rarity.Common],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Rare, "-20% flight stamina for the active Resonator"],
       [OriginRegion.FromRinascita, Rarity.Common],
       [LivingRegion.InRinascita, Rarity.Common],
@@ -26,10 +26,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Sanhua",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Glacio, Rarity.Common],
       [WeaponType.Sword, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
     ],
@@ -38,10 +38,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Zhezhi",
     tags: [
-      [Kind.Resonator, Rarity.Rare],
+      [Misc.Resonator, Rarity.Rare],
       [Element.Glacio, Rarity.Rare],
       [WeaponType.Rectifier, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Rare],
+      [Model.FemaleM, Rarity.Rare],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
       [BannerCount.Four, Rarity.Legendary],
@@ -53,10 +53,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lingyang",
     tags: [
-      [Kind.Resonator, Rarity.Uncommon],
+      [Misc.Resonator, Rarity.Uncommon],
       [Element.Glacio, Rarity.Uncommon],
       [WeaponType.Gauntlets, Rarity.Common],
-      [Body.MaleS, Rarity.Wuwillion],
+      [Model.MaleS, Rarity.Wuwillion],
       [OriginRegion.FromHuanglong, Rarity.Uncommon],
       [LivingRegion.InHuanglong, Rarity.Uncommon],
       [ResonatorTrait.Transforms, Rarity.Legendary, "a lion's head in Striding Lion"],
@@ -65,10 +65,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Baizhi",
     tags: [
-      [Kind.Resonator, Rarity.Epic],
+      [Misc.Resonator, Rarity.Epic],
       [Element.Glacio, Rarity.Epic],
       [WeaponType.Rectifier, Rarity.Rare],
-      [Body.FemaleXL, Rarity.Rare],
+      [Model.FemaleXL, Rarity.Rare],
       [OriginRegion.FromHuanglong, Rarity.Rare],
       [LivingRegion.InHuanglong, Rarity.Rare],
       [ResonatorTrait.Heals, Rarity.Common, "team: her Skill, Liberation, Intro and Outro"],
@@ -80,10 +80,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Hiyuki",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Glacio, Rarity.Common],
       [WeaponType.Sword, Rarity.Uncommon],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Epic, "Unique Dodge"],
       [OriginRegion.FromAshinohara, Rarity.Common],
       [LivingRegion.InAshinohara, Rarity.Common],
@@ -94,10 +94,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Suisui",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Glacio, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Legendary],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromMengzhou, Rarity.Common],
       [LivingRegion.InMengzhou, Rarity.Common],
       [BannerCount.Two, Rarity.Rare],
@@ -108,10 +108,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lucilla",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Glacio, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Epic],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Epic, "her camera marks and gathers collectibles"],
       [OriginRegion.FromTheNewFederation, Rarity.Common],
       [LivingRegion.InLahaiRoi, Rarity.Epic],
@@ -122,10 +122,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Youhu",
     tags: [
-      [Kind.Resonator, Rarity.Wuwillion],
+      [Misc.Resonator, Rarity.Wuwillion],
       [Element.Glacio, Rarity.Wuwillion],
       [WeaponType.Gauntlets, Rarity.Wuwillion],
-      [Body.FemaleS, Rarity.Uncommon],
+      [Model.FemaleS, Rarity.Uncommon],
       [OriginRegion.FromHuanglong, Rarity.Epic],
       [LivingRegion.InHuanglong, Rarity.Epic],
       [ResonatorTrait.Heals, Rarity.Uncommon, "team: her Skill Scroll Divination and Forte"],
@@ -135,10 +135,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Changli",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
       [BannerCount.Four, Rarity.Common],
@@ -147,10 +147,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Encore",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Common],
-      [Body.FemaleS, Rarity.Common],
+      [Model.FemaleS, Rarity.Common],
       [OriginRegion.FromTheNewFederation, Rarity.Uncommon],
       [LivingRegion.InTheBlackShores, Rarity.Legendary],
       [ResonatorTrait.Companion, Rarity.Common, "Cloudy and Cosmos"],
@@ -161,11 +161,11 @@ export const RESONATORS: Answer[] = [
   {
     name: "Anna",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Uncommon],
       [BannerCount.One, Rarity.Common],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [OriginRegion.FromTheNewFederation, Rarity.Common],
       [LivingRegion.InTheNewFederation, Rarity.Common],
     ],
@@ -174,10 +174,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Mortefi",
     tags: [
-      [Kind.Resonator, Rarity.Uncommon],
+      [Misc.Resonator, Rarity.Uncommon],
       [Element.Fusion, Rarity.Uncommon],
       [WeaponType.Pistols, Rarity.Uncommon],
-      [Body.MaleXL, Rarity.Legendary],
+      [Model.MaleXL, Rarity.Legendary],
       [OriginRegion.FromTheNewFederation, Rarity.Legendary],
       [LivingRegion.InHuanglong, Rarity.Rare],
       [ResonatorTrait.CoordinatedAttack, Rarity.Common, "Marcato in his Liberation's Burning Rhapsody"],
@@ -186,10 +186,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Brant",
     tags: [
-      [Kind.Resonator, Rarity.Rare],
+      [Misc.Resonator, Rarity.Rare],
       [Element.Fusion, Rarity.Rare],
       [WeaponType.Sword, Rarity.Rare],
-      [Body.MaleXL, Rarity.Rare],
+      [Model.MaleXL, Rarity.Rare],
       [ResonatorTrait.Movement, Rarity.Rare, "swings on his grapple"],
       [OriginRegion.FromRinascita, Rarity.Epic],
       [LivingRegion.InRinascita, Rarity.Epic],
@@ -201,10 +201,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lupa",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Epic, "breaks into a Sprint after 2.5s of dashing"],
       [OriginRegion.FromSeptimont, Rarity.Uncommon],
       [LivingRegion.InSeptimont, Rarity.Uncommon],
@@ -214,10 +214,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Aemeath",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "soars with Starflux Thrust in her Mech form"],
       [OriginRegion.FromLahaiRoi, Rarity.Common],
       [LivingRegion.InLahaiRoi, Rarity.Common],
@@ -231,10 +231,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Mornye",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Rare],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "flies in Wide Field Observation Mode"],
       [OriginRegion.FromTheNewFederation, Rarity.Common],
       [LivingRegion.InLahaiRoi, Rarity.Common],
@@ -246,10 +246,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Galbrena",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Pistols, Rarity.Rare],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Rare, "Unique Dodge"],
       [OriginRegion.FromSeptimont, Rarity.Wuwillion],
       [LivingRegion.InTheBlackShores, Rarity.Uncommon],
@@ -261,19 +261,19 @@ export const RESONATORS: Answer[] = [
   {
     name: "Denia",
     tags: [
-      [Kind.Resonator, Rarity.Common],
-      [Kind.Echo, Rarity.Epic],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Resonator, Rarity.Common],
+      [Misc.Echo, Rarity.Epic],
+      [Misc.Boss, Rarity.Epic],
       [Element.Fusion, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Rare],
       [EchoClass.Calamity, Rarity.Rare],
       [Endgame.TacticalHologram, Rarity.Epic],
       [MatrixVersion.V3_8, Rarity.Epic],
       [Version.V3_3, Rarity.Epic],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [LivingRegion.InLahaiRoi, Rarity.Common],
       [BannerCount.Three, Rarity.Epic],
-      [CharacterTrait.TheFractsidus, Rarity.Epic],
+      [Faction.TheFractsidus, Rarity.Epic],
       [ResonatorTrait.MultiLiberation, Rarity.Epic, "Final Act (Stagecraft), then Final Act (Breakdown)"],
       [CharacterTrait.Dead, Rarity.Uncommon],
     ],
@@ -283,10 +283,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Jingran",
     tags: [
-      [Kind.Resonator, Rarity.Epic],
+      [Misc.Resonator, Rarity.Epic],
       [Element.Fusion, Rarity.Epic],
       [WeaponType.Broadblade, Rarity.Epic],
-      [Body.MaleM, Rarity.Legendary],
+      [Model.MaleM, Rarity.Legendary],
       [ResonatorTrait.Movement, Rarity.Epic, "Unique Dodge"],
       [OriginRegion.FromMengzhou, Rarity.Rare],
       [LivingRegion.InMengzhou, Rarity.Rare],
@@ -299,10 +299,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Chixia",
     tags: [
-      [Kind.Resonator, Rarity.Wuwillion],
+      [Misc.Resonator, Rarity.Wuwillion],
       [Element.Fusion, Rarity.Wuwillion],
       [WeaponType.Pistols, Rarity.Common],
-      [Body.FemaleM, Rarity.Uncommon],
+      [Model.FemaleM, Rarity.Uncommon],
       [OriginRegion.FromHuanglong, Rarity.Uncommon],
       [LivingRegion.InHuanglong, Rarity.Uncommon],
     ],
@@ -311,10 +311,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Yinlin",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Common],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
       [BannerCount.Four, Rarity.Rare],
@@ -325,7 +325,7 @@ export const RESONATORS: Answer[] = [
   {
     name: "Rover: Electro",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
       [ResonatorTrait.Heals, Rarity.Epic, "team: Thrum of All Sounds: Aero"],
@@ -335,10 +335,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Augusta",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Uncommon],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Wuwillion, "walks on water without stamina in Sworn Allegiance"],
       [OriginRegion.FromSeptimont, Rarity.Common],
       [LivingRegion.InSeptimont, Rarity.Common],
@@ -350,10 +350,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Yuanwu",
     tags: [
-      [Kind.Resonator, Rarity.Uncommon],
+      [Misc.Resonator, Rarity.Uncommon],
       [Element.Electro, Rarity.Uncommon],
       [WeaponType.Gauntlets, Rarity.Legendary],
-      [Body.MaleXL, Rarity.Common],
+      [Model.MaleXL, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
       [ResonatorTrait.CoordinatedAttack, Rarity.Rare, "his Skill's Thunder Wedge"],
@@ -364,10 +364,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Xiangli Yao",
     tags: [
-      [Kind.Resonator, Rarity.Epic],
+      [Misc.Resonator, Rarity.Epic],
       [Element.Electro, Rarity.Epic],
       [WeaponType.Gauntlets, Rarity.Rare],
-      [Body.MaleM, Rarity.Epic],
+      [Model.MaleM, Rarity.Epic],
       [OriginRegion.FromHuanglong, Rarity.Rare],
       [LivingRegion.InHuanglong, Rarity.Rare],
       [BannerCount.Four, Rarity.Epic],
@@ -377,10 +377,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Calcharo",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Common],
-      [Body.MaleXL, Rarity.Common],
+      [Model.MaleXL, Rarity.Common],
       [OriginRegion.FromTheNewFederation, Rarity.Epic],
       [LivingRegion.InHuanglong, Rarity.Epic],
       [ResonatorTrait.Companion, Rarity.Epic, "Phantom"],
@@ -391,10 +391,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Rebecca",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Pistols, Rarity.Epic],
-      [Body.FemaleMS, Rarity.Epic],
+      [Model.FemaleMS, Rarity.Epic],
       [ResonatorTrait.Movement, Rarity.Epic, "Unique Dodge"],
       [OriginRegion.FromNightCity, Rarity.Uncommon],
       [LivingRegion.InLahaiRoi, Rarity.Uncommon],
@@ -405,10 +405,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Hsin",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Epic],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "sneaks as the Moon Fox; walks on water and air in Illumining Form"],
       [OriginRegion.FromMengzhou, Rarity.Common],
       [LivingRegion.InMengzhou, Rarity.Common],
@@ -423,10 +423,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Suoming",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Electro, Rarity.Common],
       [WeaponType.Sword, Rarity.Epic],
-      [Body.FemaleS, Rarity.Common],
+      [Model.FemaleS, Rarity.Common],
       [OriginRegion.FromMengzhou, Rarity.Common],
       [LivingRegion.InMengzhou, Rarity.Common],
       [BannerCount.One, Rarity.Epic],
@@ -438,10 +438,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Buling",
     tags: [
-      [Kind.Resonator, Rarity.Rare],
+      [Misc.Resonator, Rarity.Rare],
       [Element.Electro, Rarity.Rare],
       [WeaponType.Rectifier, Rarity.Wuwillion],
-      [Body.FemaleMS, Rarity.Rare],
+      [Model.FemaleMS, Rarity.Rare],
       [OriginRegion.FromMengzhou, Rarity.Legendary],
       [LivingRegion.InTheBlackShores, Rarity.Epic],
       [ResonatorTrait.Heals, Rarity.Rare, "team: her Heavy Attacks, Intro and Outro"],
@@ -451,13 +451,13 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lumi",
     tags: [
-      [Kind.Resonator, Rarity.Wuwillion],
+      [Misc.Resonator, Rarity.Wuwillion],
       [Element.Electro, Rarity.Wuwillion],
       [WeaponType.Broadblade, Rarity.Wuwillion],
-      [Body.FemaleMS, Rarity.Legendary],
+      [Model.FemaleMS, Rarity.Legendary],
       [OriginRegion.FromHuanglong, Rarity.Wuwillion],
       [LivingRegion.InHuanglong, Rarity.Wuwillion],
-      [CharacterTrait.LolloLogistics, Rarity.Wuwillion],
+      [Faction.LolloLogistics, Rarity.Wuwillion],
       [ResonatorTrait.Companion, Rarity.Rare, "Squeakie"],
     ],
   },
@@ -465,10 +465,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Jiyan",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Common],
-      [Body.MaleXL, Rarity.Common],
+      [Model.MaleXL, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
       [BannerCount.Four, Rarity.Epic],
@@ -478,7 +478,7 @@ export const RESONATORS: Answer[] = [
   {
     name: "Rover: Aero",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
       [ResonatorTrait.Heals, Rarity.Uncommon, "team: Omega Storm and Cloudburst Dance"],
@@ -488,10 +488,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Cartethyia",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "walks on water and in mid-air as Fleurdelys"],
       [OriginRegion.FromRinascita, Rarity.Common],
       [LivingRegion.InRinascita, Rarity.Common],
@@ -505,10 +505,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Iuno",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Gauntlets, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Rare, "Meandering through the air in Lunar Cycle"],
       [OriginRegion.FromSeptimont, Rarity.Common],
       [LivingRegion.InSeptimont, Rarity.Common],
@@ -520,10 +520,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Ciaccona",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Pistols, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromRinascita, Rarity.Rare],
       [LivingRegion.InRinascita, Rarity.Rare],
       [BannerCount.Three, Rarity.Uncommon],
@@ -534,10 +534,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Yangyang",
     tags: [
-      [Kind.Resonator, Rarity.Rare],
+      [Misc.Resonator, Rarity.Rare],
       [Element.Aero, Rarity.Rare],
       [WeaponType.Sword, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
     ],
@@ -546,10 +546,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Jianxin",
     tags: [
-      [Kind.Resonator, Rarity.Uncommon],
+      [Misc.Resonator, Rarity.Uncommon],
       [Element.Aero, Rarity.Uncommon],
       [WeaponType.Gauntlets, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Rare],
+      [Model.FemaleM, Rarity.Rare],
       [OriginRegion.FromHuanglong, Rarity.Rare],
       [LivingRegion.InHuanglong, Rarity.Rare],
       [ResonatorTrait.Heals, Rarity.Epic, "the active Resonator, while her shield lasts"],
@@ -559,10 +559,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Sigrika",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Gauntlets, Rarity.Rare],
-      [Body.FemaleMS, Rarity.Rare],
+      [Model.FemaleMS, Rarity.Rare],
       [OriginRegion.FromLahaiRoi, Rarity.Common],
       [LivingRegion.InLahaiRoi, Rarity.Common],
       [BannerCount.Two, Rarity.Rare],
@@ -573,10 +573,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Qiuyuan",
     tags: [
-      [Kind.Resonator, Rarity.Epic],
+      [Misc.Resonator, Rarity.Epic],
       [Element.Aero, Rarity.Epic],
       [WeaponType.Sword, Rarity.Wuwillion],
-      [Body.MaleXL, Rarity.Epic],
+      [Model.MaleXL, Rarity.Epic],
       [ResonatorTrait.Movement, Rarity.Rare, "dashes through the air when no enemies are near"],
       [OriginRegion.FromHuanglong, Rarity.Rare],
       [LivingRegion.InHuanglong, Rarity.Rare],
@@ -587,10 +587,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Qingxiao",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Aero, Rarity.Common],
       [WeaponType.Sword, Rarity.Uncommon],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "Sword Flight and Sword Glide"],
       [OriginRegion.FromMengzhou, Rarity.Common],
       [LivingRegion.InMengzhou, Rarity.Common],
@@ -601,10 +601,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Aalto",
     tags: [
-      [Kind.Resonator, Rarity.Wuwillion],
+      [Misc.Resonator, Rarity.Wuwillion],
       [Element.Aero, Rarity.Wuwillion],
       [WeaponType.Pistols, Rarity.Legendary],
-      [Body.MaleXL, Rarity.Wuwillion],
+      [Model.MaleXL, Rarity.Wuwillion],
       [ResonatorTrait.Movement, Rarity.Legendary, "faster Mistcloak Dash that restores stamina"],
       [OriginRegion.FromTheNewFederation, Rarity.Legendary],
       [LivingRegion.InTheBlackShores, Rarity.Wuwillion],
@@ -614,10 +614,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "The Shorekeeper",
     tags: [
-      [Kind.Resonator, Rarity.Uncommon],
+      [Misc.Resonator, Rarity.Uncommon],
       [Element.Spectro, Rarity.Uncommon],
       [WeaponType.Rectifier, Rarity.Common],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Uncommon, "auto-collects nearby plants in Unbound Form"],
       [OriginRegion.FromTheBlackShores, Rarity.Common],
       [LivingRegion.InTheBlackShores, Rarity.Common],
@@ -629,7 +629,7 @@ export const RESONATORS: Answer[] = [
   {
     name: "Rover: Spectro",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
       [ResonatorTrait.Heals, Rarity.Epic, "S4: team, Resonating Lamella on her Liberation"],
@@ -639,10 +639,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Jinhsi",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Common],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromHuanglong, Rarity.Common],
       [LivingRegion.InHuanglong, Rarity.Common],
       [BannerCount.Four, Rarity.Common],
@@ -652,10 +652,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Verina",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Common],
-      [Body.FemaleS, Rarity.Common],
+      [Model.FemaleS, Rarity.Common],
       [OriginRegion.FromTheNewFederation, Rarity.Wuwillion],
       [LivingRegion.InHuanglong, Rarity.Common],
       [ResonatorTrait.Heals, Rarity.Common, "team: her Liberation's mark, Forte attacks and Outro"],
@@ -670,11 +670,11 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lucielle",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Pistols, Rarity.Uncommon],
       [BannerCount.One, Rarity.Common],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [OriginRegion.FromTheNewFederation, Rarity.Common],
       [LivingRegion.InTheNewFederation, Rarity.Common],
     ],
@@ -683,10 +683,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Phoebe",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Uncommon],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "rides her staff through the air"],
       [OriginRegion.FromRinascita, Rarity.Common],
       [LivingRegion.InRinascita, Rarity.Common],
@@ -697,10 +697,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Zani",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Gauntlets, Rarity.Common],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [OriginRegion.FromRinascita, Rarity.Common],
       [LivingRegion.InRinascita, Rarity.Common],
       [BannerCount.Three, Rarity.Uncommon],
@@ -710,10 +710,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lucy",
     tags: [
-      [Kind.Resonator, Rarity.Epic],
+      [Misc.Resonator, Rarity.Epic],
       [Element.Spectro, Rarity.Epic],
       [WeaponType.Pistols, Rarity.Wuwillion],
-      [Body.FemaleM, Rarity.Rare],
+      [Model.FemaleM, Rarity.Rare],
       [OriginRegion.FromNightCity, Rarity.Legendary],
       [LivingRegion.InLahaiRoi, Rarity.Legendary],
       [BannerCount.Two, Rarity.Uncommon],
@@ -723,10 +723,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lynae",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Pistols, Rarity.Rare],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "roller-skates faster than running in Kaleidoscopic Parade"],
       [OriginRegion.FromTheNewFederation, Rarity.Common],
       [LivingRegion.InLahaiRoi, Rarity.Common],
@@ -737,10 +737,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Luuk Herssen",
     tags: [
-      [Kind.Resonator, Rarity.Legendary],
+      [Misc.Resonator, Rarity.Legendary],
       [Element.Spectro, Rarity.Legendary],
       [WeaponType.Gauntlets, Rarity.Epic],
-      [Body.MaleXL, Rarity.Epic],
+      [Model.MaleXL, Rarity.Epic],
       [ResonatorTrait.Movement, Rarity.Rare, "stays airborne with Radiant Reave"],
       [OriginRegion.FromTheNewFederation, Rarity.Rare],
       [LivingRegion.InLahaiRoi, Rarity.Wuwillion],
@@ -752,10 +752,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Lily",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Spectro, Rarity.Common],
       [WeaponType.Pistols, Rarity.Rare],
-      [Body.FemaleMS, Rarity.Common],
+      [Model.FemaleMS, Rarity.Common],
       [OriginRegion.FromTheNewFederation, Rarity.Common],
       [LivingRegion.InTheNewFederation, Rarity.Common],
       [BannerCount.One, Rarity.Wuwillion],
@@ -769,10 +769,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Camellya",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Havoc, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "hangs suspended on her vines"],
       [OriginRegion.FromTheBlackShores, Rarity.Common],
       [LivingRegion.InTheBlackShores, Rarity.Common],
@@ -783,14 +783,14 @@ export const RESONATORS: Answer[] = [
   {
     name: "Phrolova",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Havoc, Rarity.Common],
       [WeaponType.Rectifier, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromRinascita, Rarity.Legendary],
       [LivingRegion.InRinascita, Rarity.Legendary],
       [BannerCount.Three, Rarity.Common],
-      [CharacterTrait.TheFractsidus, Rarity.Common],
+      [Faction.TheFractsidus, Rarity.Common],
       [ResonatorTrait.MultiLiberation, Rarity.Wuwillion, "Curtain Call ends her Maestro"],
       [ResonatorTrait.Companion, Rarity.Common, "Hecate"],
       [CharacterTrait.Dead, Rarity.Common],
@@ -800,7 +800,7 @@ export const RESONATORS: Answer[] = [
   {
     name: "Rover: Havoc",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Havoc, Rarity.Common],
       [WeaponType.Sword, Rarity.Common],
       [ResonatorTrait.Heals, Rarity.Legendary, "S3: self, Basic Attack 5 in Dark Surge"],
@@ -811,10 +811,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Chisa",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Havoc, Rarity.Common],
       [WeaponType.Broadblade, Rarity.Uncommon],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Common, "glides on her chainsaw with Lifethread - Glide"],
       [OriginRegion.FromAshinohara, Rarity.Uncommon],
       [LivingRegion.InLahaiRoi, Rarity.Rare],
@@ -826,10 +826,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Cantarella",
     tags: [
-      [Kind.Resonator, Rarity.Rare],
+      [Misc.Resonator, Rarity.Rare],
       [Element.Havoc, Rarity.Rare],
       [WeaponType.Rectifier, Rarity.Rare],
-      [Body.FemaleXL, Rarity.Common],
+      [Model.FemaleXL, Rarity.Common],
       [ResonatorTrait.Movement, Rarity.Uncommon, "faster, cheaper swimming"],
       [OriginRegion.FromRinascita, Rarity.Common],
       [LivingRegion.InRinascita, Rarity.Common],
@@ -843,10 +843,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Roccia",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Havoc, Rarity.Common],
       [WeaponType.Gauntlets, Rarity.Uncommon],
-      [Body.FemaleS, Rarity.Common],
+      [Model.FemaleS, Rarity.Common],
       [OriginRegion.FromRinascita, Rarity.Common],
       [LivingRegion.InRinascita, Rarity.Common],
       [BannerCount.Four, Rarity.Common],
@@ -856,10 +856,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Danjin",
     tags: [
-      [Kind.Resonator, Rarity.Uncommon],
+      [Misc.Resonator, Rarity.Uncommon],
       [Element.Havoc, Rarity.Uncommon],
       [WeaponType.Sword, Rarity.Legendary],
-      [Body.FemaleM, Rarity.Epic],
+      [Model.FemaleM, Rarity.Epic],
       [OriginRegion.FromHuanglong, Rarity.Rare],
       [LivingRegion.InHuanglong, Rarity.Rare],
       [ResonatorTrait.Heals, Rarity.Legendary, "self: her Forte Heavy Attack Chaoscleave"],
@@ -869,10 +869,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Yangyang: Xuanling",
     tags: [
-      [Kind.Resonator, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
       [Element.Havoc, Rarity.Common],
       [WeaponType.Sword, Rarity.Rare],
-      [Body.FemaleM, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
       [OriginRegion.FromMengzhou, Rarity.Common],
       [LivingRegion.InMengzhou, Rarity.Common],
       [BannerCount.Two, Rarity.Epic],
@@ -883,10 +883,10 @@ export const RESONATORS: Answer[] = [
   {
     name: "Taoqi",
     tags: [
-      [Kind.Resonator, Rarity.Wuwillion],
+      [Misc.Resonator, Rarity.Wuwillion],
       [Element.Havoc, Rarity.Wuwillion],
       [WeaponType.Broadblade, Rarity.Legendary],
-      [Body.FemaleM, Rarity.Wuwillion],
+      [Model.FemaleM, Rarity.Wuwillion],
       [OriginRegion.FromHuanglong, Rarity.Legendary],
       [LivingRegion.InHuanglong, Rarity.Legendary],
       [ResonatorTrait.Heals, Rarity.Wuwillion, "self: her Skill Fortified Defense"],
@@ -897,14 +897,14 @@ export const RESONATORS: Answer[] = [
   {
     name: "Rover",
     tags: [
-      [Kind.Resonator, Rarity.Common],
-      [Body.FemaleM, Rarity.Common],
-      [Body.MaleM, Rarity.Common],
+      [Misc.Resonator, Rarity.Common],
+      [Model.FemaleM, Rarity.Common],
+      [Model.MaleM, Rarity.Common],
     ],
     aliases: ["Rover: Spectro", "Rover: Havoc", "Rover: Aero", "Rover: Electro", "Spectro Rover", "Havoc Rover",
       "Aero Rover", "Electro Rover"],
   },
 
   // the photo-mode Z bodies are Fleurdelys's (in overlords.ts) and Aemeath Mech's, not Cartethyia's or Aemeath's own
-  { name: "Aemeath Mech", tags: [[Body.FemaleZ2, Rarity.Uncommon]] },
+  { name: "Aemeath Mech", tags: [[Model.FemaleZ2, Rarity.Uncommon]] },
 ];

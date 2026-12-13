@@ -13,8 +13,9 @@ export enum Rarity {
   Wuwillion = "wuwillion",
 }
 
-/** What an answer is: left out of its explanation, and a question refuses every other answer of its answers' kinds. */
-export enum Kind {
+/** What an answer is, or a fact no other family takes: left out of its explanation, and a question refuses every
+ *  other answer of its answers' kinds */
+export enum Misc {
   Resonator = "Resonator",
   Weapon = "Weapon",
   Echo = "Echo",
@@ -48,6 +49,8 @@ export enum Kind {
   Companion = "Companion or summon",
   Purchase = "Purchasable",
   Banner = "Banner",
+  /** its rewards are claimed with Waveplates (the 3.8 data's exchangereward cost, item 5) */
+  Waveplates = "costs Waveplates",
 }
 
 export enum Element {
@@ -141,18 +144,16 @@ export enum CharacterTrait {
   /** a named non-playable character the story gives a Forte, Resonance ability or Tacet Mark */
   NpcResonator = "a non-playable Resonator",
   Dead = "dead",
+}
+
+/** a faction or organization a character belongs to */
+export enum Faction {
   TheFractsidus = "the Fractsidus",
   LolloLogistics = "Lollo Logistics",
 }
 
-/** a fact no other family takes */
-export enum Misc {
-  /** its rewards are claimed with Waveplates (the 3.8 data's exchangereward cost, item 5) */
-  Waveplates = "costs Waveplates",
-}
-
 /** the body a model is built on, from the game data's asset paths (.../<Body>/<dev name>/) */
-export enum Body {
+export enum Model {
   FemaleS = "Female S model",
   FemaleMS = "Female MS model",
   FemaleM = "Female M model",
@@ -267,15 +268,17 @@ export enum BannerCount {
   Five = "5 banners",
 }
 
-/** the main regions: a place within one (a city, an area of its map) is tagged with it */
+/** where a place is, in the same nations: a place within one (a city, an area of its map) is tagged with it */
 export enum MapRegion {
   Huanglong = "Huanglong",
-  Rinascita = "Rinascita",
-  RoyaFrostlands = "Roya Frostlands",
+  Mengzhou = "Mengzhou",
   TheBlackShores = "the Black Shores",
-  ChronoriftMetropolis = "Chronorift Metropolis",
-  TheNewFederation = "the New Federation",
+  Rinascita = "Rinascita",
+  Septimont = "Septimont",
+  LahaiRoi = "Lahai-Roi",
   Ashinohara = "Ashinohara",
+  NightCity = "Night City",
+  TheNewFederation = "the New Federation",
 }
 
 /** the game version something arrived in; an "x" one where only the major is known */
@@ -318,6 +321,7 @@ export enum Year {
 export enum Endgame {
   TowerOfAdversity = "Tower of Adversity",
   TacticalHologram = "Tactical Hologram",
+  WhimperingWastes = "Whimpering Wastes",
 }
 
 /** endgame seasons (Whimpering Wastes, Tower of Adversity), made for 1-99: Season.Only8 reads "S8", Season.Range10_12
@@ -416,26 +420,6 @@ export enum MusicType {
   Radio = "radio song",
 }
 
-/** an album a track is on */
-export enum Album {
-  BeneathFrostlands = "Beneath Frostlands, the Startorch Burns",
-  CiacconaSSong = "Ciaccona's Song",
-  DawnBreaks = "Dawn Breaks",
-  DawnOverTheRuins = "Dawn over the Ruins",
-  DuplicitousTower = "Duplicitous Tower",
-  Ego = "Ego",
-  FlyTowardSpring = "Fly Toward Spring",
-  IntoTheDepths = "Into the Depths",
-  OdeToHsinAndMoon = "Ode to Hsin and Moon",
-  SheWhoDefiesAllMeasures = "She Who Defies All Measures",
-  SleeplessJubilation = "Sleepless Jubilation",
-  StarsIntertwinedMusicCollection = "Stars Intertwined Music Collection, Vol.1",
-  ThawOfEons = "Thaw of Eons",
-  TheNightTheStarsLeftNoTrail = "The Night the Stars Left No Trail",
-  ToTheNewWorld = "To the New World",
-  UnendingVerses = "Unending Verses",
-}
-
 export enum ExploreType {
   Collectable = "collectable",
   Critter = "critter",
@@ -447,7 +431,7 @@ export enum MaterialType {
   EnemyDrop = "enemy drop",
   BossDrop = "boss drop",
   WeeklyBossDrop = "weekly boss",
-  Specialty = "specialty",
+  Flower = "flower",
   ForgeryDrop = "Forgery",
   SynthesisMaterial = "Synthesis",
   ResonatorExp = "Resonator EXP",
@@ -471,28 +455,6 @@ export enum StatType {
   Niche = "niche",
   Bar = "bar",
   TargetSide = "target-side",
-}
-
-export enum MechanicType {
-  Tune = "Tune",
-  TuneBreakResponse = "Tune Break response",
-  Combat = "combat",
-  CombatTech = "combat tech",
-  Gauge = "gauge",
-  Kit = "kit",
-}
-
-export enum CollabType {
-  AnimeCrossover = "anime crossover",
-  GameCrossover = "game crossover",
-  Food = "food",
-  Phones = "phones",
-  Fashion = "fashion",
-  Cinema = "cinema",
-  Earphones = "earphones",
-  Music = "music",
-  Peripherals = "peripherals",
-  Trains = "trains",
 }
 
 /** what part of the look a cosmetic changes */
@@ -521,26 +483,19 @@ export enum Country {
   Kr = "KR exclusive",
 }
 
-/** where a currency comes from */
-export enum Source {
-  Convene = "Convene",
-  ConveneExchange = "Convene exchange",
-  Fishing = "fishing",
-}
-
 /** every family of tags, by name (the dev menu lists them) */
 export const TAG_FAMILIES = {
-  Kind, Element, WeaponType, Stars, WeaponClass, EchoClass, SkillType, EchoTrait, ResonatorTrait, SkillTrait,
-  CharacterTrait, Misc, Body, Resonator, OriginRegion, LivingRegion, BannerCount, MapRegion, Version, Year, Endgame,
-  Season, MatrixVersion, EventType, Quest, MusicType, Album, ExploreType, MaterialType, CraftType, StatType,
-  MechanicType, CollabType, CosmeticType, Country, Source,
+  Misc, Element, WeaponType, Stars, WeaponClass, EchoClass, SkillType, EchoTrait, ResonatorTrait, SkillTrait,
+  CharacterTrait, Faction, Model, Resonator, OriginRegion, LivingRegion, BannerCount, MapRegion, Version, Year,
+  Endgame, Season, MatrixVersion, EventType, Quest, MusicType, ExploreType, MaterialType, CraftType, StatType,
+  CosmeticType, Country,
 } as const;
 const ENUMS = Object.values(TAG_FAMILIES);
 
-export type Tag = Kind | Element | WeaponType | Stars | WeaponClass | EchoClass | SkillType | EchoTrait |
-  ResonatorTrait | SkillTrait | CharacterTrait | Misc | Body | Resonator | OriginRegion | LivingRegion | BannerCount |
-  MapRegion | Version | Year | Endgame | Season | MatrixVersion | EventType | Quest | MusicType | Album | ExploreType |
-  MaterialType | CraftType | StatType | MechanicType | CollabType | CosmeticType | Country | Source;
+export type Tag = Misc | Element | WeaponType | Stars | WeaponClass | EchoClass | SkillType | EchoTrait |
+  ResonatorTrait | SkillTrait | CharacterTrait | Faction | Model | Resonator | OriginRegion | LivingRegion |
+  BannerCount | MapRegion | Version | Year | Endgame | Season | MatrixVersion | EventType | Quest | MusicType |
+  ExploreType | MaterialType | CraftType | StatType | CosmeticType | Country;
 
 /** each tag's enum, so a tag tells its kind by its value alone */
 export const ENUM_OF = new Map<string, object>();

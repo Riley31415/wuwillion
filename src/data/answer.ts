@@ -1,4 +1,4 @@
-import { ENUM_OF, Kind, Rarity, type Tag } from "./tags.js";
+import { ENUM_OF, Misc, Rarity, type Tag } from "./tags.js";
 
 /** a fact about an answer: its tag, its rarity in a question that asks by that tag, and a fact about the answer
  * alone the tag cannot tell (an attack's Motion Value, under 500%+ Motion Value); the first tag's note is told
@@ -108,15 +108,15 @@ export function ask(answers: readonly Answer[], spec: QuestionSpec): Question {
   const own = new Set(taken.flatMap(namesOf));
   const asked = [...spec.group.any, ...(spec.group.all ?? [])];
   const count = new Map<Tag, number>();
-  for (const [t] of taken.flatMap((a) => a.tags.filter(([t]) => ENUM_OF.get(t) === Kind))) {
+  for (const [t] of taken.flatMap((a) => a.tags.filter(([t]) => ENUM_OF.get(t) === Misc))) {
     count.set(t, (count.get(t) ?? 0) + 1);
   }
   const most = Math.max(...count.values());
-  const kinds = asked.some((t) => ENUM_OF.get(t) === Kind) ? asked.filter((t) => ENUM_OF.get(t) === Kind)
+  const kinds = asked.some((t) => ENUM_OF.get(t) === Misc) ? asked.filter((t) => ENUM_OF.get(t) === Misc)
     : [...count].filter(([, n]) => n === most).map(([t]) => t);
   const refused = answers.filter((a) => a.tags.some(([t]) => kinds.includes(t) || spec.refuse?.includes(t)));
   const decoys = [...new Set([...refused.flatMap(namesOf), ...(spec.decoys ?? [])])].filter((n) => !own.has(n));
-  const shows = spec.shows ?? asked.map((t) => ENUM_OF.get(t)!).filter((e) => e !== Kind);
+  const shows = spec.shows ?? asked.map((t) => ENUM_OF.get(t)!).filter((e) => e !== Misc);
   const ways = spec.group.any.length > 1 ? spec.group.any : [];
   const explains = Object.fromEntries(taken.map((a) => [a.name, explain(a, taken, shows, asked, ways)]));
   return { prompt: spec.prompt, difficulty: spec.difficulty, answers: taken, decoys, family: spec.family, explains };

@@ -1,10 +1,10 @@
 import type { Answer } from "../answer.js";
-import { Kind, Rarity, Resonator } from "../tags.js";
+import { Misc, Rarity, Resonator } from "../tags.js";
 
 // a being the kit names that acts on its own (encore.moe's kit text): a form of the Resonator (Aemeath's Mech,
 // Hsin's Moon Fox), a field, projectile or object is not one; Hecate is an echo in overlords.ts, tagged there
 const companion = (name: string, rarity: Rarity, owner: Resonator, aliases?: string[]): Answer => ({
-  name, tags: [[Kind.Companion, rarity], [owner, rarity]], ...(aliases ? { aliases } : {}),
+  name, tags: [[Misc.Companion, rarity], [owner, rarity]], ...(aliases ? { aliases } : {}),
 });
 
 export const COMPANIONS: Answer[] = [

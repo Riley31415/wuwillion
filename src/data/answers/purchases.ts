@@ -1,9 +1,9 @@
 import type { Answer } from "../answer.js";
-import { CosmeticType, Kind, Rarity, Version } from "../tags.js";
+import { CosmeticType, Misc, Rarity, Version } from "../tags.js";
 
 // things bought with money in the shop, through 3.8: names as encore.moe's item list has them, prices from the PS
 // Store and top-up guides (ldshop, slyraf, donatov), which disagree on a few; Lunite and the paid skins are elsewhere
-const P = Kind.Purchase;
+const P = Misc.Purchase;
 export const PURCHASES: Answer[] = [
   {
     name: "Lunite Subscription", tags: [[P, Rarity.Common, "monthly pass"]],
@@ -34,7 +34,7 @@ export const PURCHASES: Answer[] = [
   {
     name: "\"Dawn upon Thorns\" Set",
     tags: [
-      [Kind.Cosmetic, Rarity.Rare], [CosmeticType.Accessory, Rarity.Rare], [CosmeticType.Glider, Rarity.Rare],
+      [Misc.Cosmetic, Rarity.Rare], [CosmeticType.Accessory, Rarity.Rare], [CosmeticType.Glider, Rarity.Rare],
       [P, Rarity.Rare],
       [Version.V2_4, Rarity.Rare],
     ],
@@ -46,19 +46,19 @@ export const PURCHASES: Answer[] = [
   },
   {
     name: "QUEEN",
-    tags: [[Kind.Cosmetic, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
+    tags: [[Misc.Cosmetic, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
       [P, Rarity.Rare, "Persona 5 Royal, blue"]],
     aliases: ["Queen Bundle", "Queen Livery"],
   },
   {
     name: "VIOLET",
-    tags: [[Kind.Cosmetic, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
+    tags: [[Misc.Cosmetic, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
       [P, Rarity.Rare, "Persona 5 Royal, red"]],
     aliases: ["Violet Bundle", "Violet Livery"],
   },
   {
     name: "Nightveil Piercer Model Set",
-    tags: [[Kind.Cosmetic, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
+    tags: [[Misc.Cosmetic, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
       [P, Rarity.Rare], [Version.V3_5, Rarity.Rare]],
     aliases: ["Nightveil Piercer"],
   },
@@ -101,7 +101,7 @@ export const PURCHASES: Answer[] = [
   },
   {
     name: "Crystal Sky Chassis Set",
-    tags: [[Kind.Cosmetic, Rarity.Rare], [CosmeticType.ChassisMod, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
+    tags: [[Misc.Cosmetic, Rarity.Rare], [CosmeticType.ChassisMod, Rarity.Rare], [CosmeticType.BikeLivery, Rarity.Rare],
       [P, Rarity.Epic], [Version.V3_3, Rarity.Epic]],
     aliases: ["Crystal Sky"],
   },
@@ -127,14 +127,14 @@ export const PURCHASES: Answer[] = [
   {
     name: "Golden Coffee Ring",
     tags: [
-      [Kind.Cosmetic, Rarity.Epic], [CosmeticType.ChatTheme, Rarity.Epic],
+      [Misc.Cosmetic, Rarity.Epic], [CosmeticType.ChatTheme, Rarity.Epic],
       [P, Rarity.Legendary],
       [Version.V3_3, Rarity.Legendary],
     ],
   },
   {
     name: "Hsin and Moon",
-    tags: [[Kind.Cosmetic, Rarity.Epic], [CosmeticType.ChatTheme, Rarity.Epic],
+    tags: [[Misc.Cosmetic, Rarity.Epic], [CosmeticType.ChatTheme, Rarity.Epic],
       [P, Rarity.Legendary, "a chibi Hsin"], [Version.V3_7, Rarity.Legendary]],
   },
 

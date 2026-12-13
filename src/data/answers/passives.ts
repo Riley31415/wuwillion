@@ -1,9 +1,9 @@
 import type { Answer } from "../answer.js";
-import { Kind, Rarity } from "../tags.js";
+import { Misc, Rarity } from "../tags.js";
 
 // weapon passives' titles (encore.moe's ResonName) and the buffs their text names, each told by its weapon alone
 const passive = (name: string, rarity: Rarity, weapon: string): Answer =>
-  ({ name, tags: [[Kind.Passive, rarity, weapon]] });
+  ({ name, tags: [[Misc.Passive, rarity, weapon]] });
 
 export const PASSIVES: Answer[] = [
   passive("Stormy Resolution", Rarity.Common,

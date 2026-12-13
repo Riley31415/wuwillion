@@ -1,5 +1,5 @@
 import type { Answer } from "../answer.js";
-import { Kind, Rarity, Resonator, SkillTrait, SkillType } from "../tags.js";
+import { Misc, Rarity, Resonator, SkillTrait, SkillType } from "../tags.js";
 
 export const MULTIPLIERS: Answer[] = [
   // attacks of at least 500% DMG Multiplier at skill Lv 10, every hit of one press summed (phrololab's kits), the
@@ -7,7 +7,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Ephemeral",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Camellya, Rarity.Common],
     ],
@@ -15,7 +15,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Fatal Finale",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Carlotta, Rarity.Common],
@@ -24,7 +24,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Emerald Storm: Finale",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.EnhancedLiberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
@@ -34,7 +34,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Death Messenger",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Calcharo, Rarity.Common],
     ],
@@ -42,7 +42,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Imminent Oblivion",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Carlotta, Rarity.Common],
     ],
@@ -51,7 +51,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Perception Drain",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Cantarella, Rarity.Uncommon],
     ],
@@ -59,7 +59,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "The Last Stand",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Zani, Rarity.Uncommon],
@@ -68,7 +68,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Sublime is the Sun",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Augusta, Rarity.Uncommon],
@@ -77,7 +77,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Sword of Eternal Oath",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Augusta, Rarity.Uncommon],
@@ -86,7 +86,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Quadruple Downbeat",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Ciaccona, Rarity.Uncommon],
     ],
@@ -94,7 +94,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Heavenfall Edict: Finale",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Aemeath, Rarity.Uncommon],
@@ -103,7 +103,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Heavenfall Edict: Overdrive",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Aemeath, Rarity.Uncommon],
@@ -112,7 +112,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Returned from Ashes",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Brant, Rarity.Uncommon],
     ],
@@ -120,7 +120,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Cosmos Rupture",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Encore, Rarity.Uncommon],
     ],
@@ -128,7 +128,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Flaming Sacrifice",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Changli, Rarity.Uncommon],
     ],
@@ -136,7 +136,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Law of Reigns",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.XiangliYao, Rarity.Uncommon],
     ],
@@ -144,7 +144,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Overshock",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.RoverElectro, Rarity.Uncommon],
     ],
@@ -152,7 +152,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Pillars Across Heaven",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.Liberation, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Common],
       [Resonator.Hsin, Rarity.Uncommon],
@@ -162,7 +162,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Lance of Qingloong",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Jiyan, Rarity.Rare],
     ],
@@ -170,7 +170,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Closing Remark",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Carlotta, Rarity.Rare],
     ],
@@ -178,7 +178,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Chromatic Splendor",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Carlotta, Rarity.Rare],
     ],
@@ -186,7 +186,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Heaven's Reckoning",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Qingxiao, Rarity.Rare],
     ],
@@ -194,7 +194,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Dance With the Wolf: Climax",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lupa, Rarity.Rare],
     ],
@@ -202,7 +202,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Dance With the Wolf",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lupa, Rarity.Rare],
     ],
@@ -210,7 +210,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Nowhere to Run!",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lupa, Rarity.Rare],
     ],
@@ -219,7 +219,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Ashen Pursuit",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Galbrena, Rarity.Rare],
     ],
@@ -227,7 +227,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Learn My True Name",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Sigrika, Rarity.Rare],
     ],
@@ -235,7 +235,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Runic Outburst",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Sigrika, Rarity.Rare],
     ],
@@ -243,7 +243,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Foreclaiming: Blade Liberation",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillType.Liberation, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Hiyuki, Rarity.Rare],
@@ -253,7 +253,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Bitterfrost: Foreclaimed Self",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Hiyuki, Rarity.Rare],
     ],
@@ -262,7 +262,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Letting It Go",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lucilla, Rarity.Rare],
     ],
@@ -270,7 +270,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Spotlight",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lucilla, Rarity.Rare],
     ],
@@ -278,7 +278,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Visual Impact",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lynae, Rarity.Rare],
     ],
@@ -286,7 +286,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Scarlet Coda",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Phrolova, Rarity.Rare],
     ],
@@ -294,7 +294,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Absolution Litany",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Phoebe, Rarity.Rare],
     ],
@@ -302,7 +302,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Umbra: Lifetaker",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.RoverHavoc, Rarity.Rare],
     ],
@@ -311,7 +311,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Unbound Flow",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.RoverAero, Rarity.Rare],
     ],
@@ -319,7 +319,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Undying Sunlight: Plunge",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Augusta, Rarity.Rare],
     ],
@@ -327,7 +327,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Umbral Canopy: Engraved Heart",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Suoming, Rarity.Rare],
     ],
@@ -336,7 +336,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Old Net Deep Dive: Override",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillType.Liberation, Rarity.Rare],
       [SkillTrait.EnhancedLiberation, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
@@ -346,7 +346,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Netrunner: Override",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillType.Liberation, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Lucy, Rarity.Rare],
@@ -355,7 +355,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Answering Form: Realm Protector",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Hsin, Rarity.Rare],
     ],
@@ -364,7 +364,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Illumining Form: Pillars Aligned",
     tags: [
-      [Kind.Skill, Rarity.Rare],
+      [Misc.Skill, Rarity.Rare],
       [SkillTrait.BigHit, Rarity.Rare],
       [Resonator.Hsin, Rarity.Rare],
     ],
@@ -374,7 +374,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Illuminous Epiphany",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic, "with buff Incandescence"],
       [Resonator.Jinhsi, Rarity.Epic],
     ],
@@ -382,7 +382,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Thermal Field",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Encore, Rarity.Epic],
     ],
@@ -390,7 +390,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Cosmos: Frolicking",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Encore, Rarity.Epic],
     ],
@@ -399,7 +399,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Attentive Heart",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Phoebe, Rarity.Epic],
     ],
@@ -407,7 +407,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Lingering Song",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Qingxiao, Rarity.Epic],
     ],
@@ -415,7 +415,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "In This Very Moment",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Sigrika, Rarity.Epic],
     ],
@@ -423,7 +423,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Let's Hit the Road!",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Lynae, Rarity.Epic],
     ],
@@ -432,7 +432,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Countermeasure Program",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Lucy, Rarity.Epic],
     ],
@@ -440,7 +440,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Spoofing Program: Cripple Movement",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillType.Liberation, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Lucy, Rarity.Epic],
@@ -450,7 +450,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "BOOM! Fireworks!",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillType.Liberation, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Rebecca, Rarity.Epic],
@@ -460,7 +460,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Lingering Scent",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Anna, Rarity.Epic],
     ],
@@ -468,7 +468,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Suite of Immortality",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Phrolova, Rarity.Epic],
     ],
@@ -476,7 +476,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Movement of Fate and Finality",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Phrolova, Rarity.Epic],
     ],
@@ -484,7 +484,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Answering Form: Manifold Unison",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Hsin, Rarity.Epic],
     ],
@@ -493,7 +493,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Illumining Form: Stilling All Horizons",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Hsin, Rarity.Epic],
     ],
@@ -502,7 +502,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Enhanced Arc Beyond the Edge",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Iuno, Rarity.Epic],
     ],
@@ -510,7 +510,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Crescent Divinity",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillTrait.BigHit, Rarity.Epic],
       [Resonator.Jinhsi, Rarity.Epic],
     ],
@@ -519,7 +519,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Rising Fortune and Ebbing Evil",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillTrait.BigHit, Rarity.Legendary],
       [Resonator.Jingran, Rarity.Legendary],
     ],
@@ -527,7 +527,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Answering Form: Realm Wanderer",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillTrait.BigHit, Rarity.Legendary],
       [Resonator.Hsin, Rarity.Legendary],
     ],
@@ -536,7 +536,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Furled Canopy: Sealed Delusion",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillTrait.BigHit, Rarity.Legendary],
       [Resonator.Suoming, Rarity.Legendary],
     ],
@@ -545,7 +545,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Shadowy Raid",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillTrait.BigHit, Rarity.Legendary],
       [Resonator.Calcharo, Rarity.Legendary],
     ],
@@ -553,7 +553,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Special Chi Counter",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillTrait.BigHit, Rarity.Legendary],
       [Resonator.Jianxin, Rarity.Legendary],
     ],
@@ -561,7 +561,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Chaoscleave",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillTrait.BigHit, Rarity.Legendary],
       [Resonator.Danjin, Rarity.Legendary],
     ],
@@ -570,7 +570,7 @@ export const MULTIPLIERS: Answer[] = [
   {
     name: "Frosty Marks",
     tags: [
-      [Kind.Skill, Rarity.Wuwillion],
+      [Misc.Skill, Rarity.Wuwillion],
       [SkillTrait.BigHit, Rarity.Wuwillion],
       [Resonator.Lingyang, Rarity.Wuwillion],
     ],

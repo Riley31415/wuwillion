@@ -1,5 +1,5 @@
 import type { Answer } from "../answer.js";
-import { Body, CharacterTrait, EchoClass, EchoTrait, Endgame, Kind, MapRegion, MatrixVersion, Rarity, Resonator, Season, Version } from "../tags.js";
+import { CharacterTrait, EchoClass, EchoTrait, Endgame, MapRegion, MatrixVersion, Misc, Model, Rarity, Resonator, Season, Version } from "../tags.js";
 
 export const OVERLORDS: Answer[] = [
   // every Overlord and Calamity class echo (encore.moe and nanoka's echo data), a Phantom form an alias of its echo, a
@@ -7,8 +7,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Crownless",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -33,7 +33,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Crownless",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Common],
@@ -43,8 +43,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Tempest Mephis",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -65,7 +65,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Tempest Mephis",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Common],
@@ -75,8 +75,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Thundering Mephis",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -100,7 +100,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Thundering Mephis",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Common],
@@ -110,8 +110,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Inferno Rider",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -137,7 +137,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Inferno Rider",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Common],
@@ -147,8 +147,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Impermanence Heron",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -174,7 +174,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Impermanence Heron",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Common],
@@ -184,8 +184,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Feilian Beringal",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -211,7 +211,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Feilian Beringal",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Common],
@@ -221,8 +221,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Bell-Borne Geochelone",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Calamity, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Version.V1_0, Rarity.Common],
@@ -232,8 +232,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Dreamless",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Calamity, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Endgame.TacticalHologram, Rarity.Common],
@@ -246,9 +246,9 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Jué",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
-      [Kind.Npc, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
+      [Misc.Npc, Rarity.Common],
       [EchoClass.Calamity, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Common],
       [Version.V1_4, Rarity.Common],
@@ -259,8 +259,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Hecate",
     tags: [
-      [Kind.Echo, Rarity.Common],
-      [Kind.Boss, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [EchoClass.Calamity, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Common],
@@ -268,7 +268,7 @@ export const OVERLORDS: Answer[] = [
       [Endgame.TacticalHologram, Rarity.Common],
       [Version.V2_0, Rarity.Common],
       [EchoTrait.Nightmare, Rarity.Common, Version.V2_5],
-      [Kind.Companion, Rarity.Common],
+      [Misc.Companion, Rarity.Common],
       [Resonator.Phrolova, Rarity.Common],
       [EchoTrait.Summons, Rarity.Common],
     ],
@@ -277,7 +277,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Hecate",
     tags: [
-      [Kind.Echo, Rarity.Common],
+      [Misc.Echo, Rarity.Common],
       [EchoClass.Calamity, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Common],
       [EchoTrait.Transforms, Rarity.Legendary],
@@ -289,8 +289,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Lampylumen Myriad",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Wuwillion],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Wuwillion],
       [EchoClass.Overlord, Rarity.Rare],
       [MapRegion.Huanglong, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -308,7 +308,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Lampylumen Myriad",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
+      [Misc.Echo, Rarity.Uncommon],
       [EchoClass.Overlord, Rarity.Rare],
       [MapRegion.Huanglong, Rarity.Uncommon],
       [EchoTrait.Transforms, Rarity.Rare],
@@ -318,8 +318,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Mourning Aix",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Overlord, Rarity.Rare],
       [MapRegion.Huanglong, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -344,7 +344,7 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Mourning Aix",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
+      [Misc.Echo, Rarity.Uncommon],
       [EchoClass.Overlord, Rarity.Rare],
       [MapRegion.Huanglong, Rarity.Uncommon],
       [EchoTrait.Transforms, Rarity.Rare],
@@ -354,8 +354,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Fallacy of No Return",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Huanglong, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -377,9 +377,9 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Lorelei",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
-      [Kind.Npc, Rarity.Uncommon],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
+      [Misc.Npc, Rarity.Uncommon],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TacticalHologram, Rarity.Rare],
@@ -392,8 +392,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Sentry Construct",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -417,8 +417,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Dragon of Dirge",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Epic],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -436,8 +436,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "The False Sovereign",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -452,8 +452,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Lady of the Sea",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Overlord, Rarity.Rare],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Rare],
@@ -466,8 +466,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Lioness of Glory",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Overlord, Rarity.Common],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TacticalHologram, Rarity.Rare],
@@ -478,8 +478,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Fleurdelys",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Calamity, Rarity.Uncommon],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
@@ -493,7 +493,7 @@ export const OVERLORDS: Answer[] = [
       [Endgame.TacticalHologram, Rarity.Rare],
       [MatrixVersion.V3_4, Rarity.Rare], [MatrixVersion.V3_5, Rarity.Rare],
       [Version.V2_2, Rarity.Uncommon],
-      [Body.FemaleZ, Rarity.Rare],
+      [Model.FemaleZ, Rarity.Rare],
       [EchoTrait.Summons, Rarity.Uncommon],
     ],
     aliases: ["Reminiscence: Fleurdelys"],
@@ -501,8 +501,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Threnodian: Leviathan",
     tags: [
-      [Kind.Echo, Rarity.Uncommon],
-      [Kind.Boss, Rarity.Rare],
+      [Misc.Echo, Rarity.Uncommon],
+      [Misc.Boss, Rarity.Rare],
       [EchoClass.Calamity, Rarity.Rare],
       [MapRegion.Rinascita, Rarity.Uncommon],
       [Version.V2_7, Rarity.Uncommon],
@@ -513,8 +513,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Adam Smasher",
     tags: [
-      [Kind.Boss, Rarity.Epic],
-      [Kind.Echo, Rarity.Uncommon, "Cyberpunk collab"],
+      [Misc.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Uncommon, "Cyberpunk collab"],
       [EchoClass.Overlord, Rarity.Rare],
       [Version.V3_4, Rarity.Uncommon],
       [EchoTrait.Nightmare, Rarity.Wuwillion, Version.V3_4],
@@ -525,9 +525,9 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Fenrico",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Epic],
-      [Kind.Npc, Rarity.Common],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Epic],
+      [Misc.Npc, Rarity.Common],
       [EchoClass.Overlord, Rarity.Rare],
       [MapRegion.Rinascita, Rarity.Rare],
       [Version.V2_5, Rarity.Rare],
@@ -539,10 +539,10 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Hyvatia",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Epic],
       [EchoClass.Overlord, Rarity.Rare],
-      [MapRegion.RoyaFrostlands, Rarity.Rare],
+      [MapRegion.LahaiRoi, Rarity.Rare],
       [Endgame.TowerOfAdversity, Rarity.Rare],
       [Season.Only40, Rarity.Rare],
       [Endgame.TacticalHologram, Rarity.Epic],
@@ -555,10 +555,10 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Reactor Husk",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Epic],
       [EchoClass.Overlord, Rarity.Rare],
-      [MapRegion.RoyaFrostlands, Rarity.Rare],
+      [MapRegion.LahaiRoi, Rarity.Rare],
       [Endgame.TacticalHologram, Rarity.Epic],
       [MatrixVersion.V3_3, Rarity.Epic], [MatrixVersion.V3_4, Rarity.Epic], [MatrixVersion.V3_5, Rarity.Epic],
       [Version.V3_0, Rarity.Rare],
@@ -570,10 +570,10 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nameless Explorer",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Legendary],
       [EchoClass.Overlord, Rarity.Rare],
-      [MapRegion.RoyaFrostlands, Rarity.Rare],
+      [MapRegion.LahaiRoi, Rarity.Rare],
       [Endgame.TowerOfAdversity, Rarity.Rare],
       [Season.Range36_38, Rarity.Rare],
       [Endgame.TacticalHologram, Rarity.Legendary],
@@ -585,11 +585,11 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Sigillum",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Epic],
-      [Kind.Npc, Rarity.Legendary],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Epic],
+      [Misc.Npc, Rarity.Legendary],
       [EchoClass.Calamity, Rarity.Rare],
-      [MapRegion.RoyaFrostlands, Rarity.Rare],
+      [MapRegion.LahaiRoi, Rarity.Rare],
       [Endgame.TowerOfAdversity, Rarity.Rare],
       [Season.Only36, Rarity.Rare],
       [Season.Only39, Rarity.Rare],
@@ -607,8 +607,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Suhsin the Inevitable",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Epic],
       [EchoClass.Calamity, Rarity.Rare],
       [MapRegion.Huanglong, Rarity.Rare],
       [Version.V3_7, Rarity.Rare],
@@ -619,8 +619,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Thousand-Puppet Pavilion",
     tags: [
-      [Kind.Echo, Rarity.Rare],
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Echo, Rarity.Rare],
+      [Misc.Boss, Rarity.Legendary],
       [EchoClass.Calamity, Rarity.Rare],
       [MapRegion.Huanglong, Rarity.Rare],
       [Version.V3_5, Rarity.Rare],
@@ -631,8 +631,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Myriad Snare: Rustfire Chassis",
     tags: [
-      [Kind.Echo, Rarity.Epic],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Epic],
+      [Misc.Boss, Rarity.Epic],
       [EchoClass.Overlord, Rarity.Epic],
       [MapRegion.Huanglong, Rarity.Epic],
       [Endgame.TacticalHologram, Rarity.Epic],
@@ -646,8 +646,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Calamity Effigy",
     tags: [
-      [Kind.Echo, Rarity.Epic],
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Echo, Rarity.Epic],
+      [Misc.Boss, Rarity.Legendary],
       [EchoClass.Overlord, Rarity.Epic],
       [MapRegion.Huanglong, Rarity.Epic],
       [Endgame.TacticalHologram, Rarity.Legendary],
@@ -659,10 +659,10 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Threnodian: Voidborne Construct",
     tags: [
-      [Kind.Echo, Rarity.Epic],
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Echo, Rarity.Epic],
+      [Misc.Boss, Rarity.Legendary],
       [EchoClass.Calamity, Rarity.Epic],
-      [MapRegion.RoyaFrostlands, Rarity.Epic],
+      [MapRegion.LahaiRoi, Rarity.Epic],
       [Version.V3_3, Rarity.Epic],
       [EchoTrait.Summons, Rarity.Epic],
     ],
@@ -672,8 +672,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Nightmare: Kelpie",
     tags: [
-      [Kind.Echo, Rarity.Legendary],
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Echo, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [EchoClass.Overlord, Rarity.Legendary],
       [MapRegion.Rinascita, Rarity.Legendary],
       [EchoTrait.Transforms, Rarity.Uncommon],
@@ -687,8 +687,8 @@ export const OVERLORDS: Answer[] = [
   {
     name: "Mech Abomination",
     tags: [
-      [Kind.Echo, Rarity.Wuwillion],
-      [Kind.Boss, Rarity.Epic],
+      [Misc.Echo, Rarity.Wuwillion],
+      [Misc.Boss, Rarity.Epic],
       [EchoClass.Overlord, Rarity.Wuwillion],
       [MapRegion.Huanglong, Rarity.Wuwillion],
       [Endgame.TowerOfAdversity, Rarity.Wuwillion],

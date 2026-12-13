@@ -1,5 +1,5 @@
 import type { Answer } from "../answer.js";
-import { CharacterTrait, Endgame, Kind, MapRegion, MatrixVersion, Rarity, Season, Version } from "../tags.js";
+import { CharacterTrait, Endgame, Faction, MapRegion, MatrixVersion, Misc, Rarity, Season, Version } from "../tags.js";
 
 export const ENDGAME: Answer[] = [
   // every Overlord and Calamity class boss (encore.moe's monster list), the ones without an echo included, and
@@ -7,7 +7,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Matrix Mimic",
     tags: [
-      [Kind.Boss, Rarity.Common],
+      [Misc.Boss, Rarity.Common],
       [MatrixVersion.Endstate, Rarity.Common],
       [Version.V3_2, Rarity.Common],
     ],
@@ -16,7 +16,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Matrix Swarm",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [MatrixVersion.V3_4, Rarity.Legendary], [MatrixVersion.V3_5, Rarity.Legendary],
       [Version.V3_4, Rarity.Legendary],
     ],
@@ -25,8 +25,8 @@ export const ENDGAME: Answer[] = [
   {
     name: "Scar",
     tags: [
-      [Kind.Boss, Rarity.Uncommon],
-      [Kind.Npc, Rarity.Common],
+      [Misc.Boss, Rarity.Uncommon],
+      [Misc.Npc, Rarity.Common],
       [Endgame.TowerOfAdversity, Rarity.Uncommon],
       [Season.Range5_8, Rarity.Uncommon],
       [Season.Only13, Rarity.Uncommon],
@@ -39,7 +39,7 @@ export const ENDGAME: Answer[] = [
       [Season.Only40, Rarity.Uncommon],
       [MatrixVersion.V3_3, Rarity.Uncommon],
       [Version.V1_0, Rarity.Uncommon],
-      [CharacterTrait.TheFractsidus, Rarity.Uncommon],
+      [Faction.TheFractsidus, Rarity.Uncommon],
       [CharacterTrait.NpcResonator, Rarity.Common, "teleportation and space"],
       [MapRegion.Huanglong, Rarity.Uncommon],
     ],
@@ -49,63 +49,63 @@ export const ENDGAME: Answer[] = [
   {
     name: "Vessel of the Fallen Dream",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V2_2, Rarity.Legendary],
     ],
   },
   {
     name: "Apex Champion of the Citadel",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V2_4, Rarity.Legendary],
     ],
   },
   {
     name: "Eternal Husk of Sovereign",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V2_6, Rarity.Legendary],
     ],
   },
   {
     name: "Star Gazer of Silent Void",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V3_0, Rarity.Legendary],
     ],
   },
   {
     name: "Feral Meltdown",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V3_0, Rarity.Legendary],
     ],
   },
   {
     name: "Voidworm",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V3_0, Rarity.Legendary],
     ],
   },
   {
     name: "Stellar Wayfarer",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V3_1, Rarity.Legendary],
     ],
   },
   {
     name: "Desolate Apparition",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V3_1, Rarity.Legendary],
     ],
   },
   {
     name: "Aleph-1's Creation",
     tags: [
-      [Kind.Boss, Rarity.Legendary],
+      [Misc.Boss, Rarity.Legendary],
       [Version.V3_3, Rarity.Legendary],
     ],
   },
@@ -115,14 +115,14 @@ export const ENDGAME: Answer[] = [
   {
     name: "Reveler Captain's Seal",
     tags: [
-      [Kind.Token, Rarity.Common, "amplifies all Attribute DMG 25%"],
+      [Misc.Token, Rarity.Common, "amplifies all Attribute DMG 25%"],
       [Season.Range1_26, Rarity.Common],
     ],
   },
   {
     name: "Falling Star that Tears Fate Apart",
     tags: [
-      [Kind.Token, Rarity.Common, "permanent Burning Waves, 50% more DMG"],
+      [Misc.Token, Rarity.Common, "permanent Burning Waves, 50% more DMG"],
       [Season.Only8, Rarity.Common],
       [Season.Range10_11, Rarity.Common],
       [Season.Range13_14, Rarity.Common],
@@ -131,7 +131,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Scale of Heart and Soul",
     tags: [
-      [Kind.Token, Rarity.Common, "Tune Strain - Shifting 40% DMG, Tune Break bonus"],
+      [Misc.Token, Rarity.Common, "Tune Strain - Shifting 40% DMG, Tune Break bonus"],
       [Season.Range20_23, Rarity.Common],
       [Season.Only26, Rarity.Common],
     ],
@@ -140,7 +140,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Gaze that Drowns in Dream",
     tags: [
-      [Kind.Token, Rarity.Common, "Electro/Aero DMG Bonus, Ember on shield"],
+      [Misc.Token, Rarity.Common, "Electro/Aero DMG Bonus, Ember on shield"],
       [Season.Range8_9, Rarity.Common],
       [Season.Range12_13, Rarity.Common],
     ],
@@ -149,7 +149,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Eye That Gazes into the Abyss",
     tags: [
-      [Kind.Token, Rarity.Common, "Glacio Chafe DMG taken up 50%"],
+      [Misc.Token, Rarity.Common, "Glacio Chafe DMG taken up 50%"],
       [Season.Range17_19, Rarity.Common],
       [Season.Only21, Rarity.Common],
     ],
@@ -159,49 +159,49 @@ export const ENDGAME: Answer[] = [
   {
     name: "Fusion Eroded Coin",
     tags: [
-      [Kind.Token, Rarity.Common, "Fusion DMG +20%"],
+      [Misc.Token, Rarity.Common, "Fusion DMG +20%"],
     ],
     aliases: ["Fusion"],
   },
   {
     name: "Glacio Eroded Coin",
     tags: [
-      [Kind.Token, Rarity.Common, "Glacio DMG +20%"],
+      [Misc.Token, Rarity.Common, "Glacio DMG +20%"],
     ],
     aliases: ["Glacio"],
   },
   {
     name: "Electro Eroded Coin",
     tags: [
-      [Kind.Token, Rarity.Common, "Electro DMG +20%"],
+      [Misc.Token, Rarity.Common, "Electro DMG +20%"],
     ],
     aliases: ["Electro"],
   },
   {
     name: "Aero Eroded Coin",
     tags: [
-      [Kind.Token, Rarity.Common, "Aero DMG +20%"],
+      [Misc.Token, Rarity.Common, "Aero DMG +20%"],
     ],
     aliases: ["Aero"],
   },
   {
     name: "Spectro Eroded Coin",
     tags: [
-      [Kind.Token, Rarity.Common, "Spectro DMG +20%"],
+      [Misc.Token, Rarity.Common, "Spectro DMG +20%"],
     ],
     aliases: ["Spectro"],
   },
   {
     name: "Havoc Eroded Coin",
     tags: [
-      [Kind.Token, Rarity.Common, "Havoc DMG +20%"],
+      [Misc.Token, Rarity.Common, "Havoc DMG +20%"],
     ],
     aliases: ["Havoc"],
   },
   {
     name: "A Breeze from Faraway Shores",
     tags: [
-      [Kind.Token, Rarity.Rare, "Aero Erosion stacks Aero DMG Bonus"],
+      [Misc.Token, Rarity.Rare, "Aero Erosion stacks Aero DMG Bonus"],
       [Season.Range5_6, Rarity.Rare],
       [Season.Only9, Rarity.Rare],
     ],
@@ -210,7 +210,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Haven that Gleams Elegantly",
     tags: [
-      [Kind.Token, Rarity.Rare, "Fusion DMG Bonus, Ember on Echo Skill"],
+      [Misc.Token, Rarity.Rare, "Fusion DMG Bonus, Ember on Echo Skill"],
       [Season.Range9_10, Rarity.Rare],
       [Season.Only12, Rarity.Rare],
     ],
@@ -219,7 +219,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "A Question with Many Answers",
     tags: [
-      [Kind.Token, Rarity.Rare, "ignore 20% DEF vs Negative Statuses"],
+      [Misc.Token, Rarity.Rare, "ignore 20% DEF vs Negative Statuses"],
       [Season.Range10_12, Rarity.Rare],
     ],
     aliases: ["Question with Many Answers"],
@@ -227,7 +227,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Torch that Ignites the Lasting Night",
     tags: [
-      [Kind.Token, Rarity.Rare, "Aero DMG +35%, Echo Skill DMG taken +30%"],
+      [Misc.Token, Rarity.Rare, "Aero DMG +35%, Echo Skill DMG taken +30%"],
       [Season.Range15_16, Rarity.Rare],
       [Season.Only24, Rarity.Rare],
     ],
@@ -236,7 +236,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Silver Shuttle Faring through Dream",
     tags: [
-      [Kind.Token, Rarity.Rare, "Fusion and Fusion Burst DMG taken up"],
+      [Misc.Token, Rarity.Rare, "Fusion and Fusion Burst DMG taken up"],
       [Season.Range17_18, Rarity.Rare],
       [Season.Only20, Rarity.Rare],
     ],
@@ -245,7 +245,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Mirror Reflecting the Beyond",
     tags: [
-      [Kind.Token, Rarity.Rare, "60% more DMG after Havoc Bane"],
+      [Misc.Token, Rarity.Rare, "60% more DMG after Havoc Bane"],
       [Season.Range19_20, Rarity.Rare],
       [Season.Only24, Rarity.Rare],
     ],
@@ -254,7 +254,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Lamp That Illuminates the Illusion",
     tags: [
-      [Kind.Token, Rarity.Rare, "shields stack Fusion and Heavy Attack DMG"],
+      [Misc.Token, Rarity.Rare, "shields stack Fusion and Heavy Attack DMG"],
       [Season.Range21_23, Rarity.Rare],
     ],
     aliases: ["The Lamp That Illuminates the Illusion"],
@@ -262,7 +262,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Assistance: Rare Pact",
     tags: [
-      [Kind.Token, Rarity.Rare, "summons a support Echo"],
+      [Misc.Token, Rarity.Rare, "summons a support Echo"],
     ],
     aliases: ["Assistance Rare Pact", "Rare Pact"],
   },
@@ -270,7 +270,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Gospel that Receives Harmonized Praise",
     tags: [
-      [Kind.Token, Rarity.Rare, "Intro: team Crit. Rate 40%, Crit. DMG 80%"],
+      [Misc.Token, Rarity.Rare, "Intro: team Crit. Rate 40%, Crit. DMG 80%"],
       [Season.Only1, Rarity.Rare],
       [Season.Only3, Rarity.Rare],
     ],
@@ -279,7 +279,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Sails that Display Endeavor",
     tags: [
-      [Kind.Token, Rarity.Rare, "Liberation amplifies Resonance Skill DMG 90%"],
+      [Misc.Token, Rarity.Rare, "Liberation amplifies Resonance Skill DMG 90%"],
       [Season.Only1, Rarity.Rare],
       [Season.Only5, Rarity.Rare],
     ],
@@ -288,7 +288,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Ambition that Lies Hidden",
     tags: [
-      [Kind.Token, Rarity.Rare, "Spectro DMG per Spectro Frazzle stack"],
+      [Misc.Token, Rarity.Rare, "Spectro DMG per Spectro Frazzle stack"],
       [Season.Range1_2, Rarity.Rare],
     ],
     aliases: ["Ambition that Lies Hidden"],
@@ -296,7 +296,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Gaze that Pierces Through Time",
     tags: [
-      [Kind.Token, Rarity.Rare, "Coordinated Attacks stack Basic Attack DMG"],
+      [Misc.Token, Rarity.Rare, "Coordinated Attacks stack Basic Attack DMG"],
       [Season.Only3, Rarity.Rare],
       [Season.Only6, Rarity.Rare],
     ],
@@ -305,7 +305,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Stigma that Signifies Vainglory",
     tags: [
-      [Kind.Token, Rarity.Rare, "mid-air DMG amplified 80%"],
+      [Misc.Token, Rarity.Rare, "mid-air DMG amplified 80%"],
       [Season.Only5, Rarity.Rare],
       [Season.Only11, Rarity.Rare],
     ],
@@ -314,7 +314,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Whispers from Dim Abyss",
     tags: [
-      [Kind.Token, Rarity.Rare, "Fusion DMG Bonus, Liberation Energy refund"],
+      [Misc.Token, Rarity.Rare, "Fusion DMG Bonus, Liberation Energy refund"],
       [Season.Range6_7, Rarity.Rare],
     ],
     aliases: ["Whispers from the Dim Abyss"],
@@ -322,14 +322,14 @@ export const ENDGAME: Answer[] = [
   {
     name: "Sail Against the Storm",
     tags: [
-      [Kind.Token, Rarity.Rare, "Echo Skills stack Havoc DMG"],
+      [Misc.Token, Rarity.Rare, "Echo Skills stack Havoc DMG"],
       [Season.Range7_8, Rarity.Rare],
     ],
   },
   {
     name: "Blueprint Where Stars Are Etched",
     tags: [
-      [Kind.Token, Rarity.Rare, "Fusion DMG Bonus, Fusion Burst DMG taken +100%"],
+      [Misc.Token, Rarity.Rare, "Fusion DMG Bonus, Fusion Burst DMG taken +100%"],
       [Season.Range14_15, Rarity.Rare],
     ],
     aliases: ["The Blueprint Where Stars Are Etched"],
@@ -337,14 +337,14 @@ export const ENDGAME: Answer[] = [
   {
     name: "Whispers of an Undying Grudge",
     tags: [
-      [Kind.Token, Rarity.Rare, "Spectro, Basic and Heavy Attack DMG up"],
+      [Misc.Token, Rarity.Rare, "Spectro, Basic and Heavy Attack DMG up"],
       [Season.Range18_19, Rarity.Rare],
     ],
   },
   {
     name: "The Craft of Endless Inspiration",
     tags: [
-      [Kind.Token, Rarity.Rare, "Electro Flare and Unison Response DMG up"],
+      [Misc.Token, Rarity.Rare, "Electro Flare and Unison Response DMG up"],
       [Season.Range23_24, Rarity.Rare],
     ],
     aliases: ["Craft of Endless Inspiration"],
@@ -352,7 +352,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Echoes Shattering the Night",
     tags: [
-      [Kind.Token, Rarity.Rare, "Intro Fusion DMG, Basic Attack DMG +30%"],
+      [Misc.Token, Rarity.Rare, "Intro Fusion DMG, Basic Attack DMG +30%"],
       [Season.Range25_26, Rarity.Rare],
     ],
     aliases: ["Echoes Shattering the Night"],
@@ -360,14 +360,14 @@ export const ENDGAME: Answer[] = [
   {
     name: "Judgment Lost Flag",
     tags: [
-      [Kind.Token, Rarity.Rare, "Intro: team Crit. DMG +40%"],
+      [Misc.Token, Rarity.Rare, "Intro: team Crit. DMG +40%"],
     ],
     aliases: ["Judgement Lost Flag"],
   },
   {
     name: "Absolver Captain's Seal",
     tags: [
-      [Kind.Token, Rarity.Rare, "Liberation: Basic Attack Crit. DMG, Skill cooldown cut"],
+      [Misc.Token, Rarity.Rare, "Liberation: Basic Attack Crit. DMG, Skill cooldown cut"],
       [Season.Range1_13, Rarity.Rare],
     ],
   },
@@ -375,40 +375,40 @@ export const ENDGAME: Answer[] = [
   {
     name: "Sermon Lost Flag",
     tags: [
-      [Kind.Token, Rarity.Epic, "Basic Attacks stack Basic Attack amplify"],
+      [Misc.Token, Rarity.Epic, "Basic Attacks stack Basic Attack amplify"],
     ],
   },
   {
     name: "Hunting Lost Flag",
     tags: [
-      [Kind.Token, Rarity.Epic, "hits stack Heavy Attack amplify"],
+      [Misc.Token, Rarity.Epic, "hits stack Heavy Attack amplify"],
     ],
   },
   {
     name: "Plunderer Captain's Seal",
     tags: [
-      [Kind.Token, Rarity.Uncommon, "HP regen, Electro burst on 6th heal"],
+      [Misc.Token, Rarity.Uncommon, "HP regen, Electro burst on 6th heal"],
       [Season.Range1_13, Rarity.Uncommon],
     ],
   },
   {
     name: "Pilgrim Captain's Seal",
     tags: [
-      [Kind.Token, Rarity.Epic, "Skill cuts Liberation cooldown and refunds Energy"],
+      [Misc.Token, Rarity.Epic, "Skill cuts Liberation cooldown and refunds Energy"],
       [Season.Range1_13, Rarity.Epic],
     ],
   },
   {
     name: "Hymn to the End",
     tags: [
-      [Kind.Token, Rarity.Epic, "Heavy Attack and Electro DMG amplified 50%"],
+      [Misc.Token, Rarity.Epic, "Heavy Attack and Electro DMG amplified 50%"],
       [Season.Only7, Rarity.Epic],
     ],
   },
   {
     name: "The Clock of Doomed Future",
     tags: [
-      [Kind.Token, Rarity.Epic, "Tune Rupture DMG: team ATK and Crit. DMG +30%"],
+      [Misc.Token, Rarity.Epic, "Tune Rupture DMG: team ATK and Crit. DMG +30%"],
       [Season.Only13, Rarity.Epic],
     ],
     aliases: ["Clock of Doomed Future"],
@@ -416,7 +416,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Cradle That Holds the Void",
     tags: [
-      [Kind.Token, Rarity.Epic, "Ember on Negative Statuses, team DMG bonus"],
+      [Misc.Token, Rarity.Epic, "Ember on Negative Statuses, team DMG bonus"],
       [Season.Only16, Rarity.Epic],
     ],
     aliases: ["The Cradle That Holds the Void"],
@@ -424,7 +424,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Wish with Husk Alone",
     tags: [
-      [Kind.Token, Rarity.Epic, "Electro DMG taken +30%, Intro Electro boost"],
+      [Misc.Token, Rarity.Epic, "Electro DMG taken +30%, Intro Electro boost"],
       [Season.Only22, Rarity.Epic],
     ],
     aliases: ["Wish with Husk Alone"],
@@ -432,7 +432,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Silence Adrift on the Waves",
     tags: [
-      [Kind.Token, Rarity.Epic, "Tunability - Shifting: team ATK 30%, Crit. DMG 60%"],
+      [Misc.Token, Rarity.Epic, "Tunability - Shifting: team ATK 30%, Crit. DMG 60%"],
       [Season.Only25, Rarity.Epic],
     ],
     aliases: ["Silence Adrift on the Waves"],
@@ -440,7 +440,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Paean of the Azure Hunt",
     tags: [
-      [Kind.Token, Rarity.Epic, "50% more Echo Skill DMG"],
+      [Misc.Token, Rarity.Epic, "50% more Echo Skill DMG"],
       [Season.Only25, Rarity.Epic],
     ],
     aliases: ["Paean of the Azure Hunt"],
@@ -448,7 +448,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Bonds That Burst into Leaves",
     tags: [
-      [Kind.Token, Rarity.Epic, "Tune Concord - Shifting: team DMG +30%"],
+      [Misc.Token, Rarity.Epic, "Tune Concord - Shifting: team DMG +30%"],
       [Season.Only26, Rarity.Epic],
     ],
     aliases: ["Bonds That Burst into Leaves"],
@@ -457,7 +457,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Blood Pact that Corrupts to the Core",
     tags: [
-      [Kind.Token, Rarity.Legendary, "every 10 hits: Liberation DMG +120%"],
+      [Misc.Token, Rarity.Legendary, "every 10 hits: Liberation DMG +120%"],
       [Season.Only2, Rarity.Legendary],
     ],
     aliases: ["Blood Pact that Corrupts to the Core"],
@@ -465,7 +465,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Revelry that Unveils Mysteries",
     tags: [
-      [Kind.Token, Rarity.Legendary, "mid-air DMG amplified 55%"],
+      [Misc.Token, Rarity.Legendary, "mid-air DMG amplified 55%"],
       [Season.Only2, Rarity.Legendary],
     ],
     aliases: ["Revelry that Unveils Mysteries"],
@@ -473,7 +473,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Call that Comes from a Lost Land",
     tags: [
-      [Kind.Token, Rarity.Legendary, "Liberations stack team Resonance Skill DMG"],
+      [Misc.Token, Rarity.Legendary, "Liberations stack team Resonance Skill DMG"],
       [Season.Only3, Rarity.Legendary],
     ],
     aliases: ["Call that Comes from a Lost Land"],
@@ -481,7 +481,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Wave that Cleanses the World",
     tags: [
-      [Kind.Token, Rarity.Legendary, "Liberation grants stacking Spectro DMG Bonus"],
+      [Misc.Token, Rarity.Legendary, "Liberation grants stacking Spectro DMG Bonus"],
       [Season.Only4, Rarity.Legendary],
     ],
     aliases: ["Wave that Cleanses the World"],
@@ -489,7 +489,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Resolve that Burns for All or Nothing",
     tags: [
-      [Kind.Token, Rarity.Legendary, "Intro: team Liberation DMG Bonus +150%"],
+      [Misc.Token, Rarity.Legendary, "Intro: team Liberation DMG Bonus +150%"],
       [Season.Only4, Rarity.Legendary],
     ],
     aliases: ["Resolve that Burns for All or Nothing"],
@@ -497,7 +497,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Inscriber - Lone Light in the Long Night",
     tags: [
-      [Kind.Token, Rarity.Legendary, "DMG taken +15%, Tune Rupture +50%"],
+      [Misc.Token, Rarity.Legendary, "DMG taken +15%, Tune Rupture +50%"],
       [Season.Since14, Rarity.Legendary],
     ],
     aliases: ["Inscriber Lone Light in the Long Night"],
@@ -505,7 +505,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Hopebearer - Lone Light in the Long Night",
     tags: [
-      [Kind.Token, Rarity.Legendary, "DMG taken +15%, more DMG vs Tune Strain"],
+      [Misc.Token, Rarity.Legendary, "DMG taken +15%, more DMG vs Tune Strain"],
       [Season.Since14, Rarity.Legendary],
     ],
     aliases: ["Hopebearer Lone Light in the Long Night"],
@@ -513,7 +513,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Fabricator - Lone Light in the Long Night",
     tags: [
-      [Kind.Token, Rarity.Legendary, "DMG taken +15%, Echo Skill DMG +25%"],
+      [Misc.Token, Rarity.Legendary, "DMG taken +15%, Echo Skill DMG +25%"],
       [Season.Since14, Rarity.Legendary],
     ],
     aliases: ["Fabricator Lone Light in the Long Night"],
@@ -521,7 +521,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Solacer - Lone Light in the Long Night",
     tags: [
-      [Kind.Token, Rarity.Legendary, "DMG taken +15%, Negative Status DMG boost"],
+      [Misc.Token, Rarity.Legendary, "DMG taken +15%, Negative Status DMG boost"],
       [Season.Since14, Rarity.Legendary],
     ],
     aliases: ["Solacer Lone Light in the Long Night"],
@@ -529,7 +529,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "The Finale that Fails to Reach",
     tags: [
-      [Kind.Token, Rarity.Legendary, "kills stack team ATK +9%"],
+      [Misc.Token, Rarity.Legendary, "kills stack team ATK +9%"],
       [Season.Only4, Rarity.Legendary],
     ],
     aliases: ["Finale that Fails to Reach"],
@@ -539,7 +539,7 @@ export const ENDGAME: Answer[] = [
   {
     name: "Frostlands Where Barreness Thrives",
     tags: [
-      [Kind.Token, Rarity.Wuwillion, "30% more DMG vs Tune Shifting/Interfered"],
+      [Misc.Token, Rarity.Wuwillion, "30% more DMG vs Tune Shifting/Interfered"],
       [Season.Range14_17, Rarity.Wuwillion],
     ],
     aliases: ["Frostlands Where Barrenness Thrives"],

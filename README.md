@@ -85,9 +85,9 @@ npm run check            # type-check
   tags of the enums the question shows (those it asks by, unless it names others), less any every answer shares, then
   its first tag's note and the notes of the tags the question asks by (an attack's Motion Value, under 500%+ Motion
   Value)
-- `src/data/tags.ts` holds the Rarity enum and every tag enum (kind, element, weapon type, stars, skill type, resonator,
-  nation, region, version, event and quest types, album and the rest); a place inside a region is tagged with the
-  region, and no two enums share a value. Season is made for 1-99 rather than written out: `Season.Only8` reads S8,
+- `src/data/tags.ts` holds the Rarity enum and every tag enum (Misc for what an answer is, element, weapon type, stars,
+  skill type, resonator, faction, model, nation, map region, version, event and quest types and the rest); a place
+  inside a region is tagged with the region, and no two enums share a value. Season is made for 1-99 rather than written out: `Season.Only8` reads S8,
   `Season.Range10_12` S10-S12, `Season.Since14` S14+, a tag for each run of seasons
 - `src/data/questions.ts` holds every answer together (ANSWERS) and the prompts, each with its group, its family (one of a
   family a dive) and its difficulty, and the load-time checks

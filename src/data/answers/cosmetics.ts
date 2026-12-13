@@ -1,9 +1,9 @@
 import type { Answer } from "../answer.js";
-import { CosmeticType, Kind, Rarity, Resonator } from "../tags.js";
+import { CosmeticType, Misc, Rarity, Resonator } from "../tags.js";
 
 // cosmetics past the skins (skins.ts), the store's bike sets and chat themes (purchases.ts) and the collab liveries
 // (topics.ts): encore.moe's and nanoka's item data and the fandom wiki's categories, Dec 2026; the 4.0 mech has none
-const C = Kind.Cosmetic;
+const C = Misc.Cosmetic;
 
 export const COSMETICS: Answer[] = [
   // the kinds of cosmetic, each named more readily than any one of its items (a glider skin is the Glider's)
@@ -50,17 +50,17 @@ export const COSMETICS: Answer[] = [
   // accessories the skins list lacked
   {
     name: "The Stars that Shine For You",
-    tags: [[C, Rarity.Epic], [CosmeticType.Accessory, Rarity.Epic], [Kind.Skin, Rarity.Rare],
+    tags: [[C, Rarity.Epic], [CosmeticType.Accessory, Rarity.Epic], [Misc.Skin, Rarity.Rare],
       [Resonator.Rover, Rarity.Uncommon]],
   },
   {
     name: "Stillmind",
-    tags: [[C, Rarity.Epic], [CosmeticType.Accessory, Rarity.Epic], [Kind.Skin, Rarity.Rare],
+    tags: [[C, Rarity.Epic], [CosmeticType.Accessory, Rarity.Epic], [Misc.Skin, Rarity.Rare],
       [Resonator.Hiyuki, Rarity.Rare]],
   },
   {
     name: "Snowfluff Seal",
-    tags: [[C, Rarity.Epic], [CosmeticType.Accessory, Rarity.Epic], [Kind.Skin, Rarity.Epic],
+    tags: [[C, Rarity.Epic], [CosmeticType.Accessory, Rarity.Epic], [Misc.Skin, Rarity.Epic],
       [Resonator.Aemeath, Rarity.Epic]],
   },
 

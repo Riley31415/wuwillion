@@ -1,5 +1,5 @@
 import type { Answer } from "../answer.js";
-import { Kind, Rarity, Resonator, SkillTrait, SkillType } from "../tags.js";
+import { Misc, Rarity, Resonator, SkillTrait, SkillType } from "../tags.js";
 
 export const SKILLS: Answer[] = [
   // the Resonance Skill tab's title for each resonator of LIBERATIONS (encore.moe's EN character data), its named
@@ -7,7 +7,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Wingblade",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.RoverHavoc, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Rare],
@@ -16,7 +16,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Thunderclap",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.RoverElectro, Rarity.Common],
     ],
@@ -24,7 +24,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Flaming Woolies",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Encore, Rarity.Common],
       [SkillTrait.BigHit, Rarity.Uncommon],
@@ -34,30 +34,30 @@ export const SKILLS: Answer[] = [
   {
     name: "Chaos Theory",
     tags: [
-      [Kind.Skill, Rarity.Common],
+      [Misc.Skill, Rarity.Common],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Shorekeeper, Rarity.Common],
     ],
   },
   {
     name: "Windqueller",
-    tags: [[Kind.Skill, Rarity.Common], [SkillType.ResonanceSkill, Rarity.Common], [Resonator.Jiyan, Rarity.Common]],
+    tags: [[Misc.Skill, Rarity.Common], [SkillType.ResonanceSkill, Rarity.Common], [Resonator.Jiyan, Rarity.Common]],
   },
   {
     name: "Tripartite Flames",
-    tags: [[Kind.Skill, Rarity.Common], [SkillType.ResonanceSkill, Rarity.Common], [Resonator.Changli, Rarity.Common]],
+    tags: [[Misc.Skill, Rarity.Common], [SkillType.ResonanceSkill, Rarity.Common], [Resonator.Changli, Rarity.Common]],
     aliases: ["True Sight: Capture", "True Sight: Conquest", "True Sight: Charge"],
   },
   {
     name: "Art of Violence",
-    tags: [[Kind.Skill, Rarity.Common], [SkillType.ResonanceSkill, Rarity.Common], [Resonator.Carlotta, Rarity.Common]],
+    tags: [[Misc.Skill, Rarity.Common], [SkillType.ResonanceSkill, Rarity.Common], [Resonator.Carlotta, Rarity.Common]],
     aliases: ["Dispersion", "Chromatic Splendor"],
   },
 
   {
     name: "Illusion Breaker",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.RoverAero, Rarity.Uncommon],
     ],
@@ -66,7 +66,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Trailing Lights of Eons",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Jinhsi, Rarity.Uncommon],
     ],
@@ -75,7 +75,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Valse of Bloom and Blight",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Camellya, Rarity.Uncommon],
     ],
@@ -84,7 +84,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Magnetic Roar",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Yinlin, Rarity.Uncommon],
     ],
@@ -93,7 +93,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Botany Experiment",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Uncommon],
       [Resonator.Verina, Rarity.Uncommon],
     ],
@@ -101,7 +101,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Whispers in a Fleeting Dream",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Phrolova, Rarity.Uncommon],
     ],
@@ -109,7 +109,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Sword to Bear Their Names",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Cartethyia, Rarity.Uncommon],
     ],
@@ -117,7 +117,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Restless Watch",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Zani, Rarity.Uncommon],
     ],
@@ -127,7 +127,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Warrior's Blade",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Augusta, Rarity.Uncommon],
       [SkillTrait.BigHit, Rarity.Rare],
@@ -136,7 +136,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Foresight Fugue",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Iuno, Rarity.Uncommon],
     ],
@@ -145,7 +145,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Fractured Composition",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Chisa, Rarity.Uncommon],
     ],
@@ -154,7 +154,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Ancient Arts",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Rare],
       [Resonator.Lingyang, Rarity.Uncommon],
     ],
@@ -163,7 +163,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Protocol Breach",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Rare],
       [Resonator.Lucy, Rarity.Uncommon],
     ],
@@ -172,7 +172,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Extermination Order",
     tags: [
-      [Kind.Skill, Rarity.Uncommon],
+      [Misc.Skill, Rarity.Uncommon],
       [SkillType.ResonanceSkill, Rarity.Common],
       [Resonator.Calcharo, Rarity.Uncommon],
     ],
@@ -180,110 +180,110 @@ export const SKILLS: Answer[] = [
 
   {
     name: "Manifestation",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Zhezhi, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Zhezhi, Rarity.Rare]],
   },
   {
     name: "To Where Light Shines",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Phoebe, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Phoebe, Rarity.Rare]],
     aliases: ["Ring of Mirrors", "Chamuel's Star"],
   },
   {
     name: "Deduction",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.XiangliYao, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.XiangliYao, Rarity.Rare]],
   },
   {
     name: "Acrobatic Trick",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Roccia, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Roccia, Rarity.Rare]],
   },
   {
     name: "Harmonic Allegro",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Ciaccona, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Ciaccona, Rarity.Rare]],
   },
   {
     name: "Dance with Shadows",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Cantarella, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Cantarella, Rarity.Rare]],
     aliases: ["Graceful Step", "Flickering Reverie"],
   },
   {
     name: "Eternal Frost",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Sanhua, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Sanhua, Rarity.Rare]],
   },
   {
     name: "Passionate Variation",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Mortefi, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Mortefi, Rarity.Rare]],
   },
   {
     name: "Shared Voyage",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Aemeath, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Aemeath, Rarity.Rare]],
     aliases: ["Sync Strike: Armament Merge", "Sync Strike: Call of Dawn"],
   },
   {
     name: "Tactical Tweaks",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Rebecca, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Rebecca, Rarity.Rare]],
     aliases: ["It's Big Boomin' Time!", "Come 'n' Get Me!"],
   },
   {
     name: "Anchors Aweigh!",
-    tags: [[Kind.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Brant, Rarity.Rare]],
+    tags: [[Misc.Skill, Rarity.Rare], [SkillType.ResonanceSkill, Rarity.Rare], [Resonator.Brant, Rarity.Rare]],
   },
 
   {
     name: "Shewolf's Hunt",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Lupa, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Lupa, Rarity.Epic]],
     aliases: ["Feral Fang"],
   },
   {
     name: "Edge Transcended",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Galbrena, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Galbrena, Rarity.Epic]],
     aliases: ["Encroach", "Ascent of Malice"],
   },
   {
     name: "Crimson Fragment",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Danjin, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Danjin, Rarity.Epic]],
     aliases: ["Carmine Gleam", "Crimson Erosion", "Sanguine Pulse"],
   },
   {
     name: "Resolution",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Mornye, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Mornye, Rarity.Epic]],
     aliases: ["Expectation Error", "Optimal Solution", "Distributed Array"],
   },
   {
     name: "Zephyr Domain",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Yangyang, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Yangyang, Rarity.Epic]],
   },
   {
     name: "Emergency Plan",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Baizhi, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Baizhi, Rarity.Epic]],
   },
   {
     name: "Lynae-Style Palettes",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Lynae, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Lynae, Rarity.Epic]],
     aliases: ["Additive Color"],
   },
   {
     name: "Through the Groves",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Qiuyuan, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Qiuyuan, Rarity.Epic]],
     aliases: ["Undaunted Wayfarer"],
   },
   {
     name: "Royan Close Quarters Combat",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Sigrika, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Sigrika, Rarity.Epic]],
     aliases: ["BOOMY BOOM!", "BIG BOOMY BOOM!", "Soliskin to the Aid"],
   },
   {
     name: "Bubbles and Baits",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Denia, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Denia, Rarity.Epic]],
     aliases: ["Phantom Bubble", "Beckon", "Banish"],
   },
   {
     name: "Frostblight",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Hiyuki, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Hiyuki, Rarity.Epic]],
     aliases: ["Frostblight: Jade Cleave", "Frostblight: Petalfall"],
   },
   {
     name: "Feather's Edge",
     tags: [
-      [Kind.Skill, Rarity.Epic],
+      [Misc.Skill, Rarity.Epic],
       [SkillType.ResonanceSkill, Rarity.Epic],
       [Resonator.YangyangXuanling, Rarity.Epic],
     ],
@@ -291,13 +291,13 @@ export const SKILLS: Answer[] = [
   },
   {
     name: "Whizzing Fight Spirit",
-    tags: [[Kind.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Chixia, Rarity.Epic]],
+    tags: [[Misc.Skill, Rarity.Epic], [SkillType.ResonanceSkill, Rarity.Epic], [Resonator.Chixia, Rarity.Epic]],
   },
 
   {
     name: "Shift Trick",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Aalto, Rarity.Legendary],
     ],
@@ -306,7 +306,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Fortified Defense",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Taoqi, Rarity.Legendary],
     ],
@@ -315,7 +315,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Calming Air",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Jianxin, Rarity.Legendary],
     ],
@@ -324,7 +324,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Reunion of All the Fallen",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.LuukHerssen, Rarity.Legendary],
     ],
@@ -333,7 +333,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Furled Canopy: Rift Cleaver",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Suoming, Rarity.Legendary],
     ],
@@ -342,7 +342,7 @@ export const SKILLS: Answer[] = [
   {
     name: "In Shadow Thunder Stirs",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Buling, Rarity.Legendary],
     ],
@@ -350,7 +350,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Severing Note",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Qingxiao, Rarity.Legendary],
     ],
@@ -359,7 +359,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Malevolent Encounter",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Jingran, Rarity.Legendary],
     ],
@@ -368,7 +368,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Vernal Screen",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Suisui, Rarity.Legendary],
     ],
@@ -377,7 +377,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Scroll Divination",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Youhu, Rarity.Legendary],
     ],
@@ -386,7 +386,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Searchlight Service",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Lumi, Rarity.Legendary],
     ],
@@ -395,7 +395,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Phantom Frame",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Lucilla, Rarity.Legendary],
     ],
@@ -404,7 +404,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Dream Blend",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Lily, Rarity.Legendary],
     ],
@@ -413,7 +413,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Heartward by Moon",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Hsin, Rarity.Legendary],
     ],
@@ -421,7 +421,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Leihuang Master",
     tags: [
-      [Kind.Skill, Rarity.Legendary],
+      [Misc.Skill, Rarity.Legendary],
       [SkillType.ResonanceSkill, Rarity.Legendary],
       [Resonator.Yuanwu, Rarity.Legendary],
     ],
@@ -431,7 +431,7 @@ export const SKILLS: Answer[] = [
   {
     name: "Resonating Slashes",
     tags: [
-      [Kind.Skill, Rarity.Wuwillion],
+      [Misc.Skill, Rarity.Wuwillion],
       [SkillType.ResonanceSkill, Rarity.Wuwillion],
       [Resonator.RoverSpectro, Rarity.Wuwillion],
     ],

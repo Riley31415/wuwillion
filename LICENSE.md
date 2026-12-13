@@ -25,6 +25,5 @@ None of the following belongs to the author, and this notice grants and claims n
   on Wikimedia Commons, under their own licenses and credited in the game: Oceanwavescrushing by Luftrum
   (CC BY 3.0), Water bubbles chortling by stephan (public domain) and Jump into Water by Gravity Sound
   (CC BY 4.0).
-- **Fonts.** Lagu Sans under `fonts/` is the work of its authors, under its own license.
 
 If you are a rights holder and want something removed, please open an issue.

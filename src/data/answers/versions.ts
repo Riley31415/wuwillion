@@ -1,10 +1,10 @@
 import type { Answer } from "../answer.js";
-import { Kind, Rarity, Version } from "../tags.js";
+import { Misc, Rarity, Version } from "../tags.js";
 
 // each update's English title (gematsu's launch headlines, the 1.x trailers and press); Waking of a World (1.0, also
 // its EP) is in music.ts, and Thaw of Eons, To the Shore's End and Dawn Breaks on Dark Tides in events.ts
 const title = (name: string, rarity: Rarity, version: Version): Answer => ({
-  name, tags: [[Kind.VersionTitle, rarity], [version, rarity]],
+  name, tags: [[Misc.VersionTitle, rarity], [version, rarity]],
 });
 
 export const VERSIONS: Answer[] = [
