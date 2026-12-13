@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Wuwillion</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app"></main>
+<!-- built by `npm run build`; `python tools/dev.py` rebuilds, serves and hot-reloads at 127.0.0.1:8732 -->
+<script type="module" src="./dist/main.js"></script>
+<script>
+  // hot reload: poll dev.py's /__livereload, reload on change; a 404 means another host, so stop
+  (function () {
+    let last = null;
+    const timer = setInterval(async () => {
+      try {
+        const res = await fetch("/__livereload", { cache: "no-store" });
+        if (res.status === 404) {
+          clearInterval(timer);
+          return;
+        }
+        const stamp = await res.text();
+        if (last !== null && stamp !== last) location.reload();
+        last = stamp;
+      } catch (e) { /* server restarting */ }
+    }, 500);
+  })();
+</script>
+</body>
+</html>

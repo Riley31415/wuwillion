@@ -1,0 +1,149 @@
+/** One train of waves, Gerstner (trochoidal): crests bunch sharp and troughs draw out, as on real water. */
+interface Wave {
+  /** px crest to crest */
+  length: number;
+  amp: number;
+  /** 1 runs right, -1 left */
+  dir: number;
+  phase: number;
+}
+
+/** A band of sea seen side on: the sum of its trains, lighter at the crests, fading into the water below. */
+interface Band {
+  /** px above the waterline it sits at rest: the farther bands higher */
+  lift: number;
+  waves: Wave[];
+  top: string;
+  fill: string;
+  /** the highlight on its crests, and how strong */
+  crest: string;
+  shine: number;
+}
+
+// px/s² of a cartoon gravity: each train's speed follows deep water's (longer runs faster), so trains of different
+// lengths overtake each other and the surface keeps changing shape instead of sliding along as one
+const GRAVITY = 22;
+// of each train's sharpness limit: summed over a band it stays under 1, so no crest folds over itself
+const STEEP = 0.7;
+const ABOVE = 40; // px of canvas above the waterline, for the crests
+const BELOW = 50; // px under it, for the bands to fade out in
+
+const FAR: Band[] = [
+  { lift: 11, top: "#3e77ae", fill: "#1d5288", crest: "207,230,255", shine: 0.3, waves: [
+    { length: 560, amp: 5, dir: 1, phase: 0 }, { length: 330, amp: 3.5, dir: -1, phase: 2 },
+    { length: 190, amp: 1.8, dir: 1, phase: 4 }] },
+  { lift: 5, top: "#3369a2", fill: "#194c82", crest: "214,236,255", shine: 0.45, waves: [
+    { length: 420, amp: 5, dir: 1, phase: 1 }, { length: 250, amp: 3, dir: -1, phase: 5 },
+    { length: 130, amp: 1.6, dir: 1, phase: 3 }] },
+];
+const NEAR: Band[] = [
+  { lift: 0, top: "rgba(56,116,176,.92)", fill: "rgba(21,74,128,.9)", crest: "238,247,255", shine: 0.8, waves: [
+    { length: 300, amp: 3.5, dir: 1, phase: 2 }, { length: 170, amp: 2.4, dir: 1, phase: 0 },
+    { length: 95, amp: 1.4, dir: -1, phase: 1 }, { length: 55, amp: 0.7, dir: 1, phase: 3 }] },
+];
+
+/** The point of a band's surface whose rest position is x0, at t seconds: [x, y up from its rest line]. */
+function point(band: Band, x0: number, t: number): [number, number] {
+  let x = x0;
+  let y = 0;
+  for (const w of band.waves) {
+    const k = (2 * Math.PI) / w.length;
+    const theta = w.dir * k * x0 - Math.sqrt(GRAVITY * k) * t + w.phase;
+    x -= w.dir * (STEEP / (k * band.waves.length)) * Math.sin(theta);
+    y += w.amp * Math.cos(theta);
+  }
+  return [x, y];
+}
+
+/** The sea surface, drawn afresh each frame on two canvases: the far bands behind the peeb, the near one before. */
+export class Surface {
+  readonly back = canvas();
+  readonly front = canvas();
+
+  constructor(private readonly waterline: number) {
+    for (const c of [this.back, this.front]) c.style.top = `${waterline - ABOVE}px`;
+  }
+
+  /** px the near band stands above its rest line at x (px from the screen's centre) at t seconds: for floating on it */
+  heightAt(x: number, t: number): number {
+    // the band's x is displaced from its rest x: a few steps of correction find the point over x
+    let x0 = x;
+    for (let i = 0; i < 3; i++) x0 += x - point(NEAR[0]!, x0, t)[0];
+    return point(NEAR[0]!, x0, t)[1];
+  }
+
+  draw(t: number): void {
+    paint(this.back, FAR, t);
+    paint(this.front, NEAR, t);
+  }
+}
+
+function canvas(): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.className = "surface";
+  return c;
+}
+
+function paint(c: HTMLCanvasElement, bands: Band[], t: number): void {
+  const dpr = devicePixelRatio || 1;
+  const w = c.clientWidth;
+  const h = ABOVE + BELOW;
+  if (c.width !== Math.round(w * dpr)) {
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+  }
+  // the sea is laid out from the screen's centre, so a wider or narrower window shows more or less of the same sea
+  const half = w / 2;
+  const g = c.getContext("2d")!;
+  g.setTransform(dpr, 0, 0, dpr, half * dpr, 0);
+  g.clearRect(-half, 0, w, h);
+  for (const band of bands) {
+    const rest = ABOVE - band.lift;
+    const reach = band.waves.reduce((sum, wave) => sum + wave.amp, 0);
+    const path = new Path2D();
+    const crests: [number, number][] = [];
+    let lastX = 0;
+    let lastY = Infinity;
+    let rising = false;
+    for (let x0 = -half - 60; x0 <= half + 60; x0 += 3) {
+      const [x, up] = point(band, x0, t);
+      const y = rest - up;
+      if (x0 === -half - 60) path.moveTo(x, y);
+      else path.lineTo(x, y);
+      // a crest: where the line stops climbing (y shrinks up the screen)
+      if (rising && y > lastY) crests.push([lastX, lastY]);
+      rising = y < lastY;
+      lastX = x;
+      lastY = y;
+    }
+    const body = new Path2D(path);
+    body.lineTo(half + 60, h);
+    body.lineTo(-half - 60, h);
+    body.closePath();
+    // lighter at the crests, solid past the lowest trough, then gone into the water just under it
+    const fill = g.createLinearGradient(0, rest - reach, 0, h);
+    const at = (y: number): number => Math.min(1, Math.max(0, (y - (rest - reach)) / (h - (rest - reach))));
+    fill.addColorStop(0, band.top);
+    fill.addColorStop(at(rest + reach), band.fill);
+    fill.addColorStop(at(ABOVE + reach + 4), band.fill);
+    fill.addColorStop(at(ABOVE + reach + 20), "rgba(21,74,128,0)");
+    g.fillStyle = fill;
+    g.fill(body);
+    // the highlight: strong on the tallest crests, gone by the troughs
+    const shine = g.createLinearGradient(0, rest - reach, 0, rest);
+    shine.addColorStop(0, `rgba(${band.crest},${band.shine})`);
+    shine.addColorStop(1, `rgba(${band.crest},0)`);
+    g.strokeStyle = shine;
+    g.lineWidth = 1.5;
+    g.stroke(path);
+    // glints catching the light on the crests, each flickering on its own beat
+    for (const [x, y] of crests) {
+      const glint = band.shine * Math.max(0, Math.sin(t * 2.3 + x * 0.071)) * Math.min(1, (rest - y) / reach + 0.3);
+      if (glint < 0.05) continue;
+      g.fillStyle = `rgba(${band.crest},${glint.toFixed(2)})`;
+      g.beginPath();
+      g.ellipse(x, y + 1, 3.5, 1, 0, 0, 2 * Math.PI);
+      g.fill();
+    }
+  }
+}

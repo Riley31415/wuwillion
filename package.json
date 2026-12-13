@@ -1,0 +1,17 @@
+{
+  "name": "wuwa_krillion",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "A Wuthering Waves rare-answer trivia game (a Krillion-style variant). TypeScript, bundled by esbuild.",
+  "type": "module",
+  "scripts": {
+    "dev": "python tools/dev.py",
+    "build": "esbuild src/main.ts --bundle --format=esm --minify --sourcemap --outfile=dist/main.js",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "typescript": "^5.6.3"
+  }
+}
