@@ -1,0 +1,48 @@
+import type { Entry } from "../model.js";
+import { Thing } from "../thing.js";
+import { Rarity } from "../tiers.js";
+
+export const FOODS: Entry[] = [
+  // Cooking's dishes off the 3.8 datamine (cookformula, specialcook), names from its English text
+  { thing: Thing.JinzhouSkewers, base: Rarity.Common },
+  { thing: Thing.Wuthercake, base: Rarity.Common },
+  { thing: Thing.PizzaClassica, base: Rarity.Common },
+  { thing: Thing.JinzhouMaocai, base: Rarity.Uncommon },
+  { thing: Thing.PoachedChicken, base: Rarity.Uncommon },
+  { thing: Thing.LoongBun, base: Rarity.Uncommon },
+  { thing: Thing.HappinessTea, base: Rarity.Uncommon },
+  { thing: Thing.MorriPot, base: Rarity.Uncommon },
+  { thing: Thing.CrispySquab, base: Rarity.Uncommon },
+  { thing: Thing.YesterdayInJinzhou, base: Rarity.Uncommon },
+  { thing: Thing.ChampionHotpot, base: Rarity.Uncommon },
+  { thing: Thing.SweetAndSourPork, base: Rarity.Uncommon, aliases: ["Sweet and Sour Pork"] },
+  { thing: Thing.LiondanceCompanion, base: Rarity.Uncommon },
+  { thing: Thing.StuffedFlatbread, base: Rarity.Rare },
+  { thing: Thing.AngelicaTea, base: Rarity.Rare },
+  { thing: Thing.LotusPastry, base: Rarity.Rare },
+  { thing: Thing.ChiliSauceTofu, base: Rarity.Rare },
+  { thing: Thing.AureateFriedRice, base: Rarity.Rare },
+  { thing: Thing.TripleScoopIceCream, base: Rarity.Rare },
+  { thing: Thing.PerillaSalad, base: Rarity.Rare },
+  { thing: Thing.IcedPerilla, base: Rarity.Rare },
+  { thing: Thing.MilkyFishSoup, base: Rarity.Rare },
+  { thing: Thing.KudzuCongee, base: Rarity.Rare },
+  { thing: Thing.NuvolaPasta, base: Rarity.Rare },
+  { thing: Thing.DailyPanini, base: Rarity.Rare },
+  { thing: Thing.FoodRationBar, base: Rarity.Rare },
+  { thing: Thing.RefreshmentTea, base: Rarity.Legendary },
+  { thing: Thing.SpicyPulledChicken, base: Rarity.Legendary },
+  { thing: Thing.CandiedCaltrops, base: Rarity.Legendary },
+  { thing: Thing.SaltedMilkTea, base: Rarity.Legendary },
+  { thing: Thing.HuanglongOmelette, base: Rarity.Legendary },
+  { thing: Thing.LahaiRoiSpecialPlantMilk, base: Rarity.Legendary },
+  { thing: Thing.MidnightWonderCupNoodles, base: Rarity.Legendary },
+  { thing: Thing.JadeMushroomSoup, base: Rarity.Legendary },
+  { thing: Thing.ShuyunHerbalTea, base: Rarity.Legendary },
+  { thing: Thing.TheDavidMartinez, base: Rarity.Legendary },
+  // Rinascita's, cooked from recipes Bouton de Rose sells
+  { thing: Thing.EveryFlavorBelllessCrab, base: Rarity.Legendary, aliases: ["Every Flavor Bell-less Crab Recipe"] },
+  { thing: Thing.WineBrewedOctopusClam, base: Rarity.Legendary, aliases: ["Wine-Brewed Octopus Clam Recipe"] },
+  { thing: Thing.RiccioliSaltBakedFish, base: Rarity.Legendary, aliases: ["Riccioli Salt Baked Fish Recipe"] },
+  { thing: Thing.ImmortalsMedleyTribute, base: Rarity.Legendary },
+];

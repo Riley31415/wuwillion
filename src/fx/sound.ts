@@ -1,6 +1,6 @@
-// Every sound: the effects (the game's 5★ convene cue, res/sound by tools/sound_assets.py, and synthesised dings and
-// knock) and the ambience (the sea's and the dive's recorded loops and the splash, tools/recording_assets.py), all
-// under the one mute button.
+// Every sound: the effects (the game's 5★ convene cue, res/sound by tools/sound_assets.py, and synthesised dings,
+// knock and prompt cue) and the ambience (the sea's and the dive's recorded loops and the splash,
+// tools/recording_assets.py), all under the one mute button.
 
 /** the cue's boom, in seconds from the start of its file: lined up with the reveal's burst */
 const CUE_HIT = 1.53;
@@ -72,6 +72,7 @@ const volumes = {
   convene: volume(0.276, out),
   dings: volume(0.069, out),
   wrong: volume(0.353, out),
+  prompt: volume(0.12, out),
 };
 
 /** a short reverb the dings ring into */
@@ -260,6 +261,48 @@ export function wrong(): void {
     osc.start(now + at);
     osc.stop(now + at + 0.25);
   }
+}
+
+/** A swoosh rising through the highs, then two bright notes up a fourth (B5, E6): a prompt shown, its clock started.
+ *  After krillion.io's "category" sound. */
+export function promptCue(): void {
+  if (muted) return;
+  const now = ctx.currentTime + 0.02;
+  impactNoise ??= pinkNoise(1);
+  const src = ctx.createBufferSource();
+  src.buffer = impactNoise;
+  const low = ctx.createBiquadFilter();
+  low.type = "lowpass";
+  low.frequency.setValueAtTime(900, now);
+  low.frequency.exponentialRampToValueAtTime(4200, now + 0.35);
+  const high = ctx.createBiquadFilter();
+  high.type = "highpass";
+  high.frequency.value = 400;
+  src.connect(low).connect(high).connect(swell(now, 0.003, 0.35, 0.55));
+  src.start(now);
+  src.stop(now + 0.45);
+  // each note's [seconds in, Hz, seconds to die away]
+  for (const [at, freq, decay] of [[0.12, 988, 0.32], [0.24, 1319, 0.55]] as const) {
+    const tone = ctx.createBiquadFilter();
+    tone.type = "lowpass";
+    tone.frequency.value = 4000;
+    const osc = ctx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    osc.connect(tone).connect(swell(now + at, 0.004, decay, 1));
+    osc.start(now + at);
+    osc.stop(now + at + decay + 0.05);
+  }
+}
+
+/** a gain into the prompt cue's volume, rising to `level` over `attack` s from `at`, then dying away over `decay` s */
+function swell(at: number, attack: number, decay: number, level: number): GainNode {
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(level, at + attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + attack + decay);
+  g.connect(volumes.prompt);
+  return g;
 }
 
 /** Loop the recording `name` (res/sound/loops, from Wikimedia Commons) into `out` from where the wall clock puts it,

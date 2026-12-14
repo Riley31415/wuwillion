@@ -1,15 +1,15 @@
 import { conveneBurst, conveneSeconds, conveneStars, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
-import { ROUNDS, dailyDate, difficultyOf, diveAt, today } from "./game/dives.js";
+import { ROUNDS, dailyDate, diveAt, today } from "./game/dives.js";
 import { addRun, runs, type Mode, type Run } from "./game/history.js";
 import { findAnswer } from "./game/match.js";
 import { Ocean } from "./sea/ocean.js";
+import { DEV_KEY, box, button, el, tinted } from "./dom.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, eraOf, peebSrc, type Peeb } from "./sea/peebs.js";
 import { MODE_SKIES, SKIES, skySrc } from "./sea/skies.js";
-import { Difficulty, Family, baseOf, type Answer, type Clause, type Question, type Rated } from "./data/answer.js";
-import { ANSWERS, QUESTIONS } from "./data/questions.js";
-import { conveneCue, ding, preloadSound, soundControls, splash, startAmbience, wrong } from "./fx/sound.js";
+import { type Question, type Rated } from "./data/model.js";
+import { QUESTIONS } from "./data/questions.js";
+import { conveneCue, ding, preloadSound, promptCue, soundControls, splash, startAmbience, wrong } from "./fx/sound.js";
 import { spread } from "./game/spread.js";
-import { ENUMS_OF, FAMILY_NAMES, type Tag, type TagFamily } from "./data/tags.js";
 import { Rarity, starText, TIERS } from "./data/tiers.js";
 
 const SECONDS = 25;
@@ -56,7 +56,6 @@ interface Dive {
   left?: number;
   /** what is typed in the open prompt's answer box */
   typed?: string;
-  surfaced?: boolean;
 }
 const DIVE_KEY = "wuwillion.dive";
 /** the day of the last daily finished */
@@ -77,32 +76,6 @@ function loadDive(): Dive | undefined {
 }
 
 
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = ""): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  return node;
-}
-
-function box(cls: string, ...kids: (Node | string)[]): HTMLDivElement {
-  const node = document.createElement("div");
-  node.className = cls;
-  node.append(...kids);
-  return node;
-}
-
-function button(text: string, cls: string, onClick: () => void): HTMLButtonElement {
-  const b = el("button", text);
-  b.className = cls;
-  b.type = "button";
-  b.addEventListener("click", onClick);
-  return b;
-}
-
-/** an element coloured by its tier through --tc, which the sheet reads */
-function tinted<T extends HTMLElement>(node: T, rarity: Rarity): T {
-  node.style.setProperty("--tc", TIERS[rarity].color);
-  return node;
-}
 
 // over the sea while diving: a diamond per prompt, centred at the top, and the depth (the score) on the left, level
 // with the peeb, the depth marks passing it
@@ -179,285 +152,6 @@ picker.addEventListener("click", (e) => {
 document.body.append(picker);
 
 
-// dev's boxes: a click picks one for Ctrl+C, a double click opens what it names on the Answers tab
-let devPick: string | undefined;
-function pickText(text: string | undefined, chip?: HTMLElement): void {
-  devPick = text;
-  dev.querySelectorAll(".dev-pick.on").forEach((c) => c.classList.remove("on"));
-  chip?.classList.add("on");
-}
-function devChip(text: string, color: string, open: () => void, ...extra: Node[]): HTMLElement {
-  const chip = box("dev-answer-tag dev-pick", text, ...extra);
-  chip.style.setProperty("--tc", color);
-  chip.addEventListener("click", () => pickText(text, chip));
-  chip.addEventListener("dblclick", open);
-  return chip;
-}
-const familyChip = (f: TagFamily): HTMLElement => devChip(FAMILY_NAMES.get(f)!, "var(--gold)", () => openFamily(f));
-const tagChip = (t: Tag | TagFamily): HTMLElement =>
-  typeof t === "string" ? devChip(t, "var(--sea)", () => openTag(t)) : familyChip(t);
-// a clause as boxes: its family, then its any, all (a list in it reads "A or B"), none and count ("3+ Main Quest")
-function clauseBoxes(c: Clause): HTMLElement {
-  const part = (label: string, tags: HTMLElement[]): HTMLElement[] => (tags.length ? [el("span", label), ...tags] : []);
-  return box("dev-clause", c.family ? familyChip(c.family) : el("span", "no family"),
-    ...part("any", (c.any ?? []).map(tagChip)),
-    ...part("all", (c.all ?? []).flatMap((t) => (Array.isArray(t)
-      ? t.flatMap((u, i) => (i ? [el("span", "or"), tagChip(u)] : [tagChip(u)])) : [tagChip(t)]))),
-    ...part("none", (c.none ?? []).map(tagChip)),
-    ...part("count", (c.count ?? []).flatMap(([f, least]) => [el("span", `${least}+`), familyChip(f)])),
-    ...part("tagged by", (c.tagged ?? []).map(familyChip)));
-}
-/** boxes under a header for each rarity, the common first, those of none first of all in grey */
-function raritySections(items: [Rarity | undefined, (color: string) => HTMLElement][]): HTMLElement[] {
-  const groups = [
-    { title: "Unassigned", color: "var(--dim)", rarity: undefined as Rarity | undefined },
-    ...Object.values(Rarity).map((rarity) => ({
-      title: `${TIERS[rarity].label} ${starText(rarity)}`, color: TIERS[rarity].color, rarity,
-    })),
-  ];
-  return groups.flatMap(({ title, color, rarity }) => {
-    const chips = items.filter(([r]) => r === rarity).map(([, chip]) => chip(color));
-    const head = box("era", el("span", `${title} (${chips.length})`));
-    head.style.setProperty("--tc", color);
-    return chips.length ? [head, box("dev-tags", ...chips)] : [];
-  });
-}
-const detailLine = (label: string, ...value: (string | Node)[]): HTMLElement =>
-  box("dev-detail-line", el("b", label), ...value);
-
-// dev: every question on the left by family (those of none last), the hard ones last in each, a row opening its
-// answers on the right; under its prompt, the clauses it answers from as boxes
-const devSections = [...Object.values(Family), undefined].map((family) => ({
-  title: family ?? "No family",
-  questions: QUESTIONS.filter((q) => q.family === family)
-    .sort((a, b) => Number(difficultyOf(a) === Difficulty.Hard) - Number(difficultyOf(b) === Difficulty.Hard)),
-})).filter((section) => section.questions.length);
-const devOrder = devSections.flatMap((section) => section.questions);
-const devRows = devOrder.map((q) => box("row", box("row-prompt", q.prompt),
-  box("row-answer", el("span", difficultyOf(q)), `${q.answers.length} answers`),
-  box("dev-from", ...(q.from ?? []).flatMap((c, i) => (i ? [el("span", "+"), clauseBoxes(c)] : [clauseBoxes(c)])))));
-/** a family in a dev list: its header's label, what hides with it, and each item by the texts a search finds it by */
-interface DevGroup {
-  name: string;
-  label: HTMLElement;
-  parts: HTMLElement[];
-  items: [string[], HTMLElement][];
-}
-/** shows what a search finds in a dev list: each item with a text that has it, or, where names count, all of a
- * family whose name has it; a family with nothing shown hides, its count what shows */
-function searchGroups(groups: DevGroup[], query: string, names: boolean): void {
-  const has = (text: string): boolean => text.toLowerCase().includes(query.trim().toLowerCase());
-  for (const g of groups) {
-    const all = names && has(g.name);
-    const shown = g.items.filter(([texts, node]) => !(node.hidden = !all && !texts.some(has))).length;
-    for (const part of g.parts) part.hidden = !shown;
-    g.label.textContent = `${g.name} (${shown})`;
-  }
-}
-const questionGroups: DevGroup[] = devSections.map((section) => {
-  const label = el("span");
-  const items = section.questions.map((q): [string[], HTMLElement] => [[q.prompt], devRows[devOrder.indexOf(q)]!]);
-  return { name: section.title, label, parts: [box("era", label)], items };
-});
-const devList = box("dev-rows", ...questionGroups.flatMap((g) => [...g.parts, ...g.items.map(([, row]) => row)]));
-const devPanel = box("dev-rows dev-detail");
-let devOpen: Question | undefined;
-
-// dev's Answers tab: on the left each family's answers, the families by name, each answer with its default rarity;
-// one opens on the right its aliases, note and default rarity, its tags by their rarity, then the answers it tags
-const groupOf = (a: Answer): string => FAMILY_NAMES.get(a.family!)!;
-const keyOf = (group: string, name: string): string => `${group}|${name}`;
-/** an answer on the Answers tab: its name, its box on the left, and what it shows on the right */
-interface DevEntry {
-  name: string;
-  chip: HTMLButtonElement;
-  show: () => void;
-}
-const entries = new Map<string, DevEntry>();
-function entryChip(group: string, name: string, show: () => void, ...extra: Node[]): HTMLButtonElement {
-  const key = keyOf(group, name);
-  const chip = button(name, "dev-tag", () => {
-    pickEntry(key);
-    saveDev();
-  });
-  chip.append(...extra);
-  entries.set(key, { name, chip, show });
-  return chip;
-}
-const devGroup = (name: string, items: [string[], HTMLElement][]): DevGroup => {
-  const label = el("span");
-  return { name, label, parts: [box("era", label), box("dev-tags", ...items.map(([, chip]) => chip))], items };
-};
-// an answer is found by its name or any of its tags ("model" finds every Resonator with a body model)
-const answerItem = (a: Answer): [string[], HTMLElement] => [[a.name, ...a.tags.map(([t]) => t)],
-  entryChip(groupOf(a), a.name, () => showAnswer(a), tinted(el("span", starText(baseOf(a))), baseOf(a)))];
-const answerGroups = new Map<string, Answer[]>();
-for (const a of ANSWERS) answerGroups.set(groupOf(a), [...(answerGroups.get(groupOf(a)) ?? []), a]);
-const answerFamilies: DevGroup[] = [...answerGroups].sort(([a], [b]) => a.localeCompare(b))
-  .map(([g, answers]) => devGroup(g, answers.map(answerItem)));
-const answerRows = box("dev-rows", ...answerFamilies.flatMap((g) => g.parts));
-const answerPanel = box("dev-rows dev-detail");
-let devEntry: string | undefined;
-function pickEntry(key: string): void {
-  devEntry = key;
-  entries.forEach((e, k) => e.chip.classList.toggle("on", k === key));
-  entries.get(key)!.show();
-}
-function showAnswer(a: Answer): void {
-  const base = baseOf(a);
-  answerPanel.replaceChildren(
-    box("dev-detail-name", a.name),
-    detailLine("Aliases", a.aliases?.join(", ") || "none"),
-    ...(a.note ? [detailLine("Note", a.note)] : []),
-    detailLine("Rarity", tinted(box("dev-answer-tag", TIERS[base].label, el("b", starText(base))), base)),
-    ...raritySections(a.tags.map(([t, r, note]) => [r, (color) =>
-      devChip(t, color, () => openTag(t), ...(note ? [el("span", note)] : []))])),
-    ...taggedOn(a),
-  );
-}
-// the answers that take `a` as a tag, each in the colour of the rarity it rates them
-function taggedOn(a: Answer): HTMLElement[] {
-  const on = ANSWERS.flatMap((b) => b.tags.filter(([t]) => t === a.name && ENUMS_OF.get(t)!.includes(a.family!))
-    .map(([, r, note]) => devChip(b.name, TIERS[r ?? baseOf(b)].color, () => openAnswer(b),
-      ...(note ? [el("span", note)] : []))));
-  return on.length ? [box("era", el("span", `Tagged on (${on.length})`)), box("dev-tags", ...on)] : [];
-}
-
-// opening on the Answers tab, its search cleared: an answer, a tag (the answer it is), or a family's section
-function openOnAnswers(show: () => HTMLElement): void {
-  searches.Answers.value = "";
-  searchGroups(answerFamilies, "", true);
-  showTab("Answers");
-  show().scrollIntoView({ block: "center" });
-  saveDev();
-}
-const openEntry = (key: string): void => openOnAnswers(() => (pickEntry(key), entries.get(key)!.chip));
-const openAnswer = (a: Answer): void => openEntry(keyOf(groupOf(a), a.name));
-function openTag(t: string): void {
-  const key = (ENUMS_OF.get(t) ?? []).map((f) => keyOf(FAMILY_NAMES.get(f)!, t)).find((k) => entries.has(k));
-  if (key) openEntry(key);
-}
-function openFamily(f: object): void {
-  const group = answerFamilies.find((g) => g.name === FAMILY_NAMES.get(f));
-  if (group) openOnAnswers(() => group.parts[0]!);
-}
-
-const TABS = ["Questions", "Answers"] as const;
-type DevTab = (typeof TABS)[number];
-const tabBodies = {
-  Questions: box("dev-body", devList, devPanel),
-  Answers: box("dev-body", answerRows, answerPanel),
-};
-const tabCounts: Record<DevTab, number> = { Questions: QUESTIONS.length, Answers: entries.size };
-const tabButtons = TABS.map((tab) => button(`${tab} (${tabCounts[tab]})`,
-  "picker-title dev-tab", () => {
-    showTab(tab);
-    searches[tab].focus();
-    saveDev();
-  }));
-// each tab's search, shown with it: Questions by prompt, Answers by answer, by tag, or by family (then all of it)
-const devGroups: Record<DevTab, [DevGroup[], boolean]> = {
-  Questions: [questionGroups, false],
-  Answers: [answerFamilies, true],
-};
-const searches = Object.fromEntries(TABS.map((tab) => {
-  const input = el("input");
-  input.type = "search";
-  input.className = "dev-search";
-  input.placeholder = `Search ${tab.toLowerCase()}`;
-  input.addEventListener("input", () => {
-    searchGroups(devGroups[tab][0], input.value, devGroups[tab][1]);
-    saveDev();
-  });
-  return [tab, input];
-})) as Record<DevTab, HTMLInputElement>;
-const dev = el("dialog");
-dev.className = "picker dev";
-dev.append(
-  box("picker-head", ...tabButtons, ...Object.values(searches), button("×", "picker-close", () => dev.close())),
-  ...Object.values(tabBodies),
-);
-
-/** the dev menu as last left, kept between visits: open or not, its tab, question and answer or tag, and each
- * list's scroll */
-interface DevState {
-  open: boolean;
-  tab: DevTab;
-  prompt?: string;
-  answer?: string;
-  rows: number;
-  answers: number;
-  listed: number;
-  detail: number;
-  search: Partial<Record<DevTab, string>>;
-}
-const DEV_KEY = "wuwillion.dev";
-let devState: DevState = { open: false, tab: "Questions", rows: 0, answers: 0, listed: 0, detail: 0, search: {} };
-try {
-  devState = { ...devState, ...(JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as Partial<DevState>) };
-} catch {
-  // an unreadable save just means the menu starts closed
-}
-// only the shown tab has scroll to read: a closed menu, or the hidden tab, keeps its last
-function saveDev(): void {
-  const scrolled = !dev.open ? {}
-    : devState.tab === "Questions" ? { rows: devList.scrollTop, answers: devPanel.scrollTop }
-    : { listed: answerRows.scrollTop, detail: answerPanel.scrollTop };
-  const search = { Questions: searches.Questions.value, Answers: searches.Answers.value };
-  devState = { ...devState, ...scrolled, open: dev.open, prompt: devOpen?.prompt, answer: devEntry, search };
-  localStorage.setItem(DEV_KEY, JSON.stringify(devState));
-}
-function showTab(tab: DevTab): void {
-  devState.tab = tab;
-  pickText(undefined);
-  TABS.forEach((t, i) => {
-    tabBodies[t].hidden = t !== tab;
-    searches[t].hidden = t !== tab;
-    tabButtons[i]!.classList.toggle("on", t === tab);
-  });
-  devList.scrollTop = devState.rows;
-  devPanel.scrollTop = devState.answers;
-  answerRows.scrollTop = devState.listed;
-  answerPanel.scrollTop = devState.detail;
-}
-function openDev(): void {
-  dev.showModal();
-  showTab(devState.tab);
-  searches[devState.tab].focus();
-  saveDev();
-}
-function pickDev(i: number): void {
-  devOpen = devOrder[i]!;
-  devRows.forEach((r, j) => r.classList.toggle("on", j === i));
-  const q = devOpen;
-  devPanel.replaceChildren(
-    box("dev-detail-name", q.prompt),
-    detailLine("Difficulty", difficultyOf(q)),
-    ...raritySections(q.answers.map((a) => [a.rarity, (color) =>
-      devChip(a.name, color, () => openAnswer(a), ...(q.explains[a.name] ? [el("span", q.explains[a.name]!)] : []))])),
-  );
-}
-// a row's own click picks its prompt for Ctrl+C, one on a box in it that box
-devRows.forEach((row, i) => row.addEventListener("click", (e) => {
-  pickDev(i);
-  if (!(e.target as Element).closest(".dev-pick")) pickText(undefined);
-  saveDev();
-}));
-// the lists' scrolling does not bubble: caught on the way down
-dev.addEventListener("scroll", saveDev, true);
-dev.addEventListener("close", saveDev);
-dev.addEventListener("click", (e) => {
-  if (e.target === dev) dev.close();
-});
-// Ctrl+C copies the picked box, else the open question's prompt or answer's name, unless some text is selected
-dev.addEventListener("keydown", (e) => {
-  const copy = devPick ?? (devState.tab === "Questions" ? devOpen?.prompt : devEntry && entries.get(devEntry)!.name);
-  // text selected in the search box is not the page's selection
-  const typed = e.target instanceof HTMLInputElement && e.target.selectionStart !== e.target.selectionEnd;
-  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "c" || !copy || typed || getSelection()?.toString()) return;
-  e.preventDefault();
-  void navigator.clipboard.writeText(copy);
-});
 // the sky picker beside Dev: each mode's own sky (the daily's, the endless dive's) unless one is picked, kept
 const SKY_KEY = "wuwillion.sky";
 const skyPick = el("select");
@@ -470,16 +164,14 @@ skyPick.addEventListener("change", () => {
   localStorage.setItem(SKY_KEY, skyPick.value);
   showSky();
 });
-document.body.append(dev, box("dev-bar", button("Dev", "dev-open", openDev), skyPick));
-const devAt = devOrder.findIndex((q) => q.prompt === devState.prompt);
-if (devAt >= 0) pickDev(devAt);
-if (devState.answer && entries.has(devState.answer)) pickEntry(devState.answer);
-for (const tab of TABS) {
-  searches[tab].value = devState.search[tab] ?? "";
-  searchGroups(devGroups[tab][0], searches[tab].value, devGroups[tab][1]);
+// the dev menu, built on its first opening, at once if it was left open
+const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
+document.body.append(box("dev-bar", button("Dev", "dev-open", openDev), skyPick));
+try {
+  if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
+} catch {
+  // an unreadable save just means the menu starts closed
 }
-showTab(TABS.includes(devState.tab) ? devState.tab : "Questions");
-if (devState.open) openDev();
 
 function showPeeb(): void {
   ocean.wear(myPeeb);
@@ -519,7 +211,6 @@ function resume(saved: Dive): void {
   if (saved.left !== undefined || results.length) {
     ocean.jumpTo(depthOf());
   }
-  if (saved.surfaced) return surface();
   if (saved.left !== undefined && results.length < round.length) return playRound(round[results.length]!, saved.left);
   return results.length ? showFeedback(false) : showStart();
 }
@@ -544,7 +235,7 @@ function showStart(): void {
   peebTab.append(el("span", "Choose resonator"), tabPeeb);
   // the last scored dive's results, once there is one
   const last = runs().at(-1);
-  const lastTab = last && button("", "last-tab", () => showRun(last, button("Close", "primary begin", showStart)));
+  const lastTab = last && button("", "last-tab", () => showRun(last));
   // a list's three lines in the resonator's picture spot, then the label and the depth
   lastTab?.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">'
     + '<path d="M5 7h14M5 12h14M5 17h14"/></svg>');
@@ -578,6 +269,7 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   const feedback = box("feedback");
   const dock = box("dock", form);
   show("answering", at, card(question, at, box("hint", "Rarer answers dive deeper!")), feedback, dock);
+  promptCue();
   input.focus();
   input.setSelectionRange(input.value.length, input.value.length);
 
@@ -661,19 +353,16 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
 }
 
 /** where a hit on `question` landed, in the prompt card's place: its stars, tier, answer and metres, or the miss */
-function banner(question: Question, hit: Rated | undefined): HTMLElement {
-  const prompt = box("tier-prompt", question.prompt);
+function banner(hit: Rated | undefined): HTMLElement {
   if (!hit) {
     const miss = TIERS[Rarity.Miss];
-    return box("card banner miss", box("tier-name", miss.label), box("tier-pts", el("span", "+"), `${miss.metres} m`),
-      prompt);
+    return box("card banner miss", box("tier-name", miss.label), box("tier-pts", el("span", "+"), `${miss.metres} m`));
   }
   const tier = TIERS[hit.rarity];
-  const why = question.explains[hit.name];
   return tinted(box("card banner",
     box("tier-stars", starText(hit.rarity)), box("tier-name", tier.label),
     box("tier-pts", el("span", "+"), `${tier.metres} m`),
-    prompt, box("tier-answer", `"${hit.name}"`), ...(why ? [box("tier-by", why)] : []),
+    box("tier-answer", `"${hit.name}"`),
   ), hit.rarity);
 }
 
@@ -709,18 +398,22 @@ function showFeedback(reveal: boolean): void {
   const hit = results[results.length - 1];
   const stars = TIERS[rarityOf(hit)].stars;
   const wrap = box("next-wrap");
+  // the answer, in its rarity's colour, over the peeb as it dives; the banner takes its place on landing
+  const said = hit && tinted(box("said", `“${hit.name}”`), hit.rarity);
   show("feedback", results.length - 1, wrap);
   const land = (): void => {
+    said?.remove();
     const go = results.length < round.length
       ? button("Next", "primary", () => playRound(round[results.length]!))
-      : button("Results", "primary", surface);
-    wrap.before(banner(round[results.length - 1]!, hit));
+      : button("Surface", "primary", surface);
+    wrap.before(banner(hit));
     wrap.append(go);
     go.focus();
   };
   // after any rise still under way (Surface's, an answer given before it got up)
   const dive = (): void => ocean.settled(() => {
     if (reveal && stars < REVEAL_STARS) ding(stars);
+    if (said) wrap.before(said);
     ocean.diveTo(depthOf(), land);
   });
   if (!reveal || stars < REVEAL_STARS) return dive();
@@ -734,19 +427,18 @@ function showFeedback(reveal: boolean): void {
   });
 }
 
-// the results, the peeb left at its depth until Surface, which starts the next dive as it rises
+// the finished dive's results open at once, the peeb rising to the top behind them as the next dive starts
 function surface(): void {
-  dive.surfaced = true;
-  saveDive();
+  const run = runOf();
   if (dive.mode === "daily" && dive.index === today()) localStorage.setItem(DAILY_DONE_KEY, String(dive.index));
-  showRun(runOf(), button("Surface", "primary begin", () => {
-    ocean.diveTo(0);
-    nextDive();
-  }));
+  ocean.diveTo(0);
+  nextDive();
+  showRun(run);
 }
 
-/** a run's results, as scored, over the dimmed sea, with `main` (Surface, or Close) beside Share */
-function showRun(run: Run, main: HTMLButtonElement): void {
+/** a run's results, as scored, over the dimmed sea, with Close (back to the start) beside Share */
+function showRun(run: Run): void {
+  const main = button("Close", "primary begin", showStart);
   const rows = run.answers.map((a) => {
     const missed = a.rarity === Rarity.Miss;
     const row = box(missed ? "row miss" : "row",
@@ -815,8 +507,7 @@ function answerList(q: Question, yours: string | null | undefined): HTMLElement 
     const these = q.answers.filter((a) => a.rarity === tier);
     return these.length ? [tinted(box("list-tier",
       box("list-head", `${starText(tier)} ${TIERS[tier].label}`, el("span", `${TIERS[tier].metres} m`)),
-      ...these.map((a) => box(a.name === yours ? "list-answer yours" : "list-answer", a.name,
-        ...(q.explains[a.name] ? [el("span", q.explains[a.name])] : [])))), tier)] : [];
+      ...these.map((a) => box(a.name === yours ? "list-answer yours" : "list-answer", a.name))), tier)] : [];
   });
   return box("list-scroll", ...sections);
 }
@@ -824,17 +515,16 @@ function answerList(q: Question, yours: string | null | undefined): HTMLElement 
 preloadConvene();
 preloadSound();
 
-// Enter anywhere presses the screen's one main button (Dive, Next, Results, Surface), whatever has focus; the
+// Enter anywhere presses the screen's one main button (Dive, Next, Surface, Close), whatever has focus; the
 // answer box keeps its own Enter, and an open dialog its own
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter" || picker.open || dev.open || e.target instanceof HTMLInputElement
+  if (e.key !== "Enter" || document.querySelector("dialog[open]") || e.target instanceof HTMLInputElement
     || e.target instanceof HTMLSelectElement) return;
   e.preventDefault();
   if (!e.repeat) app.querySelector<HTMLButtonElement>("button.primary")?.click();
 });
 
-// an unfinished dive is finished first, an earlier day's daily or an endless one; a finished one stays on its
-// results until the day's daily is due
+// an unfinished dive is finished first, an earlier day's daily or an endless one
 const saved = loadDive();
-if (saved && (!saved.surfaced || dailyDone())) resume(saved);
+if (saved) resume(saved);
 else nextDive();

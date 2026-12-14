@@ -27,6 +27,7 @@ const GRAVITY = 22;
 const STEEP = 0.7;
 const ABOVE = 40; // px of canvas above the waterline, for the crests
 const BELOW = 50; // px under it, for the bands to fade out in
+const STEP = 3; // px between the points a band's line is drawn through
 
 const FAR: Band[] = [
   { lift: 11, top: "#3e77ae", fill: "#1d5288", crest: "207,230,255", shine: 0.3, waves: [
@@ -42,14 +43,27 @@ const NEAR: Band[] = [
     { length: 95, amp: 1.4, dir: -1, phase: 1 }, { length: 55, amp: 0.7, dir: 1, phase: 3 }] },
 ];
 
+/** a train's constants, worked out once: its wavenumber (signed by its way), how fast it runs, how far it pulls x */
+interface Train {
+  k: number;
+  omega: number;
+  pull: number;
+  amp: number;
+  phase: number;
+}
+const TRAINS = new Map([...FAR, ...NEAR].map((band) => [band, band.waves.map((w): Train => {
+  const k = (2 * Math.PI) / w.length;
+  return { k: w.dir * k, omega: Math.sqrt(GRAVITY * k), pull: w.dir * (STEEP / (k * band.waves.length)), amp: w.amp,
+    phase: w.phase };
+})]));
+
 /** The point of a band's surface whose rest position is x0, at t seconds: [x, y up from its rest line]. */
 function point(band: Band, x0: number, t: number): [number, number] {
   let x = x0;
   let y = 0;
-  for (const w of band.waves) {
-    const k = (2 * Math.PI) / w.length;
-    const theta = w.dir * k * x0 - Math.sqrt(GRAVITY * k) * t + w.phase;
-    x -= w.dir * (STEEP / (k * band.waves.length)) * Math.sin(theta);
+  for (const w of TRAINS.get(band)!) {
+    const theta = w.k * x0 - w.omega * t + w.phase;
+    x -= w.pull * Math.sin(theta);
     y += w.amp * Math.cos(theta);
   }
   return [x, y];
@@ -59,9 +73,12 @@ function point(band: Band, x0: number, t: number): [number, number] {
 export class Surface {
   readonly back = canvas();
   readonly front = canvas();
+  /** px wide, both canvases alike: kept as they resize, so a frame never has to lay out the page to read it */
+  private width = 0;
 
   constructor(private readonly waterline: number) {
     for (const c of [this.back, this.front]) c.style.top = `${waterline - ABOVE}px`;
+    new ResizeObserver(([e]) => (this.width = Math.round(e!.contentRect.width))).observe(this.back);
   }
 
   /** px the near band stands above its rest line at x (px from the screen's centre) at t seconds: for floating on it */
@@ -73,8 +90,9 @@ export class Surface {
   }
 
   draw(t: number): void {
-    paint(this.back, FAR, t);
-    paint(this.front, NEAR, t);
+    this.width ||= this.back.clientWidth;
+    paint(this.back, FAR, t, this.width);
+    paint(this.front, NEAR, t, this.width);
   }
 }
 
@@ -84,9 +102,8 @@ function canvas(): HTMLCanvasElement {
   return c;
 }
 
-function paint(c: HTMLCanvasElement, bands: Band[], t: number): void {
+function paint(c: HTMLCanvasElement, bands: Band[], t: number, w: number): void {
   const dpr = devicePixelRatio || 1;
-  const w = c.clientWidth;
   const h = ABOVE + BELOW;
   if (c.width !== Math.round(w * dpr)) {
     c.width = Math.round(w * dpr);
@@ -105,8 +122,23 @@ function paint(c: HTMLCanvasElement, bands: Band[], t: number): void {
     let lastX = 0;
     let lastY = Infinity;
     let rising = false;
-    for (let x0 = -half - 60; x0 <= half + 60; x0 += 3) {
-      const [x, up] = point(band, x0, t);
+    // point() along the line: each train's angle turns by the same step from one point to the next, so its sine
+    // and cosine are turned by that step, not worked out afresh
+    const trains = TRAINS.get(band)!;
+    const cos = trains.map((w) => Math.cos(w.k * (-half - 60) - w.omega * t + w.phase));
+    const sin = trains.map((w) => Math.sin(w.k * (-half - 60) - w.omega * t + w.phase));
+    const turn = trains.map((w) => [Math.cos(w.k * STEP), Math.sin(w.k * STEP)] as const);
+    for (let x0 = -half - 60; x0 <= half + 60; x0 += STEP) {
+      let x = x0;
+      let up = 0;
+      trains.forEach((w, i) => {
+        const [c, s] = [cos[i]!, sin[i]!];
+        const [dc, ds] = turn[i]!;
+        x -= w.pull * s;
+        up += w.amp * c;
+        cos[i] = c * dc - s * ds;
+        sin[i] = s * dc + c * ds;
+      });
       const y = rest - up;
       if (x0 === -half - 60) path.moveTo(x, y);
       else path.lineTo(x, y);

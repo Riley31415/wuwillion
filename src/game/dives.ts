@@ -1,4 +1,4 @@
-import { Difficulty, type Question } from "../data/answer.js";
+import { Difficulty, type Question } from "../data/model.js";
 import { QUESTIONS } from "../data/questions.js";
 import { seeded } from "./random.js";
 

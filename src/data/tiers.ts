@@ -27,7 +27,7 @@ export interface TierInfo {
 
 // 1★ is what everyone says, the top one answer per question; colours follow the game's 1★ to 5★
 const INFO: Record<Rarity, Omit<TierInfo, "stars">> = {
-  [Rarity.Miss]: { label: "Time's up", metres: 0, color: "#8f95a3", emoji: "⬛", share: 0.08 },
+  [Rarity.Miss]: { label: "Miss", metres: 0, color: "#8f95a3", emoji: "⬛", share: 0.08 },
   [Rarity.Common]: { label: "Common", metres: 10, color: "#a3a9b4", emoji: "⬜", share: 0.23 },
   [Rarity.Uncommon]: { label: "Too Clever", metres: 30, color: "#6fc795", emoji: "🟩", share: 0.22 },
   [Rarity.Rare]: { label: "Rare", metres: 50, color: "#62a4ee", emoji: "🟦", share: 0.25 },

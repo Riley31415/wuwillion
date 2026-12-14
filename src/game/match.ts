@@ -1,4 +1,4 @@
-import type { Question, Rated } from "../data/answer.js";
+import type { Question, Rated } from "../data/model.js";
 import { TIERS } from "../data/tiers.js";
 
 // case, accents, punctuation, a leading "Liberation -" or "the" and any "(...)" never decide a match; "Amp" is
@@ -6,7 +6,8 @@ import { TIERS } from "../data/tiers.js";
 export function normalize(text: string): string {
   return text.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
     .replace(/\(.*?\)/g, " ")
-    .replace(/\bamp\b/g, "amplification")
+    // "Amplification", typos and all, as "amp": its long spelling widens no name's leeway for typos
+    .replace(/\b(?:amp[a-z]*|[a-z]*mplif[a-z]*|[a-z]*lification)\b/g, "amp")
     .replace(/\bnm\b/g, "nightmare")
     .replace(/^\s*(resonance\s+)?liberation\s*[-:]\s*/, "")
     .replace(/^\s*the\s+/, "")
@@ -62,7 +63,7 @@ export function findAnswer(input: string, question: Question): Match | undefined
       const target = normalize(name);
       const d = closeness(key, target);
       const rank = [d, i ? 1 : 0, TIERS[answer.rarity].metres];
-      if (d > Math.floor(target.length * 0.4) || !before(rank, bestRank)) continue;
+      if (d > Math.floor(target.replace(/\d/g, "").length * 0.4) || !before(rank, bestRank)) continue;
       best = { answer, name, exact: d === 0 };
       bestRank = rank;
     }

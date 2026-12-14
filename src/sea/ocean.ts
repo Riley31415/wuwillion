@@ -36,6 +36,18 @@ const SCHOOL_TOP = 160;
 const SCHOOL_GAP = 230;
 /** the most a school climbs or sinks crossing the screen */
 const RISE = 160;
+/** px past the screen's top and bottom that a lane of schools stays on the page; past that it is taken off */
+const LANE_REACH = 600;
+/** px down from the waterline the light reaches: past it the rays leave the page */
+const LIGHT_DEPTH = 1100;
+
+/** a lane of schools: its height down the world and its pace, its schools on the page only while near the view */
+interface Lane {
+  y: number;
+  secs: number;
+  phase: number;
+  node?: HTMLElement;
+}
 
 /** The whole screen as sea, `maxMetres` deep, the view following the peeb down. One loop, transforms only. */
 export class Ocean {
@@ -85,6 +97,10 @@ export class Ocean {
   /** called as the peeb lands in the water or comes back up to the surface: the page sounds the splash */
   splashed = (): void => undefined;
   private readonly surf: Surface;
+  private readonly light = div("light");
+  private readonly lanes: Lane[] = [];
+  /** where the lanes go among the world's layers: each before this */
+  private readonly lanesEnd = document.createComment("schools");
 
   constructor(maxMetres: number) {
     const s = this.surface;
@@ -98,7 +114,8 @@ export class Ocean {
     water.style.background = depthGradient([
       [0, "#154a80"], [4, "#103d6c"], [20, "#0b2c52"], [70, "#071d38"], [200, "#041226"], [maxMetres, "#02060c"],
     ]);
-    const light = div("light");
+    const light = this.light;
+    light.style.height = `${LIGHT_DEPTH}px`;
     // placed from the middle in px, so a resize shows more or fewer of them, never moves them
     for (let i = -Math.floor(RAY_REACH / RAY_GAP); i * RAY_GAP <= RAY_REACH; i++) {
       const [nudge, width, secs] = RAYS[((i % RAYS.length) + RAYS.length) % RAYS.length]!;
@@ -115,12 +132,12 @@ export class Ocean {
     murk.style.background = depthGradient([
       [0, "rgba(8,40,70,0)"], [3, "rgba(8,40,70,.18)"], [40, "rgba(6,30,55,.35)"], [maxMetres, "rgba(2,8,16,.6)"],
     ]);
-    this.world.append(this.sky, water, this.surf.back, light);
+    this.world.append(this.sky, water, this.surf.back, light, this.lanesEnd);
     // none when motion is reduced: a school that cannot swim would only hang there; each lane's height and pace
     // come from its number, so every visit has the same lanes
     for (let lane = 0, y = this.zero + SCHOOL_TOP; !this.still && y < this.height - 40; lane++) {
       const random = seeded(lane);
-      this.world.append(school(y, lane, random, this.peeb));
+      this.lanes.push({ y, secs: 14 + random() * 32, phase: random() });
       y += SCHOOL_GAP * (0.7 + random());
     }
     for (let m = 10; this.zero + m * PX_PER_METRE < this.height; m += 10) {
@@ -277,6 +294,9 @@ export class Ocean {
     // peeb on the line it floats at on the surface, so the page around it sits the same at every depth
     const camera = Math.max(0, Math.min(this.y - this.zero, this.height - innerHeight));
     this.world.style.transform = `translate3d(0, ${(-camera).toFixed(2)}px, 0)`;
+    const dark = camera > this.surface + LIGHT_DEPTH;
+    if (this.light.hidden !== dark) this.light.hidden = dark;
+    this.showLanes(camera);
     const shown = String(Math.max(0, Math.round((this.y - this.zero) / PX_PER_METRE)));
     if (this.reading.data !== shown) {
       this.marks.get(this.reading.data)?.classList.remove("hidden");
@@ -284,6 +304,21 @@ export class Ocean {
       this.reading.data = shown;
     }
   };
+
+  /** Put on the page the lanes near the view, each as far on as the clock says, and take off the rest. */
+  private showLanes(camera: number): void {
+    let next: Node = this.lanesEnd;
+    for (let i = this.lanes.length - 1; i >= 0; i--) {
+      const lane = this.lanes[i]!;
+      const near = lane.y > camera - LANE_REACH && lane.y < camera + innerHeight + LANE_REACH;
+      if (near && !lane.node) this.world.insertBefore(lane.node = school(i, lane, this.peeb), next);
+      if (!near && lane.node) {
+        lane.node.remove();
+        lane.node = undefined;
+      }
+      if (lane.node) next = lane.node;
+    }
+  }
 }
 
 // a bubble or splash ring at x px from the centre and y px down the world; gone once its CSS animation ends
@@ -296,14 +331,12 @@ function effect(cls: string, x: number, y: number): HTMLElement {
   return node;
 }
 
-// a lane of schools crossing the screen at height y px, one after another at the lane's own pace: which crossing
-// is under way, and how far along, is the time since 1970 over that pace, so time away moves it only that far
-function school(y: number, lane: number, random: () => number, diver: HTMLImageElement): HTMLElement {
+// lane number `lane`'s schools crossing the screen one after another at its own pace: which crossing is under way,
+// and how far along, is the time since 1970 over that pace, so time away (or off the page) moves it only that far
+function school(lane: number, { y, secs, phase }: Lane, diver: HTMLImageElement): HTMLElement {
   const node = div("school");
   const shoal = div("shoal");
   node.append(shoal);
-  const secs = 14 + random() * 32;
-  const phase = random();
   const crossings = (): number => Date.now() / 1000 / secs + phase;
   node.style.top = `${y.toFixed(0)}px`;
   node.style.animationDuration = `${secs}s`;
@@ -340,7 +373,7 @@ function dress(node: HTMLElement, shoal: HTMLElement, random: () => number, dive
   const rise = (random() * 2 - 1) * RISE;
   node.style.width = `${span.toFixed(0)}px`;
   // the smaller, the farther off: dimmer, and each peeb within 3% of its school's
-  const opacity = 0.42 + ((size - 16) / 18) * 0.43;
+  const opacity = 0.34 + ((size - 16) / 18) * 0.36;
   node.style.setProperty("--span", `${span.toFixed(0)}px`);
   node.style.setProperty("--rise", `${rise.toFixed(0)}px`);
   // tilted along its slant, which runs a screen and its own width; a leftward school runs it backwards, so up
