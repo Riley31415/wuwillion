@@ -44,21 +44,21 @@ export const COLLECTABLES: Entry[] = [
 
   {
     thing: Thing.TapeOfLastWords,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Mengzhou], [Thing.LahaiRoi], [Thing.LowFuel]],
     aliases: ["Tapes of Last Words"],
   },
   // turned in at the Monument of Returning Soliseeds
   {
     thing: Thing.SoliseedOfEssehalo,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.LahaiRoi], [Thing.HappySoliskinFamily], [Thing.OnThinIce]],
     aliases: ["Soliseeds of Essehalo", "Soliseed"],
   },
-  { thing: Thing.AutoCasket, base: Rarity.Legendary, members: [[Thing.Mengzhou]], aliases: ["Auto Caskets"] },
+  { thing: Thing.AutoCasket, base: Rarity.Elusive, members: [[Thing.Mengzhou]], aliases: ["Auto Caskets"] },
   {
     thing: Thing.UnclaimedRafterKite,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Mengzhou]],
     aliases: ["Unclaimed Rafter Kites", "Rafter Kite"],
   },

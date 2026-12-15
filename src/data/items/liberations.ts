@@ -57,7 +57,7 @@ export const LIBERATIONS: Entry[] = [
     thing: Thing.WaltzOfForsakenDepths,
     base: Rarity.Common,
   },
-  { thing: Thing.CurtainCall, base: Rarity.Legendary },
+  { thing: Thing.CurtainCall, base: Rarity.Elusive },
   {
     thing: Thing.AKnightsHeartfeltPrayers,
     base: Rarity.Common,
@@ -130,7 +130,7 @@ export const LIBERATIONS: Entry[] = [
   },
   {
     thing: Thing.ToTheHorizon,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.HellfireAbsolution,
@@ -138,93 +138,93 @@ export const LIBERATIONS: Entry[] = [
   },
   {
     thing: Thing.CrimsonBloom,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.CriticalProtocol,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.WindSpirals, base: Rarity.Legendary },
-  { thing: Thing.MomentaryUnion, base: Rarity.Legendary },
+  { thing: Thing.WindSpirals, base: Rarity.Elusive },
+  { thing: Thing.MomentaryUnion, base: Rarity.Elusive },
   {
     thing: Thing.PrismaticOverblast,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.SunderingStrike,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.WhereTrustLeadsMe,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Where Trust Leads Me"],
   },
   {
     thing: Thing.FinalActStagecraft,
-    base: Rarity.Legendary, aliases: ["Final Act", "Final Act - Stagecraft Form"],
+    base: Rarity.Elusive, aliases: ["Final Act", "Final Act - Stagecraft Form"],
   },
   {
     thing: Thing.FinalActBreakdown,
-    base: Rarity.Legendary, aliases: ["Final Act - Breakdown Form"],
+    base: Rarity.Elusive, aliases: ["Final Act - Breakdown Form"],
   },
-  { thing: Thing.Foreclaiming, base: Rarity.Legendary },
+  { thing: Thing.Foreclaiming, base: Rarity.Elusive },
   {
     thing: Thing.ForeclaimingInwardVision,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Inward Vision"],
   },
   {
     thing: Thing.HushOfAThousandVoices,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.BlazingFlames, base: Rarity.Legendary },
+  { thing: Thing.BlazingFlames, base: Rarity.Elusive },
 
-  { thing: Thing.FlowerInTheMist, base: Rarity.Legendary },
-  { thing: Thing.Unmovable, base: Rarity.Legendary },
+  { thing: Thing.FlowerInTheMist, base: Rarity.Elusive },
+  { thing: Thing.Unmovable, base: Rarity.Elusive },
   {
     thing: Thing.PurificationForceField,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.RewrittenInWintersMargins,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.UmbralCanopyMiasmaLock,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Miasma Lock"],
   },
   {
     thing: Thing.FlashingThunderSpell,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.FlashingThunderSpellHarmony,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Flashing Thunder Spell - Harmony"],
   },
   {
     thing: Thing.BillowsBeneathHeaven,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.BurialOfThousandSouls,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.SongOfThoroughfare,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.FortunesFavor, base: Rarity.Legendary },
-  { thing: Thing.SqueakieExpress, base: Rarity.Legendary },
-  { thing: Thing.ClearAsDay, base: Rarity.Legendary },
+  { thing: Thing.FortunesFavor, base: Rarity.Elusive },
+  { thing: Thing.SqueakieExpress, base: Rarity.Elusive },
+  { thing: Thing.ClearAsDay, base: Rarity.Elusive },
   {
     thing: Thing.IntoTheDreamCradle,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.NexusAlight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Formshift"],
   },
 
@@ -277,17 +277,17 @@ export const LIBERATIONS: Entry[] = [
   },
   {
     thing: Thing.SpoofingProgramCrippleMovement,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Cripple Movement", "Spoofing Program"],
   },
   {
     thing: Thing.BOOMFireworks,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["BOOM Fireworks", "Boom! Fireworks!"],
   },
   {
     thing: Thing.LettingItGo,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.CosmosFrolicking,

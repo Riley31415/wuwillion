@@ -3,6 +3,7 @@ import { ROUNDS, dailyDate, dailyNumber, diveAt, today } from "./game/dives.js";
 import { addRun, runs, type Mode, type Run } from "./game/history.js";
 import { findAnswer } from "./game/match.js";
 import { Ocean } from "./sea/ocean.js";
+import { DARKS, DARK_KEY, EDGES, EDGE_KEY } from "./sea/shade.js";
 import { glitchy } from "./fx/glitch.js";
 import { DEV_KEY, box, button, el, tinted } from "./dom.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, eraOf, peebSrc, type Peeb } from "./sea/peebs.js";
@@ -59,6 +60,8 @@ interface Dive {
   left?: number;
   /** what is typed in the open prompt's answer box */
   typed?: string;
+  /** by prompt, what was left typed where time ran out on no answer */
+  tried?: (string | null)[];
 }
 const DIVE_KEY = "wuwillion.dive";
 /** the day of the last daily finished */
@@ -156,7 +159,20 @@ document.body.append(picker);
 
 // the dev menu, built on its first opening, at once if it was left open
 const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
-document.body.append(box("dev-bar", button("Dev", "dev-open", openDev)));
+// the ways to draw the dark round the peeb, to compare: its light's edge and the dark past it, kept between visits
+function shadePick(label: string, ways: Record<string, unknown>, key: string, part: "edge" | "dark"): HTMLElement {
+  const pick = el("select");
+  pick.className = "dev-open";
+  pick.setAttribute("aria-label", label);
+  pick.append(...Object.keys(ways).map((name) => new Option(`${label}: ${name}`, name, false, name === ocean.shade[part])));
+  pick.addEventListener("change", () => {
+    ocean.shade[part] = pick.value;
+    localStorage.setItem(key, pick.value);
+  });
+  return pick;
+}
+document.body.append(box("dev-bar", button("Dev", "dev-open", openDev),
+  shadePick("Edge", EDGES, EDGE_KEY, "edge"), shadePick("Dark", DARKS, DARK_KEY, "dark")));
 try {
   if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
 } catch {
@@ -327,7 +343,7 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
     const match = findAnswer(text, question);
     if (final || match?.exact) {
       clearInterval(timer);
-      showResult(match?.answer);
+      showResult(match?.answer, text);
     } else if (match) {
       input.value = match.name;
       feedback.className = "feedback";
@@ -371,7 +387,9 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   });
 }
 
-function showResult(hit: Rated | undefined): void {
+/** with what was typed, kept where time ran out on no answer */
+function showResult(hit: Rated | undefined, typed = ""): void {
+  if (!hit && typed) (dive.tried ??= [])[results.length] = typed;
   results.push(hit);
   keepAnswers();
   showFeedback(true);
@@ -392,21 +410,32 @@ function runOf(): Run {
     mode: dive.mode, seed: dive.seed, index: dive.index, finished: Date.now(), total: depthOf(),
     answers: round.map((q, i) => {
       const hit = results[i];
-      return { prompt: q.prompt, answer: hit?.name ?? null, rarity: rarityOf(hit), metres: metresOf(hit) };
+      const typed = hit ? undefined : dive.tried?.[i] ?? undefined;
+      return { prompt: q.prompt, answer: hit?.name ?? null, ...typed && { typed }, rarity: rarityOf(hit),
+        metres: metresOf(hit) };
     }),
   };
 }
 
 /** how many times round the peeb spins landing an answer of so many stars: 3★ once, 4★ twice, 5★ four times */
 const SPINS = [0, 0, 0, 1, 2, 4];
-/** how many metres before a tier's depth the answer takes its colour */
-const TINT_EARLY = 10;
-/** the dive to the last answer's depth, then its rarity and Next. The answer rides over the peeb, taking each tier's
- * colour as the dive passes halfway to that tier's depth (Common 5 m down, Too Clever 20 m...); with `reveal`, a
- * bell rings with each, and its last on landing, and a 4★ or rarer hit plays the convene 10 m past the tier
- * before its own, the dive going on beneath it, and spins the peeb as it lands; the rarity and Next wait for both */
+/** the colour `d` m into a dive landing at `rarity`: each tier's at its depth, blended between, none past its own */
+function tintAt(d: number, rarity: Rarity): string {
+  const stops = Object.values(Rarity).slice(0, TIERS[rarity].stars + 1).map((r) => TIERS[r]);
+  const i = stops.findIndex((t) => t.metres >= d);
+  if (i < 0) return stops.at(-1)!.color;
+  const [a, b] = [stops[Math.max(0, i - 1)]!, stops[i]!];
+  const p = b.metres > a.metres ? (d - a.metres) / (b.metres - a.metres) : 1;
+  return `color-mix(in oklch, ${b.color} ${(p * 100).toFixed(1)}%, ${a.color})`;
+}
+
+/** the dive to the last answer's depth, then its rarity and Next. The answer rides over the peeb, its colour blending
+ * from tier to tier as the dive passes each one's depth; with `reveal`, a bell rings with each, and its last on
+ * landing, and a 4★ or rarer hit plays the convene 10 m past the tier before its own, the dive going on beneath
+ * it, and spins the peeb as it lands; the rarity and Next wait for both */
 function showFeedback(reveal: boolean): void {
   const hit = results[results.length - 1];
+  const answer = hit?.name ?? dive.tried?.[results.length - 1];
   const rarity = rarityOf(hit);
   const stars = TIERS[rarity].stars;
   const convene = reveal && stars >= REVEAL_STARS;
@@ -418,7 +447,7 @@ function showFeedback(reveal: boolean): void {
   const tier = box("said-tier", TIERS[rarity].label);
   const metres = document.createTextNode("0");
   const said = tinted(box("said",
-    tier, ...(hit ? [box("said-answer", `“${hit.name}”`)] : []),
+    tier, ...(answer ? [box("said-answer", `“${answer}”`)] : []),
     // a miss goes nowhere, so it has no metres
     ...(stars ? [box("said-pts", metres, el("span", "\u00a0m"))] : []),
     // why it counts, where the data tells, under the metres on landing
@@ -428,7 +457,9 @@ function showFeedback(reveal: boolean): void {
   let counting = true;
   const count = (): void => {
     if (!counting) return;
-    metres.data = String(Math.round(Math.min(TIERS[rarity].metres, Math.max(0, ocean.metres - from))));
+    const d = Math.min(TIERS[rarity].metres, Math.max(0, ocean.metres - from));
+    metres.data = String(Math.round(d));
+    said.style.setProperty("--tc", tintAt(d, rarity));
     requestAnimationFrame(count);
   };
   const land = (): void => {
@@ -462,19 +493,7 @@ function showFeedback(reveal: boolean): void {
     for (let n = 0; reveal && stars && DING_FIRST + n * DING_METRES <= metres; n++) {
       ocean.passing(from + DING_FIRST + n * DING_METRES, () => ding(n));
     }
-    // each tier's colour TINT_EARLY m before its depth (Common as the dive starts, Too Clever at 20 m...), but
-    // never before the depth of the tier above it
     const rarities = Object.values(Rarity);
-    for (const step of rarities) {
-      const rung = TIERS[step].stars;
-      if (rung > stars) continue;
-      const next = rung < stars ? TIERS[rarities[rung + 1]!].metres : TIERS[step].metres;
-      ocean.passing(from + Math.max(TIERS[step].metres, next - TINT_EARLY), () => {
-        // the colour a tier ahead, up to its own: Common with the first, Too Clever with the second...
-        const shown = rarities[Math.min(rung + 1, stars)]!;
-        tinted(said, shown);
-      });
-    }
     // a reveal's convene comes in 10 m past the tier before its own
     if (convene) ocean.passing(from + TIERS[rarities[stars - 1]!].metres + 10, startConvene);
   });
@@ -508,7 +527,7 @@ function showRun(run: Run): void {
     const missed = a.rarity === Rarity.Miss;
     const row = box(missed ? "row miss" : "row",
       box("row-q", a.prompt),
-      box("row-answer", missed ? TIERS[a.rarity].label : `“${a.answer ?? ""}”`),
+      box("row-answer", missed && !a.typed ? TIERS[a.rarity].label : `“${a.answer ?? a.typed}”`),
       box("row-pts", `${a.metres} m`));
     return missed ? row : tinted(row, a.rarity);
   });

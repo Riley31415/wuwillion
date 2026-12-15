@@ -131,7 +131,7 @@ export const EVENT_TYPES: Entry[] = [
     ],
   },
   {
-    thing: Thing.CommissionEvent, base: Rarity.Legendary,
+    thing: Thing.CommissionEvent, base: Rarity.Elusive,
     members: [
       [Thing.LolloCampaign], [Thing.LolloExpressPromiseDelivered], [Thing.BeyondTheWaves],
       [Thing.LolloCampaignComeback], [Thing.LolloCampaignSetSail], [Thing.LolloCampaignVerification],
@@ -140,7 +140,7 @@ export const EVENT_TYPES: Entry[] = [
     aliases: ["Commission"],
   },
   {
-    thing: Thing.PlatformingEvent, base: Rarity.Legendary,
+    thing: Thing.PlatformingEvent, base: Rarity.Elusive,
     members: [
       [Thing.OverdashClub], [Thing.SolarisWeatherForecast], [Thing.RagunnaWeatherForecast],
       [Thing.SeptimontWeatherForecast],

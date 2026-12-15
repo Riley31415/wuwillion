@@ -288,7 +288,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.TheBygoneShallAlwaysReturn,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Carlotta], [Thing.Brant], [Thing.Galbrena], [Thing.Ciaccona],
       [Thing.Phoebe], [Thing.Zani], [Thing.Cantarella], [Thing.Roccia],
@@ -298,7 +298,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.AStrangerInAStrangeLand,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Carlotta], [Thing.Augusta], [Thing.Ciaccona], [Thing.Qiuyuan],
       [Thing.Phoebe], [Thing.Zani], [Thing.Cantarella], [Thing.Rover],
@@ -307,7 +307,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.FlowingStarlightInTheIris,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Chisa], [Thing.Rover],
       [Thing.Camellya],
@@ -316,7 +316,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.FromTheEchoesOfDestruction,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Youhu], [Thing.Chixia], [Thing.Yangyang], [Thing.Aalto],
       [Thing.Shorekeeper], [Thing.Rover],
@@ -325,7 +325,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.GoldSuspendedInShadows,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Lucilla], [Thing.Mornye], [Thing.Denia], [Thing.Sigrika],
       [Thing.Lynae], [Thing.LuukHerssen], [Thing.Chisa], [Thing.Rover],
@@ -335,7 +335,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.StarlightsFromYesterdays,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Hiyuki], [Thing.Lucilla], [Thing.Aemeath], [Thing.Mornye], [Thing.Denia],
       [Thing.Sigrika], [Thing.Shorekeeper], [Thing.Lynae], [Thing.LuukHerssen],
@@ -346,7 +346,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.XuanlingSingsStormQuelled,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Baizhi], [Thing.Suisui], [Thing.XiangliYao], [Thing.Yangyang],
       [Thing.Qingxiao], [Thing.Jinhsi], [Thing.Rover],
@@ -356,7 +356,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.SongOfTheHeartSword,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Suisui], [Thing.Jingran], [Thing.Hsin], [Thing.Yangyang],
       [Thing.Qingxiao], [Thing.Rover],
@@ -366,7 +366,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.Ch4Act4SimulacrumOfTheHeart,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Hsin], [Thing.Suoming], [Thing.Qingxiao],
       [Thing.Rover], [Thing.SimulacrumOfTheHeart],
@@ -375,7 +375,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.ABouquetForTomorrow,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Lucilla], [Thing.Anna], [Thing.Yangyang], [Thing.Shorekeeper],
       [Thing.Lily], [Thing.Rover],
@@ -384,12 +384,12 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.ToMtFirmament,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["To Mt. Firmament", "To Mount Firmament"],
   },
   {
     thing: Thing.TheCommanderOfTime,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Jinhsi], [Thing.Rover],
     ],
@@ -397,7 +397,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.AllThatSunlightTouches,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Lucilla], [Thing.Sigrika],
       [Thing.LuukHerssen], [Thing.Rover],
@@ -406,7 +406,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.RabbitReflectedInShades,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Hiyuki], [Thing.Lucilla], [Thing.Denia],
       [Thing.Rover],
@@ -415,20 +415,20 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.WishesInTheBell,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Hiyuki], [Thing.Lucilla]],
     aliases: ["Wishes in the Bell"],
   },
   {
     thing: Thing.WishesInTheBellEpilogue,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Hiyuki]],
     aliases: ["Wishes in the Bell: Epilogue"],
   },
-  { thing: Thing.HiddenBetweenTheWaves, base: Rarity.Legendary },
+  { thing: Thing.HiddenBetweenTheWaves, base: Rarity.Elusive },
   {
     thing: Thing.BeneathAMeltingNightSky,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Hiyuki], [Thing.Denia], [Thing.Sigrika],
       [Thing.Rover],
@@ -438,7 +438,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.WeChooseTheSky,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Hiyuki], [Thing.Lucilla], [Thing.Aemeath], [Thing.Mornye],
       [Thing.Sigrika], [Thing.Aalto], [Thing.Lynae], [Thing.Chisa],
@@ -448,7 +448,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.TheChantOfUnseenTies,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Suisui], [Thing.Yangyang],
       [Thing.Rover],
@@ -458,7 +458,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.TheNethermancersRequiem,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Jingran], [Thing.Yinlin], [Thing.Suoming], [Thing.Qiuyuan],
       [Thing.Rover],
@@ -467,19 +467,19 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.DreamweaversAscent,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Dreamweaver's Ascent"],
   },
-  { thing: Thing.RoadOfPilgrimage, base: Rarity.Legendary, aliases: ["Road of Pilgrimage"] },
+  { thing: Thing.RoadOfPilgrimage, base: Rarity.Elusive, aliases: ["Road of Pilgrimage"] },
   {
     thing: Thing.WhenTheSnowClears,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Phrolova]],
     aliases: ["When the Snow Clears"],
   },
   {
     thing: Thing.TruthseekersPass,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Changli], [Thing.Jinhsi],
       [Thing.Rover],
@@ -488,26 +488,26 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.MianloongChamber,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Jinhsi], [Thing.Rover],
     ],
     aliases: ["Mianloong Chamber"],
   },
   // the parts and segues the quest list lacked (the wiki's Main Quest page)
-  { thing: Thing.Ch1Act7DawnOfSnowstorm, base: Rarity.Legendary, aliases: ["Dawn of Snowstorm"] },
-  { thing: Thing.Ch1Act7MoonChasingFestivalByMoonsGrace, base: Rarity.Legendary },
-  { thing: Thing.Ch1Act8LegacyOfTheLastingNight, base: Rarity.Legendary, aliases: ["Legacy of the Lasting Night"] },
+  { thing: Thing.Ch1Act7DawnOfSnowstorm, base: Rarity.Elusive, aliases: ["Dawn of Snowstorm"] },
+  { thing: Thing.Ch1Act7MoonChasingFestivalByMoonsGrace, base: Rarity.Elusive },
+  { thing: Thing.Ch1Act8LegacyOfTheLastingNight, base: Rarity.Elusive, aliases: ["Legacy of the Lasting Night"] },
   {
     thing: Thing.Ch1Act8AdvanceTowardTheFutureFromToday,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Advance toward the Future from Today"],
   },
-  { thing: Thing.Ch1Act8BeyondTheShoresEnd, base: Rarity.Legendary, aliases: ["Beyond the Shore's End"] },
-  { thing: Thing.Ch2SegueEpicOfTheBlazingSun, base: Rarity.Legendary, aliases: ["Epic of the Blazing Sun"] },
+  { thing: Thing.Ch1Act8BeyondTheShoresEnd, base: Rarity.Elusive, aliases: ["Beyond the Shore's End"] },
+  { thing: Thing.Ch2SegueEpicOfTheBlazingSun, base: Rarity.Elusive, aliases: ["Epic of the Blazing Sun"] },
   {
     thing: Thing.Ch3SegueTheFlamingRedFromTomorrow,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["The Flaming Red from Tomorrow"],
   },
   {

@@ -72,7 +72,7 @@ export const FORTE_CIRCUITS: Entry[] = [
   },
   {
     thing: Thing.IlluminingFormStillingAllHorizons,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stilling All Horizons"],
   },
   {
@@ -81,11 +81,11 @@ export const FORTE_CIRCUITS: Entry[] = [
   },
   {
     thing: Thing.CrescentDivinity,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.MovementOfFateAndFinality,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.IceBurst, base: Rarity.Rare },
   { thing: Thing.TailStrike, base: Rarity.Rare },

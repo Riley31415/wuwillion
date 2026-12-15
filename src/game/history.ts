@@ -7,6 +7,8 @@ export interface RunAnswer {
   prompt: string;
   /** null where time ran out */
   answer: string | null;
+  /** a miss's text, left typed as time ran out */
+  typed?: string;
   rarity: Rarity;
   metres: number;
 }
@@ -25,8 +27,8 @@ export interface Run {
 }
 
 const KEY = "wuwillion.history";
-/** rarities saved before a change: a miss as null, the merged Epic */
-const SAVED_AS: Record<string, Rarity> = { null: Rarity.Miss, epic: Rarity.Legendary };
+/** rarities saved before a change: a miss as null, the merged Epic, Legendary renamed */
+const SAVED_AS: Record<string, Rarity> = { null: Rarity.Miss, epic: Rarity.Elusive, legendary: Rarity.Elusive };
 
 /** every scored dive in this browser, the oldest first */
 export function runs(): Run[] {

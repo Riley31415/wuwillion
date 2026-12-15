@@ -73,14 +73,14 @@ export const GAME_MODES: Entry[] = [
   { thing: Thing.PeaksOfPrestige, base: Rarity.Rare, note: "card duels", members: [[Thing.TokenOfRadiance]] },
   { thing: Thing.TacticalHologramCalamity, base: Rarity.Rare },
 
-  { thing: Thing.TacticalHologramPhantomPain, base: Rarity.Legendary, members: [[Thing.TrialCoin]] },
+  { thing: Thing.TacticalHologramPhantomPain, base: Rarity.Elusive, members: [[Thing.TrialCoin]] },
   {
     thing: Thing.WeeklyChallenge,
     base: Rarity.Rare,
     members: [[Thing.WeeklyChallengeSupplyPack]],
     aliases: ["Weekly Boss", "Weekly Bosses", "Weeklies"],
   },
-  { thing: Thing.NightmareNest, base: Rarity.Legendary, aliases: ["Nightmare Field"] },
+  { thing: Thing.NightmareNest, base: Rarity.Elusive, aliases: ["Nightmare Field"] },
   {
     thing: Thing.Fishing,
     base: Rarity.Uncommon,

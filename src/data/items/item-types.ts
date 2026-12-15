@@ -26,7 +26,7 @@ export const ITEM_TYPES: Entry[] = [
   {
     thing: Thing.CountsAsGameMode,
     members: [
-      [Thing.FantasiesOfTheThousandGateways, Rarity.Rare], [Thing.PhantasmaDreamland, Rarity.Legendary],
+      [Thing.FantasiesOfTheThousandGateways, Rarity.Rare], [Thing.PhantasmaDreamland, Rarity.Elusive],
     ],
   },
   {

@@ -8,12 +8,12 @@
 | 1★     | Common             |     10 |
 | 2★     | Too Clever         |     30 |
 | 3★     | Rare               |     50 |
-| 4★     | Legendary          |     80 |
+| 4★     | Elusive            |     80 |
 | 5★     | One in a Wuwillion |    100 |
 
 A tier's stars are its place in the enum, so the colours follow the game's 1★ to 5★.
 
-The old 4★ Epic has been merged into Legendary and is left commented out in the enum. If it comes back, the scale is
+The old 4★ Epic has been merged into Elusive and is left commented out in the enum. If it comes back, the scale is
 6★ again, and the 6★ convene reveal and cue (kept unused) play for a One in a Wuwillion.
 
 Each tier's `share` is a model of how often divers end on it, since there are no real scores yet. The end screen's
@@ -46,14 +46,14 @@ past Common:
 Groups carry no rarity: a group says what a thing is, which everyone knows.
 
 So a link can only make an answer rarer. A sum only reaches One in a Wuwillion when one of the two already is;
-otherwise it stops at Legendary. A miss stays a miss.
+otherwise it stops at Elusive. A miss stays a miss.
 
 When an answer fits through several links, the first link of its clause that it has is used. An `owns` clause
 (heals, gives a shield) rates an answer through its own member, so `[Thing.Shield, Rarity.Wuwillion]` on Verina makes
 her the shield question's One in a Wuwillion.
 
 Every question has exactly one One in a Wuwillion. It is the best of its rarest answers, so when no answer reaches
-One in a Wuwillion, the best of the rarest is raised to it; any other One in a Wuwillion drops to Legendary. The best
+One in a Wuwillion, the best of the rarest is raised to it; any other One in a Wuwillion drops to Elusive. The best
 is:
 
 1. one its link made rarer, over one at its base;

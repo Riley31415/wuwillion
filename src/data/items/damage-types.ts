@@ -271,13 +271,13 @@ export const DAMAGE_TYPES: Entry[] = [
     ],
   },
 
-  { thing: Thing.HavocBaneDamageType, name: "Havoc Bane", base: Rarity.Legendary },
-  { thing: Thing.FusionBurstDamageType, name: "Fusion Burst", base: Rarity.Legendary },
-  { thing: Thing.ElectroFlareDamageType, name: "Electro Flare", base: Rarity.Legendary },
-  { thing: Thing.GlacioChafeDamageType, name: "Glacio Chafe", base: Rarity.Legendary },
+  { thing: Thing.HavocBaneDamageType, name: "Havoc Bane", base: Rarity.Elusive },
+  { thing: Thing.FusionBurstDamageType, name: "Fusion Burst", base: Rarity.Elusive },
+  { thing: Thing.ElectroFlareDamageType, name: "Electro Flare", base: Rarity.Elusive },
+  { thing: Thing.GlacioChafeDamageType, name: "Glacio Chafe", base: Rarity.Elusive },
 
   {
-    thing: Thing.TuneHackDamageType, name: "Tune Hack", base: Rarity.Legendary,
+    thing: Thing.TuneHackDamageType, name: "Tune Hack", base: Rarity.Elusive,
     members: [
       [Thing.SpoofingProgramCrippleMovement],
     ],

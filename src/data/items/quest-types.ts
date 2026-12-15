@@ -23,7 +23,7 @@ export const QUEST_TYPES: Entry[] = [
   { thing: Thing.DailyQuest, base: Rarity.Uncommon, members: owns(DAILY_QUESTS) },
   { thing: Thing.ExplorationQuest, base: Rarity.Rare, members: owns(EXPLORATION_QUESTS) },
   { thing: Thing.EventQuest, base: Rarity.Rare, members: owns(EVENT_QUESTS) },
-  { thing: Thing.TutorialQuest, base: Rarity.Legendary, members: owns(TUTORIAL_QUESTS) },
-  { thing: Thing.TalesQuest, base: Rarity.Legendary, members: owns(TALES_QUESTS), aliases: ["Tales"] },
-  { thing: Thing.EpisodicQuest, base: Rarity.Legendary, members: owns(EPISODIC_QUESTS), aliases: ["Episodic"] },
+  { thing: Thing.TutorialQuest, base: Rarity.Elusive, members: owns(TUTORIAL_QUESTS) },
+  { thing: Thing.TalesQuest, base: Rarity.Elusive, members: owns(TALES_QUESTS), aliases: ["Tales"] },
+  { thing: Thing.EpisodicQuest, base: Rarity.Elusive, members: owns(EPISODIC_QUESTS), aliases: ["Episodic"] },
 ];

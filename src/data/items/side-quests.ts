@@ -29,14 +29,14 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.AQuestOfWits,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "A Quest of Wits - I", "A Quest of Wits - II", "A Quest of Wits - III",
     ],
   },
   {
     thing: Thing.ListenToAnimalsWords,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Listen to Animals' Words: Translation of Cat's Language",
       "Listen to Animals' Words: Translation of Rabbit's Language",
@@ -50,14 +50,14 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.JournalOfJinzhou,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Journal of Jinzhou: Vo.1", "Journal of Jinzhou: Vol.2",
     ],
   },
   {
     thing: Thing.TheEternalConcert,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.TalesOfThePastAndPresent,
@@ -76,34 +76,34 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.DanceDanceChelonian,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.EncoreSSteamingAdventure,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.TheSupremeGunslinger,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.KaleidoscopeOfHongzhen,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.TacticalSimulacra,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Tactical Simulacra: Rerun",
     ],
   },
   {
     thing: Thing.TheLastKnight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.CeruleanEchoesAdriftInTheWinds,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Cerulean Echoes Adrift in the Winds: Part I", "Cerulean Echoes Adrift in the Winds: Part II",
       "Cerulean Echoes Adrift in the Winds: Epilogue",
@@ -111,28 +111,28 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.SkywardVoyage,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Skyward Voyage: Epilogue",
     ],
   },
   {
     thing: Thing.WhenTheDawnBreaks,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "When the Dawn Breaks: Epilogue",
     ],
   },
   {
     thing: Thing.TheBizarreBrothers,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "The Bizarre Brothers: Fratellone", "The Bizarre Brothers: Fratello", "The Bizarre Brothers: Fratellino",
     ],
   },
   {
     thing: Thing.TheAdventuresOfPlushieSquad,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Restore Plushie Village I", "Restore Plushie Village II", "Restore Plushie Village III",
       "Restore Plushie Village IV", "Plushie Squad's Clean Return",
@@ -140,14 +140,14 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.DreamOfARustedSword,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Dream of A Rusted Sword: Part I", "Dream of A Rusted Sword: Part II", "Dream of A Rusted Sword: Finale",
     ],
   },
   {
     thing: Thing.MorningStar,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Morning Star I", "Morning Star II", "Morning Star III", "Morning Star IV", "Morning Star Epilogue",
       "Morning Star: Those Who Remain in the Night Part I", "Morning Star: Those Who Remain in the Night Part II",
@@ -155,21 +155,21 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.DarkDuelLegends,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Dark Duel Legends: Part I", "Dark Duel Legends: Part II", "Dark Duel Legends: Part III",
     ],
   },
   {
     thing: Thing.FinalReverberation,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Final Reverberation I", "Final Reverberation II",
     ],
   },
   {
     thing: Thing.UrbanLegend,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Urban Legend: The Tale Teller", "Urban Legend: The Anonymous Inviter", "Urban Legend: Train to Who-Knows-Where",
       "Urban Legend: No-Escape Classroom", "Urban Legend: Lost in the Fog Tunnel",
@@ -178,35 +178,35 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.RouteNetworkCrisis,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Route Network Crisis Part I", "Route Network Crisis Part II",
     ],
   },
   {
     thing: Thing.WhereStarrySeasEndure,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Where Starry Seas Endure II", "Where Starry Seas Endure I",
     ],
   },
   {
     thing: Thing.MessageStrandedInShimmer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Message Stranded in Shimmer: Epilogue",
     ],
   },
   {
     thing: Thing.MoreThanAWarden,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "More Than a Warden: Part I", "More Than a Warden: Part II",
     ],
   },
   {
     thing: Thing.FogveilPagodaQuest, name: "Fogveil Pagoda",
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Fogveil Pagoda - Fuming Archive Chamber", "Fogveil Pagoda - Shadowcast Chamber",
       "Fogveil Pagoda - Replica Chamber", "Fogveil Pagoda - Puppet Chamber", "Fogveil Pagoda - Hunting Chamber",
@@ -214,50 +214,50 @@ export const SIDE_QUESTS: Entry[] = [
   },
   {
     thing: Thing.PotentialRiskARoadToRiches,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Potential Risk: A Road to Riches I", "Potential Risk: A Road to Riches II",
     ],
   },
   {
     thing: Thing.DisappearanceCaseTheVisitorFromJinzhou,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.DateWithZhezhi,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Date with Zhezhi: Epilogue 1", "Date with Zhezhi: Epilogue 2",
     ],
   },
   {
     thing: Thing.HiddenData,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Hidden Data II",
     ],
   },
   {
     thing: Thing.SpacetrekIncubationProgram,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: [
       "Spacetrek Incubation Aide",
     ],
   },
   {
     thing: Thing.TheHiddenTreasureOfTheBlackShores,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.CarnivalInSlumberland,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   // one-off quests that give a bike cosmetic (the wiki's quest pages; Unparalleled Mechascout's type is unlisted)
-  { thing: Thing.CatchTheWinds, base: Rarity.Legendary, members: [[Thing.CompanionshipBikeCosmetic]] },
-  { thing: Thing.MoreThanDecoration, base: Rarity.Legendary, members: [[Thing.CubeExpert]] },
-  { thing: Thing.ReturnToLight, base: Rarity.Legendary, members: [[Thing.StudiousSoliskin]] },
-  { thing: Thing.FractureTheFrozenMirror, base: Rarity.Legendary, members: [[Thing.FlashFreeze]] },
-  { thing: Thing.SqueezyNotSmiley, base: Rarity.Legendary, members: [[Thing.Repletion]] },
-  { thing: Thing.TheLastSquarefieldSparring, base: Rarity.Legendary, members: [[Thing.AutopuppetsUnite]] },
-  { thing: Thing.UnparalleledMechascout, base: Rarity.Legendary, members: [[Thing.CuriosityTakesFlight]] },
+  { thing: Thing.CatchTheWinds, base: Rarity.Elusive, members: [[Thing.CompanionshipBikeCosmetic]] },
+  { thing: Thing.MoreThanDecoration, base: Rarity.Elusive, members: [[Thing.CubeExpert]] },
+  { thing: Thing.ReturnToLight, base: Rarity.Elusive, members: [[Thing.StudiousSoliskin]] },
+  { thing: Thing.FractureTheFrozenMirror, base: Rarity.Elusive, members: [[Thing.FlashFreeze]] },
+  { thing: Thing.SqueezyNotSmiley, base: Rarity.Elusive, members: [[Thing.Repletion]] },
+  { thing: Thing.TheLastSquarefieldSparring, base: Rarity.Elusive, members: [[Thing.AutopuppetsUnite]] },
+  { thing: Thing.UnparalleledMechascout, base: Rarity.Elusive, members: [[Thing.CuriosityTakesFlight]] },
 ];

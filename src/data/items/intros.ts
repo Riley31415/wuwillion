@@ -10,16 +10,16 @@ export const INTROS: Entry[] = [
   },
   {
     thing: Thing.SuiteOfImmortality,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.AnsweringFormManifoldUnison,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Manifold Unison"],
   },
   {
     thing: Thing.FurledCanopySealedDelusion,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Sealed Delusion"],
   },
 ];

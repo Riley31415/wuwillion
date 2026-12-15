@@ -152,12 +152,12 @@ export const WASTES_TOKENS: Entry[] = [
 
   {
     thing: Thing.SermonLostFlag,
-    base: Rarity.Legendary, note: "Basic Attacks stack Basic Attack amplify",
+    base: Rarity.Elusive, note: "Basic Attacks stack Basic Attack amplify",
     aliases: ["Sermon"],
   },
   {
     thing: Thing.HuntingLostFlag,
-    base: Rarity.Legendary, note: "hits stack Heavy Attack amplify",
+    base: Rarity.Elusive, note: "hits stack Heavy Attack amplify",
     aliases: ["Hunting"],
   },
   {
@@ -167,92 +167,92 @@ export const WASTES_TOKENS: Entry[] = [
   },
   {
     thing: Thing.PilgrimCaptainsSeal,
-    base: Rarity.Legendary, note: "Skill cuts Liberation cooldown and refunds Energy",
+    base: Rarity.Elusive, note: "Skill cuts Liberation cooldown and refunds Energy",
     aliases: ["Pilgrim"],
   },
   {
     thing: Thing.HymnToTheEnd,
-    base: Rarity.Legendary, note: "Heavy Attack and Electro DMG amplified 50%",
+    base: Rarity.Elusive, note: "Heavy Attack and Electro DMG amplified 50%",
   },
   {
     thing: Thing.TheClockOfDoomedFuture,
-    base: Rarity.Legendary, note: "Tune Rupture DMG: team ATK and Crit. DMG +30%",
+    base: Rarity.Elusive, note: "Tune Rupture DMG: team ATK and Crit. DMG +30%",
     aliases: ["Clock of Doomed Future"],
   },
   {
     thing: Thing.CradleThatHoldsTheVoid,
-    base: Rarity.Legendary, note: "Ember on Negative Statuses, team DMG bonus",
+    base: Rarity.Elusive, note: "Ember on Negative Statuses, team DMG bonus",
     aliases: ["The Cradle That Holds the Void"],
   },
   {
     thing: Thing.TheWishWithHuskAlone,
-    base: Rarity.Legendary, note: "Electro DMG taken +30%, Intro Electro boost",
+    base: Rarity.Elusive, note: "Electro DMG taken +30%, Intro Electro boost",
     aliases: ["Wish with Husk Alone"],
   },
   {
     thing: Thing.TheSilenceAdriftOnTheWaves,
-    base: Rarity.Legendary, note: "Tunability - Shifting: team ATK 30%, Crit. DMG 60%",
+    base: Rarity.Elusive, note: "Tunability - Shifting: team ATK 30%, Crit. DMG 60%",
     aliases: ["Silence Adrift on the Waves"],
   },
   {
     thing: Thing.ThePaeanOfTheAzureHunt,
-    base: Rarity.Legendary, note: "50% more Echo Skill DMG",
+    base: Rarity.Elusive, note: "50% more Echo Skill DMG",
     aliases: ["Paean of the Azure Hunt"],
   },
   {
     thing: Thing.TheBondsThatBurstIntoLeaves,
-    base: Rarity.Legendary, note: "Tune Concord - Shifting: team DMG +30%",
+    base: Rarity.Elusive, note: "Tune Concord - Shifting: team DMG +30%",
     aliases: ["Bonds That Burst into Leaves"],
   },
 
   {
     thing: Thing.TheBloodPactThatCorruptsToTheCore,
-    base: Rarity.Legendary, note: "every 10 hits: Liberation DMG +120%",
+    base: Rarity.Elusive, note: "every 10 hits: Liberation DMG +120%",
     aliases: ["Blood Pact that Corrupts to the Core"],
   },
   {
     thing: Thing.TheRevelryThatUnveilsMysteries,
-    base: Rarity.Legendary, note: "mid-air DMG amplified 55%",
+    base: Rarity.Elusive, note: "mid-air DMG amplified 55%",
     aliases: ["Revelry that Unveils Mysteries"],
   },
   {
     thing: Thing.TheCallThatComesFromALostLand,
-    base: Rarity.Legendary, note: "Liberations stack team Resonance Skill DMG",
+    base: Rarity.Elusive, note: "Liberations stack team Resonance Skill DMG",
     aliases: ["Call that Comes from a Lost Land"],
   },
   {
     thing: Thing.TheWaveThatCleansesTheWorld,
-    base: Rarity.Legendary, note: "Liberation grants stacking Spectro DMG Bonus",
+    base: Rarity.Elusive, note: "Liberation grants stacking Spectro DMG Bonus",
     aliases: ["Wave that Cleanses the World"],
   },
   {
     thing: Thing.TheResolveThatBurnsForAllOrNothing,
-    base: Rarity.Legendary, note: "Intro: team Liberation DMG Bonus +150%",
+    base: Rarity.Elusive, note: "Intro: team Liberation DMG Bonus +150%",
     aliases: ["Resolve that Burns for All or Nothing"],
   },
   {
     thing: Thing.InscriberLoneLightInTheLongNight,
-    base: Rarity.Legendary, note: "DMG taken +15%, Tune Rupture +50%",
+    base: Rarity.Elusive, note: "DMG taken +15%, Tune Rupture +50%",
     aliases: ["Inscriber Lone Light in the Long Night", "Inscriber"],
   },
   {
     thing: Thing.HopebearerLoneLightInTheLongNight,
-    base: Rarity.Legendary, note: "DMG taken +15%, more DMG vs Tune Strain",
+    base: Rarity.Elusive, note: "DMG taken +15%, more DMG vs Tune Strain",
     aliases: ["Hopebearer Lone Light in the Long Night", "Hopebearer"],
   },
   {
     thing: Thing.FabricatorLoneLightInTheLongNight,
-    base: Rarity.Legendary, note: "DMG taken +15%, Echo Skill DMG +25%",
+    base: Rarity.Elusive, note: "DMG taken +15%, Echo Skill DMG +25%",
     aliases: ["Fabricator Lone Light in the Long Night", "Fabricator"],
   },
   {
     thing: Thing.SolacerLoneLightInTheLongNight,
-    base: Rarity.Legendary, note: "DMG taken +15%, Negative Status DMG boost",
+    base: Rarity.Elusive, note: "DMG taken +15%, Negative Status DMG boost",
     aliases: ["Solacer Lone Light in the Long Night", "Solacer"],
   },
   {
     thing: Thing.TheFinaleThatFailsToReach,
-    base: Rarity.Legendary, note: "kills stack team ATK +9%",
+    base: Rarity.Elusive, note: "kills stack team ATK +9%",
     aliases: ["Finale that Fails to Reach"],
   },
 

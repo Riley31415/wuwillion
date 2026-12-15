@@ -202,125 +202,125 @@ export const ECHOES: Entry[] = [
 
   {
     thing: Thing.AeroDrake,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.ElectroDrake,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.GlacioDrake,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.FusionDrake,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.SpectroDrake,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.HavocDrake,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.LaGuardia, base: Rarity.Legendary },
-  { thing: Thing.Sagittario, base: Rarity.Legendary },
+  { thing: Thing.LaGuardia, base: Rarity.Elusive },
+  { thing: Thing.Sagittario, base: Rarity.Elusive },
   {
     thing: Thing.Sacerdos,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.DevoteesFlesh,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.ShadowStepper,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.TremorWarrior, base: Rarity.Legendary },
+  { thing: Thing.TremorWarrior, base: Rarity.Elusive },
   {
     thing: Thing.FloraDrone,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.MiningDrone, base: Rarity.Legendary },
+  { thing: Thing.MiningDrone, base: Rarity.Elusive },
   {
     thing: Thing.GeospiderS4,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.GalescourgeStalker,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.VoltscourgeStalker,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.FrostscourgeStalker,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
 
   {
     thing: Thing.KernelPuppetJoy,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.KernelPuppetAnger,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.KernelPuppetWorry,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.KernelPuppetReflection,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.KernelPuppetGrief,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.KernelPuppetFright,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.FogLionarchBody,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.FogLionarchHead,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.PorcelainPicket,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.StonePicket,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.AureatePicket, base: Rarity.Legendary },
+  { thing: Thing.AureatePicket, base: Rarity.Elusive },
   {
     thing: Thing.JadeNetherSerpent,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.BloomburstPuppet,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.ChopChopHeadless,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Headless"],
   },
   {
     thing: Thing.ChopChopRightless,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Rightless"],
   },
-  { thing: Thing.LottieLost, base: Rarity.Legendary },
+  { thing: Thing.LottieLost, base: Rarity.Elusive },
 
   {
     thing: Thing.ChopChopLeftless,
@@ -469,57 +469,57 @@ export const ECHOES: Entry[] = [
   },
   { thing: Thing.Hurriclaw, base: Rarity.Rare },
 
-  { thing: Thing.RageAgainstTheStatue, base: Rarity.Legendary },
-  { thing: Thing.PilgrimsShell, base: Rarity.Legendary },
+  { thing: Thing.RageAgainstTheStatue, base: Rarity.Elusive },
+  { thing: Thing.PilgrimsShell, base: Rarity.Elusive },
   {
     thing: Thing.SabercatProwler,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.SabercatReaver,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.Ironhoof, base: Rarity.Legendary },
+  { thing: Thing.Ironhoof, base: Rarity.Elusive },
   {
     thing: Thing.ForbiddenBastion,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PhantomForbiddenBastion]],
     aliases: ["Phantom: Forbidden Bastion"],
   },
   {
     thing: Thing.SkywatchLancer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PhantomSkywatchLancer]],
     aliases: ["Phantom: Skywatch Lancer"],
   },
-  { thing: Thing.Kronablight, base: Rarity.Legendary },
+  { thing: Thing.Kronablight, base: Rarity.Elusive },
   {
     thing: Thing.ReminiscenceKronaclaw,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PhantomKronaclaw]],
     aliases: ["Phantom: Kronaclaw", "Kronaclaw"],
   },
 
   {
     thing: Thing.FloraReindeer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.FrostbiteColeoid,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.WindlashColeoid, base: Rarity.Legendary },
+  { thing: Thing.WindlashColeoid, base: Rarity.Elusive },
   {
     thing: Thing.FogLionarch,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.Formrender,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.Soulfrayer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
 
   {

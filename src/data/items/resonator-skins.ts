@@ -18,8 +18,8 @@ export const RESONATOR_SKINS: Entry[] = [
   { thing: Thing.PeachParfait, base: Rarity.Rare },
   { thing: Thing.LuneNoire, base: Rarity.Rare },
 
-  { thing: Thing.Peppermint, base: Rarity.Legendary },
-  { thing: Thing.PlushDream, base: Rarity.Legendary },
+  { thing: Thing.Peppermint, base: Rarity.Elusive },
+  { thing: Thing.PlushDream, base: Rarity.Elusive },
 
   { thing: Thing.ExorcisticAdjuration, base: Rarity.Wuwillion },
 ];

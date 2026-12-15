@@ -1,5 +1,6 @@
 import { PEEBS, peebSrc } from "./peebs.js";
 import { seeded } from "../game/random.js";
+import { Shade, deepness } from "./shade.js";
 import { Surface } from "./surface.js";
 
 const PX_PER_METRE = 20;
@@ -9,7 +10,6 @@ const SWAY_MS = 850; // one back-and-forth
 const BOB_MS = 1800; // one bob up and down at rest
 const DRIFT_MS = 3100; // one drift left and right at rest, out of step with the bob so it wanders
 const DRIFT_METRES = 100; // the depth at which the drift is down to about a third: stiller the deeper
-const DARK_METRES = 60; // the depth at which the dark round the peeb is about two thirds closed in
 
 type Ease = (t: number) => number;
 const easeIn: Ease = (t) => t * t;
@@ -110,7 +110,7 @@ export class Ocean {
   splashed = (): void => undefined;
   private readonly surf: Surface;
   /** the dark closing in on the peeb, its light, the deeper it goes */
-  private readonly shade = div("shade");
+  readonly shade = new Shade(PX_PER_METRE);
   private shaded = "";
   private readonly lanes: Lane[] = [];
   /** where the lanes go among the world's layers: each before this */
@@ -147,7 +147,7 @@ export class Ocean {
     this.peeb.draggable = false;
     this.sinker.append(this.peeb);
     this.world.append(this.sinker, this.surf.front, div("snow"));
-    this.element.append(this.world, this.shade);
+    this.element.append(this.world, this.shade.element);
 
     // dropped in at once from above the screen, so a dive picked back up (jumpTo) can still put it elsewhere
     this.move(this.zero, 900, easeIn);
@@ -319,7 +319,7 @@ export class Ocean {
     }
     this.world.style.transform = `translate3d(0, ${(shift - camera).toFixed(2)}px, 0)`;
     this.showLanes(camera);
-    this.darken(Math.max(0, this.y - this.zero) / PX_PER_METRE);
+    this.darken(Math.max(0, this.y - this.zero) / PX_PER_METRE, seconds);
     const shown = String(Math.max(0, Math.round((this.y - this.zero) / PX_PER_METRE)));
     if (this.reading.data !== shown) {
       this.marks.get(this.reading.data)?.classList.remove("hidden");
@@ -329,14 +329,12 @@ export class Ocean {
   };
 
   /** Close the dark in round the peeb for `metres` deep, and dim the peeb a little with it. */
-  private darken(metres: number): void {
-    const deep = 1 - Math.exp(-metres / DARK_METRES);
+  private darken(metres: number, seconds: number): void {
+    const deep = deepness(metres);
+    this.shade.draw(metres, seconds);
     const shaded = deep.toFixed(3);
     if (shaded === this.shaded) return;
     this.shaded = shaded;
-    // up to .75 dark, closing in from 520px to 220px
-    this.shade.style.setProperty("--dark", (0.75 * deep).toFixed(3));
-    this.shade.style.setProperty("--reach", `${Math.round(520 - 300 * deep)}px`);
     this.peeb.style.filter = `brightness(${(1 - 0.55 * deep).toFixed(3)})`;
   }
 

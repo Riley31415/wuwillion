@@ -232,7 +232,7 @@ export const RESONATORS: Entry[] = [
 
   {
     thing: Thing.Jingran,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.Shield, undefined, "self: his Inherent Skill Hark the Dust"],
       [Thing.ThousandfoldDeliverance], [Thing.EdgeOfLifeAndDeath], [Thing.DrinkSoul], [Thing.DevilsBane],
@@ -485,7 +485,7 @@ export const RESONATORS: Entry[] = [
 
   {
     thing: Thing.Qiuyuan,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.InksplashOfMind],
       [Thing.EmeraldSentence], [Thing.Inkwash], [Thing.ThroughTheGroves], [Thing.SunderingStrike], [Thing.LoneDrifter],
@@ -632,7 +632,7 @@ export const RESONATORS: Entry[] = [
 
   {
     thing: Thing.LuukHerssen,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.DaybreakersSpine], [Thing.SuchIsLight], [Thing.ReunionOfAllTheFallen], [Thing.RewrittenInWintersMargins],
       [Thing.ClinicalGold],

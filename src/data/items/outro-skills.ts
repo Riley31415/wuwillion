@@ -21,7 +21,7 @@ export const OUTRO_SKILLS: Entry[] = [
   { thing: Thing.LeapingFlames, base: Rarity.Common },
   {
     thing: Thing.ThermalField,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.RageTransposition, base: Rarity.Common },
   { thing: Thing.StrategyOfDuality, base: Rarity.Common },
@@ -36,11 +36,11 @@ export const OUTRO_SKILLS: Entry[] = [
   { thing: Thing.UnfinishedLies, base: Rarity.Common },
   {
     thing: Thing.RisingFortuneAndEbbingEvil,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.ShadowyRaid,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.Strategist, base: Rarity.Common },
   { thing: Thing.LightningManipulation, base: Rarity.Common },
@@ -63,11 +63,11 @@ export const OUTRO_SKILLS: Entry[] = [
   { thing: Thing.StrikeBeforeReady, base: Rarity.Common },
   {
     thing: Thing.InThisVeryMoment,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.LingeringSong,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.Instant, base: Rarity.Common },
   { thing: Thing.Blossom, base: Rarity.Common },
@@ -75,19 +75,19 @@ export const OUTRO_SKILLS: Entry[] = [
   { thing: Thing.BinaryButterfly, base: Rarity.Common },
   {
     thing: Thing.AttentiveHeart,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.BeaconForTheFuture, base: Rarity.Common },
   { thing: Thing.UnravelingLawZero, base: Rarity.Common },
   {
     thing: Thing.LetsHitTheRoad,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Let's Hit the Road"],
   },
   { thing: Thing.BowToTheLastLight, base: Rarity.Common },
   {
     thing: Thing.CountermeasureProgram,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.BloomingFragrance, base: Rarity.Common },
   { thing: Thing.IronWill, base: Rarity.Common },
@@ -100,6 +100,6 @@ export const OUTRO_SKILLS: Entry[] = [
   { thing: Thing.AsTheWindWills, base: Rarity.Common },
   {
     thing: Thing.LingeringScent,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
 ];

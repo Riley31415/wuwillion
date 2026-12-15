@@ -28,42 +28,42 @@ export const ACCESSORIES: Entry[] = [
   { thing: Thing.FlamingSakura, base: Rarity.Rare },
   {
     thing: Thing.UnboundBrilliance,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.CornerOfTheStarSea,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
 
   {
     thing: Thing.SpringInBloom,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.WhereDreamsShineClear,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.DeniasDoll, base: Rarity.Legendary },
+  { thing: Thing.DeniasDoll, base: Rarity.Elusive },
   {
     thing: Thing.GlazedRoseate,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.UponRosyClouds,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  // their resonators are legendary already, and the question has room for one One in a Wuwillion
+  // their resonators are elusive already, and the question has room for one One in a Wuwillion
   {
     thing: Thing.Cloudbloom,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.Snowpaw,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.CloudLark,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   // accessories the skins list lacked
   {
@@ -71,5 +71,5 @@ export const ACCESSORIES: Entry[] = [
     base: Rarity.Rare,
   },
   { thing: Thing.Stillmind, base: Rarity.Rare },
-  { thing: Thing.SnowfluffSeal, base: Rarity.Legendary },
+  { thing: Thing.SnowfluffSeal, base: Rarity.Elusive },
 ];

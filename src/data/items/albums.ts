@@ -6,9 +6,9 @@ import { Rarity } from "../tiers.js";
 export const ALBUMS: Entry[] = [
   {
     thing: Thing.SimulacrumOfTheHeart,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
-  { thing: Thing.AtDreamsEdgeAlbum, name: "At Dream's Edge", base: Rarity.Legendary },
+  { thing: Thing.AtDreamsEdgeAlbum, name: "At Dream's Edge", base: Rarity.Elusive },
   {
     thing: Thing.TheKingOfWaywardSoulsSelfProclaimedButDestined,
     base: Rarity.Common,
@@ -145,7 +145,7 @@ export const ALBUMS: Entry[] = [
 
   {
     thing: Thing.StarsIntertwinedMusicCollectionVol1,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stars Intertwined Vol.1"],
     members: [
       [Thing.TheBeginningOfOurStory],
@@ -153,45 +153,45 @@ export const ALBUMS: Entry[] = [
   },
   {
     thing: Thing.UnendingVerses,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.MoonlitSolitude],
     ],
   },
   {
     thing: Thing.StarsIntertwinedMusicCollectionVol4,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stars Intertwined Vol.4"],
   },
-  { thing: Thing.AfterSchoolHours, base: Rarity.Legendary },
-  { thing: Thing.AnUntitledLongPoem, base: Rarity.Legendary },
+  { thing: Thing.AfterSchoolHours, base: Rarity.Elusive },
+  { thing: Thing.AnUntitledLongPoem, base: Rarity.Elusive },
   {
     thing: Thing.StarsIntertwinedMusicSelectionVol2,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stars Intertwined Vol.2", "Stars Intertwined Music Collection, Vol.2"],
   },
-  { thing: Thing.MelodicVerses, base: Rarity.Legendary },
-  { thing: Thing.TravelerOverTheMountains, base: Rarity.Legendary },
-  { thing: Thing.GildedExpectations, base: Rarity.Legendary },
-  { thing: Thing.UntilTheSnowSettles, base: Rarity.Legendary },
-  { thing: Thing.BeneathTheStarsOfTheOldNight, base: Rarity.Legendary },
+  { thing: Thing.MelodicVerses, base: Rarity.Elusive },
+  { thing: Thing.TravelerOverTheMountains, base: Rarity.Elusive },
+  { thing: Thing.GildedExpectations, base: Rarity.Elusive },
+  { thing: Thing.UntilTheSnowSettles, base: Rarity.Elusive },
+  { thing: Thing.BeneathTheStarsOfTheOldNight, base: Rarity.Elusive },
   {
     thing: Thing.StarsIntertwinedMusicCollectionVol3,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stars Intertwined Vol.3"],
   },
   {
     thing: Thing.FlowersInADream,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.JUSTWITHYOUAfterSchoolWithYou],
     ],
   },
-  { thing: Thing.LullabyInTheShell, base: Rarity.Legendary },
-  { thing: Thing.TracesOfTheTranscendent, base: Rarity.Legendary },
-  { thing: Thing.Eisodus, base: Rarity.Legendary },
-  { thing: Thing.InTheWind, base: Rarity.Legendary },
-  { thing: Thing.OutsideTheMountain, base: Rarity.Legendary },
+  { thing: Thing.LullabyInTheShell, base: Rarity.Elusive },
+  { thing: Thing.TracesOfTheTranscendent, base: Rarity.Elusive },
+  { thing: Thing.Eisodus, base: Rarity.Elusive },
+  { thing: Thing.InTheWind, base: Rarity.Elusive },
+  { thing: Thing.OutsideTheMountain, base: Rarity.Elusive },
   {
     thing: Thing.EchoesOfMelodiesVol3,
     base: Rarity.Rare,

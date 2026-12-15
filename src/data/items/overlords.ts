@@ -200,7 +200,7 @@ export const OVERLORDS: Entry[] = [
   },
   {
     thing: Thing.Sigillum,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PhantomSigillum], [Thing.GoldInMemory]],
     aliases: ["Phantom: Sigillum"],
   },
@@ -218,29 +218,29 @@ export const OVERLORDS: Entry[] = [
 
   {
     thing: Thing.MyriadSnareRustfireChassis,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PhantomMyriadSnareRustfireChassis]],
     aliases: ["Rustfire Chassis", "Phantom: Myriad Snare: Rustfire Chassis", "Myriad Snare"],
   },
   {
     thing: Thing.CalamityEffigy,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.ThrenodianVoidborneConstruct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Voidborne Construct", "Reminiscence: Threnodian - Voidborne Construct"],
   },
 
   {
     thing: Thing.NightmareKelpie,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Kelpie"],
   },
 
   // 4.0's (game8's Version 4.0 page: both 4 Cost Overlords), their sets and traits not yet shown
-  { thing: Thing.Ceto, base: Rarity.Legendary },
-  { thing: Thing.Polemos, base: Rarity.Legendary },
+  { thing: Thing.Ceto, base: Rarity.Elusive },
+  { thing: Thing.Polemos, base: Rarity.Elusive },
 
   // the launch Overlord everyone fought once, whose Lingering Tunes echo no one equips
   {

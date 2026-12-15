@@ -36,7 +36,7 @@ export const SUPPLY_PACKS: Entry[] = [
     ],
   },
   {
-    thing: Thing.MoldedEcho, base: Rarity.Legendary, note: "pick an Echo, every one with the same main stat",
+    thing: Thing.MoldedEcho, base: Rarity.Elusive, note: "pick an Echo, every one with the same main stat",
     aliases: [
       "Molded Elite Class Echo I", "Molded Elite Class Echo II", "Molded Echo - Crimson Curtain Call I",
       "Molded Echo - Crimson Curtain Call II", "Molded Echo - Lingering Tunes", "Molded Echo - Rejuvenating Glow",
@@ -44,7 +44,7 @@ export const SUPPLY_PACKS: Entry[] = [
     ],
   },
   {
-    thing: Thing.UnbornEchoes, base: Rarity.Legendary, note: "a random Echo from the Tacet Field picked",
+    thing: Thing.UnbornEchoes, base: Rarity.Elusive, note: "a random Echo from the Tacet Field picked",
     aliases: [
       "Unborn Echoes I",
     ],
@@ -72,7 +72,7 @@ export const SUPPLY_PACKS: Entry[] = [
     ],
   },
   {
-    thing: Thing.GleanersAscensionSupply, base: Rarity.Legendary, note: "Resonator Ascension materials",
+    thing: Thing.GleanersAscensionSupply, base: Rarity.Elusive, note: "Resonator Ascension materials",
     aliases: [
       "Gleaner's Ascension Supply", "Gleaner's Ascension Supply II", "Gleaner's Ascension Supply III",
       "Gleaner's Ascension Supply IV", "Gleaner's Ascension Supply V", "Gleaner's Ascension Supply VI",
@@ -105,7 +105,7 @@ export const SUPPLY_PACKS: Entry[] = [
     ],
   },
   {
-    thing: Thing.PodcastSupplyPack, base: Rarity.Legendary, note: "Podcast level rewards",
+    thing: Thing.PodcastSupplyPack, base: Rarity.Elusive, note: "Podcast level rewards",
     aliases: [
       "Podcast Basic Supply Pack", "Podcast Medium Supply Pack", "Podcast Advanced Supply Pack",
       "Podcast Premium Supply Pack", "Podcast New Voyage Supply Pack", "Battle Pass Basic Supply Pack",
@@ -114,17 +114,17 @@ export const SUPPLY_PACKS: Entry[] = [
     ],
   },
   {
-    thing: Thing.PioneerPodcastSupplyPack, base: Rarity.Legendary, note: "a Golden Eternal weapon or Premium Tuners",
+    thing: Thing.PioneerPodcastSupplyPack, base: Rarity.Elusive, note: "a Golden Eternal weapon or Premium Tuners",
     aliases: [
       "Pioneer Podcast Supply Pack II", "Battle Pass Supply Pack", "Battle Pass Supply Pack II",
     ],
   },
   {
-    thing: Thing.PioneerPodcastSyntonizationChest, base: Rarity.Legendary, note: "its weapons' Syntonization materials",
+    thing: Thing.PioneerPodcastSyntonizationChest, base: Rarity.Elusive, note: "its weapons' Syntonization materials",
     aliases: ["Battle Pass Syntonization Chest"],
   },
   {
-    thing: Thing.PioneerAssociationSigilSupply, base: Rarity.Legendary, note: "the Podcast's Sigil",
+    thing: Thing.PioneerAssociationSigilSupply, base: Rarity.Elusive, note: "the Podcast's Sigil",
     aliases: ["Battle Pass Sigil Supply", "Battle Pass Sigil"],
   },
   // weapon chests, each owning the weapons it offers
@@ -154,21 +154,21 @@ export const SUPPLY_PACKS: Entry[] = [
     ],
   },
   {
-    thing: Thing.RangersSeriesWeaponSupplyChest, base: Rarity.Legendary,
+    thing: Thing.RangersSeriesWeaponSupplyChest, base: Rarity.Elusive,
     members: [
       [Thing.DauntlessEvernight], [Thing.CommandoOfConviction], [Thing.UndyingFlame], [Thing.AmityAccord],
       [Thing.JinzhouKeeper],
     ],
   },
   {
-    thing: Thing.DeepSkyBlazarWeaponChest, base: Rarity.Legendary, note: "from events",
+    thing: Thing.DeepSkyBlazarWeaponChest, base: Rarity.Elusive, note: "from events",
     members: [
       [Thing.WaningRedshift], [Thing.CelestialSpiral], [Thing.RelativisticJet], [Thing.FusionAccretion],
       [Thing.EndlessCollapse],
     ],
   },
   {
-    thing: Thing.PoetryAndPaeanWeaponChest, base: Rarity.Legendary,
+    thing: Thing.PoetryAndPaeanWeaponChest, base: Rarity.Elusive,
     members: [
       [Thing.MeditationsOnMercy], [Thing.FablesOfWisdom], [Thing.RomanceInFarewell], [Thing.LegendOfDrunkenHero],
       [Thing.WaltzInMasquerade],

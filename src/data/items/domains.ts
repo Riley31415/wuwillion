@@ -7,17 +7,17 @@ export const DOMAINS: Entry[] = [
   // MapRegion, which would make them regions
   {
     thing: Thing.GladiatorsPortrait,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "Rinascita's Simulation Challenge ground, 40 Waveplates",
   },
   {
     thing: Thing.SparringGround,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "Xuanfang Hold's Simulation Challenge ground, 40 Waveplates",
   },
   {
     thing: Thing.B1NGO,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "Startorch Academy's Simulation ground, named for its robot",
     aliases: ["BINGO"],
   },

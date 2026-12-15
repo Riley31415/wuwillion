@@ -5,7 +5,7 @@ import { Rarity } from "../tiers.js";
 // the Expedition Motorbike's and the Strider Mechsuit's looks (encore.moe's Liveries and Display Themes, the wiki's
 // Motorbike Mods, 4.0's announcement), a list for each kind, its parent in cosmetic-types.ts: a livery covers a
 // fender, a sticker only the front and rear; where each is got is its parents (an event, quest, collab or the store)
-const cosmetic = (thing: Thing, base = Rarity.Legendary): Entry => ({ thing, base });
+const cosmetic = (thing: Thing, base = Rarity.Elusive): Entry => ({ thing, base });
 
 export const BIKE_LIVERIES: Entry[] = [
   cosmetic(Thing.BlueIndigo), cosmetic(Thing.Vermilion), cosmetic(Thing.BrightYellow), cosmetic(Thing.InkBlack),

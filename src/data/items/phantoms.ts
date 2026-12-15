@@ -36,12 +36,12 @@ export const PHANTOMS: Entry[] = [
   },
   {
     thing: Thing.PhantomDiggyDuggy,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Diggy Duggy"],
   },
   {
     thing: Thing.PhantomZipZap,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Zip Zap"],
   },
   {
@@ -51,12 +51,12 @@ export const PHANTOMS: Entry[] = [
   },
   {
     thing: Thing.PhantomSmiter,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Smiter"],
   },
   {
     thing: Thing.PhantomSmolder,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Smolder"],
   },
   {
@@ -76,7 +76,7 @@ export const PHANTOMS: Entry[] = [
   },
   {
     thing: Thing.PhantomCapitaneus,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Capitaneus"],
   },
   {
@@ -101,7 +101,7 @@ export const PHANTOMS: Entry[] = [
   },
   {
     thing: Thing.PhantomGlommoth,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Glommoth"],
   },
   {
@@ -116,22 +116,22 @@ export const PHANTOMS: Entry[] = [
   },
   {
     thing: Thing.PhantomCuddleWuddle,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Cuddle Wuddle"],
   },
   {
     thing: Thing.PhantomForbiddenBastion,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Forbidden Bastion"],
   },
   {
     thing: Thing.PhantomSkywatchLancer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Skywatch Lancer"],
   },
   {
     thing: Thing.PhantomKronaclaw,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Reminiscence: Kronaclaw", "Kronaclaw"],
   },
   {
@@ -211,7 +211,7 @@ export const PHANTOMS: Entry[] = [
   },
   {
     thing: Thing.PhantomMyriadSnareRustfireChassis,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Myriad Snare: Rustfire Chassis", "Rustfire Chassis", "Myriad Snare"],
   },
 ];

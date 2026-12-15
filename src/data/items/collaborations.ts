@@ -61,12 +61,12 @@ export const COLLABORATIONS: Entry[] = [
   },
   { thing: Thing.MOONDROP, base: Rarity.Rare, note: "CN and JP only" },
 
-  { thing: Thing.Dominos, base: Rarity.Legendary, note: "KR only" },
-  { thing: Thing.PIZZALA, base: Rarity.Legendary, note: "JP only" },
-  { thing: Thing.SamsungGalaxy, base: Rarity.Legendary, note: "KR only", aliases: ["Samsung"] },
-  { thing: Thing.MUSINSA, base: Rarity.Legendary, note: "KR only" },
+  { thing: Thing.Dominos, base: Rarity.Elusive, note: "KR only" },
+  { thing: Thing.PIZZALA, base: Rarity.Elusive, note: "JP only" },
+  { thing: Thing.SamsungGalaxy, base: Rarity.Elusive, note: "KR only", aliases: ["Samsung"] },
+  { thing: Thing.MUSINSA, base: Rarity.Elusive, note: "KR only" },
 
-  { thing: Thing.LotteCinema, base: Rarity.Legendary, note: "KR only", aliases: ["Lotte"] },
+  { thing: Thing.LotteCinema, base: Rarity.Elusive, note: "KR only", aliases: ["Lotte"] },
 
   {
     thing: Thing.KeihanRailway,
@@ -76,11 +76,11 @@ export const COLLABORATIONS: Entry[] = [
   {
     thing: Thing.EscapeFromDuckovCollaboration,
     name: "Escape from Duckov",
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Duckov"],
   },
-  { thing: Thing.HeyDolls, base: Rarity.Legendary, note: "mini-figures of Echoes" },
-  { thing: Thing.CoCo, base: Rarity.Legendary, note: "China", aliases: ["CoCo Fresh Tea"] },
-  { thing: Thing.NaixueTea, base: Rarity.Legendary, note: "China", aliases: ["Nayuki"] },
-  { thing: Thing.MarchMonster, base: Rarity.Legendary },
+  { thing: Thing.HeyDolls, base: Rarity.Elusive, note: "mini-figures of Echoes" },
+  { thing: Thing.CoCo, base: Rarity.Elusive, note: "China", aliases: ["CoCo Fresh Tea"] },
+  { thing: Thing.NaixueTea, base: Rarity.Elusive, note: "China", aliases: ["Nayuki"] },
+  { thing: Thing.MarchMonster, base: Rarity.Elusive },
 ];

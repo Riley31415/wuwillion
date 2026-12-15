@@ -18,7 +18,7 @@ export const COSMETIC_TYPES: Entry[] = [
     thing: Thing.ResonatorAppearance, base: Rarity.Common, members: owns(RESONATOR_SKINS),
     aliases: ["Resonator Skin", "Skin", "Outfit", "Resonator Outfit"],
   },
-  { thing: Thing.ResonatorAccessory, base: Rarity.Legendary, members: owns(ACCESSORIES), aliases: ["Accessory"] },
+  { thing: Thing.ResonatorAccessory, base: Rarity.Elusive, members: owns(ACCESSORIES), aliases: ["Accessory"] },
   {
     thing: Thing.WeaponProjection, base: Rarity.Rare, members: owns(WEAPON_PROJECTIONS),
     aliases: ["Projection", "Weapon Skin"],
@@ -30,26 +30,26 @@ export const COSMETIC_TYPES: Entry[] = [
     aliases: ["Phantom", "Echo Skin", "Phantom Skin"],
   },
   { thing: Thing.BikeLivery, base: Rarity.Rare, members: owns(BIKE_LIVERIES), aliases: ["Livery"] },
-  { thing: Thing.BikeSticker, base: Rarity.Legendary, members: owns(BIKE_STICKERS), aliases: ["Sticker"] },
-  { thing: Thing.BikeAccessory, base: Rarity.Legendary, members: owns(BIKE_ACCESSORIES) },
-  { thing: Thing.BikeChassis, base: Rarity.Legendary, members: owns(BIKE_CHASSIS), aliases: ["Chassis"] },
-  { thing: Thing.BikeModelSet, base: Rarity.Legendary, members: owns(BIKE_MODEL_SETS), aliases: ["Model Set"] },
+  { thing: Thing.BikeSticker, base: Rarity.Elusive, members: owns(BIKE_STICKERS), aliases: ["Sticker"] },
+  { thing: Thing.BikeAccessory, base: Rarity.Elusive, members: owns(BIKE_ACCESSORIES) },
+  { thing: Thing.BikeChassis, base: Rarity.Elusive, members: owns(BIKE_CHASSIS), aliases: ["Chassis"] },
+  { thing: Thing.BikeModelSet, base: Rarity.Elusive, members: owns(BIKE_MODEL_SETS), aliases: ["Model Set"] },
   {
-    thing: Thing.GarageTheme, base: Rarity.Legendary, members: owns(GARAGE_THEMES),
+    thing: Thing.GarageTheme, base: Rarity.Elusive, members: owns(GARAGE_THEMES),
     aliases: ["Garage", "Display Theme"],
   },
-  { thing: Thing.MechsuitLivery, base: Rarity.Legendary, members: owns(MECHSUIT_LIVERIES) },
+  { thing: Thing.MechsuitLivery, base: Rarity.Elusive, members: owns(MECHSUIT_LIVERIES) },
   {
-    thing: Thing.MechsuitAppearance, base: Rarity.Legendary, members: owns(MECHSUIT_APPEARANCES),
+    thing: Thing.MechsuitAppearance, base: Rarity.Elusive, members: owns(MECHSUIT_APPEARANCES),
     aliases: ["Mechsuit Appearance Set"],
   },
-  { thing: Thing.ChatBubble, base: Rarity.Legendary, members: owns(CHAT_BUBBLES), aliases: ["WavesLine Chat Bubble"] },
+  { thing: Thing.ChatBubble, base: Rarity.Elusive, members: owns(CHAT_BUBBLES), aliases: ["WavesLine Chat Bubble"] },
   {
-    thing: Thing.ChatBackground, base: Rarity.Legendary, members: owns(CHAT_BACKGROUNDS),
+    thing: Thing.ChatBackground, base: Rarity.Elusive, members: owns(CHAT_BACKGROUNDS),
     aliases: ["WavesLine Chat Background"],
   },
   { thing: Thing.ProfileAvatar, base: Rarity.Rare, aliases: ["Avatar", "Profile Icon", "Profile Picture"] },
-  { thing: Thing.Sigil, base: Rarity.Legendary, aliases: ["Sigils"] },
+  { thing: Thing.Sigil, base: Rarity.Elusive, aliases: ["Sigils"] },
 ];
 
 /** every cosmetic, each in its kind's own file */

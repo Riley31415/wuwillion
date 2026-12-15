@@ -6,7 +6,7 @@ import { Rarity } from "../tiers.js";
 export const TALES_QUESTS: Entry[] = [
   {
     thing: Thing.MoonlikeHeartMortalLonging,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
 ];
 
@@ -14,7 +14,7 @@ export const TALES_QUESTS: Entry[] = [
 export const EPISODIC_QUESTS: Entry[] = [
   {
     thing: Thing.AtDreamsEdge,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "Ch.3 side story",
     members: [
       [Thing.Lucilla], [Thing.Mornye], [Thing.Rebecca], [Thing.Sigrika],

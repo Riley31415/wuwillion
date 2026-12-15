@@ -174,13 +174,13 @@ export const groupsOf = (pool: Pool, of: Thing): Group[] => index(pool).groupsOf
 /** its parents: the things owning this one (a Tower season for its boss) */
 export const parentsOf = (pool: Pool, thing: Thing): Member[] => [...index(pool).parents.get(thing)?.values() ?? []];
 
-/** a thing's rarity through a link: the tiers each is past Common, added (Rare and Uncommon make Legendary), never a
+/** a thing's rarity through a link: the tiers each is past Common, added (Rare and Uncommon make Elusive), never a
  * One in a Wuwillion unless one of them is */
 const TIERS: Rarity[] = Object.values(Rarity).filter((r) => r !== Rarity.Miss);
 export function through(base: Rarity, link = Rarity.Common): Rarity {
   if (base === Rarity.Miss) return base;
   const sum = TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(base) + TIERS.indexOf(link))]!;
-  return sum === Rarity.Wuwillion && base !== sum && link !== sum ? Rarity.Legendary : sum;
+  return sum === Rarity.Wuwillion && base !== sum && link !== sum ? Rarity.Elusive : sum;
 }
 
 /** what questions ask of the pool: a thing's link to a parent, or its place in a group, as a member */
@@ -258,7 +258,7 @@ function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Cla
     const answer = { ...r.answer, ...why(r.facts, r.answer.name) };
     return {
       answer: r === top ? { ...answer, rarity: Rarity.Wuwillion }
-        : answer.rarity === Rarity.Wuwillion ? { ...answer, rarity: Rarity.Legendary } : answer,
+        : answer.rarity === Rarity.Wuwillion ? { ...answer, rarity: Rarity.Elusive } : answer,
       clause: r.clause,
     };
   });

@@ -159,17 +159,17 @@ export const OUTROS: Entry[] = [
 
   {
     thing: Thing.SpectroDMGAmplification20Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: amp("20", "Spectro"),
   },
   {
     thing: Thing.AeroDMGAmplification175Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: amp("17.5", "Aero"),
   },
   {
     thing: Thing.CoordinatedAttackDMGAmplification100Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: amp("100", "Coordinated Attack", "Coord Attack", "Coordinated", "Coord"),
   },
   {
@@ -179,82 +179,82 @@ export const OUTROS: Entry[] = [
   },
   {
     thing: Thing.FusionBurstDMGAmplification60Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: amp("60", "Fusion Burst", "Burst"),
   },
   {
     thing: Thing.GlacioChafeDMGAmplification60Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: amp("60", "Glacio Chafe", "Chafe"),
   },
   {
     thing: Thing.HeavyAttackDMGAmplification35Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "at full Overlimit",
     aliases: amp("35", ...HEAVY),
   },
   {
     thing: Thing.AllDMGAmplification10Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "to every teammate, 20% if they inflict her mode's status",
     aliases: amp("10", ...ALL),
   },
   {
     thing: Thing.AllDMGAmplification40Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     note: "after Tune Strain - Shifting",
     aliases: amp("40", ...ALL),
   },
   {
     thing: Thing.SpectroRESReduction10Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Silent Prayer", "Spectro RES Shred 10%", "RES Shred 10%", "RES Reduction 10%", "Spectro Shred 10%",
       "10% Spectro RES Shred", "10% RES Shred", "10% RES Reduction"] },
   {
     thing: Thing.DMGReduction30Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Damage Reduction 30%", "30% DMG Reduction", "30% Damage Reduction", "DR 30%"],
   },
   {
     thing: Thing.MaxNegativeStatusStacksPlus3,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Negative Status Stack Cap +3", "Max Aero Erosion Stacks +3", "+3 Negative Status Stacks",
       "Max Stacks +3", "+3 Max Stacks"],
   },
   {
     thing: Thing.Stagnate,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stagnation"],
   },
   {
     thing: Thing.StasisField,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Stasis", "Area of Stasis"],
   },
   {
     thing: Thing.InterruptionResistance,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Anti-Interruption", "Interruption Recovery"],
   },
 
   {
     thing: Thing.IncandescenceGain,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Incandescence"],
   },
   {
     thing: Thing.ATKIncrease50Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["ATK Bonus 50%", "ATK Buff 50%", "ATK Up 50%", "ATK 50%", "50% ATK Increase", "50% ATK"],
   },
   {
     thing: Thing.InflictGlacioChafe,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Glacio Chafe"],
   },
   {
     thing: Thing.Restore4ResonanceEnergyPerSecond,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Energy Regen 4", "Resonance Energy 4", "Restore Energy 4", "4 Energy per Second",
       "4 Resonance Energy per Second", "Energy 4/s", "4 Energy/s"],
   },
@@ -264,5 +264,5 @@ export const OUTROS: Entry[] = [
     base: Rarity.Wuwillion,
     aliases: ["Reduce Vibration Strength", "Vibration Strength"] },
   // Chisa's Outro: Thread of Bane on a Negative Status, 18% DEF ignored
-  { thing: Thing.DEFIgnore18, base: Rarity.Legendary, aliases: ["18% DEF Ignore", "Thread of Bane", "DEF Shred 18%"] },
+  { thing: Thing.DEFIgnore18, base: Rarity.Elusive, aliases: ["18% DEF Ignore", "Thread of Bane", "DEF Shred 18%"] },
 ];

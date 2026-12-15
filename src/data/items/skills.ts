@@ -122,126 +122,126 @@ export const SKILLS: Entry[] = [
 
   {
     thing: Thing.ShewolfsHunt,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Feral Fang"],
   },
   {
     thing: Thing.EdgeTranscended,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Encroach", "Ascent of Malice"],
   },
   {
     thing: Thing.CrimsonFragment,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Carmine Gleam", "Crimson Erosion", "Sanguine Pulse"],
   },
   {
     thing: Thing.Resolution,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Expectation Error", "Optimal Solution", "Distributed Array"],
   },
-  { thing: Thing.ZephyrDomain, base: Rarity.Legendary },
-  { thing: Thing.EmergencyPlan, base: Rarity.Legendary },
+  { thing: Thing.ZephyrDomain, base: Rarity.Elusive },
+  { thing: Thing.EmergencyPlan, base: Rarity.Elusive },
   {
     thing: Thing.LynaeStylePalettes,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Additive Color"],
   },
   {
     thing: Thing.ThroughTheGroves,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Undaunted Wayfarer"],
   },
   {
     thing: Thing.RoyanCloseQuartersCombat,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["BOOMY BOOM!", "BIG BOOMY BOOM!", "Soliskin to the Aid"],
   },
   {
     thing: Thing.BubblesAndBaits,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Phantom Bubble", "Beckon", "Banish"],
   },
   {
     thing: Thing.Frostblight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Frostblight: Jade Cleave", "Frostblight: Petalfall"],
   },
   {
     thing: Thing.FeathersEdge,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Sword Stance Switch: Azure", "Sword Stance Switch: Feather"],
   },
-  { thing: Thing.WhizzingFightSpirit, base: Rarity.Legendary },
+  { thing: Thing.WhizzingFightSpirit, base: Rarity.Elusive },
 
   {
     thing: Thing.ShiftTrick,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Mist Avatar"],
   },
   {
     thing: Thing.FortifiedDefense,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Rocksteady Shield"],
   },
   {
     thing: Thing.CalmingAir,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Chi Counter", "Chi Parry"],
   },
   {
     thing: Thing.ReunionOfAllTheFallen,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Golden Reflux", "Aureole of Execution"],
   },
   {
     thing: Thing.FurledCanopyRiftCleaver,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Unfurled Canopy: Crimson Gleam"],
   },
   {
     thing: Thing.InShadowThunderStirs,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.SeveringNote,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Severing Note: Judgement", "Severing Note: Ascendant"],
   },
   {
     thing: Thing.MalevolentEncounter,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Encroaching Yin", "Scorching Yang", "Netherworld Traverse", "Afterlife's Guide"],
   },
   {
     thing: Thing.VernalScreen,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Zephyr Stance", "Drizzle Stance", "Awakening Spring"],
   },
   {
     thing: Thing.ScrollDivination,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Lucky Draw", "Antique Appraisal"],
   },
   {
     thing: Thing.SearchlightService,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Pounce", "Rebound"],
   },
   {
     thing: Thing.PhantomFrame,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Compensate"],
   },
   {
     thing: Thing.DreamBlend,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Nightmare Blend", "Reverie Blend"],
   },
-  { thing: Thing.HeartwardByMoon, base: Rarity.Legendary },
+  { thing: Thing.HeartwardByMoon, base: Rarity.Elusive },
   {
     thing: Thing.LeihuangMaster,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Thunder Wedge"],
   },
 
@@ -259,7 +259,7 @@ export const SKILLS: Entry[] = [
   },
   {
     thing: Thing.Spotlight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.EnhancedArcBeyondTheEdge,
@@ -267,6 +267,6 @@ export const SKILLS: Entry[] = [
   },
   {
     thing: Thing.SpecialChiCounter,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
 ];

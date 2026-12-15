@@ -296,13 +296,12 @@ input::placeholder { color: var(--dim); opacity: .6; }
 @keyframes shake { 25% { margin-left: -6px; } 75% { margin-left: 6px; } }
 
 /* ---- after an answer: the rarity, the answer and its metres in the prompt card's place, Next at the answer box's;
-   all in the tier's colour, each new one eased in as the dive passes its depth ---- */
+   all in a colour blended frame by frame from tier to tier as the dive passes their depths ---- */
 .said {
   position: relative; width: min(660px, calc(100vw - 24px));
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   text-align: center; color: var(--tc); text-shadow: 0 0 22px var(--tc);
   animation: said-in .5s cubic-bezier(.2, 1.3, .4, 1) backwards;
-  transition: color .35s, text-shadow .35s;
 }
 @keyframes said-in { from { opacity: 0; transform: scale(.85); } }
 .said-tier {
@@ -656,105 +655,10 @@ input::placeholder { color: var(--dim); opacity: .6; }
 
 /* ---- the sea (ocean.ts) ---- */
 .ocean { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #05070c; }
-/* the dark round the peeb, its light, closing in with depth (ocean.ts sets it): four soft ovals, each a smooth
-   fall from clear at the peeb (1 - e^-(r/--reach)^2), swelling, squashing and drifting out of step like moving water */
-@property --ax { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --ay { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --ah { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --av { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --bx { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --by { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --bh { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --bv { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --cx { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --cy { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --ch { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --cv { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --dx { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --dy { syntax: "<number>"; inherits: false; initial-value: 1; }
-@property --dh { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --dv { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.shade {
-  position: absolute; inset: 0; z-index: 10; pointer-events: none;
-  background:
-    radial-gradient(calc(var(--reach) * 2.5 * var(--ax)) calc(var(--reach) * 2.5 * var(--ay))
-      at calc(50% + var(--ah)) calc(var(--waterline) - 13px + var(--av)),
-      rgba(0, 0, 0, calc(var(--dark) * .00)) 0%,
-      rgba(0, 0, 0, calc(var(--dark) * .02)) 10%,
-      rgba(0, 0, 0, calc(var(--dark) * .08)) 20%,
-      rgba(0, 0, 0, calc(var(--dark) * .16)) 30%,
-      rgba(0, 0, 0, calc(var(--dark) * .23)) 40%,
-      rgba(0, 0, 0, calc(var(--dark) * .29)) 50%,
-      rgba(0, 0, 0, calc(var(--dark) * .33)) 60%,
-      rgba(0, 0, 0, calc(var(--dark) * .36)) 80%,
-      rgba(0, 0, 0, calc(var(--dark) * .37)) 100%),
-    radial-gradient(calc(var(--reach) * 2.5 * var(--bx)) calc(var(--reach) * 2.5 * var(--by))
-      at calc(50% + var(--bh)) calc(var(--waterline) - 13px + var(--bv)),
-      rgba(0, 0, 0, calc(var(--dark) * .00)) 0%,
-      rgba(0, 0, 0, calc(var(--dark) * .02)) 10%,
-      rgba(0, 0, 0, calc(var(--dark) * .08)) 20%,
-      rgba(0, 0, 0, calc(var(--dark) * .16)) 30%,
-      rgba(0, 0, 0, calc(var(--dark) * .23)) 40%,
-      rgba(0, 0, 0, calc(var(--dark) * .29)) 50%,
-      rgba(0, 0, 0, calc(var(--dark) * .33)) 60%,
-      rgba(0, 0, 0, calc(var(--dark) * .36)) 80%,
-      rgba(0, 0, 0, calc(var(--dark) * .37)) 100%),
-    radial-gradient(calc(var(--reach) * 2.5 * var(--cx)) calc(var(--reach) * 2.5 * var(--cy))
-      at calc(50% + var(--ch)) calc(var(--waterline) - 13px + var(--cv)),
-      rgba(0, 0, 0, calc(var(--dark) * .00)) 0%,
-      rgba(0, 0, 0, calc(var(--dark) * .02)) 10%,
-      rgba(0, 0, 0, calc(var(--dark) * .08)) 20%,
-      rgba(0, 0, 0, calc(var(--dark) * .16)) 30%,
-      rgba(0, 0, 0, calc(var(--dark) * .23)) 40%,
-      rgba(0, 0, 0, calc(var(--dark) * .29)) 50%,
-      rgba(0, 0, 0, calc(var(--dark) * .33)) 60%,
-      rgba(0, 0, 0, calc(var(--dark) * .36)) 80%,
-      rgba(0, 0, 0, calc(var(--dark) * .37)) 100%),
-    radial-gradient(calc(var(--reach) * 2.5 * var(--dx)) calc(var(--reach) * 2.5 * var(--dy))
-      at calc(50% + var(--dh)) calc(var(--waterline) - 13px + var(--dv)),
-      rgba(0, 0, 0, calc(var(--dark) * .00)) 0%,
-      rgba(0, 0, 0, calc(var(--dark) * .02)) 10%,
-      rgba(0, 0, 0, calc(var(--dark) * .08)) 20%,
-      rgba(0, 0, 0, calc(var(--dark) * .16)) 30%,
-      rgba(0, 0, 0, calc(var(--dark) * .23)) 40%,
-      rgba(0, 0, 0, calc(var(--dark) * .29)) 50%,
-      rgba(0, 0, 0, calc(var(--dark) * .33)) 60%,
-      rgba(0, 0, 0, calc(var(--dark) * .36)) 80%,
-      rgba(0, 0, 0, calc(var(--dark) * .37)) 100%);
-  animation:
-    shade-ax 6.7s ease-in-out infinite alternate,
-    shade-ay 11.1s ease-in-out infinite alternate,
-    shade-ah 6.9s ease-in-out infinite alternate,
-    shade-av 8.2s ease-in-out infinite alternate,
-    shade-bx 10.0s ease-in-out infinite alternate,
-    shade-by 8.9s ease-in-out infinite alternate,
-    shade-bh 14.2s ease-in-out infinite alternate,
-    shade-bv 9.7s ease-in-out infinite alternate,
-    shade-cx 8.1s ease-in-out infinite alternate,
-    shade-cy 11.9s ease-in-out infinite alternate,
-    shade-ch 13.0s ease-in-out infinite alternate,
-    shade-cv 14.8s ease-in-out infinite alternate,
-    shade-dx 7.2s ease-in-out infinite alternate,
-    shade-dy 10.9s ease-in-out infinite alternate,
-    shade-dh 11.7s ease-in-out infinite alternate,
-    shade-dv 11.9s ease-in-out infinite alternate;
-}
-@keyframes shade-ax { from { --ax: .84; } to { --ax: 1.07; } }
-@keyframes shade-ay { from { --ay: 1.13; } to { --ay: .90; } }
-@keyframes shade-ah { from { --ah: 20px; } to { --ah: -43px; } }
-@keyframes shade-av { from { --av: 29px; } to { --av: -20px; } }
-@keyframes shade-bx { from { --bx: .92; } to { --bx: 1.29; } }
-@keyframes shade-by { from { --by: .82; } to { --by: 1.2; } }
-@keyframes shade-bh { from { --bh: 5px; } to { --bh: -39px; } }
-@keyframes shade-bv { from { --bv: -29px; } to { --bv: 20px; } }
-@keyframes shade-cx { from { --cx: 1.04; } to { --cx: .90; } }
-@keyframes shade-cy { from { --cy: 1.14; } to { --cy: .94; } }
-@keyframes shade-ch { from { --ch: -25px; } to { --ch: 13px; } }
-@keyframes shade-cv { from { --cv: -26px; } to { --cv: 20px; } }
-@keyframes shade-dx { from { --dx: .95; } to { --dx: 1.10; } }
-@keyframes shade-dy { from { --dy: 1.23; } to { --dy: .86; } }
-@keyframes shade-dh { from { --dh: -43px; } to { --dh: 30px; } }
-@keyframes shade-dv { from { --dv: -4px; } to { --dv: 11px; } }
+/* the dark round the peeb, its light, closing in with depth (shade.ts draws it), under a faint grain that dithers it */
+.shade { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
+.shade canvas { position: absolute; top: 0; left: 0; display: block; }
+.shade::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); }
 .world { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
 .sky { position: absolute; top: 0; left: 0; right: 0; height: var(--surface); }
 /* the night sky (res/skies, tools/sky_assets.py; index.html preloads it), sized by the sky's height, its top at the

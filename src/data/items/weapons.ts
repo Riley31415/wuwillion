@@ -151,62 +151,62 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.MeditationsOnMercy,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Rhetoric]] },
   {
     thing: Thing.FablesOfWisdom,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Rhetoric]] },
   {
     thing: Thing.RomanceInFarewell,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Rhetoric]] },
   {
     thing: Thing.LegendOfDrunkenHero,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Rhetoric]] },
   {
     thing: Thing.WaltzInMasquerade,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Rhetoric]] },
   {
     thing: Thing.CallOfTheAbyss,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PoleOfTheCelestialDome]] },
 
   {
     thing: Thing.AureateZenith,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.OathOfTideHunters]],
   },
   {
     thing: Thing.FeatherEdge,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.OathOfTideHunters]],
   },
   {
     thing: Thing.SolarFlame,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.OathOfTideHunters]],
   },
   {
     thing: Thing.AetherStrike,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.OathOfTideHunters]],
   },
   {
     thing: Thing.RadiantDawn,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.OathOfTideHunters]],
   },
   {
     thing: Thing.SomnoireAnchor,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Hiss], [Thing.Meow]],
   },
   {
     thing: Thing.OceansGift,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.FishCatch]],
   },
 
@@ -383,61 +383,61 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.Frostburn,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.SelfNoMore]],
   },
   {
     thing: Thing.AzureOath,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Unbending]],
   },
   {
     thing: Thing.ForgedDwarfStar,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Dissolution]],
   },
   {
     thing: Thing.SpectralTrigger,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.SunkenDream]],
   },
   {
     thing: Thing.ThousandfoldDeliverance,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.HarkSpiritsAndStars], [Thing.NaturesOrder], [Thing.CradleOfLife],
     ],
   },
   {
     thing: Thing.GlintOfClouds,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.EvilsScourge]],
   },
   {
     thing: Thing.FreezeFrame,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.LightsOffering]],
   },
   {
     thing: Thing.SolswornCiphers,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Sunward]],
   },
   {
     thing: Thing.FirstlightsHerald,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.SpringWreath], [Thing.SnowTaint], [Thing.Ripples],
     ],
   },
   {
     thing: Thing.BloomingJadehaven,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.HundredfoldArtifice]],
   },
   {
     thing: Thing.UnspokenRue,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.LockedThunderTrappedRain], [Thing.BindingMind], [Thing.YearningMind],
     ],
@@ -445,7 +445,7 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.Lullaby,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.DreamlandSolace], [Thing.SoothedSoul],
     ],
@@ -453,11 +453,11 @@ export const WEAPONS: Entry[] = [
   // 4.0's, Anna's (Kuro's Version Preview, Dec 11): its passive not yet shown
   {
     thing: Thing.NightmaresDesire,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   {
     thing: Thing.BloodpactsPledge,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [
       [Thing.HarmoniousVibrancy],
     ],
@@ -505,22 +505,22 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.RadianceCleaver,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.EdgeBreaker]],
   },
   {
     thing: Thing.LaserShearer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.SignalCatcher]],
   },
   {
     thing: Thing.PulsationBracer,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.BarrierBreacher]],
   },
   {
     thing: Thing.BosonAstrolabe,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.PathObserver]],
   },
 
@@ -528,23 +528,23 @@ export const WEAPONS: Entry[] = [
   // and the 1★ Training one every new resonator arrives holding
   {
     thing: Thing.BroadbladeOfNight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Valiance]],
   },
   {
     thing: Thing.BroadbladeOfVoyager,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.LongJourney]],
   },
   {
     thing: Thing.GuardianBroadblade,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Consensus]],
   },
 
   {
     thing: Thing.TyroBroadblade,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Prologue]],
   },
 
@@ -556,23 +556,23 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.SwordOfNight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Valiance]],
   },
   {
     thing: Thing.SwordOfVoyager,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Crusade]],
   },
   {
     thing: Thing.GuardianSword,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Unified]],
   },
 
   {
     thing: Thing.TyroSword,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Prologue]],
   },
 
@@ -584,23 +584,23 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.PistolsOfNight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Valiance]],
   },
   {
     thing: Thing.PistolsOfVoyager,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.LongJourney]],
   },
   {
     thing: Thing.GuardianPistols,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Unity]],
   },
 
   {
     thing: Thing.TyroPistols,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Prologue]],
   },
 
@@ -612,23 +612,23 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.GauntletsOfNight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Valiance]],
   },
   {
     thing: Thing.GauntletsOfVoyager,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Crusade]],
   },
   {
     thing: Thing.GuardianGauntlets,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.CollectiveStrength]],
   },
 
   {
     thing: Thing.TyroGauntlets,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Prologue]],
   },
 
@@ -640,23 +640,23 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.RectifierOfNight,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Valiance]],
   },
   {
     thing: Thing.RectifierOfVoyager,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Crusade]],
   },
   {
     thing: Thing.GuardianRectifier,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Companionship]],
   },
 
   {
     thing: Thing.TyroRectifier,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.Prologue]],
   },
 
@@ -668,38 +668,38 @@ export const WEAPONS: Entry[] = [
 
   {
     thing: Thing.OriginiteTypeI,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Originite"],
     members: [[Thing.Temperance]],
   },
   {
     thing: Thing.OriginiteTypeII,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Originite"],
     members: [[Thing.Vanquish]],
   },
   {
     thing: Thing.OriginiteTypeIII,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Originite"],
     members: [[Thing.Alarcrity]],
   },
   {
     thing: Thing.OriginiteTypeIV,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Originite"],
     members: [[Thing.Rejuvinate]],
   },
   {
     thing: Thing.OriginiteTypeV,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     aliases: ["Originite"],
     members: [[Thing.AugmentPassive]],
   },
 
   {
     thing: Thing.BeguilingMelody,
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
     members: [[Thing.GracefulTouch]],
   }
 ];

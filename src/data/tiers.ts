@@ -5,9 +5,9 @@ export enum Rarity {
   Common = "common",
   Uncommon = "uncommon",
   Rare = "rare",
-  // merged into Legendary: back in, the scale is 6★ again and the 6★ reveal and cue play for a Wuwillion
+  // merged into Elusive: back in, the scale is 6★ again and the 6★ reveal and cue play for a Wuwillion
   // Epic = "epic",
-  Legendary = "legendary",
+  Elusive = "elusive",
   Wuwillion = "wuwillion",
 }
 
@@ -32,7 +32,7 @@ const INFO: Record<Rarity, Omit<TierInfo, "stars">> = {
   [Rarity.Uncommon]: { label: "Too Clever", metres: 30, color: "#6fc795", emoji: "🟩", share: 0.22 },
   [Rarity.Rare]: { label: "Rare", metres: 50, color: "#62a4ee", emoji: "🟦", share: 0.25 },
   // [Rarity.Epic]: { label: "Epic", metres: 60, color: "#b98cf0", emoji: "🟪", share: 0.18 },
-  [Rarity.Legendary]: { label: "Legendary", metres: 80, color: "#b98cf0", emoji: "🟪", share: 0.17 },
+  [Rarity.Elusive]: { label: "Elusive", metres: 80, color: "#b98cf0", emoji: "🟪", share: 0.17 },
   [Rarity.Wuwillion]: { label: "One in a Wuwillion", metres: 100, color: "#ecbd55", emoji: "🟨", share: 0.05 },
 };
 

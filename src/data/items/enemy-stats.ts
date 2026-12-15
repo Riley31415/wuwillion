@@ -3,14 +3,14 @@ import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
 export const ENEMY_STATS: Entry[] = [
-  { thing: Thing.VibrationStrength, base: Rarity.Legendary, aliases: ["Vibration Bar", "Stagger", "Toughness"] },
+  { thing: Thing.VibrationStrength, base: Rarity.Elusive, aliases: ["Vibration Bar", "Stagger", "Toughness"] },
   { thing: Thing.LevelEnemyStat, name: "Level", base: Rarity.Common },
   { thing: Thing.AttackEnemyStat, name: "Attack", base: Rarity.Common, aliases: ["ATK"] },
   { thing: Thing.MaxHPEnemyStat, name: "Max HP", base: Rarity.Common, aliases: ["HP", "hitpoints"] },
   { thing: Thing.DefenseEnemyStat, name: "Defense", base: Rarity.Common, aliases: ["DEF"] },
   {
     thing: Thing.DMGReductionEnemyStat, name: "DMG Reduction",
-    base: Rarity.Legendary,
+    base: Rarity.Elusive,
   },
   { thing: Thing.GlacioRESEnemyStat, name: "Glacio RES", base: Rarity.Uncommon },
   { thing: Thing.FusionRESEnemyStat, name: "Fusion RES", base: Rarity.Uncommon },
