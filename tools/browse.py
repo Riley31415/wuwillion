@@ -4,9 +4,10 @@ python tools/browse.py URL [CSS selector]   (the selector narrows the text, e.g.
 
 A headless browser is stopped by Cloudflare's check (wiki.gg has one); a real window with a kept profile passes it
 and keeps its clearance for later runs. The window opens on a hidden desktop of its own, so it never takes focus,
-and Playwright attaches to it.
+and Playwright attaches to it. Runs at once each lock a profile of their own, so they never share a Chrome.
 """
 import ctypes
+import msvcrt
 import os
 import subprocess
 import sys
@@ -16,7 +17,8 @@ from ctypes import wintypes
 
 from playwright.sync_api import sync_playwright
 
-PROFILE = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "wuwa_krillion_browser")
+BASE = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "wuwa_krillion_browser")
+SLOTS = 8
 DESKTOP = "wuwa_krillion_browser"
 GENERIC_ALL = 0x10000000
 
@@ -58,16 +60,30 @@ def chrome_path() -> str:
     return r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 
-def launch() -> tuple[int, str]:
+def claim_profile():
+    """Lock the first free profile (the first is the original one); the lock goes when this process ends."""
+    for i in range(SLOTS):
+        profile = BASE if i == 0 else f"{BASE}_{i}"
+        os.makedirs(profile, exist_ok=True)
+        lock = open(os.path.join(profile, "browse.lock"), "a+")
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            return profile, lock
+        except OSError:
+            lock.close()
+    raise RuntimeError(f"all {SLOTS} browser profiles are in use")
+
+
+def launch(profile: str) -> tuple[int, str]:
     """Start Chrome on the hidden desktop; returns its process id and DevTools endpoint."""
-    port_file = os.path.join(PROFILE, "DevToolsActivePort")
+    port_file = os.path.join(profile, "DevToolsActivePort")
     if os.path.exists(port_file):
         os.remove(port_file)
     if not user32.CreateDesktopW(DESKTOP, None, None, 0, GENERIC_ALL, None):
         raise ctypes.WinError(ctypes.get_last_error())
     # a window no one looks at is throttled unless told not to be, which can stall Cloudflare's check
     command = subprocess.list2cmdline([
-        chrome_path(), f"--user-data-dir={PROFILE}", "--remote-debugging-port=0", "--no-first-run",
+        chrome_path(), f"--user-data-dir={profile}", "--remote-debugging-port=0", "--no-first-run",
         "--no-default-browser-check", "--disable-blink-features=AutomationControlled",
         "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
         "--disable-backgrounding-occluded-windows", "--window-size=1280,900", "about:blank",
@@ -98,20 +114,52 @@ def running(pid: int) -> bool:
     return str(pid) in out
 
 
+CHALLENGE_TITLES = ("just a moment", "attention required", "checking your browser", "please wait")
+
+
+def settle(page, selector: str) -> None:
+    """Wait out a bot check, then scroll until the selected text stops growing (pages that load as they go)."""
+    deadline = time.time() + 90
+    while any(t in page.title().lower() for t in CHALLENGE_TITLES) and time.time() < deadline:
+        time.sleep(0.5)
+    page.wait_for_selector(selector, state="attached", timeout=max(1000, (deadline - time.time()) * 1000))
+    last, still, end = -1, 0, time.time() + 25
+    while still < 4 and time.time() < end:
+        try:
+            size = len(page.inner_text(selector))
+            page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+        except Exception:  # a client-side redirect swapped the document out
+            size = -1
+        still = still + 1 if size == last and size > 0 else 0
+        last = size
+        time.sleep(0.5)
+
+
+def visit(page, url: str) -> None:
+    # "load" never fires on pages that keep fetching; an aborted start (a redirect) is tried again
+    for attempt in range(3):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=60000)
+            return
+        except Exception as e:
+            if "ERR_ABORTED" not in str(e) or attempt == 2:
+                raise
+            time.sleep(1)
+
+
 def main() -> None:
     url = sys.argv[1]
     selector = sys.argv[2] if len(sys.argv) > 2 else "body"
     sys.stdout.reconfigure(encoding="utf-8")
-    pid, endpoint = launch()
+    profile, lock = claim_profile()
+    pid, endpoint = launch(profile)
     try:
         with sync_playwright() as p:
             browser = p.chromium.connect_over_cdp(endpoint)
             context = browser.contexts[0]
-            page = context.pages[0] if context.pages else context.new_page()
-            # ads keep the network busy, so the load event is as settled as a page gets
-            page.goto(url, wait_until="load", timeout=60000)
-            # Cloudflare's check page reloads into the real one once it passes
-            page.wait_for_selector(selector, timeout=90000)
+            page = context.new_page()
+            visit(page, url)
+            settle(page, selector)
             print(page.title())
             print(page.inner_text(selector))
             # a clean shutdown keeps the profile (and its clearance) intact
@@ -123,6 +171,7 @@ def main() -> None:
     finally:
         if running(pid):
             kill(pid)
+        lock.close()
 
 
 if __name__ == "__main__":

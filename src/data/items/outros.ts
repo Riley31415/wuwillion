@@ -1,5 +1,4 @@
 import type { Entry } from "../model.js";
-import { Group } from "../group.js";
 import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
@@ -92,7 +91,7 @@ export const OUTROS: Entry[] = [
     aliases: amp("20", "Glacio"),
   },
   {
-    thing: Thing.CoordinatedAttack, groups: [[Group.ActionType, Rarity.Rare], [Group.ResonatorArchetype, Rarity.Rare]],
+    thing: Thing.CoordinatedAttack,
     base: Rarity.Uncommon,
     aliases: ["Coord Attack", "Coord", "Coords"],
   },
@@ -175,7 +174,7 @@ export const OUTROS: Entry[] = [
   },
   {
     thing: Thing.SpectroFrazzleDMGAmplification100Pct,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
     aliases: amp("100", "Spectro Frazzle", "Frazzle"),
   },
   {
@@ -209,9 +208,8 @@ export const OUTROS: Entry[] = [
   {
     thing: Thing.SpectroRESReduction10Pct,
     base: Rarity.Legendary,
-    aliases: ["Spectro RES Shred 10%", "RES Shred 10%", "RES Reduction 10%", "Spectro Shred 10%",
-      "10% Spectro RES Shred", "10% RES Shred", "10% RES Reduction"],
-  },
+    aliases: ["Silent Prayer", "Spectro RES Shred 10%", "RES Shred 10%", "RES Reduction 10%", "Spectro Shred 10%",
+      "10% Spectro RES Shred", "10% RES Shred", "10% RES Reduction"] },
   {
     thing: Thing.DMGReduction30Pct,
     base: Rarity.Legendary,
@@ -264,6 +262,7 @@ export const OUTROS: Entry[] = [
   {
     thing: Thing.VibrationStrengthReduction,
     base: Rarity.Wuwillion,
-    aliases: ["Reduce Vibration Strength", "Vibration Strength"],
-  },
+    aliases: ["Reduce Vibration Strength", "Vibration Strength"] },
+  // Chisa's Outro: Thread of Bane on a Negative Status, 18% DEF ignored
+  { thing: Thing.DEFIgnore18, base: Rarity.Legendary, aliases: ["18% DEF Ignore", "Thread of Bane", "DEF Shred 18%"] },
 ];

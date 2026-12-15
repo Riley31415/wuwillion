@@ -3,7 +3,7 @@ import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
 export const ENEMY_STATS: Entry[] = [
-  { thing: Thing.VibrationStrength, base: Rarity.Legendary },
+  { thing: Thing.VibrationStrength, base: Rarity.Legendary, aliases: ["Vibration Bar", "Stagger", "Toughness"] },
   { thing: Thing.LevelEnemyStat, name: "Level", base: Rarity.Common },
   { thing: Thing.AttackEnemyStat, name: "Attack", base: Rarity.Common, aliases: ["ATK"] },
   { thing: Thing.MaxHPEnemyStat, name: "Max HP", base: Rarity.Common, aliases: ["HP", "hitpoints"] },

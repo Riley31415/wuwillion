@@ -102,13 +102,6 @@ export function conveneBurst(stars: number): number {
   return realAt(BURST, stars);
 }
 
-/** The real seconds from the reveal's start to each of its stars' moments, one a star, in order. */
-export function conveneStars(stars: number): number[] {
-  return moments(stars)
-    .sort((a, b) => a - b)
-    .map((v) => realAt(v, stars));
-}
-
 /** Play the reveal full screen with `stars` stars landing on the line; resolves as it fades back to the page, with
  *  whether a click skipped to the end. Its light is screened onto the page, darkened by half under it. */
 export async function playConvene(stars: number): Promise<boolean> {
@@ -161,13 +154,7 @@ export async function playConvene(stars: number): Promise<boolean> {
     const fade = 1 - out;
     const b = t - BURST;
 
-    // the warm light from the upper left, a smoke wisp curling up behind the centre, motes drifting up
-    const corner = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.hypot(w, h) * 0.6);
-    corner.addColorStop(0, "rgba(255,196,110,0.22)");
-    corner.addColorStop(1, "rgba(255,196,110,0)");
-    ctx.globalAlpha = ramp(t, 0.35, 1.1) * fade;
-    ctx.fillStyle = corner;
-    ctx.fillRect(0, 0, w, h);
+    // a smoke wisp curling up behind the centre, motes drifting up; no light over the whole screen
     const wisp = ramp(t, 0.4, 1.1) * fade * 0.55;
     sprite(tex.wisp, cx + 60 * u, cy - (150 + 20 * t) * u, 110 * u, 300 * u, wisp, 0.15 * Math.sin(t * 1.3));
     for (const m of motes) {
@@ -202,9 +189,6 @@ export async function playConvene(stars: number): Promise<boolean> {
     if (b >= 0) {
       const decay = 1 - easeOut(ramp(b, 0, 0.7));
       const grow = easeOut(ramp(b, 0, 0.4));
-      ctx.globalAlpha = 0.06 * decay;
-      ctx.fillStyle = "rgb(255,240,220)";
-      ctx.fillRect(0, 0, w, h);
       const r = (150 + 60 * grow) * u;
       const sphere = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
       sphere.addColorStop(0, "rgba(255,255,255,1)");

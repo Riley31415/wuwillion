@@ -25,7 +25,7 @@ export const SUBREGIONS: Entry[] = [
     aliases: ["Hukou"],
   },
   { thing: Thing.WhiningAixsMire, base: Rarity.Common },
-  { thing: Thing.WumingBay, base: Rarity.Common },
+  { thing: Thing.WumingBay, base: Rarity.Rare },
   { thing: Thing.NorfallBarrens, base: Rarity.Common },
   { thing: Thing.MtFirmament, base: Rarity.Common },
   { thing: Thing.TethysDeep, base: Rarity.Rare },
@@ -95,7 +95,7 @@ export const SUBREGIONS: Entry[] = [
   { thing: Thing.Chongzhou, base: Rarity.Rare },
   { thing: Thing.Yuezhou, base: Rarity.Rare },
   { thing: Thing.Solaris3, base: Rarity.Rare, note: "the planet itself", aliases: ["Solaris"] },
-  { thing: Thing.LandOfXuanfang, base: Rarity.Rare },
+  { thing: Thing.LandOfXuanfang, base: Rarity.Common, aliases: ["Xuanfang"] },
 
   { thing: Thing.BellBorneRavine, base: Rarity.Legendary },
   { thing: Thing.CloudedCliffs, base: Rarity.Legendary },
@@ -155,4 +155,17 @@ export const SUBREGIONS: Entry[] = [
   { thing: Thing.JinmenPass, base: Rarity.Legendary },
 
   { thing: Thing.Mingting, base: Rarity.Wuwillion },
+  // 3.8's Somnoire, Huanglong's Fangzhou, and 4.0's New Federation, as announced (wiki Version/4.0)
+  { thing: Thing.Somnoire, base: Rarity.Rare },
+  { thing: Thing.TrainOfSouls, base: Rarity.Legendary },
+  { thing: Thing.Fangzhou, base: Rarity.Legendary },
+  { thing: Thing.Proventus, base: Rarity.Legendary },
+  { thing: Thing.DustPlains, base: Rarity.Legendary },
+  { thing: Thing.SaltcoralSprings, base: Rarity.Legendary },
+  { thing: Thing.SouthSierraBuffalo, base: Rarity.Legendary },
+  { thing: Thing.ArchspringDepths, base: Rarity.Legendary },
+  { thing: Thing.AbyssalSands, base: Rarity.Legendary },
+  { thing: Thing.SunkenDeep, base: Rarity.Legendary },
+  { thing: Thing.OldEden, base: Rarity.Legendary },
+  { thing: Thing.BuffaloRock, base: Rarity.Legendary },
 ];

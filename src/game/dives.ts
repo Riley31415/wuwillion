@@ -2,9 +2,12 @@ import { Difficulty, type Question } from "../data/model.js";
 import { QUESTIONS } from "../data/questions.js";
 import { seeded } from "./random.js";
 
-/** a dive: this many easy prompts, then this many hard ones */
-const SHAPE: [Difficulty, number][] = [[Difficulty.Easy, 4], [Difficulty.Hard, 1]];
-export const ROUNDS = SHAPE.reduce((sum, [, count]) => sum + count, 0);
+/** a dive: its prompts' difficulties, in order */
+const { Easy, Hard } = Difficulty;
+const ORDER: Difficulty[] = [Easy, Easy, Easy, Hard, Easy, Easy, Hard];
+export const ROUNDS = ORDER.length;
+/** how many of each difficulty a dive asks */
+const SHAPE: [Difficulty, number][] = [...new Set(ORDER)].map((d) => [d, ORDER.filter((o) => o === d).length]);
 
 /** a family is asked at most once a dive; a question with none is its own */
 const keyOf = (q: Question): string => q.family ?? q.prompt;
@@ -36,7 +39,8 @@ function deal(pool: Question[], random: () => number): Question[] | undefined {
     if (these.length < count) return undefined;
     parts.set(difficulty, these);
   }
-  return SHAPE.flatMap(([difficulty]) => shuffled(parts.get(difficulty)!, random));
+  const dealt = new Map([...parts].map(([difficulty, these]) => [difficulty, shuffled(these, random)]));
+  return ORDER.map((difficulty) => dealt.get(difficulty)!.pop()!);
 }
 
 /**
@@ -58,10 +62,13 @@ export function diveAt(seed: number, index: number): Question[] {
   }
 }
 
+// Daily Dive #1's date: set it to the release day when we release, so the numbers start at #1
 const FIRST_DAY = Date.UTC(2026, 11, 12);
 const DAY_MS = 86400000;
 /** today's daily dive number, by the UTC date: everyone plays the same dive at the same time */
 export const today = (): number => Math.max(0, Math.floor((Date.now() - FIRST_DAY) / DAY_MS));
+/** the `index`th daily's number, as players see it: the first is #1 */
+export const dailyNumber = (index: number): string => `#${index + 1}`;
 /** the UTC date of the `index`th daily, in the reader's own date format */
 export const dailyDate = (index: number): string =>
   new Date(FIRST_DAY + index * DAY_MS).toLocaleDateString(undefined, { timeZone: "UTC" });

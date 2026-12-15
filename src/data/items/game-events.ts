@@ -8,9 +8,12 @@ export const GAME_EVENTS: Entry[] = [
   {
     thing: Thing.FantasiesOfTheThousandGateways,
     base: Rarity.Common,
-    aliases: ["Thousand Gateways", "Remnant Crystal"],
+    aliases: ["Thousand Gateways", "Remnant Crystal"] },
+  {
+    thing: Thing.PhantasmaDreamland,
+    base: Rarity.Common,
+    note: "Phrolova park sim",
   },
-  { thing: Thing.PhantasmaDreamland, base: Rarity.Common, note: "Phrolova park sim" },
   {
     thing: Thing.AllOutTowardsThePeaksOfPrestige,
     base: Rarity.Common,
@@ -163,8 +166,7 @@ export const GAME_EVENTS: Entry[] = [
   {
     thing: Thing.StartorchRacing,
     base: Rarity.Common,
-    members: [[Thing.FinishLine]],
-  },
+    members: [[Thing.FinishLine]], aliases: ["Startorch Racing, Rerun!"] },
   {
     thing: Thing.GildedNightmarket, base: Rarity.Common,
     members: [[Thing.ProjectionOceansGift], [Thing.NightmarketToken]],
@@ -191,12 +193,11 @@ export const GAME_EVENTS: Entry[] = [
   {
     thing: Thing.TacticalSimulacraOffTune,
     base: Rarity.Uncommon,
-    aliases: ["Tactical Simulacra"],
+    aliases: ["Tactical Simulacra II", "Tactical Simulacra III", "Tactical Simulacra"],
   },
   {
     thing: Thing.AlloySmelt,
-    base: Rarity.Uncommon,
-  },
+    base: Rarity.Uncommon, aliases: ["Alloy Smelt II"] },
   { thing: Thing.EchoHunters, base: Rarity.Uncommon },
   {
     thing: Thing.WindsOfThePast,
@@ -301,7 +302,8 @@ export const GAME_EVENTS: Entry[] = [
   {
     thing: Thing.PincerManeuverWarriorsI,
     base: Rarity.Legendary,
-    aliases: ["Pincer Maneuver Warriors"],
+    aliases: ["Pincer Maneuver Warriors II", "Pincer Maneuver Warriors III", "Pincer Maneuver Warriors IV",
+      "Pincer Maneuver Warriors"],
   },
   {
     thing: Thing.DoubledPawnsMatrixPilot,
@@ -313,8 +315,7 @@ export const GAME_EVENTS: Entry[] = [
   },
   {
     thing: Thing.InfiniteBattleSimulation,
-    base: Rarity.Legendary,
-  },
+    base: Rarity.Legendary, aliases: ["Infinite Battle Simulation II"] },
   {
     thing: Thing.JohnWicktorioNoDebtsForOldMen,
     base: Rarity.Legendary,
@@ -403,8 +404,8 @@ export const GAME_EVENTS: Entry[] = [
   },
   {
     thing: Thing.BeyondTheWaves,
-    base: Rarity.Legendary,
-  },
+    base: Rarity.Legendary, aliases: ["Beyond the Waves: Rinascita", "Beyond the Waves: Lahai-Roi",
+      "Beyond the Waves: Roya Frostlands"] },
   {
     thing: Thing.TalesFromMtFirmament,
     base: Rarity.Legendary,
@@ -605,5 +606,57 @@ export const GAME_EVENTS: Entry[] = [
   {
     thing: Thing.GiftsOfGratitude,
     base: Rarity.Wuwillion,
-  }
+  },
+  // permanent past those the menu shows (the wiki's Events page)
+  { thing: Thing.NextStopRinascita, base: Rarity.Rare },
+  { thing: Thing.NextStopLahaiRoi, base: Rarity.Rare },
+  { thing: Thing.NextStopMengzhou, base: Rarity.Rare },
+  { thing: Thing.StarpathsIntertwined, base: Rarity.Legendary },
+  // limited events the history pages list (the wiki's Event/History/Version_1 to 3)
+  { thing: Thing.GiftsOfBygoneDreams, base: Rarity.Legendary },
+  { thing: Thing.LolloCampaignGroundwork, base: Rarity.Legendary },
+  { thing: Thing.NewFederationEncounters, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfStarpath, base: Rarity.Legendary },
+  { thing: Thing.FootprintsOnFrostlands, base: Rarity.Legendary },
+  { thing: Thing.DimmrTravelogue, base: Rarity.Legendary },
+  { thing: Thing.ShapeOfYesterday, base: Rarity.Legendary },
+  { thing: Thing.LetsGoToStartorchAcademy, base: Rarity.Legendary },
+  { thing: Thing.UnfrozenTraces, base: Rarity.Legendary },
+  { thing: Thing.LolloCampaignImplementation, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfSolsworn, base: Rarity.Legendary },
+  { thing: Thing.EndstateMatrixDoomsdayCycle, base: Rarity.Legendary },
+  { thing: Thing.DimmrTraces, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfStarlight, base: Rarity.Legendary },
+  { thing: Thing.DepthsOfIllusiveRealmDreamchasers, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfDreamchasers, base: Rarity.Legendary },
+  { thing: Thing.SweetdreamTuning, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfAftertune, base: Rarity.Legendary },
+  { thing: Thing.RecapturedActionHighlights, base: Rarity.Legendary },
+  { thing: Thing.VirtualCrisisQuadrantTrials, base: Rarity.Legendary },
+  { thing: Thing.LolloCampaignNewJourney, base: Rarity.Legendary },
+  { thing: Thing.EndstateMatrixAdversityVanguard, base: Rarity.Legendary },
+  { thing: Thing.RinascitaEchoFiesta, base: Rarity.Legendary },
+  { thing: Thing.TidalPhotography, base: Rarity.Legendary },
+  { thing: Thing.TheEvergloriousSummit, base: Rarity.Legendary },
+  { thing: Thing.WhereStarsSlumber, base: Rarity.Legendary },
+  { thing: Thing.WithYouUnderTheMoon, base: Rarity.Legendary },
+  { thing: Thing.TracesOfTides, base: Rarity.Legendary },
+  { thing: Thing.AcropolisDocumentarian, base: Rarity.Legendary },
+  { thing: Thing.PHROGAMES, base: Rarity.Legendary },
+  { thing: Thing.WrapUpYourWorkdayWithZani, base: Rarity.Legendary },
+  { thing: Thing.CelebrationAftertunes, base: Rarity.Legendary },
+  { thing: Thing.BackToSolaris, base: Rarity.Legendary },
+  { thing: Thing.AmidstTheStars, base: Rarity.Legendary },
+  { thing: Thing.ConvergingPathsTheMoonChasingFestivalPreparation, base: Rarity.Legendary },
+  { thing: Thing.CubieDerbyWarmup, base: Rarity.Legendary },
+  { thing: Thing.DepthsOfIllusiveRealmDreamsAblazeInDarkness, base: Rarity.Legendary },
+  { thing: Thing.EchoesOfReciprocalTides, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfFleetingDreams, base: Rarity.Legendary },
+  { thing: Thing.GiftsOfSeaBreeze, base: Rarity.Legendary },
+  { thing: Thing.PrintsOfPlateaus, base: Rarity.Legendary },
+  { thing: Thing.SanguisPlateausTravelAtlas, base: Rarity.Legendary },
+  { thing: Thing.TillWeMeetAgainRinascita, base: Rarity.Legendary },
+  { thing: Thing.UncoveringPastHeroes, base: Rarity.Legendary },
+  { thing: Thing.WhispersOfTheWaves, base: Rarity.Legendary },
+  { thing: Thing.TheGreatAgonGiftsOfGrandOpening, base: Rarity.Legendary },
 ];

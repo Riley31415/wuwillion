@@ -264,8 +264,7 @@ export const DAMAGE_TYPES: Entry[] = [
   { thing: Thing.AeroErosionDamageType, name: "Aero Erosion", base: Rarity.Rare },
   { thing: Thing.TuneBreakDamageType, name: "Tune Break", base: Rarity.Rare },
   { thing: Thing.TuneRuptureDamageType, name: "Tune Rupture", base: Rarity.Rare },
-  { thing: Thing.HealingDamageType, name: "Healing", base: Rarity.Uncommon, aliases: ["Heal", "Heal over Time"] },
-  { thing: Thing.CoordinatedAttackDamageType, name: "Coordinated Attack", base: Rarity.Uncommon,
+  { thing: Thing.CoordinatedAttackDamageType, name: "Coordinated Attack", base: Rarity.Rare,
     aliases: ["Coord Attack", "Coord"],
     members: [
       [Thing.Discipline],

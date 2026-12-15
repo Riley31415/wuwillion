@@ -1,5 +1,4 @@
 import type { Entry, Member } from "../model.js";
-import { Group } from "../group.js";
 import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 import { LUNITE_PURCHASES } from "./lunite-purchases.js";
@@ -28,7 +27,7 @@ export const CURRENCIES: Entry[] = [
   },
   {
     thing: Thing.Lunite, base: Rarity.Common, note: "bought with real money, traded 1:1 for Astrite",
-    groups: [Group.MoneyPurchase], members: own([Thing.Astrite, ...LUNITE_PURCHASES]),
+    members: own([Thing.Astrite, ...LUNITE_PURCHASES]),
   },
   { thing: Thing.ShellCredit, base: Rarity.Common, note: "the everyday money, for levelling and shops" },
 
@@ -73,7 +72,7 @@ export const CURRENCIES: Entry[] = [
       [Thing.ForgeryChallenge, undefined, "40 Waveplates: weapon and skill materials"],
       [Thing.WeeklyChallenge, undefined, "60 Waveplates, 3 claims a week"],
       [Thing.SimulationTraining, undefined, "40 Waveplates: EXP and Shell Credits"],
-      [Thing.GladiatorsPortrait], [Thing.SparringGround], [Thing.B1NGO],
+      [Thing.GladiatorsPortrait, Rarity.Wuwillion], [Thing.SparringGround], [Thing.B1NGO],
     ],
   },
 
@@ -87,4 +86,18 @@ export const CURRENCIES: Entry[] = [
   },
 
   { thing: Thing.RiccioliFisheryCoin, base: Rarity.Wuwillion },
+  // mode and event currencies (the wiki's currency navbox)
+  { thing: Thing.PrestigePoint, base: Rarity.Rare, note: "Peaks of Prestige" },
+  { thing: Thing.SacredSalt, base: Rarity.Legendary, note: "Fabricatorium of the Deep" },
+  { thing: Thing.MatrixCrystal, base: Rarity.Legendary, note: "Virtual Crisis" },
+  { thing: Thing.LolloStamp, base: Rarity.Legendary, note: "Lollo Campaign" },
+  { thing: Thing.DreamlandBadge, base: Rarity.Legendary, note: "Phantasma Dreamland" },
+  { thing: Thing.PalaceLantern, base: Rarity.Legendary, note: "event" },
+  { thing: Thing.AdventureLog, base: Rarity.Legendary, note: "event" },
+  { thing: Thing.IllusiveSpecimen, base: Rarity.Legendary, note: "Depths of Illusive Realm" },
+  { thing: Thing.PreparationCredits, base: Rarity.Legendary, note: "event" },
+  { thing: Thing.SimulationData, base: Rarity.Legendary, note: "event" },
+  { thing: Thing.OperationFund, base: Rarity.Legendary, note: "event" },
+  { thing: Thing.TDSlayerCoupon, base: Rarity.Legendary, note: "event" },
+  { thing: Thing.Wish, base: Rarity.Legendary, note: "event" },
 ];

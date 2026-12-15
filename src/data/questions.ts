@@ -2,6 +2,7 @@ import { Difficulty, Family, ask, group, namesOf, owns, pool, query, thingsOf, t
 import { Thing } from "./thing.js";
 import { Group } from "./group.js";
 import { ACTION_TYPES } from "./items/action-types.js";
+import { MOTION_VALUES } from "./items/motion-values.js";
 import { OPTIMIZATION_TECHNIQUES } from "./items/optimization-techniques.js";
 import { ATTACKS } from "./items/attacks.js";
 import { BANNERS } from "./items/banners.js";
@@ -65,7 +66,9 @@ import { INGREDIENTS } from "./items/ingredients.js";
 import { COLLABORATIONS } from "./items/collaborations.js";
 import { NPCS } from "./items/npcs.js";
 import { FACTIONS } from "./items/organizations.js";
+import { TOOL_SITES, CONTENT_CREATORS, KURO_EMPLOYEES, SPEEDRUNNERS, THEORYCRAFTERS, COMMUNITY_TYPES } from "./items/community.js";
 import { COLLECTABLES } from "./items/collectables.js";
+import { ITEM_TYPES } from "./items/item-types.js";
 import { CRITTERS } from "./items/critters.js";
 import { MINIGAMES } from "./items/minigames.js";
 import { PUZZLES } from "./items/puzzles.js";
@@ -99,7 +102,8 @@ export const POOL = pool([
     ...ATTACKS, ...HEAVY_ATTACKS, ...SKILLS, ...LIBERATIONS, ...FORTE_CIRCUITS, ...INTROS, ...OUTRO_SKILLS
   ]),
   group(Group.WastesToken, WASTES_TOKENS), group(Group.DamageType, DAMAGE_TYPES),
-  group(Group.ActionType, ACTION_TYPES), group(Group.ResonatorArchetype, RESONATOR_ARCHETYPES),
+  group(Group.ActionType, ACTION_TYPES), group(Group.MotionValue, MOTION_VALUES),
+  group(Group.ResonatorArchetype, RESONATOR_ARCHETYPES),
   group(Group.Debuff, DEBUFFS), group(Group.ResonatorStat, RESONATOR_STATS), group(Group.EnemyStat, ENEMY_STATS),
   group(Group.Event, GAME_EVENTS), group(Group.EventType, EVENT_TYPES), group(Group.QuestType, QUEST_TYPES),
   group(Group.Song, [...SONGS, ...ALBUMS]),
@@ -121,9 +125,13 @@ export const POOL = pool([
   group(Group.Banner, BANNERS),
   group(Group.Enemy, ENEMIES), group(Group.EnemyType, ENEMY_TYPES),
   group(Group.MapRegion, MAP_REGIONS),
+  group(Group.CommunityMember, [...THEORYCRAFTERS, ...SPEEDRUNNERS, ...CONTENT_CREATORS]),
+  group(Group.KuroEmployee, KURO_EMPLOYEES),
+  group(Group.ToolSite, TOOL_SITES),
   group(Group.MatrixSeason, MATRIX_SEASONS),
   group(Group.TowerSeason, TOWER_SEASONS), group(Group.WastesSeason, WASTES_SEASONS),
   group(Group.OptimizationTechnique, OPTIMIZATION_TECHNIQUES), group(Group.Version, VERSION_NUMBERS),
+  group(Group.ItemType, ITEM_TYPES), group(Group.CommunityType, COMMUNITY_TYPES),
 ]);
 
 // every thing has its entry
@@ -189,7 +197,7 @@ function weaponPair(a: Thing, b: Thing): QuestionSpec {
   // one weapon: "a Pistol or Gauntlet weapon", not the type names' plurals
   const [one, other] = [a, b].map((name) => name.replace(/s$/, ""));
   return {
-    prompt: `Name ${article(one!)} ${one} or ${other} weapon`, family: Family.WeaponPair,
+    prompt: `Name ${article(one!)} ${one} or ${other} weapon`, family: Family.Weapon,
     from: weapons({ any: [a, b] }),
   };
 }
@@ -208,35 +216,39 @@ const SPECS: QuestionSpec[] = [
   // every other skill is a wrong answer, less a skill that holds one (its tab title is the same attack)
   ...[Thing.ResonanceLiberation, Thing.ResonanceSkill, Thing.BasicAttack, Thing.HeavyAttack]
     .map((type): QuestionSpec => ({
-      prompt: `Name any ${type}`, from: [{ group: Group.Action, any: [type] }], difficulty: Difficulty.Hard,
+      prompt: `Name any ${type}`, family: Family.Attack,
+      from: [{ group: Group.Action, any: [type] }], difficulty: Difficulty.Hard,
     })),
   // a Forte Circuit move, or one elsewhere in the kit that spends or needs its resource (Scarlet Coda's 6 Notes)
   {
-    prompt: "Name a Forte Circuit Attack", from: [{ group: Group.Action, any: [Thing.ForteCircuit] }],
+    prompt: "Name a Forte Circuit Attack", family: Family.Attack,
+    from: [{ group: Group.Action, any: [Thing.ForteCircuit] }],
     difficulty: Difficulty.Hard,
   },
   // at least 500% DMG Multiplier at skill Lv 10, every hit of one press summed (phrololab's kits), the sub-move that
   // carries it as the answer; a kit's own multiplier buffs count, Sequence nodes and teammates don't
   {
-    prompt: "Name an attack with at least 500% total Motion Value", difficulty: Difficulty.Hard,
+    prompt: "Name an attack with at least 500% total Motion Value", family: Family.Attack, difficulty: Difficulty.Hard,
     from: [{ group: Group.Action, any: [Thing.Over500] }],
   },
   // a resonator, an Outro's own name, a Shield (no Outro gives one) or a buff without its value is refused
   {
-    prompt: "Name an Outro buff or effect", from: [{ group: Group.OutroEffect }],
+    prompt: "Name an Outro buff or effect", family: Family.ResonatorFact, from: [{ group: Group.OutroEffect }],
     refuse: [...RESONATOR, Thing.OutroSkill],
     decoys: ["Shielding", "Shield", ...withoutNumbers(query(POOL, [{ group: Group.OutroEffect }]))],
   },
   ...pairs(PAIRED_ELEMENTS).map(([a, b]) => elementPair(a, b)),
   {
-    prompt: "Name a 4★ weapon in Wuthering Waves", from: weapons({ any: [Thing.FourStarWeapon] }),
+    prompt: "Name a 4★ weapon in Wuthering Waves", family: Family.Weapon,
+    from: weapons({ any: [Thing.FourStarWeapon] }),
   },
   {
-    prompt: "Name a 5★ signature weapon", from: weapons({ any: [Thing.SignatureFiveStarWeapon] }),
+    prompt: "Name a 5★ signature weapon", family: Family.Weapon,
+    from: weapons({ any: [Thing.SignatureFiveStarWeapon] }),
   },
   // a passive's title or a buff its text names, told by its weapon alone; the weapon's own name is refused
   {
-    prompt: "Name a weapon's passive or buff", refuse: WEAPON,
+    prompt: "Name a weapon's passive or buff", family: Family.Weapon, refuse: WEAPON,
     from: [{ group: Group.Passive }],
     difficulty: Difficulty.Hard,
   },
@@ -244,42 +256,43 @@ const SPECS: QuestionSpec[] = [
   ...turns(PAIRED_WEAPON_TYPES).map(([a, b]) => wielderPair(a, b)),
   { prompt: "Name an Echo Sonata set", from: [{ group: Group.Sonata }] },
   {
-    prompt: "Name a ToA, Hologram, or Endstate Matrix boss",
+    prompt: "Name a ToA, Hologram, or Endstate Matrix boss", family: Family.Activity,
     from: BOSS,
   },
   {
-    prompt: "Name a past or present Whimpering Wastes token", from: [{ group: Group.WastesToken }],
+    prompt: "Name a past or present Whimpering Wastes token", family: Family.Activity,
+    from: [{ group: Group.WastesToken }],
     difficulty: Difficulty.Hard,
   },
   // a boss of either class, echo or not; every other enemy is refused
   {
-    prompt: "Name an Overlord or Calamity Class boss", family: Family.EchoCost,
+    prompt: "Name an Overlord or Calamity Class boss", family: Family.Echoes,
     from: enemies({ any: [Thing.OverlordClass, Thing.CalamityClass] }), refuse: ECHO,
   },
   {
     prompt: "Name a 1 Cost Tacet Discord", from: enemies({ any: [Thing.OneCost] }),
-      family: Family.EchoCost,
+      family: Family.Echoes,
     difficulty: Difficulty.Hard, refuse: ECHO,
   },
   {
     prompt: "Name a 3 Cost Tacet Discord", from: enemies({ any: [Thing.ThreeCost] }),
-    family: Family.EchoCost, difficulty: Difficulty.Hard, refuse: ECHO,
+    family: Family.Echoes, difficulty: Difficulty.Hard, refuse: ECHO,
   },
   // a "Nightmare: X" echo, its base echo's name an alias, each by the version it came in
   {
-    prompt: "Name a Nightmare echo", family: Family.EchoCost, difficulty: Difficulty.Hard,
+    prompt: "Name a Nightmare echo", family: Family.Echoes, difficulty: Difficulty.Hard,
     from: enemies({ any: [Thing.NightmareEcho] }), refuse: ECHO,
   },
   // a "Phantom: X" skin, its base echo's name an alias (a Nightmare form's Phantom under its base's), each by the
   // version it came in
   {
-    prompt: "Name a Phantom echo", family: Family.EchoCost, difficulty: Difficulty.Hard,
+    prompt: "Name a Phantom echo", family: Family.Echoes, difficulty: Difficulty.Hard,
     from: [{ group: Group.Cosmetic, any: [Thing.PhantomEcho] }], refuse: ECHO,
   },
   // its Echo Skill says "Transform into": a summon is not one, nor plain Hecate (only Nightmare: Hecate); every one
   // is 4 Cost
   {
-    prompt: "Name a 4 Cost echo that transforms you", family: Family.EchoCost,
+    prompt: "Name a 4 Cost echo that transforms you", family: Family.Echoes,
     from: enemies({ any: [Thing.EchoTransforms] }),
     refuse: ECHO,
   },
@@ -287,144 +300,175 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a region in Wuthering Waves", from: [{ group: Group.MapRegion }, { group: Group.Subregion }],
   },
   {
-    prompt: "Name a damage type in Wuthering Waves",
+    prompt: "Name a damage type in Wuthering Waves", family: Family.Mechanics,
     from: [{ group: Group.DamageType }],
   },
-  { prompt: "Name a type of combat action", from: [{ group: Group.ActionType }] },
+  {
+    prompt: "Name a type of combat action", family: Family.Mechanics,
+    from: [{ group: Group.ActionType }, { any: [Thing.CountsAsActionType] }],
+  },
   // swaps and cancels: what a rotation guide teaches past the casts themselves
   {
-    prompt: "Name an optimization technique", difficulty: Difficulty.Hard,
+    prompt: "Name a rotation optimization technique", family: Family.Mechanics, difficulty: Difficulty.Hard,
     from: [{ group: Group.OptimizationTechnique }],
   },
-  { prompt: "Name a Resonator archetype", from: [{ group: Group.ResonatorArchetype }] },
   {
-    prompt: "Name a Resonator with a movement or exploration mechanic",
+    prompt: "Name a Resonator team archetype", family: Family.Mechanics,
+    from: [{ group: Group.ResonatorArchetype }, { any: [Thing.CountsAsResonatorArchetype] }],
+  },
+  {
+    prompt: "Name a Resonator with a movement or exploration mechanic", family: Family.ResonatorFact,
     from: resonators({ any: [Thing.ExplorationMechanic] }),
   },
   {
-    prompt: "Name a Resonator who has been on banner four or more times",
+    prompt: "Name a limited 5★ Resonator whose banner ran four or more times", family: Family.ResonatorFact,
     from: resonators({ count: [[Group.Version, 4]] }), difficulty: Difficulty.Hard,
   },
   // a limited 5★ at Sequence 0; a Rover, 4★ or standard 5★ (Sequences come easily) to S6, its note saying which
   {
     prompt: "Name a Resonator who heals", from: resonators({ owns: [[[Thing.Healing], 1]] }),
-    family: Family.Support,
+    family: Family.ResonatorFact,
   },
   {
     prompt: "Name a Resonator who gives a shield", from: resonators({ owns: [[[Thing.Shield], 1]] }),
-    family: Family.Support,
+    family: Family.ResonatorFact,
   },
   // its own Coordinated Attack, Sequences as for heals (Calcharo's S6), checked in both the EN and CN kit text
   {
-    prompt: "Name a Resonator with a Coordinated Attack",
+    prompt: "Name a Resonator with a Coordinated Attack", family: Family.ResonatorFact,
     from: resonators({ any: [Thing.HasACoordinatedAttack] }),
   },
   // a visual form: their body or look visibly changed, even a little; a weapon or summon alone is not one
   {
-    prompt: "Name any Resonator's alternate visual form", family: Family.VisualForm,
+    prompt: "Name any Resonator's alternate visual form", family: Family.Cosmetic,
     from: [{ group: Group.VisualForm }],
   },
   // a being the kit names that acts on its own; a form (the transform question's) is not one
   {
-    prompt: "Name a Resonator's companion or summon", from: [{ group: Group.Companion }],
+    prompt: "Name a Resonator's companion or summon", family: Family.ResonatorFact,
+    from: [{ group: Group.Companion }, { any: [Thing.CountsAsCompanion] }],
   },
   // by the game's own word, in a profile or the main story's text (encore.moe), as its note tells
   {
-    prompt: "Name a Resonator who is at least 100 years old", difficulty: Difficulty.Hard,
+    prompt: "Name a Resonator who is at least 100 years old", family: Family.ResonatorFact, difficulty: Difficulty.Hard,
     from: resonators({ any: [Thing.Centenarian] }),
   },
   // a Resonator who speaks in the quest (encore.moe's story text; aza.gg's for Thaw of Eons' parts)
   {
-    prompt: "Name a Resonator who has appeared in 3 or more main quests", difficulty: Difficulty.Hard,
+    prompt: "Name a Resonator who has appeared in 3 or more main quests", family: Family.ResonatorFact,
+    difficulty: Difficulty.Hard,
     from: resonators({ count: [[Thing.MainQuest, 3]] }),
   },
   {
-    prompt: "Name a Resonator who has more than 1 Resonance Liberation",
+    prompt: "Name a Resonator who has more than 1 Resonance Liberation", family: Family.ResonatorFact,
     from: resonators({ owns: [[Thing.ResonanceLiberation, 2]] }),
   },
   {
-    prompt: "Name a faction", from: [{ group: Group.Faction }],
+    prompt: "Name a faction in Wuthering Waves", family: Family.Story, from: [{ group: Group.Faction }],
   },
   {
-    prompt: "Name a Resonator's skin, accessory, or weapon projection", family: Family.Cosmetic,
-    from: [Thing.ResonatorAppearance, Thing.ResonatorAccessory, Thing.WeaponProjection].map(cosmetic),
+    prompt: "Name a Resonator outfit or accessory", family: Family.Cosmetic,
+    from: [Thing.ResonatorAppearance, Thing.DefaultOutfit, Thing.ResonatorAccessory].map(cosmetic),
+  },
+  {
+    prompt: "Name a weapon projection", family: Family.Cosmetic, difficulty: Difficulty.Hard,
+    from: [cosmetic(Thing.WeaponProjection)],
   },
   {
     prompt: "Name a type of cosmetic in Wuthering Waves", family: Family.Cosmetic,
     from: [{ group: Group.CosmeticType }],
   },
-  // every other kind of cosmetic: default outfits, gliders, phantoms, vehicles; the first question's are refused
+  // the other kinds of cosmetic: gliders and vehicles; the first question's are refused
   {
-    prompt: "Name a default outfit, glider skin, Echo skin, or vehicle cosmetic", family: Family.Cosmetic,
-    from: [Thing.DefaultOutfit, Thing.GliderSkin, Thing.PhantomEcho, ...VEHICLE].map(cosmetic),
+    prompt: "Name a glider skin or vehicle cosmetic", family: Family.Cosmetic, difficulty: Difficulty.Hard,
+    from: [Thing.GliderSkin, ...VEHICLE].map(cosmetic),
   },
   // what real money buys, Lunite and paid liveries too; a free skin (Perpetual Spark), a free livery or another
   // currency is a wrong answer
   {
     prompt: "Name a purchasable item or bundle 🐋",
-    from: [{ group: Group.MoneyPurchase }],
+    from: [{ group: Group.MoneyPurchase }, { any: [Thing.CountsAsMoneyPurchase] }],
     difficulty: Difficulty.Hard, family: Family.Purchase,
     refuse: [Group.Cosmetic, Group.Currency],
   },
-  // an outfit the shop sells for Lunite, or Astrite; an outfit it never sold, or another currency, is a wrong answer
+  // an outfit or bundle the shop sells for Lunite, or Astrite; an outfit it never sold, or another currency, is a
+  // wrong answer
   {
     prompt: "Name something you can buy with Lunite", family: Family.Purchase,
-    from: [Group.Cosmetic, Group.Currency].map((group) => ({ group, any: [Thing.Lunite] })),
-    refuse: CURRENCIES.map((e) => e.thing),
+    from: [
+      ...[Group.Cosmetic, Group.Currency, Group.MoneyPurchase].map((group) => ({ group, any: [Thing.Lunite] })),
+      { any: [Thing.Lunite], all: [Thing.CountsAsMoneyPurchase] },
+    ],
+    refuse: [...CURRENCIES.map((e) => e.thing), Thing.CountsAsMoneyPurchase],
   },
   {
-    prompt: "Name a Resonator combat or menu stat", family: Family.Stat,
+    prompt: "Name a Resonator combat or menu stat", family: Family.Mechanics,
     from: [{ group: Group.ResonatorStat }],
   },
   {
-    prompt: "Name an Enemy combat stat", family: Family.Stat,
+    prompt: "Name an Enemy combat stat", family: Family.Mechanics,
     from: [{ group: Group.EnemyStat }],
     // the target-side cuts, no stat of the enemy's own, are a letter or three from DMG Reduction
     decoys: ["DEF Reduction", "RES Reduction"],
   },
   {
-    prompt: "Name a Wuthering Waves debuff", from: [{ group: Group.Debuff }],
+    prompt: "Name a Wuthering Waves debuff", family: Family.Mechanics,
+    from: [{ group: Group.Debuff }, { any: [Thing.CountsAsDebuff] }],
     // the general Tune names: each variant is the answer
     decoys: ["Tune Shifting", "Tune Interfered"],
   },
   {
-    prompt: "Name an in-game currency", from: [{ group: Group.Currency }],
+    prompt: "Name an in-game currency", family: Family.Item, from: [{ group: Group.Currency }],
   },
   {
-    prompt: "Name a Wuthering Waves game mode", from: [{ group: Group.GameMode }],
+    prompt: "Name a Wuthering Waves game mode", family: Family.Activity,
+    from: [{ group: Group.GameMode }, { any: [Thing.CountsAsGameMode] }],
   },
   // a reward claimed with Waveplates (the 3.8 data's claim costs); Nightmare Nests, Holograms and the Tower are free,
   // and the items that give Waveplates are refused
   {
-    prompt: "Name a place you can spend Waveplates",
-    from: [Group.GameMode, Group.Event, Group.Domain].map((group) => ({ group, any: [Thing.Waveplate] })),
+    prompt: "Name a place you can spend Waveplates", family: Family.Activity,
+    from: [{ group: Group.GameMode, any: [Thing.Waveplate] }, { any: [Thing.CountsAsGameMode], all: [Thing.Waveplate] },
+      ...[Group.Event, Group.Domain].map((group) => ({ group, any: [Thing.Waveplate] }))],
     decoys: ["Crystal Solvent", "Waveplate Crystal"],
   },
   {
-    prompt: "Name an exploration tool or utility", from: [{ group: Group.Utility }],
+    prompt: "Name an exploration tool or utility", family: Family.Exploration, from: [{ group: Group.Utility }],
   },
   {
-    prompt: "Name an exploration minigame or collectable", refuse: [Group.Utility],
-    from: [Group.Collectable, Group.Puzzle, Group.Minigame].map((group) => ({ group })),
+    prompt: "Name an exploration minigame or collectable", family: Family.Exploration, refuse: [Group.Utility],
+    from: [{ group: Group.Collectable }, { any: [Thing.CountsAsCollectable] }, { group: Group.Puzzle },
+      { group: Group.Minigame }, { any: [Thing.CountsAsMinigame] }],
   },
   {
-    prompt: "Name an ascension or synthesis material", from: [{ group: Group.Material }], difficulty: Difficulty.Hard,
+    prompt: "Name an ascension or synthesis material", family: Family.Item,
+    from: [{ group: Group.Material }, { any: [Thing.CountsAsMaterial] }], difficulty: Difficulty.Hard,
   },
   // Cooking's processed ingredients (Tofu) count as food; each refuses the other's answers
   {
     prompt: "Name an ingredient or food you can cook", family: Family.Craft,
-    from: [{ group: Group.Food }], refuse: [Group.Craftable],
+    from: [{ group: Group.Food }], refuse: [Group.Craftable, Thing.CountsAsCraftable],
   },
   {
     prompt: "Name an item you can craft that isn't food", family: Family.Craft,
-    from: [{ group: Group.Craftable }], refuse: [Group.Food],
+    from: [{ group: Group.Craftable }, { any: [Thing.CountsAsCraftable] }], refuse: [Group.Food],
   },
   {
-    prompt: "Name a Supply Pack", from: [{ group: Group.SupplyPack }],
+    prompt: "Name a Supply Pack", family: Family.Item, from: [{ group: Group.SupplyPack }],
   },
   {
     prompt: "Name a company or IP Wuthering Waves has collabed with", from: [{ group: Group.Collaboration }],
   },
+  { prompt: "Name a Wuthering Waves theorycrafter or dataminer", difficulty: Difficulty.Hard, family: Family.Community,
+    from: [{ any: [Thing.Theorycrafter] }], refuse: [Group.CommunityMember] },
+  { prompt: "Name a Wuthering Waves speedrunner or score pusher", difficulty: Difficulty.Hard, family: Family.Community,
+    from: [{ any: [Thing.Speedrunner] }], refuse: [Group.CommunityMember] },
+  { prompt: "Name a Wuthering Waves tool or calc website", family: Family.Community,
+    from: [{ group: Group.ToolSite }] },
+  { prompt: "Name a Kuro Games employee", difficulty: Difficulty.Hard, family: Family.Community,
+    from: [{ group: Group.KuroEmployee }] },
+  { prompt: "Name a Wuthering Waves content creator", family: Family.Community,
+    from: [{ any: [Thing.ContentCreator] }], refuse: [Group.CommunityMember] },
   {
     prompt: "Name a Wuthering Waves version update's title",
     from: [{ group: Group.VersionTitle }],
@@ -450,7 +494,8 @@ const SPECS: QuestionSpec[] = [
     difficulty: Difficulty.Hard,
   },
   {
-    prompt: "Name an NPC from the story or world", from: [{ group: Group.Npc }], refuse: [...RESONATOR],
+    prompt: "Name an NPC from the story or world", family: Family.Story,
+    from: [{ group: Group.Npc }], refuse: [...RESONATOR],
   },
   // a size is the bodies a player would call it: small takes the MS one too
   ...([
@@ -463,7 +508,7 @@ const SPECS: QuestionSpec[] = [
   })),
   // an event's own quests are not story ones
   {
-    prompt: "Name a main, side, daily, companion, or exploration quest", refuse: [Group.Event],
+    prompt: "Name a main, side, daily, companion, or exploration quest", family: Family.Story, refuse: [Group.Event],
     difficulty: Difficulty.Hard,
     from: [{
       group: Group.Quest,
@@ -471,15 +516,15 @@ const SPECS: QuestionSpec[] = [
     }],
   },
   ...([
-    ["Huanglong", [Thing.Huanglong]],
-    ["the Black Shores or Mengzhou", [Thing.TheBlackShores, Thing.Mengzhou]],
+    ["Huanglong or Mengzhou", [Thing.Huanglong, Thing.Mengzhou]],
+    ["the Black Shores", [Thing.TheBlackShores]],
     ["Rinascita or Septimont", [Thing.Rinascita, Thing.Septimont]],
     ["Lahai-Roi or Ashinohara", [Thing.LahaiRoi, Thing.Ashinohara]],
     ["the New Federation", [Thing.TheNewFederation]],
   ] as const).map(([nation, tags]): QuestionSpec => ({
     prompt: `Name a Resonator who lives in or originated from ${nation}`,
     from: resonators({ any: [...tags] }),
-    family: Family.Nation,
+    family: Family.ResonatorNation,
   })),
 ];
 

@@ -1,5 +1,6 @@
 import type { Entry } from "../model.js";
 import { Thing } from "../thing.js";
+import { Rarity } from "../tiers.js";
 
 // each weapon type, owning its weapons, their projections and the Resonators who use it
 export const WEAPON_TYPES: Entry[] = [
@@ -20,13 +21,14 @@ export const WEAPON_TYPES: Entry[] = [
     thing: Thing.Sword,
     members: [
       [Thing.Sanhua], [Thing.Hiyuki], [Thing.Changli], [Thing.Brant], [Thing.Aemeath], [Thing.RoverElectro],
-      [Thing.Suoming], [Thing.RoverAero], [Thing.Cartethyia], [Thing.Yangyang], [Thing.Qiuyuan], [Thing.Qingxiao],
+      [Thing.Suoming], [Thing.RoverAero], [Thing.Cartethyia], [Thing.YangyangAero], [Thing.Qiuyuan, Rarity.Wuwillion],
+      [Thing.Qingxiao],
       [Thing.RoverSpectro], [Thing.Camellya], [Thing.RoverHavoc], [Thing.Danjin], [Thing.YangyangXuanling],
       [Thing.Overture], [Thing.LunarCutter], [Thing.CommandoOfConviction], [Thing.Lumingloss], [Thing.SwordNo18],
       [Thing.EndlessCollapse], [Thing.FablesOfWisdom], [Thing.FeatherEdge], [Thing.SomnoireAnchor], [Thing.RedSpring],
       [Thing.BlazingBrilliance], [Thing.DefiersThorn], [Thing.UnflickeringValor], [Thing.EverbrightPolestar],
       [Thing.EmeraldSentence], [Thing.Frostburn], [Thing.AzureOath], [Thing.GlintOfClouds], [Thing.UnspokenRue],
-      [Thing.BloodpactsPledge], [Thing.EmeraldOfGenesis], [Thing.LaserShearer], [Thing.SwordOfNight],
+      [Thing.BloodpactsPledge], [Thing.EmeraldOfGenesis], [Thing.LaserShearer, Rarity.Wuwillion], [Thing.SwordOfNight],
       [Thing.SwordOfVoyager], [Thing.GuardianSword], [Thing.TyroSword], [Thing.TrainingSword], [Thing.OriginiteTypeII],
       [Thing.ProjectionBladeOfAThousandArts], [Thing.ProjectionSomnoireAnchor], [Thing.ProjectionFormlessSword],
     ],
@@ -66,7 +68,8 @@ export const WEAPON_TYPES: Entry[] = [
       [Thing.CallOfTheAbyss], [Thing.RadiantDawn], [Thing.OceansGift], [Thing.Stringmaster], [Thing.StellarSymphony],
       [Thing.RimeDrapedSprouts], [Thing.LetheanElegy], [Thing.LuminousHymn], [Thing.WhispersOfSirens],
       [Thing.ForgedDwarfStar], [Thing.FreezeFrame], [Thing.FirstlightsHerald], [Thing.BloomingJadehaven],
-      [Thing.NightmaresDesire], [Thing.CosmicRipples], [Thing.BosonAstrolabe], [Thing.RectifierOfNight],
+      [Thing.NightmaresDesire], [Thing.CosmicRipples], [Thing.BosonAstrolabe, Rarity.Wuwillion],
+      [Thing.RectifierOfNight],
       [Thing.RectifierOfVoyager], [Thing.GuardianRectifier], [Thing.TyroRectifier], [Thing.TrainingRectifier],
       [Thing.OriginiteTypeV], [Thing.ProjectionOceansGift], [Thing.ProjectionFormlessRectifier],
     ],

@@ -1,6 +1,6 @@
 import type { Group } from "./data/group.js";
 import type { Thing } from "./data/thing.js";
-import { Difficulty, Family, baseOf, groupsOf, nameOf, parentsOf, type Clause, type Entry, type Question } from "./data/model.js";
+import { Difficulty, Family, baseOf, explain, groupsOf, nameOf, parentsOf, type Clause, type Entry, type Question } from "./data/model.js";
 import { POOL, QUESTIONS } from "./data/questions.js";
 import { Rarity, starText, TIERS } from "./data/tiers.js";
 import { difficultyOf } from "./game/dives.js";
@@ -145,8 +145,8 @@ const devList = box("dev-rows", ...questionGroups.flatMap((g, i) => [...g.parts,
 const devPanel = box("dev-rows dev-detail");
 let devOpen: Question | undefined;
 
-// dev's Answers tab: on the left each group's things, the groups by name, each at its rarity there; one opens on the
-// right its groups, aliases, note and default rarity, what it owns by their rarity, then what owns it
+// dev's Answers tab: on the left each group's things, the groups by name; one opens on the right its groups, aliases,
+// note and base rarity, what it owns by their rarity, then what owns it
 /** a thing on the Answers tab: its name, its boxes on the left (one a group listing it), and what it shows */
 interface DevEntry {
   name: string;
@@ -169,14 +169,12 @@ const devGroup = (name: string, items: [string[], HTMLElement][]): DevGroup => {
   return { name, key, label, parts: [foldHead(key, label), box("dev-tags", ...items.map(([, chip]) => chip))], items };
 };
 // a thing is found by its name or what it owns ("model" finds every Resonator with a body model)
-const itemEntry = (a: Entry, rarity = baseOf(a)): [string[], HTMLElement] =>
-  [[nameOf(a), ...(a.members ?? []).map(([t]) => named(t))],
-    entryChip(a.thing, nameOf(a), () => showItem(a), tinted(el("span", starText(rarity)), rarity))];
+const itemEntry = (a: Entry): [string[], HTMLElement] =>
+  [[nameOf(a), ...(a.members ?? []).map(([t]) => named(t))], entryChip(a.thing, nameOf(a), () => showItem(a))];
 // a section per group of answers
 const itemGroups: DevGroup[] = [...POOL.groups]
   .sort((a, b) => a.group.localeCompare(b.group, undefined, { numeric: true }))
-  .map((g) => devGroup(g.group, g.members.map(([m, r]) => itemEntry(ENTRY.get(m)!, r))))
-  .concat(devGroup("No group", POOL.entries.filter((e) => !groupsOf(POOL, e.thing).length).map((e) => itemEntry(e))));
+  .map((g) => devGroup(g.group, g.entries.map(itemEntry)));
 const itemRows = box("dev-rows", ...itemGroups.flatMap((g) => g.parts));
 const itemPanel = box("dev-rows dev-detail");
 let devEntry: string | undefined;
@@ -190,17 +188,19 @@ function showItem(a: Entry): void {
   itemPanel.replaceChildren(
     box("dev-detail-name", nameOf(a)),
     detailLine("Groups", ...groupsOf(POOL, a.thing).map(groupChip)),
+    detailLine("Default rarity", tinted(box("dev-rarity", TIERS[base].label, el("b", starText(base))), base)),
     ...(parentsOf(POOL, a.thing).length ? [detailLine("Parents", ...parents(a))] : []),
     ...(a.aliases?.length ? [detailLine("Aliases", a.aliases.join(", "))] : []),
     ...(a.note ? [detailLine("Note", a.note)] : []),
-    detailLine("Rarity", tinted(box("dev-rarity", TIERS[base].label, el("b", starText(base))), base)),
     ...raritySections((a.members ?? []).map(([t, r, note]) => [r, (color) =>
       devChip(named(t), color, () => openTag(t), ...(note ? [el("span", note)] : []))]), "Children"),
   );
 }
-// its parents, each in its link's colour (grey where it has no rarity of its own)
+// its parents, each in its link's colour (grey where it has no rarity of its own) with the link's rarity: how well
+// known it is that this thing is the parent's, Common when not given
 const parents = (a: Entry): HTMLElement[] => parentsOf(POOL, a.thing).map(([t, r, note]) =>
-  devChip(named(t), r ? TIERS[r].color : "var(--dim)", () => openTag(t), ...(note ? [el("span", note)] : [])));
+  devChip(named(t), r ? TIERS[r].color : "var(--dim)", () => openTag(t),
+    tinted(el("span", starText(r ?? Rarity.Common)), r ?? Rarity.Common), ...(note ? [el("span", note)] : [])));
 
 // opening on the Answers tab, the search cleared: an item, or a group's section
 function openOnAnswers(show: () => HTMLElement): void {
@@ -316,7 +316,8 @@ function pickDev(i: number): void {
     detailLine("Difficulty", difficultyOf(q)),
     detailLine("Query", box("dev-from",
       ...(q.from ?? []).flatMap((c, i) => (i ? [el("span", "+"), clauseBoxes(c)] : [clauseBoxes(c)])))),
-    ...raritySections(q.answers.map((a) => [a.rarity, (color) => devChip(a.name, color, () => openTag(a.thing))])),
+    ...raritySections(q.answers.map((a) => [a.rarity, (color) =>
+      devChip(a.name, color, () => openTag(a.thing), ...(explain(a) ? [el("span", explain(a))] : []))])),
   );
 }
 // a row's own click picks its prompt for Ctrl+C, one on a box in it that box

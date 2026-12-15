@@ -10,7 +10,7 @@ Only released or officially announced content is used, never beta.
 
 ```
 npm install
-python tools/dev.py      # http://127.0.0.1:8732/ with esbuild --watch and hot reload
+python tools/dev.py      # http://127.0.0.1:8732/ with esbuild --watch and hot reload (VS Code task "dev server")
 npm run build            # one-off build of dist/main.js
 npm run check            # type-check
 ```

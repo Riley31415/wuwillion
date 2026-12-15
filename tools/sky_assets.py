@@ -2,7 +2,8 @@
 backdrop (T_LuckdrawBgMoNing_R) and the convene scene's starfield (T_Star), and the rest from BACKDROPS, other
 backdrops of the game's, and LOADING, its loading screens, each cut at its horizon, its sides carried out (`carried`).
 
-    python -I tools/sky_assets.py ../wuwa_extract/out/raw ../wuwa_extract/out/convene <loading>
+    python -I tools/sky_assets.py ../wuwa_extract/live/out/convene/raw \
+        ../wuwa_extract/live/out/convene/convene <loading>
 
 <loading> holds LOADING's screens as encore.moe serves them, from
 https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/BgCg/Loading/<name>.webp (1920x1080;
@@ -40,10 +41,19 @@ BACKDROPS = {
     "sigrika": ("T_LuckdrawBgXiGeLiKa_R", (0.2, 0.74)),
     "cantarella": ("T_LuckdrawBgKanteleila_R", (0.2, 1.0)),
     "night": ("T_T_ViewSwitchBg", (0.25, 1.0)),
+    "phoebe": ("T_LuckdrawBgFeibi_R", (0.25, 0.93)),
+    "xiangliyao": ("T_LuckdrawBgXiangliyao_R", (0.2, 1.0)),
+    "zhezhi": ("T_LuckdrawBgZhezhi_R", (0.2, 1.0)),
+    "roccia": ("T_LuckdrawBgLuokeke_R", (0.15, 0.88)),
+    "phrolova": ("T_LuckdrawBgFuluoluo_R", (0.05, 0.8)),
+    "dusk": ("Activity/Activity32/RhythmShip/T_RhythmShipLevelBg", (0.0, 1.0)),
 }
 # the same from the loading screens: name under <loading>, band
 LOADING = {
     "moon": ("T_BgloadingDamaobosszhan", (0.1, 0.6)),
+    "clouds": ("T_BgloadingUGC_LNXT_03", (0.05, 0.6)),
+    "whales": ("T_Dungeon_Linaxita016_UI", (0.0, 0.66)),
+    "portal": ("T_Dungeon_Lahailuo26", (0.05, 0.65)),
 }
 BACKDROP_PX = 830  # a backdrop sky's height in the saved image, as tall as Mornye's
 TRIM = 8  # px cut off every side of a backdrop first: some have a frame round them

@@ -25,6 +25,9 @@ python tools/dev.py --serve-only  # the server alone, no esbuild
 It runs `esbuild --watch` and a no-cache static server with hot reload. It uses 127.0.0.1 rather than localhost to
 avoid a slow IPv6 fallback on Windows. phrololab's server takes port 8731.
 
+In VS Code it runs as the task `dev server` (`.vscode/tasks.json`): a terminal tab of its own in the panel, started
+when the folder opens (once "Tasks: Manage Automatic Tasks" allows it), with no window and no focus taken.
+
 ## Asset scripts
 
 | Script | Builds |

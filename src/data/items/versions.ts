@@ -18,8 +18,9 @@ export const VERSIONS: Entry[] = [
   title(Thing.ForYouWhoWalkInSnow, Rarity.Rare),
   title(Thing.TheDreamNotDreamed, Rarity.Rare),
   title(Thing.LamplightInMirageSwordsResolveInHeart, Rarity.Rare),
-  // announced Nov 18 2026 for Dec 22
+  // 4.x's title, announced Nov 18 2026; 4.0's own, for Dec 22
   title(Thing.EmbersOfTheEverbright, Rarity.Rare),
+  title(Thing.HomeboundIntoTwilightScarsAndAll, Rarity.Legendary),
   title(Thing.WavesSingAndTheCeruleanBirdCalls, Rarity.Legendary),
   title(Thing.BySunsScourgeByMoonsRevelation, Rarity.Legendary),
   title(Thing.ResolutionToIlluminateTheShadows, Rarity.Legendary),
@@ -31,7 +32,7 @@ export const VERSIONS: Entry[] = [
   title(Thing.TangledTruthInInvertedTower, Rarity.Wuwillion),
   // the titles that are an event, a song or a quest too, each of those its own answer elsewhere
   { thing: Thing.ThawOfEonsVersionTitle, name: "Thaw of Eons", base: Rarity.Common },
-  { thing: Thing.ToTheShoresEndVersionTitle, name: "To the Shore's End", base: Rarity.Rare },
+  { thing: Thing.ToTheShoresEndVersionTitle, name: "To the Shore's End", base: Rarity.Common },
   title(Thing.DawnBreaksOnDarkTides, Rarity.Rare),
   { thing: Thing.WakingOfAWorldVersionTitle, name: "Waking of a World", base: Rarity.Uncommon },
 ];

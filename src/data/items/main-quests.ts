@@ -30,6 +30,8 @@ export const MAIN_QUESTS: Entry[] = [
       [Thing.Lingyang], [Thing.Baizhi], [Thing.Encore], [Thing.Mortefi], [Thing.Chixia],
       [Thing.Yuanwu], [Thing.Jiyan], [Thing.Yangyang], [Thing.Jianxin], [Thing.Aalto],
       [Thing.Jinhsi], [Thing.Verina], [Thing.Taoqi], [Thing.Rover],
+      [Thing.RoverHavoc, undefined, "unlocked here"],
+      [Thing.Jiyan],
     ],
     aliases: ["Grand Warstorm"],
   },
@@ -56,6 +58,7 @@ export const MAIN_QUESTS: Entry[] = [
     members: [
       [Thing.Chixia], [Thing.Yangyang], [Thing.Jianxin],
       [Thing.Rover],
+      [Thing.Jiyan],
     ],
     aliases: ["Echoing Marche"],
   },
@@ -79,7 +82,7 @@ export const MAIN_QUESTS: Entry[] = [
   },
   {
     thing: Thing.Ch1Act8ToTheShoresEnd,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     members: [
       [Thing.Youhu], [Thing.Chixia], [Thing.Yangyang], [Thing.Aalto],
       [Thing.Shorekeeper], [Thing.Rover],
@@ -92,15 +95,18 @@ export const MAIN_QUESTS: Entry[] = [
     members: [
       [Thing.Baizhi], [Thing.Encore], [Thing.Chixia], [Thing.Yangyang],
       [Thing.Aalto], [Thing.Verina], [Thing.Camellya], [Thing.Rover],
+      [Thing.Jiyan],
+      [Thing.Camellya],
     ],
     aliases: ["Rewinding Raindrops"],
   },
   {
     thing: Thing.TheMaidenTheDefierTheDeathCrier,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     members: [
       [Thing.Carlotta], [Thing.Cartethyia], [Thing.Ciaccona],
       [Thing.Cantarella], [Thing.Rover],
+      [Thing.RoverAero, undefined, "unlocked here, at the step Face Them"],
     ],
     aliases: ["The Maiden, The Defier, The Death Crier", "The Maiden, the Defier"],
   },
@@ -146,6 +152,7 @@ export const MAIN_QUESTS: Entry[] = [
     base: Rarity.Rare,
     members: [
       [Thing.Baizhi], [Thing.Chixia], [Thing.Yangyang],
+      [Thing.Camellya],
     ],
     aliases: ["Utterance of Marvels: II"],
   },
@@ -221,6 +228,7 @@ export const MAIN_QUESTS: Entry[] = [
       [Thing.Augusta], [Thing.Calcharo], [Thing.Cartethyia], [Thing.Iuno], [Thing.Ciaccona],
       [Thing.Qiuyuan], [Thing.Aalto], [Thing.Phoebe], [Thing.Zani], [Thing.Camellya],
       [Thing.Phrolova], [Thing.Cantarella], [Thing.Roccia], [Thing.Rover],
+      [Thing.Camellya],
     ],
     aliases: ["Dawn Breaks on Dark Tides"],
   },
@@ -302,6 +310,7 @@ export const MAIN_QUESTS: Entry[] = [
     base: Rarity.Legendary,
     members: [
       [Thing.Chisa], [Thing.Rover],
+      [Thing.Camellya],
     ],
     aliases: ["Flowing Starlight in the Iris"],
   },
@@ -341,6 +350,7 @@ export const MAIN_QUESTS: Entry[] = [
     members: [
       [Thing.Baizhi], [Thing.Suisui], [Thing.XiangliYao], [Thing.Yangyang],
       [Thing.Qingxiao], [Thing.Jinhsi], [Thing.Rover],
+      [Thing.RoverElectro, undefined, "unlocked on completing it"],
     ],
     aliases: ["Xuanling Sings, Storm Quelled"],
   },
@@ -483,5 +493,27 @@ export const MAIN_QUESTS: Entry[] = [
       [Thing.Jinhsi], [Thing.Rover],
     ],
     aliases: ["Mianloong Chamber"],
+  },
+  // the parts and segues the quest list lacked (the wiki's Main Quest page)
+  { thing: Thing.Ch1Act7DawnOfSnowstorm, base: Rarity.Legendary, aliases: ["Dawn of Snowstorm"] },
+  { thing: Thing.Ch1Act7MoonChasingFestivalByMoonsGrace, base: Rarity.Legendary },
+  { thing: Thing.Ch1Act8LegacyOfTheLastingNight, base: Rarity.Legendary, aliases: ["Legacy of the Lasting Night"] },
+  {
+    thing: Thing.Ch1Act8AdvanceTowardTheFutureFromToday,
+    base: Rarity.Legendary,
+    aliases: ["Advance toward the Future from Today"],
+  },
+  { thing: Thing.Ch1Act8BeyondTheShoresEnd, base: Rarity.Legendary, aliases: ["Beyond the Shore's End"] },
+  { thing: Thing.Ch2SegueEpicOfTheBlazingSun, base: Rarity.Legendary, aliases: ["Epic of the Blazing Sun"] },
+  {
+    thing: Thing.Ch3SegueTheFlamingRedFromTomorrow,
+    base: Rarity.Legendary,
+    aliases: ["The Flaming Red from Tomorrow"],
+  },
+  {
+    thing: Thing.OldManAndTheWhaleQuest,
+    name: "Ch.2 Interlude: Old Man and the Whale",
+    base: Rarity.Rare,
+    aliases: ["Old Man and the Whale"],
   },
 ];

@@ -27,7 +27,7 @@ export const RESONATOR_ATTRIBUTES: Entry[] = [
   {
     thing: Thing.Aero,
     members: [
-      [Thing.Jiyan], [Thing.RoverAero], [Thing.Cartethyia], [Thing.Iuno], [Thing.Ciaccona], [Thing.Yangyang],
+      [Thing.Jiyan], [Thing.RoverAero], [Thing.Cartethyia], [Thing.Iuno], [Thing.Ciaccona], [Thing.YangyangAero],
       [Thing.Jianxin], [Thing.Sigrika], [Thing.Qiuyuan], [Thing.Qingxiao], [Thing.Aalto],
     ],
   },

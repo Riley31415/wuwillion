@@ -8,10 +8,14 @@
   web-fetch agent refused, a Cloudflare check), get its data with
   `python C:/Users/Riley/Documents/python/wuwa_krillion/tools/browse.py URL [selector]`: it opens the installed Chrome
   on a hidden desktop of its own, so it never takes focus (Playwright, a kept profile), and prints the page's text;
-  `#mw-content-text` gives a wiki article alone.
+  `#mw-content-text` gives a wiki article alone. Runs may overlap (each locks its own profile); it waits out bot
+  checks and scrolls until the text stops growing. Reddit asks a human to prove itself, so it cannot be read.
   The wiki is https://wutheringwaves.wiki.gg/
 - avoid creating special cases unless I specifically tell you to. Systems should be generalized and simple.
 
 # layout
-- `python tools/dev.py` serves at 127.0.0.1:8732 with `esbuild --watch` and hot reload (phrololab's takes 8731)
+- `python tools/dev.py` serves at 127.0.0.1:8732 with `esbuild --watch` and hot reload (phrololab's takes 8731). It
+  runs as the VS Code task `dev server` (`.vscode/tasks.json`, started when the folder opens); never start it, or any
+  other long-lived server, from Claude (a Claude task dies with the session, a separate window pops up): if it is down,
+  tell me to run the task
 - prompts and answers live in `src/data/questions.ts`, rarities in `src/data/tiers.ts`

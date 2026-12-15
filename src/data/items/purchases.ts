@@ -44,6 +44,14 @@ export const PURCHASES: Entry[] = [
     aliases: ["Weekly Pass", "New Voyage Weekly Subscription"],
   },
 
+  // the shop's Lunite top-ups, apart from Lunite itself (currencies.ts)
+  { thing: Thing.Lunite60, base: Rarity.Uncommon, note: "$0.99", aliases: ["60 Lunites", "Lunite x60"] },
+  { thing: Thing.Lunite300, base: Rarity.Uncommon, note: "$4.99", aliases: ["300 Lunites", "Lunite x300"] },
+  { thing: Thing.Lunite980, base: Rarity.Uncommon, note: "$14.99", aliases: ["980 Lunites", "Lunite x980"] },
+  { thing: Thing.Lunite1980, base: Rarity.Uncommon, note: "$29.99", aliases: ["1980 Lunites", "Lunite x1980"] },
+  { thing: Thing.Lunite3280, base: Rarity.Uncommon, note: "$49.99", aliases: ["3280 Lunites", "Lunite x3280"] },
+  { thing: Thing.Lunite6480, base: Rarity.Uncommon, note: "$99.99", aliases: ["6480 Lunites", "Lunite x6480"] },
+
   // its price only from a game8 search snippet (game8 refuses a fetch)
   {
     thing: Thing.DawnUponThornsSet,

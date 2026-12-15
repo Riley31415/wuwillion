@@ -77,7 +77,7 @@ export const FORTE_CIRCUITS: Entry[] = [
   },
   {
     thing: Thing.IlluminousEpiphany,
-    base: Rarity.Legendary,
+    base: Rarity.Common,
   },
   {
     thing: Thing.CrescentDivinity,

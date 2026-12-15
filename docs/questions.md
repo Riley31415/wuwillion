@@ -35,8 +35,10 @@ answers is not a decoy.
 
 ## Rarity in a question
 
-An answer's rarity in a question starts from its rarity in the clause's group (its base when not given). The link the
-clause asks it by is then added on top. See [Rarity](rarity.md).
+An answer's rarity in a question starts from its base. The link the clause asks it by is then added on top. A
+question over a group also asks by its item type, such as `{ any: [Thing.CountsAsMaterial] }` beside
+`{ group: Group.Material }`, so things that count as one from elsewhere are rated through that link. See
+[Rarity](rarity.md).
 
 ## Families and difficulty
 
@@ -51,5 +53,5 @@ also builds every pair of elements or weapon types with `pairs()` and `turns()`.
 
 ## The One in a Wuwillion check
 
-Each question should have exactly one One in a Wuwillion answer and at least one answer of every other rarity. The
-check is at the end of `questions.ts`. It is commented out while links are being re-rated.
+Each question has exactly one One in a Wuwillion answer (see [Rarity](rarity.md)), and should have at least one
+answer of every other rarity. The check for the other rarities is at the end of `questions.ts`. It is commented out while links are being re-rated.

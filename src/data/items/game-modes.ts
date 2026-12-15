@@ -12,7 +12,8 @@ export const GAME_MODES: Entry[] = [
       [Thing.FeilianBeringal], [Thing.Dreamless], [Thing.Hecate], [Thing.MourningAix], [Thing.FallacyOfNoReturn],
       [Thing.Lorelei], [Thing.SentryConstruct], [Thing.DragonOfDirge], [Thing.TheFalseSovereign], [Thing.LadyOfTheSea],
       [Thing.LionessOfGlory], [Thing.Fleurdelys], [Thing.Hyvatia], [Thing.ReactorHusk], [Thing.NamelessExplorer],
-      [Thing.Sigillum], [Thing.MyriadSnareRustfireChassis], [Thing.CalamityEffigy], [Thing.NightmareKelpie],
+      [Thing.Sigillum], [Thing.MyriadSnareRustfireChassis], [Thing.CalamityEffigy, Rarity.Wuwillion],
+      [Thing.NightmareKelpie],
       [Thing.DeniaEnemy], [Thing.DataSet], [Thing.ThousandPuppetPavilion],
     ],
   },
@@ -39,7 +40,7 @@ export const GAME_MODES: Entry[] = [
   },
   {
     thing: Thing.EndstateMatrix,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     members: [
       [Thing.EncryptedData], [Thing.Astrite], [Thing.ShellCredit], [Thing.PremiumTuner], [Thing.PremiumEnergyCore],
       [Thing.PremiumResonancePotion], [Thing.PremiumSealedTube], [Thing.Modifier],
@@ -55,18 +56,18 @@ export const GAME_MODES: Entry[] = [
 
   {
     thing: Thing.BossChallenge,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     aliases: ["Bosses", "World Boss", "Field Boss", "Overlord Boss", "Boss Fights"],
   },
   {
     thing: Thing.TacetField,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     members: [[Thing.MorphableEcho]],
     aliases: ["Tacet Field Cleanup", "Tacet Fields", "Tacet Suppression"],
   },
   {
     thing: Thing.ForgeryChallenge,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     aliases: ["Forgery", "Forgeries", "Forgery Challenges", "Forgery Domain"],
   },
   { thing: Thing.PeaksOfPrestige, base: Rarity.Rare, note: "card duels", members: [[Thing.TokenOfRadiance]] },
@@ -75,19 +76,25 @@ export const GAME_MODES: Entry[] = [
   { thing: Thing.TacticalHologramPhantomPain, base: Rarity.Legendary, members: [[Thing.TrialCoin]] },
   {
     thing: Thing.WeeklyChallenge,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
     members: [[Thing.WeeklyChallengeSupplyPack]],
     aliases: ["Weekly Boss", "Weekly Bosses", "Weeklies"],
   },
   { thing: Thing.NightmareNest, base: Rarity.Legendary, aliases: ["Nightmare Field"] },
-  { thing: Thing.Fishing, base: Rarity.Uncommon, members: [[Thing.Rinascita], [Thing.RiccioliFisheryCoin]] },
+  {
+    thing: Thing.Fishing,
+    base: Rarity.Uncommon,
+    members: [[Thing.Rinascita], [Thing.RiccioliFisheryCoin]],
+  },
 
-  { thing: Thing.TacetDiscordNest, base: Rarity.Legendary },
+  // the nests every map has, which no one calls a mode
+  { thing: Thing.TacetDiscordNest, base: Rarity.Wuwillion },
 
   {
     thing: Thing.SimulationTraining,
-    base: Rarity.Wuwillion,
+    base: Rarity.Common,
     members: [[Thing.SynchroCoin]],
     aliases: ["Simulation Challenge", "Sim Training", "Simulation Training Ground"],
-  }
+  },
+  { thing: Thing.CoOp, base: Rarity.Common, aliases: ["Co-Op Mode", "Multiplayer"] },
 ];

@@ -39,11 +39,26 @@ only somewhat less named than the commons is Rare, not Too Clever.
 `through(base, link)` in `src/data/model.ts` gives a thing's rarity in a question. It adds how far each of the two is
 past Common:
 
-- the thing's base, or its rarity in the clause's group
-- the rarity of the link the question asks it by (Common when the link gives none)
+- the thing's base: how well known it is that it exists
+- the rarity of the link the question asks it by: how well known it is that the thing belongs to that parent (Common
+  when the link gives none)
+
+Groups carry no rarity: a group says what a thing is, which everyone knows.
 
 So a link can only make an answer rarer. A sum only reaches One in a Wuwillion when one of the two already is;
 otherwise it stops at Legendary. A miss stays a miss.
 
-When an answer fits through several links, the first link of its clause that it has is used. Of a question's
-One in a Wuwillion answers, only those through the earliest link keep it; the rest drop to Legendary.
+When an answer fits through several links, the first link of its clause that it has is used. An `owns` clause
+(heals, gives a shield) rates an answer through its own member, so `[Thing.Shield, Rarity.Wuwillion]` on Verina makes
+her the shield question's One in a Wuwillion.
+
+Every question has exactly one One in a Wuwillion. It is the best of its rarest answers, so when no answer reaches
+One in a Wuwillion, the best of the rarest is raised to it; any other One in a Wuwillion drops to Legendary. The best
+is:
+
+1. one its link made rarer, over one at its base;
+2. then the one with the fewest parents, the least told of;
+3. then the one through the earliest link, then the first in that link's own list, then in its group's.
+
+So a question asked by one link, such as the Broadblade wielders, keeps a link-rated One in a Wuwillion over the base
+ones, and among base ones the least linked.

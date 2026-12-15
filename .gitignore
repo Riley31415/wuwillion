@@ -3,5 +3,6 @@ __pycache__/
 logs/
 # dist/ is committed so a static host can serve the site with no build step; its maps are dev-only
 dist/*.map
-.vscode/
 .claude/
+# krillion.io's own code, kept to compare sounds against: not ours to commit
+krillion/

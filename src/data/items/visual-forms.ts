@@ -1,5 +1,4 @@
 import type { Entry } from "../model.js";
-import { Group } from "../group.js";
 import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
@@ -7,10 +6,10 @@ import { Rarity } from "../tiers.js";
 // of its own is a companion (companions.ts)
 export const VISUAL_FORMS: Entry[] = [
   {
-    thing: Thing.FleurdelysVisualForm, name: "Fleurdelys", base: Rarity.Uncommon, note: "her other self",
+    thing: Thing.FleurdelysVisualForm, name: "Fleurdelys", base: Rarity.Common, note: "her other self",
   },
   {
-    thing: Thing.AemeathMech, base: Rarity.Uncommon, note: "a mech",
+    thing: Thing.AemeathMech, base: Rarity.Common, note: "a mech",
     aliases: ["Aemeath Mech", "Mech"],
   },
   { thing: Thing.MoonFox, base: Rarity.Uncommon, note: "a fox" },

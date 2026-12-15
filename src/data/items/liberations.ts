@@ -126,7 +126,7 @@ export const LIBERATIONS: Entry[] = [
 
   {
     thing: Thing.FireKissedGlory,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
   },
   {
     thing: Thing.ToTheHorizon,
@@ -134,7 +134,7 @@ export const LIBERATIONS: Entry[] = [
   },
   {
     thing: Thing.HellfireAbsolution,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
   },
   {
     thing: Thing.CrimsonBloom,

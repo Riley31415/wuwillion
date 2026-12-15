@@ -48,6 +48,8 @@ export const COSMETIC_TYPES: Entry[] = [
     thing: Thing.ChatBackground, base: Rarity.Legendary, members: owns(CHAT_BACKGROUNDS),
     aliases: ["WavesLine Chat Background"],
   },
+  { thing: Thing.ProfileAvatar, base: Rarity.Rare, aliases: ["Avatar", "Profile Icon", "Profile Picture"] },
+  { thing: Thing.Sigil, base: Rarity.Legendary, aliases: ["Sigils"] },
 ];
 
 /** every cosmetic, each in its kind's own file */

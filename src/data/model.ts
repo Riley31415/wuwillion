@@ -1,13 +1,10 @@
-import type { Group } from "./group.js";
+import { OWNERS, UNTOLD, type Group } from "./group.js";
 import type { Thing } from "./thing.js";
 import { Rarity } from "./tiers.js";
 
-/** a thing another owns, or a group lists: the thing, its rarity there (Common for an owner's, the thing's base for
- * a group's, when left out), and a fact told where a question asks by it (an attack's Motion Value) */
+/** a thing another owns: the thing, how well known it is that the owner has it (Common when left out), and a fact
+ * told where a question asks by it (an attack's Motion Value) */
 export type Member = [thing: Thing, rarity?: Rarity, note?: string];
-/** a group a thing is in past its file's own, alone or with its rarity there and a fact told where asked by it */
-export type In = Group | [group: Group, note: string] | [group: Group, rarity: Rarity, note?: string];
-const RARITIES: readonly unknown[] = Object.values(Rarity);
 
 /** What is known of a thing, the same in every question that takes it: what it owns is written once, by the owner
  * (Sword its weapons and users), its parent; what it owns are its children. */
@@ -15,55 +12,43 @@ export interface Entry {
   thing: Thing;
   /** how it reads where that is not its thing's own string (Denia the enemy, "Denia (Enemy)" in thing.ts) */
   name?: string;
-  /** how hard it is to know among its groups, a miss unless given (a weapon type, an element): a question rates it
-   *  through the thing it asks it by (through()), and a miss stays a miss */
+  /** how well known it is that it exists; a miss unless given, for what is never an answer (a weapon type, an
+   *  element): a question rates it through the link it asks it by (through()) */
   base?: Rarity;
   /** a fact told wherever it is an answer */
   note?: string;
-  /** the groups it is in besides its file's (a Resonator's element and weapon type) */
-  groups?: In[];
   /** what it owns, its children: a question asking by it picks these, and explanations are built from them */
   members?: Member[];
   /** other accepted spellings: sub-skill names, shortened forms */
   aliases?: string[];
 }
 
-/** a thing as a question takes it, an answer at the rarity it has there */
+/** a thing as a question takes it, an answer at the rarity it has there; its note the fact told for it there: the
+ * link's it was asked by, else its group's, else its own */
 export interface Rated extends Entry {
   name: string;
   rarity: Rarity;
+  /** why it fits that the prompt does not already say: whose it is, then which way it fits (see explain()) */
+  why?: string[];
 }
 
-/** A group's things: those its file defines, then those that name it in their groups, each at its own rarity here
- * where given. */
+/** A group's things: those its file defines. A group says what a thing is, so everyone knows its things are of it;
+ * what else a thing counts as is a parent (item-types.ts). */
 export interface GroupList {
   group: Group;
   entries: Entry[];
-  members: Member[];
 }
-/** every thing and every group: what questions are asked of; a thing may be in no group, known by its parents */
+/** every thing and every group: what questions are asked of */
 export interface Pool {
   entries: Entry[];
   groups: GroupList[];
 }
 /** a group of the things its file defines */
-export const group = (group: Group, entries: Entry[]): GroupList =>
-  ({ group, entries, members: entries.map((e): Member => [e.thing]) });
-/** the files' groups, joined by every other group a thing names itself in, in the order first named; `loose` is
- * things in no group of their own (what only a currency buys) */
-export function pool(files: GroupList[], loose: Entry[] = []): Pool {
-  const entries = [...files.flatMap((g) => g.entries), ...loose];
-  const groups = new Map(files.map((g) => [g.group, { ...g, members: [...g.members] }]));
-  if (groups.size < files.length) throw new Error("a group is gathered from two files");
-  for (const e of entries) {
-    for (const of of e.groups ?? []) {
-      const [g, a, b] = typeof of === "string" ? [of] : of;
-      if (!groups.has(g)) groups.set(g, { group: g, entries: [], members: [] });
-      if (groups.get(g)!.entries.includes(e)) continue;
-      groups.get(g)!.members.push(RARITIES.includes(a) ? [e.thing, a as Rarity, b] : [e.thing, undefined, a]);
-    }
-  }
-  return { entries, groups: [...groups.values()] };
+export const group = (group: Group, entries: Entry[]): GroupList => ({ group, entries });
+/** the files' groups */
+export function pool(files: GroupList[]): Pool {
+  if (new Set(files.map((g) => g.group)).size < files.length) throw new Error("a group is gathered from two files");
+  return { entries: files.flatMap((g) => g.entries), groups: files };
 }
 
 /** One part of a question: its group's things in or a child of any of `any`, all of `all` (a list there any of it),
@@ -87,17 +72,22 @@ export interface Clause {
 /** a question's family (the element pairs, say): a dive asks at most one of a family */
 export enum Family {
   ResonatorPair = "resonator pair",
-  WeaponPair = "weapon pair",
-  Nation = "nation",
+  ResonatorNation = "resonator nation",
   ResonatorModel = "resonator model",
-  EchoCost = "echo cost",
-  Stat = "stat",
-  Support = "support",
+  Echoes = "echoes",
   Event = "event",
   Cosmetic = "cosmetic",
   Purchase = "purchase",
   Craft = "craft",
-  VisualForm = "visual form",
+  Attack = "attack",
+  Weapon = "weapon",
+  Mechanics = "mechanics",
+  ResonatorFact = "resonator fact",
+  Activity = "activity",
+  Exploration = "exploration",
+  Story = "story",
+  Item = "item",
+  Community = "community",
 }
 
 /** a dive asks its easy questions first, then its hard ones: hard where a player might not know a single answer */
@@ -170,16 +160,8 @@ function index(pool: Pool): Index {
   for (const g of pool.groups) {
     if (groups.has(g.group)) throw new Error(`${g.group} is gathered twice`);
     if (entry.has(g.group as string as Thing)) throw new Error(`${g.group} is both a group and a thing`);
-    groups.set(g.group, new Map(g.members.map((m) => [m[0], m])));
-    for (const [m] of g.members) {
-      known(m, g.group);
-      groupsOf.get(m)!.push(g.group);
-    }
-  }
-  // its file's group, then the groups it names in its own order
-  for (const e of pool.entries) {
-    const named = (e.groups ?? []).map((g) => (typeof g === "string" ? g : g[0]));
-    groupsOf.set(e.thing, [...groupsOf.get(e.thing)!.filter((g) => !named.includes(g)), ...named]);
+    groups.set(g.group, new Map(g.entries.map((e): [Thing, Member] => [e.thing, [e.thing]])));
+    for (const e of g.entries) groupsOf.get(e.thing)!.push(g.group);
   }
   const built = { entry, parents, groups, groupsOf };
   INDEXES.set(pool, built);
@@ -221,27 +203,77 @@ function asker(pool: Pool) {
     && (c.count ?? []).every(([of, least]) => listOf(of).filter((x) => has(a, x)).length >= least)
     && (c.owns ?? []).every(([of, least]) =>
       listOf(of).filter((x) => owns(ix.entry.get(a)!, x as Thing)).length >= least);
-  return { ix, isGroup, via, has, askedBy, fits };
+  return { ix, isGroup, via, has, listOf, askedBy, fits };
 }
 
-/** every thing of the clauses with the clause it is of, at its rarity in that clause's group through the first link
- * of the clause it has; of its Ones in a Wuwillion, only those of the earliest such link stay one (by base, last) */
+/** every thing of the clauses with the clause it is of, at its base through the first link of the clause it has (an
+ * `owns` clause's link the answer's own member). One alone is a One in a Wuwillion, the best of the rarest: one its
+ * link made rarer, then one with the fewest parents (the least told of), then the earliest link's */
 function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Clause }[] {
-  const { ix, via, has, askedBy, fits } = asker(pool);
-  const order = from.flatMap(askedBy);
-  const rated = pool.entries.flatMap((e) => {
+  const { ix, isGroup, via, has, listOf, askedBy, fits } = asker(pool);
+  const ownedBy = (c: Clause): (Thing | Group)[] => (c.owns ?? []).flatMap(([of]) => listOf(of));
+  const order = from.flatMap((c) => [...askedBy(c), ...ownedBy(c)]);
+  const placeIn = (list: Iterable<Thing>, a: Thing): number => [...list].indexOf(a);
+  const rated = pool.entries.flatMap((e, at) => {
     const clause = from.find((c) => fits(e.thing, c));
     if (!clause) return [];
     const by = askedBy(clause).find((x) => has(e.thing, x));
-    const base = (clause.group && ix.groups.get(clause.group)!.get(e.thing)![1]) ?? baseOf(e);
-    const rarity = through(base, by && via(e.thing, by)![1]);
-    return [{ answer: { ...e, name: nameOf(e), rarity }, clause, rank: by ? order.indexOf(by) : order.length }];
+    const own = by ? undefined : (e.members ?? []).find(([m]) => ownedBy(clause).includes(m));
+    const link = by ? via(e.thing, by) : own;
+    const rarity = through(baseOf(e), link?.[1]);
+    const asked = by ?? own?.[0];
+    // its place in the link's list, then in its group's (or the pool's)
+    const place = [
+      !by ? -1 : isGroup(by) ? placeIn(ix.groups.get(by)!.keys(), e.thing)
+        : placeIn((ix.entry.get(by)!.members ?? []).map(([m]) => m), e.thing),
+      clause.group ? placeIn(ix.groups.get(clause.group)!.keys(), e.thing) : at,
+    ];
+    const rank = [rarity === baseOf(e) ? 1 : 0, ix.parents.get(e.thing)!.size,
+      asked ? order.indexOf(asked) : order.length, ...place];
+    // whose it is (OWNERS), then what its clause asks by that it has or owns
+    const owners = (ix.groupsOf.get(e.thing) ?? []).flatMap((g) => OWNERS[g] ?? [])
+      .flatMap((g) => [...ix.parents.get(e.thing)!.keys()].filter((p) => ix.groups.get(g)!.has(p)));
+    const way = [...askedBy(clause).filter((x) => has(e.thing, x)),
+      ...ownedBy(clause).filter((m) => owns(e, m as Thing))].filter((x) => !owners.includes(x as Thing));
+    const facts = [owners, [...new Set(way)]];
+    return [{ answer: { ...e, name: nameOf(e), rarity, note: link?.[2] ?? e.note }, clause, rank, facts }];
   });
-  const first = Math.min(...rated.flatMap((r) => (r.answer.rarity === Rarity.Wuwillion ? [r.rank] : [])));
-  return rated.map(({ answer, clause, rank }) => ({
-    answer: answer.rarity === Rarity.Wuwillion && rank > first ? { ...answer, rarity: Rarity.Legendary } : answer,
-    clause,
-  }));
+  // a fact every answer gives restates the prompt (a Resonator question's Resonators all Resonators)
+  const given = new Map<Thing | Group, number>();
+  for (const r of rated) for (const x of new Set(r.facts.flat())) given.set(x, (given.get(x) ?? 0) + 1);
+  const named = (x: Thing | Group): string => (isGroup(x) ? x : nameOf(ix.entry.get(x)!));
+  const untold = (x: Thing | Group): boolean => !isGroup(x) && ix.groupsOf.get(x)!.some((g) => UNTOLD.includes(g));
+  // nor what its own name says, letters and digits alone (Phantom: Gulpuff's Gulpuff)
+  const plain = (s: string): string => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const why = (facts: (Thing | Group)[][], name: string): Pick<Rated, "why"> => {
+    const tells = (x: Thing | Group): boolean => given.get(x)! < rated.length && !untold(x)
+      && !plain(name).includes(plain(named(x)));
+    const told = facts.map((f) => listed(f.filter(tells).map(named))).filter(Boolean);
+    return told.length ? { why: told } : {};
+  };
+  const rarest = Math.max(...rated.map((r) => TIERS.indexOf(r.answer.rarity)));
+  const top = rated.filter((r) => TIERS.indexOf(r.answer.rarity) === rarest)
+    .reduce<(typeof rated)[number] | undefined>((a, b) => (!a || ahead(b.rank, a.rank) ? b : a), undefined);
+  return rated.map((r) => {
+    const answer = { ...r.answer, ...why(r.facts, r.answer.name) };
+    return {
+      answer: r === top ? { ...answer, rarity: Rarity.Wuwillion }
+        : answer.rarity === Rarity.Wuwillion ? { ...answer, rarity: Rarity.Legendary } : answer,
+      clause: r.clause,
+    };
+  });
+}
+// a list of names, the first few and how many more
+const SHOWN = 3;
+const listed = (names: string[]): string =>
+  names.slice(0, SHOWN).join(", ") + (names.length > SHOWN ? ` +${names.length - SHOWN} more` : "");
+/** an answer's explanation: why it fits, then the note on its link */
+export const explain = (answer: Rated): string =>
+  [...answer.why ?? [], ...answer.note ? [answer.note] : []].join(" · ");
+// whether rank `a` comes before `b`: the first place they differ, lower first
+function ahead(a: number[], b: number[]): boolean {
+  const i = a.findIndex((x, j) => x !== b[j]);
+  return i >= 0 && a[i]! < b[i]!;
 }
 export const query = (pool: Pool, from: readonly Clause[]): Rated[] => rate(pool, from).map((r) => r.answer);
 
@@ -250,6 +282,8 @@ export const query = (pool: Pool, from: readonly Clause[]): Rated[] => rate(pool
 export function ask(pool: Pool, spec: QuestionSpec): Question {
   const { has } = asker(pool);
   const answers = query(pool, spec.from);
+  const miss = answers.find((a) => baseOf(a) === Rarity.Miss);
+  if (miss) throw new Error(`"${spec.prompt}" takes ${miss.name}, which has no base: a miss is never an answer`);
   const own = new Set(answers.flatMap(namesOf));
   const refusals = [...spec.from.flatMap((c) => (c.group ? [c.group] : [])), ...spec.refuse ?? []];
   const refused = pool.entries.filter((e) => refusals.some((r) => has(e.thing, r)));

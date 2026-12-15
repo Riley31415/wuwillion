@@ -1,5 +1,6 @@
 import type { Entry } from "../model.js";
 import { Thing } from "../thing.js";
+import { Rarity } from "../tiers.js";
 
 // what a Resonator has or is, more than one may apply, each owning its Resonators
 export const RESONATOR_TRAITS: Entry[] = [
@@ -39,7 +40,7 @@ export const RESONATOR_TRAITS: Entry[] = [
     thing: Thing.HasACoordinatedAttack,
     members: [
       [Thing.Zhezhi, undefined, "Inklit Spirits from her Liberation Living Canvas"],
-      [Thing.Baizhi, undefined, "You'tan's Remnant Entities from her Liberation"],
+      [Thing.Baizhi, Rarity.Wuwillion, "You'tan's Remnant Entities from her Liberation"],
       [Thing.Mortefi, undefined, "Marcato in his Liberation's Burning Rhapsody"],
       [Thing.Yinlin, undefined, "Judgement Strike on her Punishment Mark"],
       [Thing.Yuanwu, undefined, "his Skill's Thunder Wedge"],

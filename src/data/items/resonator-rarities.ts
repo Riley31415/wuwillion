@@ -7,7 +7,7 @@ export const RESONATOR_RARITIES: Entry[] = [
     thing: Thing.FourStarResonator,
     members: [
       [Thing.Sanhua], [Thing.Baizhi], [Thing.Youhu], [Thing.Mortefi], [Thing.Chixia], [Thing.Yuanwu], [Thing.Buling],
-      [Thing.Lumi], [Thing.Yangyang], [Thing.Aalto], [Thing.Danjin], [Thing.Taoqi],
+      [Thing.Lumi], [Thing.YangyangAero], [Thing.Aalto], [Thing.Danjin], [Thing.Taoqi],
     ],
     aliases: ["4 Star Resonator", "4-star Resonator"],
   },

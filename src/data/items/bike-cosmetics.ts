@@ -1,5 +1,4 @@
 import type { Entry } from "../model.js";
-import { Group } from "../group.js";
 import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
@@ -15,11 +14,11 @@ export const BIKE_LIVERIES: Entry[] = [
   cosmetic(Thing.HorizonLookout), cosmetic(Thing.SingerInDeepspace), cosmetic(Thing.SnowMoonAndFlowers),
   cosmetic(Thing.WutherAsOne), cosmetic(Thing.CallFromBeyondTheStars), cosmetic(Thing.FlowersForYou),
   {
-    ...cosmetic(Thing.QUEEN, Rarity.Rare), groups: [Group.MoneyPurchase],
+    ...cosmetic(Thing.QUEEN, Rarity.Rare),
     aliases: ["Queen Bundle", "Queen Livery"],
   },
   {
-    ...cosmetic(Thing.VIOLET, Rarity.Rare), groups: [Group.MoneyPurchase],
+    ...cosmetic(Thing.VIOLET, Rarity.Rare),
     aliases: ["Violet Bundle", "Violet Livery"],
   },
 ];
@@ -60,12 +59,12 @@ export const BIKE_ACCESSORIES: Entry[] = [
 
 export const BIKE_CHASSIS: Entry[] = [
   cosmetic(Thing.VoyagingStar), cosmetic(Thing.CloudRide),
-  { ...cosmetic(Thing.CrystalSkyChassisSet, Rarity.Rare), groups: [Group.MoneyPurchase], aliases: ["Crystal Sky"] },
+  { ...cosmetic(Thing.CrystalSkyChassisSet, Rarity.Rare), aliases: ["Crystal Sky"] },
 ];
 
 export const BIKE_MODEL_SETS: Entry[] = [
   {
-    ...cosmetic(Thing.NightveilPiercerModelSet, Rarity.Rare), groups: [Group.MoneyPurchase],
+    ...cosmetic(Thing.NightveilPiercerModelSet, Rarity.Rare),
     aliases: ["Nightveil Piercer"],
   },
 ];

@@ -1,30 +1,33 @@
-import { conveneBurst, conveneSeconds, conveneStars, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
-import { ROUNDS, dailyDate, diveAt, today } from "./game/dives.js";
+import { conveneBurst, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
+import { ROUNDS, dailyDate, dailyNumber, diveAt, today } from "./game/dives.js";
 import { addRun, runs, type Mode, type Run } from "./game/history.js";
 import { findAnswer } from "./game/match.js";
 import { Ocean } from "./sea/ocean.js";
+import { glitchy } from "./fx/glitch.js";
 import { DEV_KEY, box, button, el, tinted } from "./dom.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, eraOf, peebSrc, type Peeb } from "./sea/peebs.js";
-import { MODE_SKIES, SKIES, skySrc } from "./sea/skies.js";
-import { type Question, type Rated } from "./data/model.js";
+import { explain, type Question, type Rated } from "./data/model.js";
 import { QUESTIONS } from "./data/questions.js";
-import { conveneCue, ding, preloadSound, promptCue, soundControls, splash, startAmbience, wrong } from "./fx/sound.js";
+import { DING_FIRST, DING_METRES, conveneCue, ding, miss, preloadSound, promptCue, soundControls, splash, startAmbience, wrong } from "./fx/sound.js";
 import { spread } from "./game/spread.js";
-import { Rarity, starText, TIERS } from "./data/tiers.js";
+import { Rarity, TIERS } from "./data/tiers.js";
 
 const SECONDS = 25;
 /** linked from a shared result: a placeholder until the site has a home */
 const SITE_URL = "https://wuwillion.example.com";
 const COPIED_MS = 2000;
+/** the results' fade in and out (.done in style.css) */
+const FADE_MS = 500;
 /** the last seconds, when the timer and the dock turn hot */
 const HOT_SECONDS = 5;
 /** typed as an answer, starts a new dive */
-const RESET = "!reset";
-/** typed as an answer (!end3, say), scores this and every prompt after it as one of its answers with that many stars
- * (a miss where it has none, or with no stars given), and goes to the results from that depth: temporary, to test */
-const END = /^!end([1-6])?$/;
-/** typed as an answer (!5star, say), scores as one of the prompt's answers with that many stars: temporary, to test */
-const FORCE = /^!([1-6])star$/;
+const RESET = "-reset";
+/** typed as an answer (-end3, say), scores this and every prompt after it as one of its answers with that many stars
+ * (a miss where it has none, or with 0 or no stars given), and goes to the results from that depth: temporary, to test */
+const END = /^-end([0-6])?$/;
+/** typed as an answer (-5, say), scores as one of the prompt's answers with that many stars, or (-0, -miss) as a
+ * miss: temporary, to test */
+const FORCE = /^-([0-6]|miss)$/;
 
 const app = document.getElementById("app")!;
 const ocean = new Ocean(ROUNDS * TIERS[Rarity.Wuwillion].metres);
@@ -151,22 +154,9 @@ picker.addEventListener("click", (e) => {
 });
 document.body.append(picker);
 
-
-// the sky picker beside Dev: each mode's own sky (the daily's, the endless dive's) unless one is picked, kept
-const SKY_KEY = "wuwillion.sky";
-const skyPick = el("select");
-skyPick.className = "sky-pick";
-skyPick.setAttribute("aria-label", "Sky");
-skyPick.append(new Option("Sky: by mode", ""), ...SKIES.map((sky) => new Option(`Sky: ${sky.name}`, sky.file)));
-skyPick.value = SKIES.some((sky) => sky.file === localStorage.getItem(SKY_KEY)) ? localStorage.getItem(SKY_KEY)! : "";
-const showSky = (): void => ocean.showSky(skySrc(skyPick.value || MODE_SKIES[dive.mode]));
-skyPick.addEventListener("change", () => {
-  localStorage.setItem(SKY_KEY, skyPick.value);
-  showSky();
-});
 // the dev menu, built on its first opening, at once if it was left open
 const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
-document.body.append(box("dev-bar", button("Dev", "dev-open", openDev), skyPick));
+document.body.append(box("dev-bar", button("Dev", "dev-open", openDev)));
 try {
   if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
 } catch {
@@ -192,17 +182,31 @@ function show(phase: string, at: number, ...kids: Node[]): void {
     return dot;
   }));
   count.textContent = `Prompt ${at + 1} / ${round.length}`;
-  screen.replaceChildren(...kids);
+  // anything fading out (linger) stays where it is till it is gone, moving it would restart its animations; the
+  // new screen fades in as it goes, on the same curve, so neither shows before the other
+  for (const node of [...screen.children]) if (!node.classList.contains("leaving")) node.remove();
+  const crossing = screen.children.length > 0;
+  for (const kid of kids) if (crossing && kid instanceof Element) kid.classList.add("arriving");
+  screen.append(...kids);
 }
 
-function card(question: Question, at: number, ...rest: Node[]): HTMLElement {
-  return box("card", box("card-label", `Prompt ${at + 1} / ${round.length}`), box("prompt", question.prompt), ...rest);
+/** fade `node` out where it is on the screen, through the next show, then take it off; nothing in it pressable */
+function linger(node: Element): void {
+  node.classList.add("leaving");
+  setTimeout(() => node.remove(), FADE_MS);
+}
+
+// the prompt card's height, kept on the page (style.css's --card-h) so the gaps round the peeb can make room for it
+const cardSize = new ResizeObserver(([e]) =>
+  app.style.setProperty("--card-h", `${Math.ceil(e!.target.getBoundingClientRect().height)}px`));
+
+function card(question: Question, ...rest: Node[]): HTMLElement {
+  return box("card", box("prompt", question.prompt), ...rest);
 }
 
 // pick a dive back up: its prompts drawn again from the seed, its answers looked up by name, then the screen it was on
 function resume(saved: Dive): void {
   dive = saved;
-  showSky();
   round = diveAt(saved.seed, saved.index);
   results.length = 0;
   const answers = saved.answers.slice(0, round.length);
@@ -225,27 +229,38 @@ function nextDive(): void {
 }
 
 function showStart(): void {
-  const label = dive.mode === "daily" ? "Daily Dive" : "Endless Dive";
+  const label = dive.mode === "daily" ? `Daily Dive ${dailyNumber(dive.index)}` : "Endless Dive";
   const start = button(label, "primary begin", () => playRound(round[0]!));
   // opened on your own pick, so Enter keeps it rather than following the credit's link
   const peebTab = button("", "peeb-tab", () => {
     picker.showModal();
     picks.find((pick) => pick.classList.contains("on"))?.focus();
   });
-  peebTab.append(el("span", "Choose resonator"), tabPeeb);
+  peebTab.append(el("span", "Resonator"), tabPeeb);
   // the last scored dive's results, once there is one
   const last = runs().at(-1);
   const lastTab = last && button("", "last-tab", () => showRun(last));
-  // a list's three lines in the resonator's picture spot, then the label and the depth
-  lastTab?.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">'
-    + '<path d="M5 7h14M5 12h14M5 17h14"/></svg>');
+  // the label and the depth
   lastTab?.append(el("span", "Last dive"), el("b", `${last!.total} m`));
   show("intro", 0,
-    box("title-block", el("h1", "Wuwillion"), box("tagline", "Name the rarest answers")),
+    box("title-block", wobbly("Wuwillion"), glitchy("Name the rarest answers")),
     box("begin-wrap", start,
       box("meta", `${round.length} questions`, el("span", "◆"), `${SECONDS} seconds each`)),
     box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab));
   start.focus();
+}
+
+/** the title, each letter its own so they bob one after another in a wave; read out whole */
+function wobbly(title: string): HTMLElement {
+  const h1 = el("h1");
+  h1.setAttribute("aria-label", title);
+  h1.append(...[...title].map((letter, i) => {
+    const span = el("span", letter);
+    span.setAttribute("aria-hidden", "true");
+    span.style.setProperty("--i", String(i));
+    return span;
+  }));
+  return h1;
 }
 
 /** ask `question`, with `ms` left on its clock (all of it, unless picked back up) */
@@ -258,17 +273,22 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   const input = el("input");
   input.autocomplete = "off";
   input.spellcheck = false;
-  input.placeholder = "Answer...";
+  input.placeholder = "type your answer...";
   input.setAttribute("aria-label", "Your answer");
   input.value = dive.typed ?? "";
   const send = el("button", "Dive");
   send.className = "primary";
+  // pressed, it leaves the focus in the answer box, so a phone's keyboard stays up and the dock holds still
+  send.addEventListener("pointerdown", (e) => e.preventDefault());
   const form = el("form");
   form.className = "dock-inner";
   form.append(timerRing, box("input-col", input), send);
   const feedback = box("feedback");
   const dock = box("dock", form);
-  show("answering", at, card(question, at, box("hint", "Rarer answers dive deeper!")), feedback, dock);
+  const prompt = card(question, box("hint", "Rarer answers dive deeper!"));
+  show("answering", at, box("over-peeb asking", prompt), feedback, dock);
+  cardSize.disconnect();
+  cardSize.observe(prompt);
   promptCue();
   input.focus();
   input.setSelectionRange(input.value.length, input.value.length);
@@ -293,8 +313,9 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
     }
     const forcing = FORCE.exec(text.toLowerCase());
     if (forcing && !final) {
-      const forced = question.answers.find((a) => TIERS[a.rarity].stars === Number(forcing[1]));
-      if (forced) {
+      const stars = forcing[1] === "miss" ? 0 : Number(forcing[1]);
+      const forced = question.answers.find((a) => TIERS[a.rarity].stars === stars);
+      if (forced || !stars) {
         clearInterval(timer);
         return showResult(forced);
       }
@@ -306,8 +327,6 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
     const match = findAnswer(text, question);
     if (final || match?.exact) {
       clearInterval(timer);
-      // time ran out on no answer, an empty box included: the sound Enter on one that is not accepted plays
-      if (final && !match) wrong();
       showResult(match?.answer);
     } else if (match) {
       input.value = match.name;
@@ -352,20 +371,6 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   });
 }
 
-/** where a hit on `question` landed, in the prompt card's place: its stars, tier, answer and metres, or the miss */
-function banner(hit: Rated | undefined): HTMLElement {
-  if (!hit) {
-    const miss = TIERS[Rarity.Miss];
-    return box("card banner miss", box("tier-name", miss.label), box("tier-pts", el("span", "+"), `${miss.metres} m`));
-  }
-  const tier = TIERS[hit.rarity];
-  return tinted(box("card banner",
-    box("tier-stars", starText(hit.rarity)), box("tier-name", tier.label),
-    box("tier-pts", el("span", "+"), `${tier.metres} m`),
-    box("tier-answer", `"${hit.name}"`),
-  ), hit.rarity);
-}
-
 function showResult(hit: Rated | undefined): void {
   results.push(hit);
   keepAnswers();
@@ -392,39 +397,95 @@ function runOf(): Run {
   };
 }
 
-/** the dive to the last answer's depth, then its banner and Next; `reveal` plays the convene, with its sound and a
- * bell as each star shows, for a 4★ or rarer hit before the dive, and a 1★ to 3★ hit's ding as the dive starts */
+/** how many times round the peeb spins landing an answer of so many stars: 3★ once, 4★ twice, 5★ four times */
+const SPINS = [0, 0, 0, 1, 2, 4];
+/** how many metres before a tier's depth the answer takes its colour */
+const TINT_EARLY = 10;
+/** the dive to the last answer's depth, then its rarity and Next. The answer rides over the peeb, taking each tier's
+ * colour as the dive passes halfway to that tier's depth (Common 5 m down, Too Clever 20 m...); with `reveal`, a
+ * bell rings with each, and its last on landing, and a 4★ or rarer hit plays the convene 10 m past the tier
+ * before its own, the dive going on beneath it, and spins the peeb as it lands; the rarity and Next wait for both */
 function showFeedback(reveal: boolean): void {
   const hit = results[results.length - 1];
-  const stars = TIERS[rarityOf(hit)].stars;
+  const rarity = rarityOf(hit);
+  const stars = TIERS[rarity].stars;
+  const convene = reveal && stars >= REVEAL_STARS;
   const wrap = box("next-wrap");
-  // the answer, in its rarity's colour, over the peeb as it dives; the banner takes its place on landing
-  const said = hit && tinted(box("said", `“${hit.name}”`), hit.rarity);
+  if (reveal && !stars) miss();
+  // in the prompt card's place, with no box: the rarity (shown on landing, its room kept so nothing moves), the
+  // answer, the metres counting up as the peeb dives, and any note; all in the miss's grey to start, so the colour
+  // gives nothing away before the dive gets there
+  const tier = box("said-tier", TIERS[rarity].label);
+  const metres = document.createTextNode("0");
+  const said = tinted(box("said",
+    tier, ...(hit ? [box("said-answer", `“${hit.name}”`)] : []),
+    // a miss goes nowhere, so it has no metres
+    ...(stars ? [box("said-pts", metres, el("span", "\u00a0m"))] : []),
+    // why it counts, where the data tells, under the metres on landing
+    ...(hit && explain(hit) ? [box("said-why", explain(hit))] : [])), Rarity.Miss);
   show("feedback", results.length - 1, wrap);
+  let from = ocean.metres;
+  let counting = true;
+  const count = (): void => {
+    if (!counting) return;
+    metres.data = String(Math.round(Math.min(TIERS[rarity].metres, Math.max(0, ocean.metres - from))));
+    requestAnimationFrame(count);
+  };
   const land = (): void => {
-    said?.remove();
+    counting = false;
+    metres.data = String(TIERS[rarity].metres);
+    tinted(said, rarity).classList.add("landed");
     const go = results.length < round.length
       ? button("Next", "primary", () => playRound(round[results.length]!))
       : button("Surface", "primary", surface);
-    wrap.before(banner(hit));
     wrap.append(go);
     go.focus();
   };
+  // lands once the dive and any convene are both over
+  let waiting = convene ? 2 : 1;
+  const over = (): void => {
+    if (!--waiting) land();
+  };
   // after any rise still under way (Surface's, an answer given before it got up)
-  const dive = (): void => ocean.settled(() => {
-    if (reveal && stars < REVEAL_STARS) ding(stars);
-    if (said) wrap.before(said);
-    ocean.diveTo(depthOf(), land);
+  ocean.settled(() => {
+    wrap.before(box("over-peeb", said));
+    from = ocean.metres;
+    ocean.diveTo(depthOf(), () => {
+      // a 3★ or rarer peeb spins as it lands, the convene or no, SPINS[stars] times
+      const turns = SPINS[stars] ?? 0;
+      if (reveal && turns > 0) ocean.spin(turns, 900 + 500 * turns);
+      over();
+    });
+    count();
+    // a ding every DING_METRES from DING_FIRST m down, the landing's included, each a step higher; none for a miss
+    const metres = depthOf() - from;
+    for (let n = 0; reveal && stars && DING_FIRST + n * DING_METRES <= metres; n++) {
+      ocean.passing(from + DING_FIRST + n * DING_METRES, () => ding(n));
+    }
+    // each tier's colour TINT_EARLY m before its depth (Common as the dive starts, Too Clever at 20 m...), but
+    // never before the depth of the tier above it
+    const rarities = Object.values(Rarity);
+    for (const step of rarities) {
+      const rung = TIERS[step].stars;
+      if (rung > stars) continue;
+      const next = rung < stars ? TIERS[rarities[rung + 1]!].metres : TIERS[step].metres;
+      ocean.passing(from + Math.max(TIERS[step].metres, next - TINT_EARLY), () => {
+        // the colour a tier ahead, up to its own: Common with the first, Too Clever with the second...
+        const shown = rarities[Math.min(rung + 1, stars)]!;
+        tinted(said, shown);
+      });
+    }
+    // a reveal's convene comes in 10 m past the tier before its own
+    if (convene) ocean.passing(from + TIERS[rarities[stars - 1]!].metres + 10, startConvene);
   });
-  if (!reveal || stars < REVEAL_STARS) return dive();
-  // the peeb spins where it is through the reveal (once for a 4★, once more for each star past that), then dives
-  ocean.spin(stars - 3, conveneSeconds(stars) * 1000);
-  const cue = conveneCue(stars, conveneBurst(stars), conveneStars(stars));
-  // skipped, the cue fades with the reveal; otherwise its tail rings on through the dive
-  void playConvene(stars).then((skipped) => {
-    if (skipped) cue();
-    dive();
-  });
+  function startConvene(): void {
+    const cue = conveneCue(stars, conveneBurst(stars));
+    // skipped, the cue fades with the reveal; otherwise its tail rings on
+    void playConvene(stars).then((skipped) => {
+      if (skipped) cue();
+      over();
+    });
+  }
 }
 
 // the finished dive's results open at once, the peeb rising to the top behind them as the next dive starts
@@ -436,59 +497,90 @@ function surface(): void {
   showRun(run);
 }
 
-/** a run's results, as scored, over the dimmed sea, with Close (back to the start) beside Share */
+/** a run's results, as scored, over the dimmed sea, with Close (back to the start) beside Copy and Share */
 function showRun(run: Run): void {
-  const main = button("Close", "primary begin", showStart);
+  // Close: the start shown underneath (its title fading in), the results laid back over it fading out, then gone
+  const main = button("Close", "primary begin", () => {
+    linger(done);
+    showStart();
+  });
   const rows = run.answers.map((a) => {
     const missed = a.rarity === Rarity.Miss;
     const row = box(missed ? "row miss" : "row",
-      box("row-prompt", a.prompt),
-      box("row-answer", missed ? TIERS[a.rarity].label : `${a.answer} · ${starText(a.rarity)}`),
+      box("row-q", a.prompt),
+      box("row-answer", missed ? TIERS[a.rarity].label : `“${a.answer ?? ""}”`),
       box("row-pts", `${a.metres} m`));
     return missed ? row : tinted(row, a.rarity);
   });
   // a row (anywhere on it, its › the keyboard's way in) opens every answer to its prompt in a panel beside the
-  // rows; it again closes it, another's swaps it. A prompt matching none in the game now has no answers to open
+  // rows; it again closes it, another's swaps it. Too narrow for both, the panel slides over the rows instead, with
+  // Back to slide them back. A prompt matching none in the game now has no answers to open
   const panel = box("answers");
   const review = box("review", box("rows", ...rows), panel);
   let open = -1;
+  const pick = (i: number): void => {
+    open = i;
+    review.classList.toggle("open", open >= 0);
+    rows.forEach((r, j) => r.classList.toggle("on", j === open));
+  };
+  // in the questions' own text, after a chevron drawn as the rows' is, turned back
+  const back = button("Back", "answers-back", () => pick(-1));
+  back.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>');
   rows.forEach((row, i) => {
     const question = QUESTIONS.find((q) => q.prompt === run.answers[i]!.prompt);
     if (!question) return;
-    const more = el("button", "›");
+    const more = el("button");
     more.className = "row-more";
     more.type = "button";
     more.setAttribute("aria-label", "Every answer");
+    // a chevron drawn, not typed, so it sits in the row's middle whatever the font's metrics
+    more.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
     row.append(more);
+    // closing keeps the list, so it is still there as it slides or narrows away
     row.addEventListener("click", () => {
-      open = open === i ? -1 : i;
-      review.classList.toggle("open", open >= 0);
-      rows.forEach((r, j) => r.classList.toggle("on", j === open));
-      panel.replaceChildren(...(open >= 0 ? [answerList(question, run.answers[i]!.answer)] : []));
+      pick(open === i ? -1 : i);
+      if (open >= 0) panel.replaceChildren(back, answerList(question, run.answers[i]!.answer));
     });
   });
-  // copies the dive as a line of squares, one per prompt by its rarity, with the depth and the site
-  const label = el("span", "Share");
-  const share = button("", "begin share", () => {
-    void navigator.clipboard.writeText(shareText(run)).then(() => {
-      label.textContent = "Copied!";
-      setTimeout(() => (label.textContent = "Share"), COPIED_MS);
+  // the dive as a line of squares, one per prompt by its rarity, with the depth and the site: Copy puts it on the
+  // clipboard; Share, only where the device has a share sheet, hands it to that
+  const text = shareText(run);
+  const copyLabel = el("span", "Copy");
+  const copy = button("", "begin share", () => {
+    void navigator.clipboard.writeText(text).then(() => {
+      copyLabel.textContent = "Copied!";
+      setTimeout(() => (copyLabel.textContent = "Copy"), COPIED_MS);
     });
   });
-  // after the label, the copy mark: two sheets, one over the other
-  share.append(label);
-  share.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">'
+  // the copy mark: two sheets, one over the other
+  copy.append(copyLabel);
+  copy.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">'
     + '<rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 '
     + '5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></svg>');
+  const sending = [copy];
+  // TEMPORARY: `|| true` forces Share to show, to see it; take it out again
+  if ((typeof navigator.share === "function" && (navigator.canShare?.({ text }) ?? true)) || true) {
+    // closing the sheet unshared, or a refusal, leaves things as they were
+    const share = button("", "begin share", () => void navigator.share({ text }).catch(() => undefined));
+    // the share mark: an arrow out of a box's corner, as for a new tab
+    share.append(el("span", "Share"));
+    share.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true">'
+      + '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11'
+      + 'A1.5 1.5 0 0 1 5.5 6H10"/></svg>');
+    sending.push(share);
+  }
   const when = run.mode === "daily"
-    ? `Daily Dive · ${dailyDate(run.index)}`
+    ? `Daily Dive ${dailyNumber(run.index)} · ${dailyDate(run.index)}`
     : `Endless Dive · Seed ${run.seed}`;
-  show("done", round.length - 1, box("done", box("done-inner",
+  const done = box("done", box("done-inner",
     box("done-when", when),
     box("done-total", String(run.total), el("span", " m")),
     spread(run.total, run.answers.length),
     review,
-    box("done-actions", main, share))));
+    box("done-actions", main, box("done-send", ...sending))));
+  // whatever was on screen (the start, opened from it) fades out under the results fading in
+  for (const node of screen.children) linger(node);
+  show("done", round.length - 1, done);
   main.focus();
 }
 
@@ -506,8 +598,9 @@ function answerList(q: Question, yours: string | null | undefined): HTMLElement 
   const sections = Object.values(Rarity).reverse().flatMap((tier) => {
     const these = q.answers.filter((a) => a.rarity === tier);
     return these.length ? [tinted(box("list-tier",
-      box("list-head", `${starText(tier)} ${TIERS[tier].label}`, el("span", `${TIERS[tier].metres} m`)),
-      ...these.map((a) => box(a.name === yours ? "list-answer yours" : "list-answer", a.name))), tier)] : [];
+      box("list-head", TIERS[tier].label, el("span", `${TIERS[tier].metres} m`)),
+      ...these.map((a) => box(a.name === yours ? "list-answer yours" : "list-answer", a.name,
+        ...(explain(a) ? [el("span", explain(a))] : [])))), tier)] : [];
   });
   return box("list-scroll", ...sections);
 }

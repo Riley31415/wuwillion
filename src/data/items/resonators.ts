@@ -54,7 +54,7 @@ export const RESONATORS: Entry[] = [
   },
   {
     thing: Thing.Baizhi,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
     members: [
       [Thing.Healing, undefined, "team: her Skill, Liberation, Intro and Outro"],
       [Thing.DestinedPromise], [Thing.EmergencyPlan], [Thing.MomentaryUnion], [Thing.Youtan], [Thing.BloomingGlory],
@@ -155,7 +155,7 @@ export const RESONATORS: Entry[] = [
   },
   {
     thing: Thing.Brant,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     members: [
       [Thing.Healing, undefined, "team: his Liberation and Forte's Bravo"],
       [Thing.Shield, undefined, "team: his Forte Returned from Ashes"],
@@ -302,7 +302,7 @@ export const RESONATORS: Entry[] = [
 
   {
     thing: Thing.XiangliYao,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
     members: [
       [Thing.VeritysHandle], [Thing.Probe], [Thing.Deduction], [Thing.CogitationModel], [Thing.LawOfReigns],
       [Thing.ResilientTruthseeker],
@@ -445,17 +445,18 @@ export const RESONATORS: Entry[] = [
       [Thing.AeroErosionDebuff],
     ],
   },
+  // her Aero kit, as Rover's are his: the person is Yangyang, and Yangyang: Xuanling her Havoc kit
   {
-    thing: Thing.Yangyang,
-    base: Rarity.Rare,
+    thing: Thing.YangyangAero,
+    name: "Yangyang",
+    base: Rarity.Common,
     members: [
       [Thing.FeatherAsBlade], [Thing.StormyStrike], [Thing.ZephyrSong], [Thing.ZephyrDomain], [Thing.WindSpirals],
       [Thing.AWingedSong],
       [Thing.Restore4ResonanceEnergyPerSecond],
       [Thing.FeatherRelease],
     ],
-    // her Havoc kit's name, for where only she is an answer: in quests, regions, organizations
-    aliases: ["Yangyang: Xuanling"],
+    aliases: ["Aero Yangyang"],
   },
 
   {
@@ -518,7 +519,7 @@ export const RESONATORS: Entry[] = [
 
   {
     thing: Thing.Shorekeeper,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     members: [
       [Thing.Healing, undefined, "team: her Skill, Stellarealm and Intro"],
       [Thing.StellarSymphony], [Thing.OriginCalculus], [Thing.ChaosTheory], [Thing.EndLoop], [Thing.DimStarButterfly],
@@ -555,7 +556,7 @@ export const RESONATORS: Entry[] = [
     base: Rarity.Common,
     members: [
       [Thing.Healing, undefined, "team: her Liberation's mark, Forte attacks and Outro"],
-      [Thing.Shield, undefined,
+      [Thing.Shield, Rarity.Wuwillion,
         "team: Grace of Life saves a teammate from a fatal blow, once every 10 minutes"],
       [Thing.Cultivation], [Thing.StarflowerBlooms], [Thing.BotanyExperiment], [Thing.ArborealFlourish],
       [Thing.BuddingGreen],
@@ -602,7 +603,7 @@ export const RESONATORS: Entry[] = [
   },
   {
     thing: Thing.Lucy,
-    base: Rarity.Legendary,
+    base: Rarity.Rare,
     members: [
       [Thing.SpectralTrigger], [Thing.LockedThread], [Thing.ThreadShredding], [Thing.DualThreading],
       [Thing.MultiThreading], [Thing.SingleThreading], [Thing.ProtocolBreach], [Thing.Netrunner],
@@ -701,6 +702,7 @@ export const RESONATORS: Entry[] = [
       [Thing.MaxNegativeStatusStacksPlus3],
       [Thing.HavocBaneDebuff], [Thing.Stagnation], [Thing.UnseenSnare],
       [Thing.SawringBlitz], [Thing.SawringEradication], [Thing.SerratedLoop],
+      [Thing.DEFIgnore18],
     ],
   },
   {
@@ -747,14 +749,14 @@ export const RESONATORS: Entry[] = [
       [Thing.HavocBaneDebuff], [Thing.Stagnation, undefined, "at Resonance Chain 1"],
       [Thing.HarkTheWind],
     ],
-    aliases: ["Xuanling"],
+    aliases: ["Xuanling", "Yangyang", "Havoc Yangyang"],
   },
 
   {
     thing: Thing.Taoqi,
     base: Rarity.Wuwillion,
     members: [
-      [Thing.Healing, undefined, "self: her Skill Fortified Defense"],
+      [Thing.Healing, Rarity.Wuwillion, "self: her Skill Fortified Defense"],
       [Thing.Shield, undefined, "team: Rocksteady Shields from her Skill; her Forte's Power Shift"],
       [Thing.ConcealedEdge], [Thing.FortifiedDefense], [Thing.Unmovable], [Thing.AQuietMoment],
       [Thing.ResonanceSkillDMGAmplification38Pct],
@@ -772,5 +774,7 @@ export const RESONATORS: Entry[] = [
     ],
     aliases: ["Rover: Spectro", "Rover: Havoc", "Rover: Aero", "Rover: Electro", "Spectro Rover", "Havoc Rover",
       "Aero Rover", "Electro Rover"],
-  }
+  },
+  // the person, both kits' names hers: quests, regions, organizations and her model
+  { thing: Thing.Yangyang, base: Rarity.Common, aliases: ["Yangyang: Xuanling", "Aero Yangyang", "Havoc Yangyang"] },
 ];

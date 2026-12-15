@@ -6,6 +6,13 @@
 <meta http-equiv="Cache-Control" content="no-store">
 <title>Wuwillion</title>
 <link rel="stylesheet" href="./src/style.css">
+<!-- Lagu Sans (style.css's @font-face), fetched at once so the page is drawn in it from the start, not redrawn -->
+<link rel="preload" as="font" type="font/woff2" href="./res/fonts/lagu-sans/LaguSans-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./res/fonts/lagu-sans/LaguSans-Medium.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./res/fonts/lagu-sans/LaguSans-Bold.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./res/fonts/lagu-sans/LaguSans-Black.woff2" crossorigin>
+<!-- the sky (style.css's .sky-art), fetched at once rather than once the script has built the page -->
+<link rel="preload" as="image" href="./res/skies/night.webp" fetchpriority="high">
 </head>
 <body>
 <main id="app"></main>

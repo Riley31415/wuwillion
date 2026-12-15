@@ -180,11 +180,6 @@ export const PHANTOMS: Entry[] = [
     aliases: ["Mourning Aix"],
   },
   {
-    thing: Thing.PhantomNightmareMourningAix,
-    base: Rarity.Legendary,
-    aliases: ["Nightmare: Mourning Aix"],
-  },
-  {
     thing: Thing.PhantomFallacyOfNoReturn,
     base: Rarity.Rare,
     aliases: ["Fallacy of No Return"],

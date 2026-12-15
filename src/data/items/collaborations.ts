@@ -8,10 +8,11 @@ export const COLLABORATIONS: Entry[] = [
   {
     thing: Thing.CyberpunkEdgerunners,
     base: Rarity.Common,
-    aliases: ["Cyberpunk", "Edgerunners"],
+    aliases: ["Cyberpunk 2077", "CD Projekt Red", "CDPR", "Cyberpunk", "Edgerunners"],
   },
   {
-    thing: Thing.Persona, base: Rarity.Common, aliases: ["Persona 5", "Persona 3"],
+    thing: Thing.Persona, base: Rarity.Common, aliases: ["Persona 5 Royal", "P5R", "Persona 3 Reload", "P3R",
+      "Persona 5", "Persona 3"],
     members: [[Thing.MakotoYuki], [Thing.Joker], [Thing.Aigis], [Thing.Mona], [Thing.QUEEN], [Thing.VIOLET]],
   },
   {
@@ -71,4 +72,15 @@ export const COLLABORATIONS: Entry[] = [
     thing: Thing.KeihanRailway,
     base: Rarity.Wuwillion, note: "JP only", aliases: ["Keihan", "Eizan Railway"],
   },
+  // the 3.5 special program's (Inven Global), and China's tea shops (game8)
+  {
+    thing: Thing.EscapeFromDuckovCollaboration,
+    name: "Escape from Duckov",
+    base: Rarity.Legendary,
+    aliases: ["Duckov"],
+  },
+  { thing: Thing.HeyDolls, base: Rarity.Legendary, note: "mini-figures of Echoes" },
+  { thing: Thing.CoCo, base: Rarity.Legendary, note: "China", aliases: ["CoCo Fresh Tea"] },
+  { thing: Thing.NaixueTea, base: Rarity.Legendary, note: "China", aliases: ["Nayuki"] },
+  { thing: Thing.MarchMonster, base: Rarity.Legendary },
 ];

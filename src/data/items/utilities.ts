@@ -37,9 +37,9 @@ export const UTILITIES: Entry[] = [
 
   {
     thing: Thing.ExpeditionMotorbike,
-    base: Rarity.Rare,
+    base: Rarity.Common,
     note: "a vehicle",
-    aliases: ["Motorbike"],
+    aliases: ["Motorbike", "Bike"],
   },
   {
     thing: Thing.Flight,
@@ -72,4 +72,17 @@ export const UTILITIES: Entry[] = [
   },
 
   { thing: Thing.InscriptionDevice, base: Rarity.Wuwillion, note: "leaves Memos for other players" },
+  // the wiki's Utilities page: standard, motorbike and quest-region special utilities
+  { thing: Thing.TransformationCuddleWuddle, base: Rarity.Rare, aliases: ["Cuddle Wuddle"] },
+  { thing: Thing.TransformationLottieLost, base: Rarity.Legendary },
+  { thing: Thing.HoverdroidShooter, base: Rarity.Legendary },
+  { thing: Thing.AutopilotMode, base: Rarity.Legendary, aliases: ["Motorbike Auto Parking"] },
+  { thing: Thing.MontelliClearanceModule, base: Rarity.Legendary },
+  { thing: Thing.ZoomCamera, base: Rarity.Legendary },
+  { thing: Thing.QuickhackModule, base: Rarity.Legendary },
+  { thing: Thing.TraceScale, base: Rarity.Legendary },
+  { thing: Thing.OrigamiConstruct, base: Rarity.Legendary },
+  { thing: Thing.CopperMirrorOfTruth, base: Rarity.Legendary },
+  { thing: Thing.ActivatedChronoSign, base: Rarity.Legendary },
+  { thing: Thing.WiltingReverberation, base: Rarity.Legendary },
 ];

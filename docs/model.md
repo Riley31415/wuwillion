@@ -15,6 +15,12 @@ include "(Quest)" and "(Faction)".
 `src/data/group.ts` is the `Group` enum. A group is what a question asks among: Resonator, Weapon, Quest, Cosmetic and
 so on. Each group is a section of the dev menu's Answers tab. A group is never a thing, so it is never an answer.
 
+A group says what a thing is, and each thing is in one group: its file's. Everyone knows a Resonator is a Resonator,
+so a group carries no rarity. Anything else a thing counts as is a parent. The Item Type group
+(`src/data/items/item-types.ts`) holds those parents, such as "Counts as Material" for the critters and
+"Synthesizable". The Community Type group does the same for community members: Content Creator, Theorycrafter and
+Speedrunner each own everyone known for it, Maygi as both a theorycrafter and a content creator.
+
 A few groups hold tags that no question asks for alone, such as "1C echo", "Overlord enemy" or
 "500%+ Motion Value".
 
@@ -26,27 +32,20 @@ An `Entry` is everything known about a thing. It is the same in every question.
 |-------|---------|
 | `thing` | The thing it describes |
 | `name` | How it reads, when that differs from the thing's string |
-| `base` | Its base rarity: how hard it is to name among its groups. A miss when left out |
+| `base` | How well known it is that it exists. A miss when left out, only for what is never an answer |
 | `note` | A fact shown wherever it is an answer |
-| `groups` | Groups it is in besides its file's own |
 | `members` | What it owns: its children |
 | `aliases` | Other accepted spellings |
 
 Each file in `src/data/items/` exports a list of entries. `src/data/questions.ts` puts each list into its group with
 `group(Group.X, ENTRIES)`, and `pool()` joins them into the `POOL`.
 
-An entry can also join other groups itself. It may give the group alone, or a tuple with a rarity and a note:
-
-```ts
-groups: [Group.Havoc, [Group.ExplorationMechanic, "glides"]]
-```
-
-`pool()` can also take loose entries that sit in no group; the dev menu lists them under "No group".
+Building a question throws if any of its answers has no base: a miss is never an answer.
 
 ## Ownership
 
-A `Member` is `[thing, rarity?, note?]`. An owner lists its children in `members`. The link's rarity is Common when
-left out. Its note is a fact no thing fits, such as an attack's Motion Value.
+A `Member` is `[thing, rarity?, note?]`. An owner lists its children in `members`. The link's rarity is how well
+known it is that the owner has that child, and is Common when left out. Its note is a fact no thing fits, such as an attack's Motion Value.
 
 Each link is written once, by the broader thing:
 
@@ -58,6 +57,21 @@ Each link is written once, by the broader thing:
 - a type owns its items (see [Type patterns](types.md))
 
 Questions read links both ways, so the child never repeats the link.
+
+## Explanations
+
+Each answer of a question is told with why it fits, past what the prompt already says (`rate()` in `model.ts`,
+shown by `explain()`):
+
+1. **Whose it is**: its parents in the groups `OWNERS` (`group.ts`) names for its group. A passive gives its weapon,
+   an Action its Resonator.
+2. **Which way it fits**: what its clause asks by that it has or owns. A Sword-or-Pistol weapon gives "Pistols", a
+   Resonator in 3+ main quests gives those quests.
+3. **The note**: the one on the link it was asked by, else its own.
+
+A fact is left out when every answer of the question gives it (it restates the prompt), when it is in an `UNTOLD`
+group (Item Type's "Counts as …", a group in all but name), or when the answer's own name already says it
+(Phantom: Gulpuff's Gulpuff). A list past three names ends "+N more".
 
 ## Load-time checks
 

@@ -3,13 +3,12 @@ import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
 export const FACTIONS: Entry[] = [
-  { thing: Thing.LaGuardiaFaction, name: "La Guardia", base: Rarity.Legendary },
   {
     thing: Thing.StartorchAcademyFaction, name: "Startorch Academy",
     base: Rarity.Common,
     members: [
       [Thing.Lucilla], [Thing.Aemeath], [Thing.Mornye], [Thing.Lynae], [Thing.LuukHerssen], [Thing.Chisa],
-      [Thing.Lixian], [Thing.Nivora], [Thing.Sevi], [Thing.IRIS], [Thing.Warren], [Thing.Arman], [Thing.Mayo],
+      [Thing.Lixian], [Thing.Sevi], [Thing.IRIS], [Thing.Warren], [Thing.Arman], [Thing.Mayo],
       [Thing.Lenie], [Thing.ProfessorSakya],
     ],
     aliases: ["Startorch"],
@@ -37,7 +36,7 @@ export const FACTIONS: Entry[] = [
     thing: Thing.TheFractsidus,
     base: Rarity.Common,
     members: [
-      [Thing.Phrolova], [Thing.Denia], [Thing.ScarNpc], [Thing.GrandArchitect], [Thing.Cristoforo], [Thing.Nivora],
+      [Thing.Phrolova], [Thing.Denia], [Thing.ScarNpc], [Thing.GrandArchitect], [Thing.Cristoforo],
       [Thing.Warren],
     ],
   },
@@ -62,7 +61,7 @@ export const FACTIONS: Entry[] = [
   },
   {
     thing: Thing.TheFisaliaFamily,
-    base: Rarity.Rare,
+    base: Rarity.Uncommon,
     members: [[Thing.Cantarella]],
     aliases: ["Fisalia"],
   },
@@ -123,4 +122,26 @@ export const FACTIONS: Entry[] = [
 
   // the delivery company whose ads run through half the cast's stories, and whose Navigator is Lumi
   { thing: Thing.LolloLogistics, base: Rarity.Wuwillion, members: [[Thing.Lumi], [Thing.Maji]], aliases: ["Lollo"] },
+  // the wiki's Category:Factions, Huanglong's and the New Federation's past the story's own
+  { thing: Thing.Nethermancers, base: Rarity.Rare, members: [[Thing.Jingran]] },
+  { thing: Thing.XuanfangWardens, base: Rarity.Rare, members: [[Thing.Qingxiao], [Thing.Yangyang]] },
+  { thing: Thing.Exiles, base: Rarity.Rare },
+  { thing: Thing.Censorate, base: Rarity.Legendary },
+  { thing: Thing.ZhuojunAtelier, base: Rarity.Legendary, members: [[Thing.Jingran]] },
+  { thing: Thing.MikoOfFlamingSakura, base: Rarity.Legendary, members: [[Thing.Hiyuki]] },
+  { thing: Thing.MinistryOfForeignAffairs, base: Rarity.Legendary },
+  { thing: Thing.HouseSilva, base: Rarity.Legendary },
+  { thing: Thing.Celestials, base: Rarity.Legendary, members: [[Thing.Hsin]] },
+  { thing: Thing.HeliodicSix, base: Rarity.Legendary },
+  { thing: Thing.NovialleRegenerativeGroup, base: Rarity.Legendary },
+  { thing: Thing.Cultivators, base: Rarity.Legendary },
+  { thing: Thing.TetragonTemple, base: Rarity.Legendary },
+  { thing: Thing.EphorsPalace, base: Rarity.Legendary },
+  { thing: Thing.VulcanMining, base: Rarity.Legendary },
+  { thing: Thing.BeastBeneath, base: Rarity.Legendary },
+  { thing: Thing.AshridgeEnergy, base: Rarity.Legendary },
+  { thing: Thing.CoLynch, base: Rarity.Legendary },
+  { thing: Thing.HarmowayMedicine, base: Rarity.Legendary },
+  { thing: Thing.PanovistaTransit, base: Rarity.Legendary },
+  { thing: Thing.TriumphAvionics, base: Rarity.Legendary },
 ];

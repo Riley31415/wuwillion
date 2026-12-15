@@ -5,8 +5,8 @@ import { Rarity } from "../tiers.js";
 export const RESONATOR_STATS: Entry[] = [
   // "Name a Wuthering Waves stat". Sources: encore.moe API v2 (echo/weapon/character JSON: panel and main-stat names),
   // wuwa_calc src/engine/def/stats.ts and kit/echo/weapon buff texts (in-game English wording), general game knowledge.
-  // common: the panel's first stats and the amplifications, what everyone says
-  { thing: Thing.Attack, base: Rarity.Common, aliases: ["ATK"] },
+  // common: the panel's first stats, the echo stats everyone rolls, and the amplifications every Outro gives
+  { thing: Thing.Attack, base: Rarity.Common, aliases: ["ATK", "ATK%"] },
   { thing: Thing.CritRate, base: Rarity.Common, aliases: ["CR", "Critical Rate"] },
   {
     thing: Thing.CritDMG,
@@ -34,60 +34,65 @@ export const RESONATOR_STATS: Entry[] = [
     aliases: ["Liberation DMG Amplification"],
   },
 
-  // uncommon: on the panel, but one of several alike (an element, an attack type), or off it
-  { thing: Thing.MaxHP, base: Rarity.Uncommon, aliases: ["HP", "hitpoints"] },
-  { thing: Thing.Level, base: Rarity.Uncommon },
+  { thing: Thing.MaxHP, base: Rarity.Common, aliases: ["HP", "hitpoints"] },
+  { thing: Thing.Defense, base: Rarity.Common, aliases: ["DEF"] },
   {
     thing: Thing.GlacioDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Glacio DMG"],
   },
   {
     thing: Thing.FusionDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Fusion DMG"],
   },
   {
     thing: Thing.ElectroDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Electro DMG"],
   },
   {
     thing: Thing.AeroDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Aero DMG"],
   },
   {
     thing: Thing.SpectroDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Spectro DMG"],
   },
   {
     thing: Thing.HavocDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Havoc DMG"],
   },
   {
     thing: Thing.BasicAttackDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["BA DMG Bonus", "BA DMG"],
   },
   {
     thing: Thing.HeavyAttackDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["HA DMG Bonus", "HA DMG"],
   },
   {
     thing: Thing.ResonanceSkillDMGBonus,
-    base: Rarity.Uncommon,
+    base: Rarity.Common,
     aliases: ["Skill DMG Bonus"],
   },
-  { thing: Thing.ResonanceLiberationDMGBonus, base: Rarity.Uncommon },
+  {
+    thing: Thing.ResonanceLiberationDMGBonus,
+    base: Rarity.Common,
+    aliases: ["Liberation DMG Bonus", "Lib DMG Bonus"],
+  },
 
-  // rare: found in kit and buff texts
-  { thing: Thing.Defense, base: Rarity.Rare, aliases: ["DEF"] },
+  // uncommon: on the panel, but never rolled
+  { thing: Thing.Level, base: Rarity.Uncommon },
+
+  // rare: found in kit and buff texts; Healing Bonus, a main stat no one wants
   { thing: Thing.HealingBonus, base: Rarity.Rare },
-  { thing: Thing.DEFIgnore, base: Rarity.Rare },
+  { thing: Thing.DEFIgnore, base: Rarity.Rare, aliases: ["DEF Shred"] },
   // the HUD's two energy bars, filled by hits and spent on Outro and Liberation
   { thing: Thing.ConcertoEnergy, base: Rarity.Rare, aliases: ["Concerto"] },
   { thing: Thing.ResonanceEnergy, base: Rarity.Rare },
@@ -96,7 +101,7 @@ export const RESONATOR_STATS: Entry[] = [
   { thing: Thing.PhysicalDMGBonus, base: Rarity.Rare, aliases: ["Physical DMG"] },
   { thing: Thing.TuneBreakBoost, base: Rarity.Rare },
   { thing: Thing.OffTuneBuildupRate, base: Rarity.Rare },
-  { thing: Thing.RESIgnore, base: Rarity.Rare },
+  { thing: Thing.RESIgnore, base: Rarity.Rare, aliases: ["RES Shred", "RES PEN"] },
   { thing: Thing.DMGReduction, base: Rarity.Rare },
   { thing: Thing.MaxStamina, base: Rarity.Rare },
   {
@@ -114,7 +119,10 @@ export const RESONATOR_STATS: Entry[] = [
   { thing: Thing.SpectroRES, base: Rarity.Legendary },
   { thing: Thing.HavocRES, base: Rarity.Legendary },
   { thing: Thing.AttackSpeed, base: Rarity.Legendary },
-  { thing: Thing.MultiplierIncrease, base: Rarity.Legendary },
+  {
+    thing: Thing.MultiplierIncrease, base: Rarity.Legendary,
+    aliases: ["MV Increase", "DMG Multiplier Increase", "Skill Multiplier"],
+  },
   { thing: Thing.MovementSpeed, base: Rarity.Legendary },
   { thing: Thing.ConcertoRegen, base: Rarity.Legendary },
   { thing: Thing.FlightStamina, base: Rarity.Legendary },

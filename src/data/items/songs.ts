@@ -246,5 +246,6 @@ export const SONGS: Entry[] = [
     thing: Thing.FindYourFlame,
     base: Rarity.Legendary,
     note: "Game: Sonic X Shadow Generations (Shadow's theme)",
-  }
+  },
+  { thing: Thing.LiondancingLingyangsTheme, base: Rarity.Legendary, note: "single", aliases: ["Liondancing"] },
 ];

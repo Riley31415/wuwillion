@@ -1,6 +1,11 @@
 
 fix regions
+fix gamemode
+fix event
 
-remove rarity override
+combine resonator questions, they are too narrow
+
 simplify notes
-add explanations
+
+credits page
+

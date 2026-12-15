@@ -1,5 +1,4 @@
 import type { Entry } from "../model.js";
-import { Group } from "../group.js";
 import { Thing } from "../thing.js";
 import { Rarity } from "../tiers.js";
 
@@ -29,7 +28,7 @@ export const NPCS: Entry[] = [
   },
 
   // non-playable Resonators the story gives a Forte, Resonance ability or Tacet Mark (encore.moe's story
-  // text), and the dead of Lily's train; Rosemary, Liam, Dhalifa and Nivora have no such line
+  // text), and the dead of Lily's train; Rosemary, Liam and Dhalifa have no such line
   {
     thing: Thing.Mya,
     base: Rarity.Rare,
@@ -81,8 +80,12 @@ export const NPCS: Entry[] = [
 
   // Named non-playable story characters, ranked off main-story dialogue lines in the 3.8 datamine; a region only
   // where certain.
-  { thing: Thing.Abby, groups: [Group.Companion], base: Rarity.Common, aliases: ["Abraxas"] },
-  { thing: Thing.GrandArchitect, base: Rarity.Common },
+  { thing: Thing.Abby, base: Rarity.Common, aliases: ["Abraxas"] },
+  {
+    thing: Thing.GrandArchitect,
+    base: Rarity.Common,
+    aliases: ["Schwarzloch", "Nivora", "Kharon", "Triss", "Weiying"],
+  },
 
   {
     thing: Thing.Cristoforo,
@@ -99,15 +102,11 @@ export const NPCS: Entry[] = [
     base: Rarity.Rare,
   },
   {
-    thing: Thing.Nivora,
-    base: Rarity.Rare,
-  },
-  {
     thing: Thing.TheShaper,
     base: Rarity.Rare,
     aliases: ["Shaper", "Isander"],
   },
-  { thing: Thing.Namipon, groups: [Group.Companion], base: Rarity.Rare },
+  { thing: Thing.Namipon, base: Rarity.Rare },
 
   { thing: Thing.Ahab, base: Rarity.Rare },
   { thing: Thing.Nestor, base: Rarity.Rare },
@@ -143,8 +142,7 @@ export const NPCS: Entry[] = [
   {
     thing: Thing.IRIS,
     base: Rarity.Legendary,
-    aliases: ["IRIS", "I.R.I.S"],
-  },
+    aliases: ["IRIS", "I.R.I.S"] },
   { thing: Thing.Ishmael, base: Rarity.Legendary },
   { thing: Thing.HadrianIII, base: Rarity.Legendary, aliases: ["Hadrian"] },
   { thing: Thing.Lillibet, base: Rarity.Legendary },
@@ -197,5 +195,20 @@ export const NPCS: Entry[] = [
   { thing: Thing.Maja, base: Rarity.Legendary },
   { thing: Thing.ProfessorSakya, base: Rarity.Legendary, aliases: ["Sakya"] },
 
-  { thing: Thing.Maji, base: Rarity.Wuwillion }
+  { thing: Thing.Maji, base: Rarity.Wuwillion },
+  // the chapters' villains, Sentinels and masters the wiki has pages for
+  { thing: Thing.Leviathan, base: Rarity.Rare, aliases: ["The False Divinity"] },
+  { thing: Thing.Aleph1, base: Rarity.Rare, aliases: ["Hvedrungr"] },
+  { thing: Thing.Exostrider, base: Rarity.Rare, aliases: ["Baldur"] },
+  { thing: Thing.Balanophora, base: Rarity.Legendary, aliases: ["Woman in Red"] },
+  { thing: Thing.Xuanmiao, base: Rarity.Legendary, aliases: ["Master Xuanmiao"] },
+  { thing: Thing.Promeus, base: Rarity.Legendary },
+  { thing: Thing.Qiuhong, base: Rarity.Legendary },
+  { thing: Thing.LiangDongyuan, base: Rarity.Legendary },
+  { thing: Thing.HsinTheMoonFox, base: Rarity.Legendary, aliases: ["Moon Fox"] },
+  { thing: Thing.TheBinder, base: Rarity.Legendary },
+  { thing: Thing.TheRecorder, base: Rarity.Legendary },
+  { thing: Thing.TheEye, base: Rarity.Legendary },
+  { thing: Thing.TheRefiner, base: Rarity.Legendary },
+  { thing: Thing.TheChronicler, base: Rarity.Legendary },
 ];

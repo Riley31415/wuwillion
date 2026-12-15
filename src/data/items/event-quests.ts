@@ -8,7 +8,6 @@ export const EVENT_QUESTS: Entry[] = [
   { thing: Thing.WhenTheNightKnocksQuest, name: "When the Night Knocks", base: Rarity.Rare },
   { thing: Thing.LoveInTheTimeOfFishing, base: Rarity.Legendary },
   { thing: Thing.WhereAllFishConverge, base: Rarity.Legendary },
-  { thing: Thing.OldManAndTheWhaleQuest, name: "Old Man and the Whale", base: Rarity.Legendary },
   { thing: Thing.IAloneSurvived, base: Rarity.Legendary },
   { thing: Thing.YourSummerWillNeverWitherQuest, name: "Your Summer Will Never Wither", base: Rarity.Legendary },
   {

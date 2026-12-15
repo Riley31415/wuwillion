@@ -1,5 +1,6 @@
 import type { Entry } from "../model.js";
 import { Thing } from "../thing.js";
+import { Rarity } from "../tiers.js";
 
 export const VERSION_NUMBERS: Entry[] = [
   {
@@ -107,7 +108,7 @@ export const VERSION_NUMBERS: Entry[] = [
       [Thing.GubeiPass], [Thing.CampOverwatch], [Thing.Solaris3], [Thing.BellBorneRavine], [Thing.CloudedCliffs],
       [Thing.QichiVillage], [Thing.MistyCoast], [Thing.SeaOfFlames], [Thing.NostalgiaIsle], [Thing.TigersMawMine],
       [Thing.PortGunchao], [Thing.Huanglong], [Thing.TheBlackShores], [Thing.Sanhua], [Thing.Baizhi], [Thing.Mortefi],
-      [Thing.Chixia], [Thing.Yuanwu], [Thing.Yangyang], [Thing.Aalto], [Thing.Danjin], [Thing.Taoqi],
+      [Thing.Chixia], [Thing.Yuanwu], [Thing.YangyangAero], [Thing.Aalto], [Thing.Danjin], [Thing.Taoqi],
       [Thing.RoverSpectro], [Thing.RoverHavoc],
       [Thing.BustlingStreets],
       [Thing.CourtOfSavantae],
@@ -145,7 +146,8 @@ export const VERSION_NUMBERS: Entry[] = [
       [Thing.PhantomDreamless], [Thing.Zhezhi], [Thing.ByMoonsGraceSong], [Thing.CelestialRevelation],
       [Thing.ChromaticProse], [Thing.WutheringExploration], [Thing.ByMoonsGrace], [Thing.RepriseOfTides],
       [Thing.GiftsOfLunarRadiance], [Thing.DoEchoidsDreamOfElectricSheep],
-      [Thing.DepthsOfIllusiveRealmCarnivalInSlumberland], [Thing.InTheTurquoiseMoonglow], [Thing.XiangliYao],
+      [Thing.DepthsOfIllusiveRealmCarnivalInSlumberland], [Thing.InTheTurquoiseMoonglow], [Thing.XiangliYao,
+      Rarity.Wuwillion],
       [Thing.RimeDrapedSprouts], [Thing.VeritysHandle], [Thing.StuffedFlatbread], [Thing.HuanglongOmelette],
       [Thing.HazardRevisited],
       [Thing.ChaseTheMoon],
@@ -203,7 +205,8 @@ export const VERSION_NUMBERS: Entry[] = [
       [Thing.ChromaticProse], [Thing.StageInTheBox], [Thing.WhenSilenceTolls], [Thing.GladiatorsPortrait],
       [Thing.ItsCarnevaleTime], [Thing.DancesForSpringsReturn], [Thing.JohnWicktorioNoDebtsForOldMen],
       [Thing.GiftsOfJoyousTunes], [Thing.LolloCampaignComeback], [Thing.AlthoughColorsHaveNoForm], [Thing.LoreleiNpc],
-      [Thing.Flight], [Thing.AllSilentSoulsCanSing], [Thing.Jinhsi], [Thing.Zhezhi], [Thing.Roccia], [Thing.Carlotta],
+      [Thing.Flight], [Thing.AllSilentSoulsCanSing], [Thing.Jinhsi], [Thing.Zhezhi], [Thing.Roccia, Rarity.Rare],
+      [Thing.Carlotta],
       [Thing.UnfetteredDoveThroughDayAndNight], [Thing.PeachBlossom], [Thing.ExorcisticAdjuration],
       [Thing.WanderingTraveler], [Thing.Trendsetter], [Thing.AsurasStruggle], [Thing.BloomingGlory],
       [Thing.DancingLionsBlessing], [Thing.MountainsPalette], [Thing.APureHeart], [Thing.AMomentsNotice],
@@ -368,7 +371,6 @@ export const VERSION_NUMBERS: Entry[] = [
       [Thing.HuntersDen], [Thing.Maroonwood], [Thing.Murmurstown],
       [Thing.SunChasersPath], [Thing.SheWhoDefiesAllMeasures],
       [Thing.TheresNoMoonlightThisNight], [Thing.ToTheFinale], [Thing.EndlessPulse],
-      [Thing.PhantomNightmareMourningAix],
       [Thing.DreamOfARustedSword],
     ],
   },
@@ -681,6 +683,7 @@ export const VERSION_NUMBERS: Entry[] = [
       [Thing.RustbonesPlaint], [Thing.SquareUpGameOfFate], [Thing.BuffaloGoldRush], [Thing.MechsuitPrime],
       [Thing.TracesOfThePast], [Thing.NewFedOldScars], [Thing.DreamInTheShell], [Thing.GiftsOfWilderness],
       [Thing.Goldrunners], [Thing.StriderMechsuit], [Thing.EmbersOfTheEverbright],
+      [Thing.HomeboundIntoTwilightScarsAndAll],
       [Thing.Anna], [Thing.Lucielle], [Thing.CrownOfSilverThorns], [Thing.SleepyCat], [Thing.ThornsOfAmbition],
       [Thing.VowForTomorrow], [Thing.LFWarbornCore], [Thing.MFWarbornCore], [Thing.HFWarbornCore],
       [Thing.FFWarbornCore], [Thing.LFStormCore], [Thing.MFStormCore], [Thing.HFStormCore], [Thing.FFStormCore],

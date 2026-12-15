@@ -90,29 +90,24 @@ export const WEAPONS: Entry[] = [
   {
     thing: Thing.SwordNo18,
     base: Rarity.Uncommon,
-    members: [[Thing.Daybreak]],
-  },
+    members: [[Thing.Daybreak]] },
   {
     thing: Thing.BroadbladeNo41,
     base: Rarity.Uncommon,
-    members: [[Thing.Veteran]],
-  },
+    members: [[Thing.Veteran]] },
 
   {
     thing: Thing.RectifierNo25,
     base: Rarity.Rare,
-    members: [[Thing.Dawnbringer]],
-  },
+    members: [[Thing.Dawnbringer]] },
   {
     thing: Thing.PistolsNo26,
     base: Rarity.Rare,
-    members: [[Thing.Omniscient]],
-  },
+    members: [[Thing.Omniscient]] },
   {
     thing: Thing.GauntletsNo21D,
     base: Rarity.Rare,
-    members: [[Thing.Mastermind]],
-  },
+    members: [[Thing.Mastermind]] },
   {
     thing: Thing.JinzhouKeeper,
     base: Rarity.Rare,
@@ -157,33 +152,27 @@ export const WEAPONS: Entry[] = [
   {
     thing: Thing.MeditationsOnMercy,
     base: Rarity.Legendary,
-    members: [[Thing.Rhetoric]],
-  },
+    members: [[Thing.Rhetoric]] },
   {
     thing: Thing.FablesOfWisdom,
     base: Rarity.Legendary,
-    members: [[Thing.Rhetoric]],
-  },
+    members: [[Thing.Rhetoric]] },
   {
     thing: Thing.RomanceInFarewell,
     base: Rarity.Legendary,
-    members: [[Thing.Rhetoric]],
-  },
+    members: [[Thing.Rhetoric]] },
   {
     thing: Thing.LegendOfDrunkenHero,
     base: Rarity.Legendary,
-    members: [[Thing.Rhetoric]],
-  },
+    members: [[Thing.Rhetoric]] },
   {
     thing: Thing.WaltzInMasquerade,
     base: Rarity.Legendary,
-    members: [[Thing.Rhetoric]],
-  },
+    members: [[Thing.Rhetoric]] },
   {
     thing: Thing.CallOfTheAbyss,
     base: Rarity.Legendary,
-    members: [[Thing.PoleOfTheCelestialDome]],
-  },
+    members: [[Thing.PoleOfTheCelestialDome]] },
 
   {
     thing: Thing.AureateZenith,
@@ -680,26 +669,31 @@ export const WEAPONS: Entry[] = [
   {
     thing: Thing.OriginiteTypeI,
     base: Rarity.Legendary,
+    aliases: ["Originite"],
     members: [[Thing.Temperance]],
   },
   {
     thing: Thing.OriginiteTypeII,
     base: Rarity.Legendary,
+    aliases: ["Originite"],
     members: [[Thing.Vanquish]],
   },
   {
     thing: Thing.OriginiteTypeIII,
     base: Rarity.Legendary,
+    aliases: ["Originite"],
     members: [[Thing.Alarcrity]],
   },
   {
     thing: Thing.OriginiteTypeIV,
     base: Rarity.Legendary,
+    aliases: ["Originite"],
     members: [[Thing.Rejuvinate]],
   },
   {
     thing: Thing.OriginiteTypeV,
     base: Rarity.Legendary,
+    aliases: ["Originite"],
     members: [[Thing.AugmentPassive]],
   },
 

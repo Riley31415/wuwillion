@@ -1,8 +1,10 @@
-// the groups things are asked among, each a section of the dev menu's Answers tab: a thing may be in several
+// the groups things are asked among, each a section of the dev menu's Answers tab: a thing is in one, its file's
 export enum Group {
   Sonata = "Sonata",
   Action = "Action",
   ActionType = "Action Type",
+  /** how much DMG Multiplier an attack deals, each a thing owning its attacks */
+  MotionValue = "Motion Value",
   ResonatorArchetype = "Resonator Archetype",
   OutroEffect = "Outro Effect",
   OptimizationTechnique = "Optimization Technique",
@@ -28,11 +30,14 @@ export enum Group {
   MoneyPurchase = "Money Purchase",
   Utility = "Utility",
   Craftable = "Craftable",
-  Synthesizable = "Synthesizable",
   Food = "Food",
   Collaboration = "Collaboration",
   Npc = "Npc",
   Faction = "Faction",
+  KuroEmployee = "Kuro Employee",
+  /** theorycrafters, speedrunners and content creators: what each is known for, the Community Type things own */
+  CommunityMember = "Community Member",
+  ToolSite = "Tool Site",
   Collectable = "Collectable",
   /** a box opened from the backpack: echo boxes, material boxes, weapon chests */
   SupplyPack = "Supply Pack",
@@ -68,4 +73,31 @@ export enum Group {
   MaterialType = "Material Type",
   // Cosmetic Type: what kind of look a cosmetic is, each a thing owning its cosmetics (cosmetic-types.ts)
   CosmeticType = "Cosmetic Type",
+  // Item Type: what a thing counts as past its own group, each a thing owning those things (item-types.ts)
+  ItemType = "Item Type",
+  // Community Type: what a community member is known for, each a thing owning them (community.ts)
+  CommunityType = "Community Type",
 }
+
+/** groups whose things only say what a thing counts as, as a group does: never told in an explanation */
+export const UNTOLD: Group[] = [Group.ItemType];
+
+/** whose a group's things are: an answer's explanation names its parents of these groups (a passive's weapon) */
+export const OWNERS: Partial<Record<Group, Group[]>> = {
+  [Group.Passive]: [Group.Weapon],
+  [Group.Weapon]: [Group.Resonator],
+  [Group.Action]: [Group.Resonator],
+  [Group.Debuff]: [Group.Resonator],
+  [Group.OutroEffect]: [Group.Resonator],
+  [Group.VisualForm]: [Group.Resonator],
+  [Group.Companion]: [Group.Resonator],
+  [Group.Cosmetic]: [Group.Resonator, Group.Enemy],
+  [Group.Quest]: [Group.Resonator],
+  [Group.Subregion]: [Group.MapRegion],
+  [Group.Faction]: [Group.MapRegion],
+  [Group.Puzzle]: [Group.MapRegion],
+  [Group.Minigame]: [Group.MapRegion],
+  [Group.Collectable]: [Group.MapRegion],
+  [Group.Npc]: [Group.Faction],
+  [Group.Song]: [Group.Song],
+};

@@ -7,10 +7,23 @@ const SIZE = 64; // the peeb's width and height
 const BELOW = 0.3; // the share of the peeb, up from its bottom, under its depth line: afloat, under the waterline
 const SWAY_MS = 850; // one back-and-forth
 const BOB_MS = 1800; // one bob up and down at rest
+const DRIFT_MS = 3100; // one drift left and right at rest, out of step with the bob so it wanders
+const DRIFT_METRES = 100; // the depth at which the drift is down to about a third: stiller the deeper
+const DARK_METRES = 60; // the depth at which the dark round the peeb is about two thirds closed in
 
 type Ease = (t: number) => number;
 const easeIn: Ease = (t) => t * t;
 const easeInOut: Ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+// slow, fast, slow, but (unlike easeInOut's cube) under way from the first frame: a sine eased in and out, with a
+// little of a steady pace mixed in so it never quite stands still
+const DIVE_PACE = 0.2;
+const easeDive: Ease = (t) => DIVE_PACE * t + (1 - DIVE_PACE) * (1 - Math.cos(Math.PI * t)) / 2;
+// a rise to the surface speeds up all the way (a sine eased in, ending at pi/2 its average pace), so it leaves the
+// water at speed and jumps: as high as that speed throws it against GRAVITY (px/ms²), at most JUMP_MAX px
+const surfacing: Ease = (t) => 1 - Math.cos((Math.PI / 2) * t);
+const EXIT_PACE = Math.PI / 2;
+const GRAVITY = 0.004;
+const JUMP_MAX = 100;
 
 function div(cls: string, text = ""): HTMLDivElement {
   const node = document.createElement("div");
@@ -24,22 +37,15 @@ function depthGradient(stops: [number, string][]): string {
   return `linear-gradient(${stops.map(([m, c]) => `${c} ${m * PX_PER_METRE}px`).join(", ")})`;
 }
 
-// shafts of light from the surface, fanning out from over the middle every RAY_GAP px, out to RAY_REACH each side;
-// the pattern [nudge px, width px, seconds] repeats along them
-const RAY_GAP = 185;
-const RAY_REACH = 2000;
-const RAYS: [number, number, number][] = [
-  [0, 90, 7], [25, 150, 9], [-20, 70, 6], [10, 130, 8], [-15, 100, 10], [20, 160, 7.5],
-];
 // schools of little peebs crossing the water, the first SCHOOL_TOP px under 0 m, then about every SCHOOL_GAP px
 const SCHOOL_TOP = 160;
+const FISH_MIN = 11; // a school's peebs' smallest and largest width, px
+const FISH_MAX = 24;
 const SCHOOL_GAP = 230;
 /** the most a school climbs or sinks crossing the screen */
 const RISE = 160;
 /** px past the screen's top and bottom that a lane of schools stays on the page; past that it is taken off */
 const LANE_REACH = 600;
-/** px down from the waterline the light reaches: past it the rays leave the page */
-const LIGHT_DEPTH = 1100;
 
 /** a lane of schools: its height down the world and its pace, its schools on the page only while near the view */
 interface Lane {
@@ -54,6 +60,8 @@ export class Ocean {
   readonly element = div("ocean");
   private readonly world = div("world");
   private readonly sky = div("sky");
+  private readonly skyArt = div("sky-art");
+  private readonly water = div("water");
   private readonly sinker = div("sinker");
   /** the peeb diving, as the emote the page gives wear() */
   readonly peeb = document.createElement("img");
@@ -62,8 +70,10 @@ export class Ocean {
   private readonly reading = document.createTextNode("0");
   /** the depth marks by their metres, the one the readout shows hidden so the two never sit together */
   private readonly marks = new Map<string, HTMLElement>();
-  // 45% down, but on a short screen far enough (up to 65%) that the prompt card above clears the peeb
-  private readonly surface = Math.round(Math.max(innerHeight * 0.45, Math.min(innerHeight * 0.65, 260)));
+  // halfway down the screen it was built in, as style.css's --waterline; a resize since shifts the world to keep it
+  // halfway (`shift`)
+  private readonly surface = Math.round(innerHeight * 0.5);
+  private shift = 0;
   /** where 0 m is: depths, marks and the dives all count from here */
   private readonly zero = this.surface;
   private readonly height: number;
@@ -83,6 +93,8 @@ export class Ocean {
   private arrive: (() => void) | undefined;
   /** called once when the peeb next comes to rest (`settled`), whichever move gets it there */
   private waiting: (() => void)[] = [];
+  /** each [y, call] called once the move under way takes the peeb down past y (`passing`) */
+  private passes: [number, () => void][] = [];
   /** a drop-in is waiting on the move under way: another emote picked meanwhile only swaps the picture */
   private dropping = false;
   private y = -SIZE;
@@ -97,7 +109,9 @@ export class Ocean {
   /** called as the peeb lands in the water or comes back up to the surface: the page sounds the splash */
   splashed = (): void => undefined;
   private readonly surf: Surface;
-  private readonly light = div("light");
+  /** the dark closing in on the peeb, its light, the deeper it goes */
+  private readonly shade = div("shade");
+  private shaded = "";
   private readonly lanes: Lane[] = [];
   /** where the lanes go among the world's layers: each before this */
   private readonly lanesEnd = document.createComment("schools");
@@ -110,29 +124,11 @@ export class Ocean {
     this.world.style.height = `${this.height}px`;
     this.world.style.setProperty("--surface", `${s}px`);
 
-    const water = div("water");
-    water.style.background = depthGradient([
-      [0, "#154a80"], [4, "#103d6c"], [20, "#0b2c52"], [70, "#071d38"], [200, "#041226"], [maxMetres, "#02060c"],
+    this.water.style.background = depthGradient([
+      [0, "#1d3f61"], [4, "#173452"], [20, "#11263e"], [maxMetres, "#0f2237"],
     ]);
-    const light = this.light;
-    light.style.height = `${LIGHT_DEPTH}px`;
-    // placed from the middle in px, so a resize shows more or fewer of them, never moves them
-    for (let i = -Math.floor(RAY_REACH / RAY_GAP); i * RAY_GAP <= RAY_REACH; i++) {
-      const [nudge, width, secs] = RAYS[((i % RAYS.length) + RAYS.length) % RAYS.length]!;
-      const x = i * RAY_GAP + nudge;
-      const ray = div("ray");
-      ray.style.left = `calc(50% + ${x - width / 2}px)`;
-      ray.style.width = `${width}px`;
-      ray.style.setProperty("--tilt", `${Math.max(-25, Math.min(25, -x * 0.03)).toFixed(1)}deg`);
-      ray.style.animationDuration = `${secs}s`;
-      light.append(ray);
-    }
-    // in front of the peeb: the water between it and the eye, thicker the deeper it goes
-    const murk = div("murk");
-    murk.style.background = depthGradient([
-      [0, "rgba(8,40,70,0)"], [3, "rgba(8,40,70,.18)"], [40, "rgba(6,30,55,.35)"], [maxMetres, "rgba(2,8,16,.6)"],
-    ]);
-    this.world.append(this.sky, water, this.surf.back, light, this.lanesEnd);
+    this.sky.append(this.skyArt);
+    this.world.append(this.sky, this.water, this.surf.back, this.lanesEnd);
     // none when motion is reduced: a school that cannot swim would only hang there; each lane's height and pace
     // come from its number, so every visit has the same lanes
     for (let lane = 0, y = this.zero + SCHOOL_TOP; !this.still && y < this.height - 40; lane++) {
@@ -150,8 +146,8 @@ export class Ocean {
     this.peeb.alt = "";
     this.peeb.draggable = false;
     this.sinker.append(this.peeb);
-    this.world.append(this.sinker, murk, this.surf.front, div("snow"));
-    this.element.append(this.world);
+    this.world.append(this.sinker, this.surf.front, div("snow"));
+    this.element.append(this.world, this.shade);
 
     // dropped in at once from above the screen, so a dive picked back up (jumpTo) can still put it elsewhere
     this.move(this.zero, 900, easeIn);
@@ -163,13 +159,6 @@ export class Ocean {
     return Math.max(0, (this.y - this.zero) / PX_PER_METRE);
   }
 
-  /** Drop the peeb in from above the screen, splashing down at the waterline: at the start, and for a new emote. One
-   *  picked mid-move hides the old one, the view still following it, and drops in once that move ends. */
-  /** show the sky at `src` (an image as wide as res/skies' ones) over the sea */
-  showSky(src: string): void {
-    this.sky.style.backgroundImage = `url("${src}")`;
-  }
-
   /** dive as emote `file`: a school of it swimming now is drawn again as another */
   wear(file: string): void {
     this.peeb.src = peebSrc(file);
@@ -178,6 +167,8 @@ export class Ocean {
     }
   }
 
+  /** Drop the peeb in from above the screen, splashing down at the waterline: at the start, and for a new emote. One
+   *  picked mid-move hides the old one, the view still following it, and drops in once that move ends. */
   dropIn(): void {
     this.peeb.style.visibility = "hidden";
     if (this.dropping) return;
@@ -193,8 +184,19 @@ export class Ocean {
   /** Dive (or rise) to `metres`, calling `arrive` there: at once if the peeb is there already. */
   diveTo(metres: number, arrive?: () => void): void {
     const to = this.zero + metres * PX_PER_METRE;
-    const ms = to === this.y ? 0 : 900 + Math.min(4200, Math.abs(to - this.y) * 1.4);
-    this.move(to, ms, easeInOut);
+    const rise = to === this.zero ? this.y - to : 0;
+    const riseMs = to === this.y ? 0 : 900 + Math.min(4200, Math.abs(to - this.y) * 1.4);
+    // the jump: thrown up at the pace it left the water, falling back under GRAVITY, a capped one thrown softer
+    const height = rise > 0 ? Math.min(JUMP_MAX, (EXIT_PACE * rise / riseMs) ** 2 / (2 * GRAVITY)) : 0;
+    const speed = Math.sqrt(2 * GRAVITY * height);
+    const flight = (2 * speed) / GRAVITY;
+    const ms = riseMs + flight;
+    this.move(to, ms, !height ? easeDive : (t) => {
+      const at = t * ms;
+      if (at <= riseMs) return surfacing(at / riseMs);
+      const flown = at - riseMs;
+      return 1 + (speed * flown - (GRAVITY * flown ** 2) / 2) / rise;
+    });
     // each dive wanders its own way: a broad drift and a smaller weave, each to a random side, more often the
     // longer the dive and wider the deeper it goes (0.8x at 10 m, 2.6x at 100 m, at most 3x)
     const most = 1 + Math.floor(ms / 1500);
@@ -212,20 +214,27 @@ export class Ocean {
     this.waiting.push(then);
   }
 
+  /** Call `then` once the move under way takes the peeb down past `metres`; a new move forgets it. */
+  passing(metres: number, then: () => void): void {
+    this.passes.push([this.zero + metres * PX_PER_METRE, then]);
+  }
+
   /** Put the peeb at `metres` at once, with no dive: for a dive picked back up after a reload. */
   jumpTo(metres: number): void {
     this.y = this.zero + metres * PX_PER_METRE;
     this.move(this.y, 0, easeInOut);
   }
 
-  /** Spin the peeb `turns` times round over `ms`, eased in and out, whatever else it is doing. */
+  /** Spin the peeb `turns` times round over `ms`, either way at random, eased in and out, whatever else it is doing. */
   spin(turns: number, ms: number): void {
     if (this.still) return;
-    this.peeb.animate([{ rotate: "0turn" }, { rotate: `${turns}turn` }], { duration: ms, easing: "ease-in-out" });
+    const way = Math.random() < 0.5 ? -1 : 1;
+    this.peeb.animate([{ rotate: "0turn" }, { rotate: `${way * turns}turn` }], { duration: ms, easing: "ease-in-out" });
   }
 
   private move(to: number, ms: number, ease: Ease): void {
     this.arrive = undefined;
+    this.passes = [];
     this.from = this.y;
     this.to = to;
     this.ms = this.still ? 0 : ms;
@@ -245,7 +254,13 @@ export class Ocean {
     const prev = this.y;
     const e = this.ease(p);
     this.y = this.from + (this.to - this.from) * e;
-    this.x = this.wander.reduce((x, [px, n]) => x + px * Math.sin(n * Math.PI * e), this.fromX * (1 - e));
+    // the wander done with the move's way there, so a jump past its end goes straight up
+    const w = Math.min(1, e);
+    this.x = this.wander.reduce((x, [px, n]) => x + px * Math.sin(n * Math.PI * w), this.fromX * (1 - w));
+    for (const pass of this.passes.filter(([y]) => this.y >= y - 0.5)) {
+      this.passes.splice(this.passes.indexOf(pass), 1);
+      pass[1]();
+    }
     if (p === 1 && this.arrive) {
       const arrive = this.arrive;
       this.arrive = undefined;
@@ -260,11 +275,12 @@ export class Ocean {
       if (!this.still) this.world.append(effect("splash", 0, this.surface));
     }
 
-    // the sway grows with speed and eases back as it slows; the bob fades in once it has stopped
+    // the sway grows with speed and eases back as it slows; the bob (and its drift) fades in once it has stopped
     const speed = Math.min(1, Math.sqrt(Math.abs(this.y - prev) / dt / 0.8));
     this.speed = wet ? speed : 0;
     const k = 1 - Math.exp(-dt / 250);
-    this.sway += ((wet && !this.still ? 3 + 16 * speed : 0) - this.sway) * k;
+    // out of the water (a jump) it keeps the rock it left with, rather than going flat in the air
+    if (wet || this.still) this.sway += ((wet && !this.still ? 3 + 16 * speed : 0) - this.sway) * k;
     this.bob += ((wet && p === 1 && !this.still ? 4 : 0) - this.bob) * k;
     // a bubble rises at most to the waterline (less its own radius, grown), over a time to match, so it keeps its
     // pace; none starts with no room left under it
@@ -287,16 +303,23 @@ export class Ocean {
     const ride = afloat && onScreen ? afloat * this.surf.heightAt(0, seconds) : 0;
     const swing = Math.sin((t / SWAY_MS) * 2 * Math.PI);
     const y = this.y - ride + this.bob * Math.sin((t / BOB_MS) * 2 * Math.PI);
-    const x = this.x + this.sway * 0.6 * swing;
+    const drift = 0.75 * Math.exp(-Math.max(0, this.y - this.zero) / PX_PER_METRE / DRIFT_METRES);
+    const x = this.x + this.sway * 0.6 * swing + this.bob * drift * Math.sin((t / DRIFT_MS) * 2 * Math.PI);
     this.sinker.style.transform = `translate3d(${x.toFixed(2)}px, ${(y - SIZE * (1 - BELOW)).toFixed(2)}px, 0) `
       + `rotate(${(this.sway * swing).toFixed(2)}deg)`;
     // the view follows the dive, not the bob or the waves under the peeb, so the sky and sea hold still; it keeps the
     // peeb on the line it floats at on the surface, so the page around it sits the same at every depth
     const camera = Math.max(0, Math.min(this.y - this.zero, this.height - innerHeight));
-    this.world.style.transform = `translate3d(0, ${(-camera).toFixed(2)}px, 0)`;
-    const dark = camera > this.surface + LIGHT_DEPTH;
-    if (this.light.hidden !== dark) this.light.hidden = dark;
+    const shift = Math.round(innerHeight * 0.5) - this.surface;
+    if (shift !== this.shift) {
+      // the sky reaching up (or cut back) to the screen's top again
+      this.shift = shift;
+      this.sky.style.top = `${-shift}px`;
+      this.sky.style.height = `${this.surface + shift}px`;
+    }
+    this.world.style.transform = `translate3d(0, ${(shift - camera).toFixed(2)}px, 0)`;
     this.showLanes(camera);
+    this.darken(Math.max(0, this.y - this.zero) / PX_PER_METRE);
     const shown = String(Math.max(0, Math.round((this.y - this.zero) / PX_PER_METRE)));
     if (this.reading.data !== shown) {
       this.marks.get(this.reading.data)?.classList.remove("hidden");
@@ -304,6 +327,18 @@ export class Ocean {
       this.reading.data = shown;
     }
   };
+
+  /** Close the dark in round the peeb for `metres` deep, and dim the peeb a little with it. */
+  private darken(metres: number): void {
+    const deep = 1 - Math.exp(-metres / DARK_METRES);
+    const shaded = deep.toFixed(3);
+    if (shaded === this.shaded) return;
+    this.shaded = shaded;
+    // up to .75 dark, closing in from 520px to 220px
+    this.shade.style.setProperty("--dark", (0.75 * deep).toFixed(3));
+    this.shade.style.setProperty("--reach", `${Math.round(520 - 300 * deep)}px`);
+    this.peeb.style.filter = `brightness(${(1 - 0.55 * deep).toFixed(3)})`;
+  }
 
   /** Put on the page the lanes near the view, each as far on as the clock says, and take off the rest. */
   private showLanes(camera: number): void {
@@ -362,8 +397,8 @@ function dress(node: HTMLElement, shoal: HTMLElement, random: () => number, dive
   const kinds = PEEBS.map((p) => peebSrc(p.file))
     .filter((src, i) => PEEBS[i]!.section !== "Artist" && src !== diver.getAttribute("src"));
   const src = kinds[Math.floor(random() * kinds.length)]!;
-  // most schools small, big ones rare: past 28px about 1 in 8, past 31px 1 in 16
-  const size = 16 + random() ** 3 * 18;
+  // most schools small, big ones rare: past two thirds of the way up about 1 in 8, past five sixths 1 in 16
+  const size = FISH_MIN + random() ** 3 * (FISH_MAX - FISH_MIN);
   const gap = size * (0.6 + random() * 0.9);
   const spread = 10 + random() * 50;
   // each peeb past two joins at worse odds than the last: 4 is common (23%), 8 rare (0.4%)
@@ -373,7 +408,7 @@ function dress(node: HTMLElement, shoal: HTMLElement, random: () => number, dive
   const rise = (random() * 2 - 1) * RISE;
   node.style.width = `${span.toFixed(0)}px`;
   // the smaller, the farther off: dimmer, and each peeb within 3% of its school's
-  const opacity = 0.34 + ((size - 16) / 18) * 0.36;
+  const opacity = 0.34 + ((size - FISH_MIN) / (FISH_MAX - FISH_MIN)) * 0.36;
   node.style.setProperty("--span", `${span.toFixed(0)}px`);
   node.style.setProperty("--rise", `${rise.toFixed(0)}px`);
   // tilted along its slant, which runs a screen and its own width; a leftward school runs it backwards, so up

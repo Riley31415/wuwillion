@@ -103,10 +103,10 @@ export const OVERLORDS: Entry[] = [
     aliases: ["Hecate"],
   },
 
-  // the glowing firefly every Hologram climber fought, by a name no one can bring to mind
+  // the glowing firefly every Tower climber has fought for fifteen seasons
   {
     thing: Thing.LampylumenMyriad,
-    base: Rarity.Rare,
+    base: Rarity.Common,
   },
   {
     thing: Thing.NightmareLampylumenMyriad,
@@ -121,9 +121,8 @@ export const OVERLORDS: Entry[] = [
   },
   {
     thing: Thing.NightmareMourningAix,
-    base: Rarity.Rare,
-    members: [[Thing.PhantomNightmareMourningAix]],
-    aliases: ["Mourning Aix", "Phantom: Nightmare Mourning Aix"],
+    base: Rarity.Uncommon,
+    aliases: ["Mourning Aix"],
   },
   {
     thing: Thing.FallacyOfNoReturn,

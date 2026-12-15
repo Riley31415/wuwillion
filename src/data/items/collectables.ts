@@ -20,7 +20,7 @@ export const COLLECTABLES: Entry[] = [
     thing: Thing.BasicSupplyChest,
     base: Rarity.Common,
     note: "all regions",
-    aliases: ["Basic Supply Chests", "Basic Chest", "Astrite"],
+    aliases: ["Basic Supply Chests", "Basic Chest"],
   },
   {
     thing: Thing.PremiumSupplyChest,

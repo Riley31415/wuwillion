@@ -26,8 +26,7 @@ export const ATTACKS: Entry[] = [
   },
   {
     thing: Thing.BlazingEnlightment,
-    base: Rarity.Common,
-  },
+    base: Rarity.Common, aliases: ["Blazing Enlightenment"] },
   {
     thing: Thing.Deterrence,
     base: Rarity.Rare,

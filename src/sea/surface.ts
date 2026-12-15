@@ -30,15 +30,15 @@ const BELOW = 50; // px under it, for the bands to fade out in
 const STEP = 3; // px between the points a band's line is drawn through
 
 const FAR: Band[] = [
-  { lift: 11, top: "#3e77ae", fill: "#1d5288", crest: "207,230,255", shine: 0.3, waves: [
+  { lift: 11, top: "#416588", fill: "#244668", crest: "195,218,244", shine: 0.3, waves: [
     { length: 560, amp: 5, dir: 1, phase: 0 }, { length: 330, amp: 3.5, dir: -1, phase: 2 },
     { length: 190, amp: 1.8, dir: 1, phase: 4 }] },
-  { lift: 5, top: "#3369a2", fill: "#194c82", crest: "214,236,255", shine: 0.45, waves: [
+  { lift: 5, top: "#375a7e", fill: "#204163", crest: "200,224,245", shine: 0.45, waves: [
     { length: 420, amp: 5, dir: 1, phase: 1 }, { length: 250, amp: 3, dir: -1, phase: 5 },
     { length: 130, amp: 1.6, dir: 1, phase: 3 }] },
 ];
 const NEAR: Band[] = [
-  { lift: 0, top: "rgba(56,116,176,.92)", fill: "rgba(21,74,128,.9)", crest: "238,247,255", shine: 0.8, waves: [
+  { lift: 0, top: "rgba(60,99,137,.92)", fill: "rgba(29,63,97,.9)", crest: "220,235,249", shine: 0.8, waves: [
     { length: 300, amp: 3.5, dir: 1, phase: 2 }, { length: 170, amp: 2.4, dir: 1, phase: 0 },
     { length: 95, amp: 1.4, dir: -1, phase: 1 }, { length: 55, amp: 0.7, dir: 1, phase: 3 }] },
 ];
@@ -158,7 +158,7 @@ function paint(c: HTMLCanvasElement, bands: Band[], t: number, w: number): void 
     fill.addColorStop(0, band.top);
     fill.addColorStop(at(rest + reach), band.fill);
     fill.addColorStop(at(ABOVE + reach + 4), band.fill);
-    fill.addColorStop(at(ABOVE + reach + 20), "rgba(21,74,128,0)");
+    fill.addColorStop(at(ABOVE + reach + 20), "rgba(29,63,97,0)");
     g.fillStyle = fill;
     g.fill(body);
     // the highlight: strong on the tallest crests, gone by the troughs
