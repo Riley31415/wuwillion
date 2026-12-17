@@ -175,12 +175,11 @@ input::placeholder { color: var(--dim); opacity: .6; }
 .dev-sub {
   margin: 4px 0 0 4px; color: var(--sea); font: 600 11px var(--display); letter-spacing: .2em; text-transform: uppercase;
 }
-/* the tabs' one search, just right of them, the × pushed to the far edge */
+/* the tabs' one search, pushed to the far edge against the × */
 .dev-search {
-  flex: 0 1 20rem; margin-left: 10px; padding: 5px 10px 4px; border-bottom: 1px solid var(--line); font-size: 14px;
+  flex: 0 1 20rem; margin-left: auto; padding: 5px 10px 4px; border-bottom: 1px solid var(--line); font-size: 14px;
 }
 .dev-search:focus { border-bottom-color: rgba(217, 180, 106, .5); }
-.dev .picker-close { margin-left: auto; }
 /* the clauses a question answers from, under its count: a box each for its family and tags, between their words */
 .dev-from, .dev-clause { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .dev-from { color: var(--dim); font-size: 12px; }
@@ -199,7 +198,7 @@ input::placeholder { color: var(--dim); opacity: .6; }
 }
 .dev-tag span { margin-left: 6px; color: var(--tc, var(--dim)); font-size: 11px; }
 .dev-tag.on { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); }
-/* the open answer: its name, a line each for aliases, note and default rarity, then its tags by rarity */
+/* the open answer: its name, group, default rarity, aliases and note, then its parents and children */
 .dev-detail { gap: 8px; }
 .dev-detail-name { color: var(--text); font: 600 18px var(--display); }
 .dev-detail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text); font-size: 13px; }
@@ -405,13 +404,13 @@ input::placeholder { color: var(--dim); opacity: .6; }
 .meta { display: flex; justify-content: center; gap: 10px; color: var(--text); opacity: .8; text-shadow: 0 1px 6px #000; }
 .meta span { color: var(--gold); font-size: .8em; }
 
-/* the start's bottom, centred: the last dive's results (once there is one) over the resonator chooser */
+/* the start's bottom, centred: the last dive's results (once there is one) beside the resonator chooser */
 .start-tabs {
   position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 3;
   transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: max-content;
+  display: flex; align-items: stretch; gap: 14px; width: max-content;
 }
-/* the two the same size: as wide as the wider, each a 40px picture then its label */
+/* the two the same height, each its label then a 40px picture or the depth */
 .peeb-tab, .last-tab {
   display: flex; align-items: center; gap: 10px;
   padding: 6px 16px 6px 8px; background: var(--panel); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
@@ -627,6 +626,8 @@ input::placeholder { color: var(--dim); opacity: .6; }
 .done-send button { padding-inline: 8px; font-size: 16px; letter-spacing: .1em; gap: 7px; }
 /* Close: the gold dimmed and its glow softened, beside Share */
 .done-actions .primary { filter: brightness(.8) saturate(.85); box-shadow: 0 0 8px rgba(217, 180, 106, .15); }
+/* Close, focused on opening so Enter closes, with no focus ring round it */
+.done-actions .primary:focus-visible { outline: none; }
 .done-actions .primary:hover { filter: brightness(.9) saturate(.9); box-shadow: 0 0 14px rgba(217, 180, 106, .28); }
 .share { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .share svg {
@@ -715,6 +716,9 @@ input::placeholder { color: var(--dim); opacity: .6; }
 .mark.hidden { visibility: hidden; }
 .sinker { position: absolute; left: calc(50% - 32px); top: 0; width: 64px; height: 64px; will-change: transform; }
 .sinker img { display: block; width: 100%; height: 100%; user-select: none; }
+/* grabbed and dragged about (ocean.ts) on the start, a question and its result */
+.sinker.grabbable { cursor: grab; touch-action: none; }
+.sinker.held { cursor: grabbing; }
 .bubble, .splash { position: absolute; pointer-events: none; }
 .bubble {
   width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
@@ -726,7 +730,7 @@ input::placeholder { color: var(--dim); opacity: .6; }
   to { transform: translateY(calc(-1 * var(--rise))) scale(calc(var(--s) * 1.4)); opacity: 0; }
 }
 .splash {
-  width: 90px; height: 14px; margin: -7px 0 0 -45px; border-radius: 50%;
+  width: 90px; height: 14px; margin: -1px 0 0 -45px; border-radius: 50%;
   border: 2px solid rgba(190, 230, 255, .8);
   animation: splash .7s ease-out forwards;
 }
@@ -748,11 +752,12 @@ input::placeholder { color: var(--dim); opacity: .6; }
 .convene.six { filter: sepia(.45) hue-rotate(-28deg) saturate(1.8); }
 /* the 4★: everything, whites too, in purple */
 .convene.four { filter: sepia(.5) hue-rotate(235deg) saturate(1.7); }
-/* each uncaught error: a see-through red box centred over everything with its stack, copied and selected by a
-   click; several stack up */
+/* each uncaught error: a see-through red box at the bottom left, as wide as its text, with its stack, copied and
+   selected by a click; several stack up */
 .errors {
-  position: fixed; top: 50%; left: 50%; z-index: 100; transform: translate(-50%, -50%);
-  width: min(44rem, calc(100vw - 24px)); max-height: 70vh; overflow: auto; display: flex; flex-direction: column; gap: 8px;
+  position: fixed; bottom: 12px; left: 12px; z-index: 100;
+  max-width: calc(100vw - 24px); max-height: 70vh; overflow: auto;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
 }
 .error-box {
   flex: none; margin: 0; padding: 12px 14px; background: rgba(122, 18, 24, .72); box-shadow: inset 0 0 0 1px #ff5a64;

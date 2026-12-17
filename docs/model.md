@@ -4,11 +4,22 @@ All game data lives in `src/data/`. The model itself is `src/data/model.ts`.
 
 ## Things
 
-`src/data/thing.ts` is the single `Thing` enum. It holds every answer, keyed by the string it reads as.
+Each group has its own file in `src/data/items/`, named after it (`resonator.ts`, `weapon-type.ts`). The file exports
+one object of the group's things, made by `things()`: `Weapon.Persevere`, `Resonator.Lupa`. A thing's id is its key
+in that object, so keys are unique across every group. What it reads as is written on its line, so two things can
+read the same (Denia the Resonator, Denia the enemy).
 
-When two things share a name, the most used one keeps it (`Thing.Denia`). The others are spelled with their group
-(`Thing.DeniaEnemy = "Denia (Enemy)"`), and their entry's `name` is set back to "Denia". Other suffixes used this way
-include "(Quest)" and "(Faction)".
+```ts
+export const Weapon = things(Group.Weapon, {
+  Variation: ["Variation", [WeaponType.Rectifier, WeaponType.FourStarWeapon, Version.V1_0]],
+  ...rarity(Rarity.Rare, {
+    TrainingSword: ["Training Sword", [WeaponType.Sword, WeaponType.OneStarWeapon, Version.V1_0], "Training"],
+  }),
+});
+```
+
+A line is `[name, parents, ...aliases]`, with an optional `{ note }` last. A parent is the parent alone, or
+`[parent, linkRarity, note]`. A thing is Common unless it sits in a `rarity()` block.
 
 ## Groups
 
@@ -17,46 +28,50 @@ so on. Each group is a section of the dev menu's Answers tab. A group is never a
 
 A group says what a thing is, and each thing is in one group: its file's. Everyone knows a Resonator is a Resonator,
 so a group carries no rarity. Anything else a thing counts as is a parent. The Item Type group
-(`src/data/items/item-types.ts`) holds those parents, such as "Counts as Material" for the critters and
-"Synthesizable". The Community Type group does the same for community members: Content Creator, Theorycrafter and
-Speedrunner each own everyone known for it, Maygi as both a theorycrafter and a content creator.
+(`src/data/items/item-type.ts`) holds a "Counts as" parent for groups whose question takes things from elsewhere, such
+as "Counts as Material" for the critters; that question asks by it beside its own group. The Community Type group does
+the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro Employee and Tool Site are each a parent
+of everyone known for it, Maygi of both Theorycrafter and Content Creator.
 
 A few groups hold tags that no question asks for alone, such as "1C echo", "Overlord enemy" or
 "500%+ Motion Value".
 
 ## Entries
 
-An `Entry` is everything known about a thing. It is the same in every question.
+An `Entry` is everything known about a thing, the same in every question. `things()` builds one from each line.
 
 | Field | Meaning |
 |-------|---------|
-| `thing` | The thing it describes |
-| `name` | How it reads, when that differs from the thing's string |
-| `base` | How well known it is that it exists. A miss when left out, only for what is never an answer |
+| `thing` | The thing it describes: its key |
+| `name` | How it reads |
+| `base` | How well known it is that it exists. Common when left out |
 | `note` | A fact shown wherever it is an answer |
-| `members` | What it owns: its children |
+| `parents` | What it is a child of |
 | `aliases` | Other accepted spellings |
 
-Each file in `src/data/items/` exports a list of entries. `src/data/questions.ts` puts each list into its group with
-`group(Group.X, ENTRIES)`, and `pool()` joins them into the `POOL`.
+`src/data/questions.ts` builds the `POOL` with `pool([Resonator, ResonatorType, ...])`, from every group's object.
 
-Building a question throws if any of its answers has no base: a miss is never an answer.
+## Links
 
-## Ownership
+A `Member` is `[thing, rarity?, note?]`. A thing lists its parents; the things listing it are its children. The link's
+rarity is how well known it is that the thing is the parent's, Common when left out. Its note is a fact no thing fits,
+such as an attack's Motion Value.
 
-A `Member` is `[thing, rarity?, note?]`. An owner lists its children in `members`. The link's rarity is how well
-known it is that the owner has that child, and is Common when left out. Its note is a fact no thing fits, such as an attack's Motion Value.
+A parent is defined before its children, so files import their parents' files and never the other way. A link is
+written once, by the narrower thing:
 
-Each link is written once, by the broader thing:
+- a place, quest or person names its region
+- a boss names its seasons
+- a Resonator names the main quests it is in
+- a signature weapon, Action, skin, outfit, form or companion names its Resonator
+- a passive names its weapon, and a Resonator its banners
+- an item names its types (see [Type patterns](types.md))
+- an event (game modes included) or region names its currencies, and a game mode its region
 
-- a region owns its places, quests and people
-- a season owns its bosses
-- a main quest owns the Resonators in it
-- a Resonator owns its signature weapon, Actions, skins, outfits, forms and companions
-- a weapon owns its passive, and a banner its Resonators
-- a type owns its items (see [Type patterns](types.md))
+Where a group links within itself (an album and its songs, Lunite and Astrite), its file defines its things in layers:
+the parents first, each later layer given the one before.
 
-Questions read links both ways, so the child never repeats the link.
+Questions read links both ways, so the parent never repeats the link.
 
 ## Explanations
 
@@ -77,8 +92,8 @@ group (Item Type's "Counts as …", a group in all but name), or when the answer
 
 `src/data/questions.ts` refuses to load when:
 
-- a thing has no entry, or has two
-- something owned or listed has no entry
-- a group is gathered from two files, or is also a thing
+- two things share a key
+- a parent has no entry
+- a group is gathered twice, or is also a thing
 
 It also fills in versions. A Resonator joins the version of each banner that features it alone.

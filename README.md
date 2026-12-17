@@ -10,20 +10,25 @@ Only released or officially announced content is used, never beta.
 
 ```
 npm install
-python tools/dev.py      # http://127.0.0.1:8732/ with esbuild --watch and hot reload (VS Code task "dev server")
+python tools/dev.py      # http://127.0.0.2:8732/ with esbuild --watch and hot reload (VS Code task "dev server")
 npm run build            # one-off build of dist/main.js
-npm run check            # type-check
+npm run check            # type-check, line and file limits, import cycles, answers
 ```
+
+## Publishing
+
+The site is https://wuwillion.com/, served by GitHub Pages straight off `main` (its root), with no CI step: `dist/` is
+committed, and `CNAME` holds the domain. Run `npm run build` before pushing so `dist/main.js` is current.
 
 ## Docs
 
 | Doc | What it covers |
 |-----|----------------|
-| [Data model](docs/model.md) | Things, groups, entries, and how ownership links them |
+| [Data model](docs/model.md) | Things, groups, entries, and how each thing names its parents |
 | [Questions](docs/questions.md) | How a question is written, answered and refused; families and difficulty |
 | [Rarity](docs/rarity.md) | The tiers, how to choose an answer's rarity, and how links change it |
-| [Type patterns](docs/types.md) | A group of items owned by a group of types (Material / Material Type and others) |
-| [Currencies and purchases](docs/currencies.md) | Currencies own what they buy |
+| [Type patterns](docs/types.md) | A group of items whose things name a group of types (Material / Material Type and others) |
+| [Currencies and purchases](docs/currencies.md) | What currencies buy, and what gives or costs them |
 | [Regions](docs/regions.md) | Map regions, subregions, and where Resonators are from or live |
 | [Enemies and endgame](docs/enemies.md) | Echoes, enemy classes, endgame seasons, versions and banners |
 | [Game flow](docs/game.md) | Dives, the daily, answer matching, saving and history |

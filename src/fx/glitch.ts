@@ -5,9 +5,9 @@ import { box, el } from "../dom.js";
 /** the shortest and longest wait between bursts, and a burst's length (the sheet's .glitching runs it) */
 const GAP_MIN_MS = 800;
 const GAP_MAX_MS = 3000;
-const BURST_MS = 400;
+export const BURST_MS = 400;
 /** the most a character waits behind its word's first */
-const STAGGER_MS = 200;
+export const STAGGER_MS = 200;
 
 let timer = 0;
 
@@ -40,4 +40,9 @@ function burst(tagline: HTMLElement, words: HTMLElement[][]): void {
     }, Math.random() * STAGGER_MS);
   }
   timer = window.setTimeout(() => burst(tagline, words), gap());
+}
+
+/** no more bursts, for a tagline glitched by hand (the embed editor's scene) */
+export function stopBursts(): void {
+  clearTimeout(timer);
 }

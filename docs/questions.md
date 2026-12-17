@@ -8,7 +8,10 @@ into a playable `Question`.
 A question asks for "a [group] that is or has [things or groups]":
 
 ```ts
-{ prompt: "Name a Glacio or Havoc Resonator", from: [{ group: Group.Resonator, any: [Thing.Glacio, Thing.Havoc] }] }
+{
+  prompt: "Name a Glacio or Havoc Resonator",
+  from: [{ group: Group.Resonator, any: [ResonatorType.Glacio, ResonatorType.Havoc] }],
+}
 ```
 
 `from` is a list of clauses. An answer fits a question when it fits any clause.
@@ -20,10 +23,10 @@ A question asks for "a [group] that is or has [things or groups]":
 | `all` | Be linked to each of these. A nested list is satisfied by any one of it |
 | `none` | Be linked to none of these |
 | `count` | Be linked to at least N of a list: `[[Group.Version, 4]]` means 4 or more versions |
-| `owns` | Own at least N of a list among its own children |
+| `owns` | Be the parent of at least N of a list |
 
-In these lists, a group means its things, and a thing means the things linked to it. A link counts in either
-direction: an owner and its child are linked both ways.
+In these lists, a group means its things, and a thing means its children. `any`, `all`, `none` and `count` ask for
+an answer's parents; `owns` asks for its children.
 
 ## Refusals and decoys
 
@@ -36,7 +39,7 @@ answers is not a decoy.
 ## Rarity in a question
 
 An answer's rarity in a question starts from its base. The link the clause asks it by is then added on top. A
-question over a group also asks by its item type, such as `{ any: [Thing.CountsAsMaterial] }` beside
+question over a group also asks by its item type, such as `{ any: [ItemType.CountsAsMaterial] }` beside
 `{ group: Group.Material }`, so things that count as one from elsewhere are rated through that link. See
 [Rarity](rarity.md).
 
@@ -54,4 +57,5 @@ also builds every pair of elements or weapon types with `pairs()` and `turns()`.
 ## The One in a Wuwillion check
 
 Each question has exactly one One in a Wuwillion answer (see [Rarity](rarity.md)), and should have at least one
-answer of every other rarity. The check for the other rarities is at the end of `questions.ts`. It is commented out while links are being re-rated.
+answer of every other rarity. The checks for both are at the end of `questions.ts`, commented out while links are
+being re-rated.

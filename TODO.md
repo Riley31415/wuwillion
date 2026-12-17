@@ -9,3 +9,6 @@ simplify notes
 
 credits page
 
+post lament anthropocene
+
+publish

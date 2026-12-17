@@ -1,0 +1,82 @@
+import { Group } from "../group.js";
+import { rarity, things } from "../model.js";
+import { Rarity } from "../tiers.js";
+import { Version } from "./version.js";
+
+// its things named as parents by others of it come first
+const Currency1 = things(Group.Currency, {
+  // what the shop sells for money (bundle.ts) names it, a paid cosmetic too
+  RealMoney: ["Real Money", [], "Dollars", "USD", "Cash", "Euro", "Yen", "Yuan"],
+  Lunite: ["Lunite", [Version.V1_0], { note: "bought in top-ups, traded 1:1 for Astrite" }],
+  OscillatedCoral: ["Oscillated Coral", [Version.V1_0], { note: "from a 4★ or 3★ pull" }],
+  ...rarity(Rarity.Uncommon, {
+    AfterglowCoral: ["Afterglow Coral", [Version.V1_0], { note: "from 5★ and 4★ pulls" }],
+  }),
+  ...rarity(Rarity.Rare, {
+    IllusiveCoral: ["Illusive Coral", [Version.V3_4], { note: "the 3.4 collab shop's" }],
+    HazardRecord: ["Hazard Record", [Version.V1_0]],
+    DataSet: ["Data Set", [Version.V1_0]],
+    WoodTexturedShard: ["Wood-textured Shard", [Version.V1_0]],
+    Monnaie: ["Monnaie", [Version.V2_0]],
+    // mode and event currencies (the wiki's currency navbox)
+    PrestigePoint: ["Prestige Point", [], { note: "Peaks of Prestige" }],
+  }),
+  ...rarity(Rarity.Elusive, {
+    VoucherOfReciprocalTides: ["Voucher of Reciprocal Tides", [Version.V1_0]],
+    Module: ["Module", [Version.V1_0]],
+    EncryptedData: ["Encrypted Data", [Version.V3_2], { note: "the Endstate Matrix's" }],
+    TokenOfRadiance: ["Token of Radiance", [Version.V2_4]],
+    TrialCoin: ["Trial Coin", [Version.V2_0]],
+    SynchroCoin: ["Synchro Coin", [Version.V3_0], { note: "Simulation Training's" }],
+    SparringCoin: ["Sparring Coin", [Version.V3_5], { note: "the Skyworks" }],
+    NightmarketToken: ["Nightmarket Token", [Version.V2_3]],
+    NamelessCoin: ["Nameless Coin", [Version.V2_1]],
+    StardockVoucher: ["Stardock Voucher", [Version.V3_3], { note: "the Stardock Market" }],
+    AbyssalCoral: ["Abyssal Coral", [], { note: "Bouton de Rose" }],
+    SacredSalt: ["Sacred Salt", [], { note: "Fabricatorium of the Deep" }],
+    MatrixCrystal: ["Matrix Crystal", [], { note: "Virtual Crisis" }],
+    LolloStamp: ["Lollo Stamp", [], { note: "Lollo Campaign" }],
+    DreamlandBadge: ["Dreamland Badge", [], { note: "Phantasma Dreamland" }],
+    PalaceLantern: ["Palace Lantern", [], { note: "event" }],
+    AdventureLog: ["Adventure Log", [], { note: "event" }],
+    IllusiveSpecimen: ["Illusive Specimen", [], { note: "Depths of Illusive Realm" }],
+    PreparationCredits: ["Preparation Credits", [], { note: "event" }],
+    SimulationData: ["Simulation Data", [], { note: "event" }],
+    OperationFund: ["Operation Fund", [], { note: "event" }],
+    TDSlayerCoupon: ["\"TD Slayer\" Coupon", [], { note: "event" }],
+    Wish: ["Wish", [], { note: "event" }],
+  }),
+  ...rarity(Rarity.Wuwillion, {
+    RiccioliFisheryCoin: ["Riccioli Fishery Coin", [Version.V2_1]],
+  }),
+});
+
+const Currency2 = things(Group.Currency, {
+  // encore.moe's live currency, Convene and shop items (region, mode and fishing shops; one-off events left out);
+  // Waveplates spend like one
+  Astrite: ["Astrite", [Currency1.Lunite, Version.V1_0],
+    { note: "the premium currency, for pulls and Waveplate refills" }],
+  ShellCredit: ["Shell Credit", [Currency1.OscillatedCoral, Version.V1_0],
+    { note: "the everyday money, for levelling and shops" }],
+  ...rarity(Rarity.Elusive, {
+    DreamcatcherTide: ["Dreamcatcher Tide", [Currency1.IllusiveCoral, Version.V3_4], { note: "a collab Convene pull" }],
+    ShadowforgeTide: ["Shadowforge Tide", [Currency1.IllusiveCoral, Version.V3_4],
+      { note: "a collab weapon Convene pull" }],
+  }),
+}, Currency1);
+
+export const Currency = things(Group.Currency, {
+  // the wiki.gg page's Uses
+  RadiantTide: ["Radiant Tide", [Currency2.Astrite, Currency2.AfterglowCoral, Currency2.OscillatedCoral, Version.V1_0],
+    { note: "a limited Convene pull" }],
+  LustrousTide: ["Lustrous Tide", [Currency2.Astrite, Currency2.AfterglowCoral, Currency2.OscillatedCoral,
+    Version.V1_0], { note: "a standard Convene pull" }],
+  ...rarity(Rarity.Uncommon, {
+    // what its rewards are claimed with (the 3.8 data's exchangereward cost, item 5)
+    Waveplate: ["Waveplate", [Currency2.Astrite, Version.V1_0], { note: "stamina" }],
+  }),
+  ...rarity(Rarity.Rare, {
+    ForgingTide: ["Forging Tide", [Currency2.Astrite, Currency2.AfterglowCoral, Currency2.OscillatedCoral,
+      Version.V1_0], { note: "a weapon Convene pull" }],
+  }),
+}, Currency2);

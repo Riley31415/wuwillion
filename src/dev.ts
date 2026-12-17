@@ -1,6 +1,5 @@
 import type { Group } from "./data/group.js";
-import type { Thing } from "./data/thing.js";
-import { Difficulty, Family, baseOf, explain, groupsOf, nameOf, parentsOf, type Clause, type Entry, type Question } from "./data/model.js";
+import { Difficulty, Family, baseOf, childrenOf, explain, groupsOf, nameOf, parentsOf, through, type Clause, type Entry, type Member, type Question, type Thing } from "./data/model.js";
 import { POOL, QUESTIONS } from "./data/questions.js";
 import { Rarity, starText, TIERS } from "./data/tiers.js";
 import { difficultyOf } from "./game/dives.js";
@@ -56,7 +55,7 @@ function raritySections(
   ];
   return groups.flatMap(({ title, color, rarity }) => {
     const chips = items.filter(([r]) => r === rarity).map(([, chip]) => chip(color));
-    const head = box("era", el("span", `${title} (${chips.length})`));
+    const head = box("era", el("span", title));
     head.style.setProperty("--tc", color);
     return chips.length ? [head, box("dev-tags", ...chips)] : [];
   });
@@ -170,7 +169,7 @@ const devGroup = (name: string, items: [string[], HTMLElement][]): DevGroup => {
 };
 // a thing is found by its name or what it owns ("model" finds every Resonator with a body model)
 const itemEntry = (a: Entry): [string[], HTMLElement] =>
-  [[nameOf(a), ...(a.members ?? []).map(([t]) => named(t))], entryChip(a.thing, nameOf(a), () => showItem(a))];
+  [[nameOf(a), ...childrenOf(POOL, a.thing).map(([t]) => named(t))], entryChip(a.thing, nameOf(a), () => showItem(a))];
 // a section per group of answers
 const itemGroups: DevGroup[] = [...POOL.groups]
   .sort((a, b) => a.group.localeCompare(b.group, undefined, { numeric: true }))
@@ -185,22 +184,27 @@ function pickEntry(key: string): void {
 }
 function showItem(a: Entry): void {
   const base = baseOf(a);
+  // its group and default rarity, then its parents and children under their own dividers
+  const section = (title: string, chips: HTMLElement[]): HTMLElement[] => {
+    const head = box("era", el("span", title));
+    head.style.setProperty("--tc", "var(--text)");
+    return chips.length ? [head, box("dev-tags", ...chips)] : [];
+  };
   itemPanel.replaceChildren(
     box("dev-detail-name", nameOf(a)),
-    detailLine("Groups", ...groupsOf(POOL, a.thing).map(groupChip)),
-    detailLine("Default rarity", tinted(box("dev-rarity", TIERS[base].label, el("b", starText(base))), base)),
-    ...(parentsOf(POOL, a.thing).length ? [detailLine("Parents", ...parents(a))] : []),
+    detailLine("Group", ...groupsOf(POOL, a.thing).map(groupChip)),
+    detailLine("Rarity", tinted(box("dev-rarity", TIERS[base].label, el("b", starText(base))), base)),
     ...(a.aliases?.length ? [detailLine("Aliases", a.aliases.join(", "))] : []),
     ...(a.note ? [detailLine("Note", a.note)] : []),
-    ...raritySections((a.members ?? []).map(([t, r, note]) => [r, (color) =>
-      devChip(named(t), color, () => openTag(t), ...(note ? [el("span", note)] : []))]), "Children"),
+    ...section("Parents", parentsOf(POOL, a.thing).map(linkChip)),
+    ...section("Children", childrenOf(POOL, a.thing).map(linkChip)),
   );
 }
-// its parents, each in its link's colour (grey where it has no rarity of its own) with the link's rarity: how well
-// known it is that this thing is the parent's, Common when not given
-const parents = (a: Entry): HTMLElement[] => parentsOf(POOL, a.thing).map(([t, r, note]) =>
-  devChip(named(t), r ? TIERS[r].color : "var(--dim)", () => openTag(t),
-    tinted(el("span", starText(r ?? Rarity.Common)), r ?? Rarity.Common), ...(note ? [el("span", note)] : [])));
+// a parent or child in the colour of its rarity through the link (its default raised by the link's), with its note
+const linkChip = ([t, r, note]: Member): HTMLElement => {
+  const rarity = through(baseOf(ENTRY.get(t)!), r);
+  return devChip(named(t), TIERS[rarity].color, () => openTag(t), ...(note ? [el("span", note)] : []));
+};
 
 // opening on the Answers tab, the search cleared: an item, or a group's section
 function openOnAnswers(show: () => HTMLElement): void {

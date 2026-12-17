@@ -6,11 +6,9 @@ import { seeded } from "./random.js";
 const { Easy, Hard } = Difficulty;
 const ORDER: Difficulty[] = [Easy, Easy, Easy, Hard, Easy, Easy, Hard];
 export const ROUNDS = ORDER.length;
-/** how many of each difficulty a dive asks */
-const SHAPE: [Difficulty, number][] = [...new Set(ORDER)].map((d) => [d, ORDER.filter((o) => o === d).length]);
 
-/** a family is asked at most once a dive; a question with none is its own */
-const keyOf = (q: Question): string => q.family ?? q.prompt;
+/** a family is asked at most once a dive; the questions with none are one more family together */
+const keyOf = (q: Question): string => q.family ?? "";
 export const difficultyOf = (q: Question): Difficulty => q.difficulty ?? Difficulty.Easy;
 
 // a Fisher-Yates shuffle into a new array
@@ -23,24 +21,21 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
   return out;
 }
 
-// one dive from what is left, or none if it cannot be filled: the scarcest difficulty picks first, and each the
-// fullest families first, so the fewest are stranded
+const pick = <T>(items: readonly T[], random: () => number): T => items[Math.floor(random() * items.length)]!;
+
+// one dive from what is left, or none if it cannot be filled: each prompt draws a family evenly from those left with
+// one of its difficulty, then one of that family's questions, and the family is out for the rest of the dive
 function deal(pool: Question[], random: () => number): Question[] | undefined {
-  const left = new Map<string, number>();
-  for (const q of pool) left.set(keyOf(q), (left.get(keyOf(q)) ?? 0) + 1);
-  const of = (difficulty: Difficulty): Question[] => pool.filter((q) => difficultyOf(q) === difficulty);
   const used = new Set<string>();
-  const parts = new Map<Difficulty, Question[]>();
-  for (const [difficulty, count] of [...SHAPE].sort(([a, m], [b, n]) => of(a).length / m - of(b).length / n)) {
-    const these = of(difficulty)
-      .sort((a, b) => left.get(keyOf(b))! - left.get(keyOf(a))!)
-      .filter((q) => !used.has(keyOf(q)) && used.add(keyOf(q)))
-      .slice(0, count);
-    if (these.length < count) return undefined;
-    parts.set(difficulty, these);
+  const dive: Question[] = [];
+  for (const difficulty of ORDER) {
+    const fits = pool.filter((q) => difficultyOf(q) === difficulty && !used.has(keyOf(q)));
+    if (!fits.length) return undefined;
+    const family = pick([...new Set(fits.map(keyOf))], random);
+    dive.push(pick(fits.filter((q) => keyOf(q) === family), random));
+    used.add(family);
   }
-  const dealt = new Map([...parts].map(([difficulty, these]) => [difficulty, shuffled(these, random)]));
-  return ORDER.map((difficulty) => dealt.get(difficulty)!.pop()!);
+  return dive;
 }
 
 /**

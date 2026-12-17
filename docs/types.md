@@ -1,30 +1,33 @@
 # Type patterns
 
-Many kinds of thing are split into an item group and a type group. Each type is a thing that owns its items. A
+Many kinds of thing are split into an item group and a type group. Each type is a thing that is a parent of its items. A
 question can then ask for "an item of type X" (a clause on the item group with `any: [type]`) or for "a type"
 (a clause on the type group).
 
 | Items | Types | Type file |
 |-------|-------|-----------|
-| Material | Material Type: Enemy Drop, Flower, Ore, Critter, Animal, Ingredient, Waveband and others | `material-types.ts` |
-| Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts | `cosmetic-types.ts` |
-| Quest | Quest Type: Main, Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-types.ts` |
-| Event | Event Type | `event-types.ts` |
-| Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-types.ts` |
-| Resonator | Resonator Type: element, stars, body model | `resonator-attributes.ts`, `resonator-rarities.ts`, `resonator-models.ts` |
-| Weapon | Weapon Type: weapon type (with its users), stars | `weapon-types.ts`, `weapon-rarities.ts` |
+| Material | Item Type: Enemy Drop, Flower, Ore, Critter, Animal, Ingredient, Waveband, Synthesizable, Forgeable and others | `item-type.ts` |
+| Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts | `cosmetic-type.ts` |
+| Quest | Quest Type: Main, Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
+| Event | Event Type: Permanent, Limited, Game Mode, Endgame, Domain, and what an event has you do | `event-type.ts` |
+| Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-type.ts` |
+| Resonator | Resonator Type: element, stars, body model | `resonator-type.ts` |
+| Resonator | Resonator Archetype: Healing, Shielding, Coordinated Attack and team statuses, each link noted with why | `resonator-archetype.ts` |
+| Weapon | Weapon Type: weapon type (with its users), stars | `weapon-type.ts` |
+| NPC | NPC Type: Companion (a Resonator's summon or partner; Soliskins, a collectable, count too) | `npc-type.ts` |
+| Exploration | Exploration Type: Collectable, Puzzle, Minigame, Utility (flowers and ores from Material count as collectables, Fishing as a minigame) | `exploration-type.ts` |
 
 A type's `base` rarity says how readily players name the type itself. Its `aliases` hold the plain names players use
 ("Skin" for Resonator Appearance).
 
-Type files often build their members straight from the item lists, so an item only needs to be added once:
+A type file is defined before its items' file, and each item names its types among its parents:
 
 ```ts
-const owns = (cosmetics: Entry[]) => cosmetics.map((e): [Thing] => [e.thing]);
-{ thing: Thing.GliderSkin, base: Rarity.Rare, members: owns(GLIDER_SKINS), aliases: ["Glider"] },
+GliderSkin: ["Glider Skin", [], "Glider"],                        // cosmetic-type.ts, in a Rare block
+WindTalker: ["Wind Talker", [CosmeticType.GliderSkin, Version.V2_3]], // cosmetic.ts
 ```
 
 ## Adding a new kind
 
-To add a kind, add a type thing and give it the items as members. Avoid adding a new group for it, so the systems stay
+To add a kind, add a type thing and name it among each item's parents. Avoid adding a new group for it, so the systems stay
 general.

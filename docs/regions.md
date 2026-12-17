@@ -2,19 +2,18 @@
 
 There are two region groups:
 
-- **Map Region** (`map-regions.ts`): the nations, such as Huanglong, the Black Shores or Rinascita.
-- **Subregion** (`subregions.ts`): the areas on each map, such as Jinzhou or the Central Plains.
+- **Map Region** (`map-region.ts`): the nations, such as Huanglong, the Black Shores or Rinascita.
+- **Subregion** (`subregion.ts`): the areas on each map, such as Jinzhou or the Central Plains.
 
-A map region owns its subregions, places, factions, quests, enemies and people. Its Resonators come last in its
-members.
+A map region is the parent of its subregions, places, factions, quests, enemies and people: each names its regions
+among its parents.
 
 ## Where a Resonator is from
 
-A Resonator is a member of each region it is from or lives in. When the two differ, the link's note says which:
+A Resonator names each region it is from or lives in. When the two differ, the link's note says which:
 
 ```ts
-[Thing.Encore, undefined, "lives here; from the New Federation"],
-[Thing.Buling, undefined, "from here; lives in the Black Shores"],
+[MapRegion.TheNewFederation, undefined, "from here; lives in Huanglong"],
 ```
 
 A Resonator whose origin and home are the same region has no note there.

@@ -103,7 +103,8 @@ function canvas(): HTMLCanvasElement {
 }
 
 function paint(c: HTMLCanvasElement, bands: Band[], t: number, w: number): void {
-  const dpr = devicePixelRatio || 1;
+  // past 2x the waves look no sharper, only cost more to fill
+  const dpr = Math.min(2, devicePixelRatio || 1);
   const h = ABOVE + BELOW;
   if (c.width !== Math.round(w * dpr)) {
     c.width = Math.round(w * dpr);

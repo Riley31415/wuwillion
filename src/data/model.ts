@@ -1,25 +1,26 @@
 import { OWNERS, UNTOLD, type Group } from "./group.js";
-import type { Thing } from "./thing.js";
 import { Rarity } from "./tiers.js";
 
-/** a thing another owns: the thing, how well known it is that the owner has it (Common when left out), and a fact
- * told where a question asks by it (an attack's Motion Value) */
+/** a thing: its key in its group's file (Weapon.Persevere is "Persevere") */
+export type Thing = string & { readonly thing: unique symbol };
+/** a link: the thing at its other end, how well known the link is (Common when left out), and a fact told where a
+ * question asks by it (an attack's Motion Value) */
 export type Member = [thing: Thing, rarity?: Rarity, note?: string];
 
-/** What is known of a thing, the same in every question that takes it: what it owns is written once, by the owner
- * (Sword its weapons and users), its parent; what it owns are its children. */
+/** What is known of a thing, the same in every question that takes it: each thing names its parents, which are
+ * defined before it; the things naming it are its children. */
 export interface Entry {
   thing: Thing;
-  /** how it reads where that is not its thing's own string (Denia the enemy, "Denia (Enemy)" in thing.ts) */
-  name?: string;
-  /** how well known it is that it exists; a miss unless given, for what is never an answer (a weapon type, an
-   *  element): a question rates it through the link it asks it by (through()) */
+  /** how it reads */
+  name: string;
+  /** how well known it is that it exists, Common when left out: a question rates it through the link it asks it by
+   *  (through()) */
   base?: Rarity;
   /** a fact told wherever it is an answer */
   note?: string;
-  /** what it owns, its children: a question asking by it picks these, and explanations are built from them */
-  members?: Member[];
-  /** other accepted spellings: sub-skill names, shortened forms */
+  /** what it is a child of: a question asking by a parent picks its children, and explanations are built from them */
+  parents: Member[];
+  /** other accepted spellings: shortened forms, alternate punctuation */
   aliases?: string[];
 }
 
@@ -33,7 +34,7 @@ export interface Rated extends Entry {
 }
 
 /** A group's things: those its file defines. A group says what a thing is, so everyone knows its things are of it;
- * what else a thing counts as is a parent (item-types.ts). */
+ * what else a thing counts as is a parent (item-type.ts). */
 export interface GroupList {
   group: Group;
   entries: Entry[];
@@ -43,11 +44,43 @@ export interface Pool {
   entries: Entry[];
   groups: GroupList[];
 }
-/** a group of the things its file defines */
-export const group = (group: Group, entries: Entry[]): GroupList => ({ group, entries });
-/** the files' groups */
-export function pool(files: GroupList[]): Pool {
-  if (new Set(files.map((g) => g.group)).size < files.length) throw new Error("a group is gathered from two files");
+/** a parent as a line writes it: the parent alone, or with the link's rarity and the fact it tells */
+export type Parent = Thing | readonly [parent: Thing, rarity?: Rarity, note?: string];
+/** a thing as its group's file writes it: its name, its parents, then its other spellings and a { note } */
+export type Line = readonly [name: string, parents?: readonly Parent[], ...more: (string | { note: string })[]];
+interface Based {
+  base: Rarity;
+  line: Line;
+}
+/** lines of things all of one rarity (Common when in none) */
+export const rarity = <K extends string>(base: Rarity, lines: Record<K, Line>): Record<K, Based> =>
+  Object.fromEntries(Object.entries<Line>(lines).map(([key, line]) => [key, { base, line }])) as Record<K, Based>;
+
+// each group's things as its file defined them, by the object of them it exported
+const DEFINED = new WeakMap<object, GroupList>();
+/** a group's things, each by its key: those of `above` (its things that others of it name as parents), then these */
+export function things<K extends string, A extends Record<string, Thing> = Record<never, Thing>>(
+  group: Group, lines: Record<K, Line | Based>, above?: A,
+): A & Record<K, Thing> {
+  const entries = Object.entries<Line | Based>(lines).map(([key, l]): Entry => {
+    const { base, line } = "line" in l ? l : { base: undefined, line: l };
+    const [name, parents = [], ...more] = line;
+    const note = more.find((m): m is { note: string } => typeof m !== "string")?.note;
+    const aliases = more.filter((m): m is string => typeof m === "string");
+    return {
+      thing: key as Thing, name, parents: parents.map((p): Member => (typeof p === "string" ? [p] : [...p])),
+      ...base && { base }, ...note !== undefined && { note }, ...aliases.length && { aliases },
+    };
+  });
+  const own = Object.fromEntries(entries.map((e) => [e.thing, e.thing])) as Record<K, Thing>;
+  const all = { ...above, ...own } as A & Record<K, Thing>;
+  DEFINED.set(all, { group, entries: [...(above ? DEFINED.get(above)!.entries : []), ...entries] });
+  return all;
+}
+/** every thing of the groups' objects things() made, a group once */
+export function pool(defined: object[]): Pool {
+  const files = defined.map((d) => DEFINED.get(d)!);
+  if (new Set(files.map((g) => g.group)).size < files.length) throw new Error("a group is gathered twice");
   return { entries: files.flatMap((g) => g.entries), groups: files };
 }
 
@@ -62,10 +95,10 @@ export interface Clause {
   all?: (Thing | Group | (Thing | Group)[])[];
   none?: (Thing | Group)[];
   /** at least so many of each list, a group alone its things and a thing its children: [[Group.Version, 4]] is linked
-   *  to 4 or more versions, [[Thing.MainQuest, 3]] to 3 or more main quests */
+   *  to 4 or more versions, [[QuestType.MainQuest, 3]] to 3 or more main quests */
   count?: [of: Thing | Group | (Thing | Group)[], least: number][];
-  /** at least so many of each list among its own children, a thing alone its children: [[Thing.ResonanceLiberation,
-   *  2]] owns 2 or more Liberations */
+  /** at least so many of each list among its own children, a thing alone its children:
+   *  [[ActionType.ResonanceLiberation, 2]] owns 2 or more Liberations */
   owns?: [of: Thing | Thing[], least: number][];
 }
 
@@ -122,17 +155,16 @@ export interface Question {
   from?: readonly Clause[];
 }
 
-export const nameOf = (entry: Entry): string => entry.name ?? entry.thing;
+export const nameOf = (entry: Entry): string => entry.name;
 export const namesOf = (entry: Entry): string[] => [nameOf(entry), ...(entry.aliases ?? [])];
-export const baseOf = (entry: Entry): Rarity => entry.base ?? Rarity.Miss;
-/** whether the entry itself owns the thing (not the other way) */
-export const owns = (entry: Entry, thing: Thing): boolean => (entry.members ?? []).some(([m]) => m === thing);
+export const baseOf = (entry: Entry): Rarity => entry.base ?? Rarity.Common;
 
-/** the pool indexed: each thing's entry, its parents (each owner with its link), each group's things with their
- * memberships, and the groups holding each thing */
+/** the pool indexed: each thing's entry, its parents and children (each with its link), each group's things with
+ * their memberships, and the groups holding each thing */
 interface Index {
   entry: Map<Thing, Entry>;
   parents: Map<Thing, Map<Thing, Member>>;
+  children: Map<Thing, Member[]>;
   groups: Map<Group, Map<Thing, Member>>;
   groupsOf: Map<Thing, Group[]>;
 }
@@ -149,10 +181,12 @@ function index(pool: Pool): Index {
     if (!entry.has(m)) throw new Error(`${by} lists ${m}, which has no entry`);
   };
   const parents = new Map(pool.entries.map((e) => [e.thing, new Map<Thing, Member>()]));
+  const children = new Map(pool.entries.map((e) => [e.thing, [] as Member[]]));
   for (const e of pool.entries) {
-    for (const [m, rarity, note] of e.members ?? []) {
-      known(m, e.thing);
-      parents.get(m)!.set(e.thing, [e.thing, rarity, note]);
+    for (const [p, rarity, note] of e.parents) {
+      known(p, e.thing);
+      parents.get(e.thing)!.set(p, [p, rarity, note]);
+      children.get(p)!.push([e.thing, rarity, note]);
     }
   }
   const groups = new Map<Group, Map<Thing, Member>>();
@@ -163,7 +197,7 @@ function index(pool: Pool): Index {
     groups.set(g.group, new Map(g.entries.map((e): [Thing, Member] => [e.thing, [e.thing]])));
     for (const e of g.entries) groupsOf.get(e.thing)!.push(g.group);
   }
-  const built = { entry, parents, groups, groupsOf };
+  const built = { entry, parents, children, groups, groupsOf };
   INDEXES.set(pool, built);
   return built;
 }
@@ -173,6 +207,8 @@ export const thingsOf = (pool: Pool, group: Group): Thing[] => [...index(pool).g
 export const groupsOf = (pool: Pool, of: Thing): Group[] => index(pool).groupsOf.get(of) ?? [];
 /** its parents: the things owning this one (a Tower season for its boss) */
 export const parentsOf = (pool: Pool, thing: Thing): Member[] => [...index(pool).parents.get(thing)?.values() ?? []];
+/** its children: the things naming it as a parent */
+export const childrenOf = (pool: Pool, thing: Thing): Member[] => index(pool).children.get(thing) ?? [];
 
 /** a thing's rarity through a link: the tiers each is past Common, added (Rare and Uncommon make Elusive), never a
  * One in a Wuwillion unless one of them is */
@@ -193,7 +229,7 @@ function asker(pool: Pool) {
   const holds = (a: Thing, all: Thing | Group | (Thing | Group)[]): boolean =>
     (Array.isArray(all) ? all : [all]).some((x) => has(a, x));
   const listOf = (of: Thing | Group | (Thing | Group)[]): (Thing | Group)[] => (Array.isArray(of) ? of
-    : isGroup(of) ? [...ix.groups.get(of)!.keys()] : (ix.entry.get(of)!.members ?? []).map(([t]) => t));
+    : isGroup(of) ? [...ix.groups.get(of)!.keys()] : ix.children.get(of)!.map(([t]) => t));
   /** what a clause asks by, in the order it rates */
   const askedBy = (c: Clause): (Thing | Group)[] =>
     [...c.any ?? [], ...(c.all ?? []).flat(), ...(c.count ?? []).flatMap(([of]) => listOf(of))];
@@ -202,13 +238,13 @@ function asker(pool: Pool) {
     && (c.all ?? []).every((x) => holds(a, x)) && !(c.none ?? []).some((x) => has(a, x))
     && (c.count ?? []).every(([of, least]) => listOf(of).filter((x) => has(a, x)).length >= least)
     && (c.owns ?? []).every(([of, least]) =>
-      listOf(of).filter((x) => owns(ix.entry.get(a)!, x as Thing)).length >= least);
+      listOf(of).filter((x) => ix.parents.get(x as Thing)!.has(a)).length >= least);
   return { ix, isGroup, via, has, listOf, askedBy, fits };
 }
 
 /** every thing of the clauses with the clause it is of, at its base through the first link of the clause it has (an
  * `owns` clause's link the answer's own member). One alone is a One in a Wuwillion, the best of the rarest: one its
- * link made rarer, then one with the fewest parents (the least told of), then the earliest link's */
+ * link rated, then one with the fewest parents (the least told of), then the earliest link's */
 function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Clause }[] {
   const { ix, isGroup, via, has, listOf, askedBy, fits } = asker(pool);
   const ownedBy = (c: Clause): (Thing | Group)[] => (c.owns ?? []).flatMap(([of]) => listOf(of));
@@ -218,25 +254,28 @@ function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Cla
     const clause = from.find((c) => fits(e.thing, c));
     if (!clause) return [];
     const by = askedBy(clause).find((x) => has(e.thing, x));
-    const own = by ? undefined : (e.members ?? []).find(([m]) => ownedBy(clause).includes(m));
+    const own = by ? undefined : ix.children.get(e.thing)!.find(([m]) => ownedBy(clause).includes(m));
     const link = by ? via(e.thing, by) : own;
     const rarity = through(baseOf(e), link?.[1]);
     const asked = by ?? own?.[0];
     // its place in the link's list, then in its group's (or the pool's)
     const place = [
       !by ? -1 : isGroup(by) ? placeIn(ix.groups.get(by)!.keys(), e.thing)
-        : placeIn((ix.entry.get(by)!.members ?? []).map(([m]) => m), e.thing),
+        : placeIn(ix.children.get(by)!.map(([m]) => m), e.thing),
       clause.group ? placeIn(ix.groups.get(clause.group)!.keys(), e.thing) : at,
     ];
-    const rank = [rarity === baseOf(e) ? 1 : 0, ix.parents.get(e.thing)!.size,
+    const rank = [link?.[1] || rarity !== baseOf(e) ? 0 : 1, ix.parents.get(e.thing)!.size,
       asked ? order.indexOf(asked) : order.length, ...place];
     // whose it is (OWNERS), then what its clause asks by that it has or owns
     const owners = (ix.groupsOf.get(e.thing) ?? []).flatMap((g) => OWNERS[g] ?? [])
       .flatMap((g) => [...ix.parents.get(e.thing)!.keys()].filter((p) => ix.groups.get(g)!.has(p)));
     const way = [...askedBy(clause).filter((x) => has(e.thing, x)),
-      ...ownedBy(clause).filter((m) => owns(e, m as Thing))].filter((x) => !owners.includes(x as Thing));
+      ...ownedBy(clause).filter((m) => ix.parents.get(m as Thing)!.has(e.thing))]
+      .filter((x) => !owners.includes(x as Thing));
     const facts = [owners, [...new Set(way)]];
-    return [{ answer: { ...e, name: nameOf(e), rarity, note: link?.[2] ?? e.note }, clause, rank, facts }];
+    // its own note, then the note on the link that made it an answer (a price on its currency)
+    const note = [e.note, link?.[2]].filter(Boolean).join(", ") || undefined;
+    return [{ answer: { ...e, name: nameOf(e), rarity, note }, clause, rank, facts }];
   });
   // a fact every answer gives restates the prompt (a Resonator question's Resonators all Resonators)
   const given = new Map<Thing | Group, number>();
@@ -282,8 +321,6 @@ export const query = (pool: Pool, from: readonly Clause[]): Rated[] => rate(pool
 export function ask(pool: Pool, spec: QuestionSpec): Question {
   const { has } = asker(pool);
   const answers = query(pool, spec.from);
-  const miss = answers.find((a) => baseOf(a) === Rarity.Miss);
-  if (miss) throw new Error(`"${spec.prompt}" takes ${miss.name}, which has no base: a miss is never an answer`);
   const own = new Set(answers.flatMap(namesOf));
   const refusals = [...spec.from.flatMap((c) => (c.group ? [c.group] : [])), ...spec.refuse ?? []];
   const refused = pool.entries.filter((e) => refusals.some((r) => has(e.thing, r)));

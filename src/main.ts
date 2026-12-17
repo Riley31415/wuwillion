@@ -1,11 +1,10 @@
 import { conveneBurst, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
 import { ROUNDS, dailyDate, dailyNumber, diveAt, today } from "./game/dives.js";
 import { addRun, runs, type Mode, type Run } from "./game/history.js";
-import { findAnswer } from "./game/match.js";
+import { findAnswer, nearest } from "./game/match.js";
 import { Ocean } from "./sea/ocean.js";
-import { DARKS, DARK_KEY, EDGES, EDGE_KEY } from "./sea/shade.js";
-import { glitchy } from "./fx/glitch.js";
 import { DEV_KEY, box, button, el, tinted } from "./dom.js";
+import { titleBlock } from "./title.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, eraOf, peebSrc, type Peeb } from "./sea/peebs.js";
 import { explain, type Question, type Rated } from "./data/model.js";
 import { QUESTIONS } from "./data/questions.js";
@@ -14,8 +13,8 @@ import { spread } from "./game/spread.js";
 import { Rarity, TIERS } from "./data/tiers.js";
 
 const SECONDS = 25;
-/** linked from a shared result: a placeholder until the site has a home */
-const SITE_URL = "https://wuwillion.example.com";
+/** linked from a shared result */
+const SITE_URL = "https://wuwillion.com";
 const COPIED_MS = 2000;
 /** the results' fade in and out (.done in style.css) */
 const FADE_MS = 500;
@@ -23,12 +22,14 @@ const FADE_MS = 500;
 const HOT_SECONDS = 5;
 /** typed as an answer, starts a new dive */
 const RESET = "-reset";
-/** typed as an answer (-end3, say), scores this and every prompt after it as one of its answers with that many stars
- * (a miss where it has none, or with 0 or no stars given), and goes to the results from that depth: temporary, to test */
+/** typed as an answer (-end3, say), scores this and every prompt after it as an answer with that many stars (a miss
+ *  where it has none, or with 0 or none given), and goes to the results from that depth: temporary, to test */
 const END = /^-end([0-6])?$/;
 /** typed as an answer (-5, say), scores as one of the prompt's answers with that many stars, or (-0, -miss) as a
  * miss: temporary, to test */
 const FORCE = /^-([0-6]|miss)$/;
+/** every answer the three above take, for a near miss of one to be corrected to it */
+const COMMANDS = [RESET, "-end", "-miss", ..."0123456".split("").flatMap((n) => [`-end${n}`, `-${n}`])];
 
 const app = document.getElementById("app")!;
 const ocean = new Ocean(ROUNDS * TIERS[Rarity.Wuwillion].metres);
@@ -43,11 +44,8 @@ const metresOf = (hit: Rated | undefined): number => TIERS[rarityOf(hit)].metres
 /** the dive's score: how deep its answers so far take the peeb */
 const depthOf = (): number => results.reduce((sum, r) => sum + metresOf(r), 0);
 
-/**
- * the dive in play, kept between visits so one picks up where the last left off; only a new dive replaces it. The
- * daily is the same for everyone on a UTC date and asks no question again for days; an endless dive, played once
- * the day's daily is done, is a fresh draw each time
- */
+/** the dive in play, kept between visits: the daily is the same for everyone on a UTC date; an endless dive, played
+ *  once the day's daily is done, is a fresh draw each time */
 interface Dive {
   mode: Mode;
   /** with `index`, draws the prompts: the same seed and index, the same dive */
@@ -81,8 +79,6 @@ function loadDive(): Dive | undefined {
   return undefined;
 }
 
-
-
 // over the sea while diving: a diamond per prompt, centred at the top, and the depth (the score) on the left, level
 // with the peeb, the depth marks passing it
 const dots = box("dots");
@@ -95,12 +91,13 @@ startAmbience(() => ocean.metres, () => ocean.speed);
 ocean.splashed = splash;
 
 // the peeb you dive as, picked from a grid of every emote under the start's Dive and kept between visits;
-// until one is picked, a visit starts as one of the defaults at random
+// until one is picked, one of the defaults at random, kept too so a reload never swaps it
 const PEEB_KEY = "wuwillion.peeb";
 const savedPeeb = localStorage.getItem(PEEB_KEY);
 let myPeeb = PEEBS.some((p) => p.file === savedPeeb)
   ? savedPeeb!
   : DEFAULT_PEEBS[Math.floor(Math.random() * DEFAULT_PEEBS.length)]!;
+localStorage.setItem(PEEB_KEY, myPeeb);
 // the tab's picture: four others at random, none the artist's nor your own pick
 const tabPeebs = [0, 1, 2, 3].map(() => {
   const img = el("img");
@@ -157,26 +154,16 @@ picker.addEventListener("click", (e) => {
 });
 document.body.append(picker);
 
-// the dev menu, built on its first opening, at once if it was left open
-const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
-// the ways to draw the dark round the peeb, to compare: its light's edge and the dark past it, kept between visits
-function shadePick(label: string, ways: Record<string, unknown>, key: string, part: "edge" | "dark"): HTMLElement {
-  const pick = el("select");
-  pick.className = "dev-open";
-  pick.setAttribute("aria-label", label);
-  pick.append(...Object.keys(ways).map((name) => new Option(`${label}: ${name}`, name, false, name === ocean.shade[part])));
-  pick.addEventListener("change", () => {
-    ocean.shade[part] = pick.value;
-    localStorage.setItem(key, pick.value);
-  });
-  return pick;
-}
-document.body.append(box("dev-bar", button("Dev", "dev-open", openDev),
-  shadePick("Edge", EDGES, EDGE_KEY, "edge"), shadePick("Dark", DARKS, DARK_KEY, "dark")));
-try {
-  if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
-} catch {
-  // an unreadable save just means the menu starts closed
+// the dev bar and menu only on our dev server (tools/dev.py serves 127.0.0.2), never on a copy hosted anywhere
+if (location.hostname === "127.0.0.2") {
+  // the dev menu, built on its first opening, at once if it was left open
+  const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
+  document.body.append(box("dev-bar", button("Dev", "dev-open", openDev)));
+  try {
+    if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
+  } catch {
+    // an unreadable save just means the menu starts closed
+  }
 }
 
 function showPeeb(): void {
@@ -189,6 +176,8 @@ showPeeb();
 /** set the phase the sheet shows (intro, answering, feedback, done) and the HUD for prompt `at` */
 function show(phase: string, at: number, ...kids: Node[]): void {
   app.dataset.phase = phase;
+  ocean.think(phase === "answering");
+  ocean.grabbable = phase !== "done";
   dots.replaceChildren(...round.map((_, i) => {
     const dot = el("i");
     const hit = results[i];
@@ -201,10 +190,22 @@ function show(phase: string, at: number, ...kids: Node[]): void {
   // anything fading out (linger) stays where it is till it is gone, moving it would restart its animations; the
   // new screen fades in as it goes, on the same curve, so neither shows before the other
   for (const node of [...screen.children]) if (!node.classList.contains("leaving")) node.remove();
-  const crossing = screen.children.length > 0;
-  for (const kid of kids) if (crossing && kid instanceof Element) kid.classList.add("arriving");
+  const arriving = screen.children.length ? kids.filter((kid) => kid instanceof Element) : [];
+  for (const kid of arriving) kid.classList.add("arriving");
   screen.append(...kids);
+  // nothing in it can be pressed till it has faded in (the click guard below)
+  for (const kid of arriving) {
+    const arrived = (): void => kid.classList.remove("arriving");
+    void Promise.all(kid.getAnimations().map((a) => a.finished)).then(arrived, arrived);
+  }
 }
+
+// a click (or Enter, or Space) on anything still fading in, or out, does nothing
+document.addEventListener("click", (e) => {
+  if (!(e.target instanceof Element) || !e.target.closest(".arriving, .leaving")) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, true);
 
 /** fade `node` out where it is on the screen, through the next show, then take it off; nothing in it pressable */
 function linger(node: Element): void {
@@ -228,9 +229,7 @@ function resume(saved: Dive): void {
   const answers = saved.answers.slice(0, round.length);
   results.push(...answers.map((name, i) => round[i]!.answers.find((a) => a.name === name)));
   // the peeb starts back where the dive left it, not diving there again; it rises only on Surface
-  if (saved.left !== undefined || results.length) {
-    ocean.jumpTo(depthOf());
-  }
+  if (saved.left !== undefined || results.length) ocean.jumpTo(depthOf());
   if (saved.left !== undefined && results.length < round.length) return playRound(round[results.length]!, saved.left);
   return results.length ? showFeedback(false) : showStart();
 }
@@ -259,24 +258,11 @@ function showStart(): void {
   // the label and the depth
   lastTab?.append(el("span", "Last dive"), el("b", `${last!.total} m`));
   show("intro", 0,
-    box("title-block", wobbly("Wuwillion"), glitchy("Name the rarest answers")),
+    titleBlock(),
     box("begin-wrap", start,
       box("meta", `${round.length} questions`, el("span", "◆"), `${SECONDS} seconds each`)),
     box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab));
   start.focus();
-}
-
-/** the title, each letter its own so they bob one after another in a wave; read out whole */
-function wobbly(title: string): HTMLElement {
-  const h1 = el("h1");
-  h1.setAttribute("aria-label", title);
-  h1.append(...[...title].map((letter, i) => {
-    const span = el("span", letter);
-    span.setAttribute("aria-hidden", "true");
-    span.style.setProperty("--i", String(i));
-    return span;
-  }));
-  return h1;
 }
 
 /** ask `question`, with `ms` left on its clock (all of it, unless picked back up) */
@@ -313,6 +299,14 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   // The secret answer RESET throws the dive away: back to the surface and a new one; END surfaces with the rest scored
   const submit = (final: boolean): void => {
     const text = input.value.trim();
+    // a near miss of a command corrected into the box, as an answer's is
+    const command = text.startsWith("-") && !final ? nearest(text, COMMANDS) : undefined;
+    if (command && command !== text.toLowerCase()) {
+      input.value = command;
+      feedback.className = "feedback";
+      feedback.textContent = "Corrected: Enter to lock it in";
+      return;
+    }
     if (!final && text.toLowerCase() === RESET) {
       clearInterval(timer);
       ocean.diveTo(0);
@@ -429,10 +423,8 @@ function tintAt(d: number, rarity: Rarity): string {
   return `color-mix(in oklch, ${b.color} ${(p * 100).toFixed(1)}%, ${a.color})`;
 }
 
-/** the dive to the last answer's depth, then its rarity and Next. The answer rides over the peeb, its colour blending
- * from tier to tier as the dive passes each one's depth; with `reveal`, a bell rings with each, and its last on
- * landing, and a 4★ or rarer hit plays the convene 10 m past the tier before its own, the dive going on beneath
- * it, and spins the peeb as it lands; the rarity and Next wait for both */
+/** the dive to the last answer's depth, its colour blending tier to tier on the way, then its rarity and Next; with
+ *  `reveal`, dings on the way, a convene for 4★ or rarer and a spin on landing */
 function showFeedback(reveal: boolean): void {
   const hit = results[results.length - 1];
   const answer = hit?.name ?? dive.tried?.[results.length - 1];
@@ -441,9 +433,8 @@ function showFeedback(reveal: boolean): void {
   const convene = reveal && stars >= REVEAL_STARS;
   const wrap = box("next-wrap");
   if (reveal && !stars) miss();
-  // in the prompt card's place, with no box: the rarity (shown on landing, its room kept so nothing moves), the
-  // answer, the metres counting up as the peeb dives, and any note; all in the miss's grey to start, so the colour
-  // gives nothing away before the dive gets there
+  // in the prompt card's place: the rarity (its room kept till landing), the answer, the metres counting up and any
+  // note, all in the miss's grey to start so the colour gives nothing away
   const tier = box("said-tier", TIERS[rarity].label);
   const metres = document.createTextNode("0");
   const said = tinted(box("said",
@@ -453,14 +444,16 @@ function showFeedback(reveal: boolean): void {
     // why it counts, where the data tells, under the metres on landing
     ...(hit && explain(hit) ? [box("said-why", explain(hit))] : [])), Rarity.Miss);
   show("feedback", results.length - 1, wrap);
-  let from = ocean.metres;
+  // the dive from the depth before this answer, timed as one from there wherever the peeb is; without the reveal
+  // (picked back up), it is there already
+  const from = reveal ? depthOf() - TIERS[rarity].metres : depthOf();
   let counting = true;
-  const count = (): void => {
+  const tick = (): void => {
     if (!counting) return;
-    const d = Math.min(TIERS[rarity].metres, Math.max(0, ocean.metres - from));
+    const d = Math.min(TIERS[rarity].metres, Math.max(0, ocean.progress * (depthOf() - from)));
     metres.data = String(Math.round(d));
     said.style.setProperty("--tc", tintAt(d, rarity));
-    requestAnimationFrame(count);
+    requestAnimationFrame(tick);
   };
   const land = (): void => {
     counting = false;
@@ -477,26 +470,23 @@ function showFeedback(reveal: boolean): void {
   const over = (): void => {
     if (!--waiting) land();
   };
-  // after any rise still under way (Surface's, an answer given before it got up)
-  ocean.settled(() => {
-    wrap.before(box("over-peeb", said));
-    from = ocean.metres;
-    ocean.diveTo(depthOf(), () => {
-      // a 3★ or rarer peeb spins as it lands, the convene or no, SPINS[stars] times
-      const turns = SPINS[stars] ?? 0;
-      if (reveal && turns > 0) ocean.spin(turns, 900 + 500 * turns);
-      over();
-    });
-    count();
-    // a ding every DING_METRES from DING_FIRST m down, the landing's included, each a step higher; none for a miss
-    const metres = depthOf() - from;
-    for (let n = 0; reveal && stars && DING_FIRST + n * DING_METRES <= metres; n++) {
-      ocean.passing(from + DING_FIRST + n * DING_METRES, () => ding(n));
-    }
-    const rarities = Object.values(Rarity);
-    // a reveal's convene comes in 10 m past the tier before its own
-    if (convene) ocean.passing(from + TIERS[rarities[stars - 1]!].metres + 10, startConvene);
-  });
+  // at once, a rise still under way (Surface's, an answer given before it got up) turned straight to the new depth
+  wrap.before(box("over-peeb", said));
+  ocean.diveTo(depthOf(), () => {
+    // a 3★ or rarer peeb spins as it lands, the convene or no, SPINS[stars] times
+    const turns = SPINS[stars] ?? 0;
+    if (reveal && turns > 0) ocean.spin(turns, 900 + 500 * turns);
+    over();
+  }, from);
+  tick();
+  // a ding every DING_METRES from DING_FIRST m down, the landing's included, each a step higher; none for a miss
+  const down = depthOf() - from;
+  for (let n = 0; reveal && stars && DING_FIRST + n * DING_METRES <= down; n++) {
+    ocean.passing(from + DING_FIRST + n * DING_METRES, () => ding(n));
+  }
+  const rarities = Object.values(Rarity);
+  // a reveal's convene comes in 10 m past the tier before its own
+  if (convene) ocean.passing(from + TIERS[rarities[stars - 1]!].metres + 10, startConvene);
   function startConvene(): void {
     const cue = conveneCue(stars, conveneBurst(stars));
     // skipped, the cue fades with the reveal; otherwise its tail rings on
@@ -531,9 +521,8 @@ function showRun(run: Run): void {
       box("row-pts", `${a.metres} m`));
     return missed ? row : tinted(row, a.rarity);
   });
-  // a row (anywhere on it, its › the keyboard's way in) opens every answer to its prompt in a panel beside the
-  // rows; it again closes it, another's swaps it. Too narrow for both, the panel slides over the rows instead, with
-  // Back to slide them back. A prompt matching none in the game now has no answers to open
+  // a row (its › the keyboard's way in) opens or closes every answer to its prompt in a panel beside the rows, or
+  // over them when too narrow, with Back; a prompt no longer in the game has none to open
   const panel = box("answers");
   const review = box("review", box("rows", ...rows), panel);
   let open = -1;
@@ -567,7 +556,7 @@ function showRun(run: Run): void {
   const copyLabel = el("span", "Copy");
   const copy = button("", "begin share", () => {
     void navigator.clipboard.writeText(text).then(() => {
-      copyLabel.textContent = "Copied!";
+      copyLabel.textContent = "Copied";
       setTimeout(() => (copyLabel.textContent = "Copy"), COPIED_MS);
     });
   });
@@ -627,13 +616,15 @@ function answerList(q: Question, yours: string | null | undefined): HTMLElement 
 preloadConvene();
 preloadSound();
 
-// Enter anywhere presses the screen's one main button (Dive, Next, Surface, Close), whatever has focus; the
-// answer box keeps its own Enter, and an open dialog its own
+// Enter anywhere presses the screen's main button (Dive, Next, Surface, Close), never one fading in or out; the
+// answer box and an open dialog keep their own Enter
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || document.querySelector("dialog[open]") || e.target instanceof HTMLInputElement
     || e.target instanceof HTMLSelectElement) return;
   e.preventDefault();
-  if (!e.repeat) app.querySelector<HTMLButtonElement>("button.primary")?.click();
+  const main = [...app.querySelectorAll<HTMLButtonElement>("button.primary")]
+    .find((b) => !b.closest(".arriving, .leaving"));
+  if (!e.repeat) main?.click();
 });
 
 // an unfinished dive is finished first, an earlier day's daily or an endless one

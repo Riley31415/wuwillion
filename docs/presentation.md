@@ -18,7 +18,9 @@ colours. `src/dom.ts` holds the small element helpers.
 
 - `ocean.ts`: the full-screen sea and the peeb's dive, with lanes of little peebs swimming across.
 - `surface.ts`: the waves, drawn each frame from overlapping wave trains.
-- `skies.ts`: the skies in `res/skies/`. Each mode has its own sky, and a dropdown beside Dev picks another one.
+- `shade.ts`: the dark closing in as the peeb dives, with a pool of light round it; how its edge and the dark are
+  drawn are picked in two dropdowns beside Dev, and kept between visits.
+- The sky is one picture, `res/skies/night.webp`, set as a background in `src/style.css`.
 
 The sea runs on the wall clock, and each school is drawn from its crossing's number. Every visitor sees the same sea
 at the same moment.

@@ -2,6 +2,7 @@
 - Do not read TODO.md
 - DO NOT stage changes, commit changes, or push changes to git
 - use LF for newlines not CRLF
+- avoid making workarounds, one off fixes, and always ask before changing the core system and model
 - comments: 1-2 lines max
 - `.ts` code: no line over 120 columns (an import stays on one line, however long), no file over 2000 lines (unless the file is a single enum), no cycle of value imports — `npm run check` tests all three, `npm run wrap` breaks long lines
 - read web pages as a human would; never screenshot them. If a page cannot be fetched automatically (WebFetch or a
@@ -14,7 +15,7 @@
 - avoid creating special cases unless I specifically tell you to. Systems should be generalized and simple.
 
 # layout
-- `python tools/dev.py` serves at 127.0.0.1:8732 with `esbuild --watch` and hot reload (phrololab's takes 8731). It
+- `python tools/dev.py` serves at 127.0.0.2:8732 with `esbuild --watch` and hot reload (phrololab's takes 8731). It
   runs as the VS Code task `dev server` (`.vscode/tasks.json`, started when the folder opens); never start it, or any
   other long-lived server, from Claude (a Claude task dies with the session, a separate window pops up): if it is down,
   tell me to run the task

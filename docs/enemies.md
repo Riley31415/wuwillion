@@ -2,43 +2,43 @@
 
 ## Enemies and echoes
 
-Enemies come from three files: `echoes.ts` (1 and 3 Cost), `overlords.ts` (4 Cost) and `endgame.ts` (endgame-only
-bosses). An enemy that is also an NPC or Resonator is an item in each place.
+Every enemy is in `enemy.ts`: the 1 and 3 Cost echoes, the 4 Cost overlords, and the endgame-only bosses. An enemy
+that is also an NPC or Resonator is a thing in each group.
 
-They are split among the enemy-class groups by the first one each entry names:
+Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
 
 | Enemy class | Echo cost |
 |-------------|-----------|
-| Common enemy | 1 |
-| Elite enemy | 3 |
-| Overlord enemy | 4 |
-| Calamity enemy | 4 |
+| Common Class | 1C echo |
+| Elite Class | 3C echo |
+| Overlord Class | 4C echo |
+| Calamity Class | 4C echo |
 
-Echoes are also tagged with an echo class (1C, 3C, 4C) and with what their Echo Skill does: transforms or summons.
-"Nightmare Echo" marks a Nightmare form and the echo it comes from. Phantom echoes are cosmetics (see
-[Type patterns](types.md)).
+It also names what its Echo Skill does (transforms or summons), and "Nightmare Echo" marks a Nightmare form and the
+echo it comes from. Phantom echoes are cosmetics (see [Type patterns](types.md)).
 
 ## Endgame seasons
 
-Each season is a thing that owns the bosses fought in it:
+Each boss names the seasons it is fought in:
 
-- `tower-seasons.ts`: Tower of Adversity
-- `matrix-seasons.ts`: Doubled Pawns Matrix, later the Endstate Matrix
-- `wastes-seasons.ts`: Whimpering Wastes, with its tokens in `wastes-tokens.ts`
+- `tower-season.ts`: Tower of Adversity
+- `matrix-season.ts`: Doubled Pawns Matrix, later the Endstate Matrix
+- `wastes-season.ts`: Whimpering Wastes, with its tokens in `wastes-token.ts`
 
-A run that spans several versions has a link for each.
+A run that spans several versions names each.
 
 ## Versions and banners
 
-- `version-numbers.ts`: each version owns what it added, such as Resonators, bosses, events, banners and purchases.
-- `versions.ts`: the version update titles.
-- `banners.ts`: each Convene owns its featured Resonators. A rerun keeps its title, so a banner lists each version
-  it ran in.
+- `version.ts`: the version numbers. Each thing names the version that added it: Resonators, bosses, events, banners
+  and purchases.
+- `version-title.ts`: the version update titles.
+- `banner.ts`: the Convenes. Each featured Resonator names its banners. A rerun keeps its title, so a banner names
+  each version it ran in.
 
 ## Supply packs
 
-`supply-packs.ts` (the Supply Pack group) holds the boxes opened from the backpack: echo boxes (Morphable, Malleable, Molded, Unborn),
-material boxes, the Pioneer Podcast's boxes and the weapon chests. A numbered or regional series is one thing, with
-each part as an alias. A weapon chest owns the weapons it offers. What gives a box owns it (the Pioneer Podcast, a
-game mode, an event, a coral), and each version a part of its series came out in owns it too. Store bundles are
-purchases, and the open world's chests are collectables.
+`supply-pack.ts` holds the boxes opened from the backpack: echo boxes (Morphable, Malleable, Molded, Unborn), material
+boxes, the Pioneer Podcast's boxes and the weapon chests. A numbered or regional series is one thing, with each part as
+an alias. A weapon names the chests that offer it. A box names what gives it (the Pioneer Podcast, a game mode, an
+event, a coral) and each version a part of its series came out in. Store bundles are purchases, and the open world's
+chests are collectables.

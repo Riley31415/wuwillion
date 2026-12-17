@@ -139,6 +139,21 @@ function reach(key: string, n: Name, most: number): number {
   return best;
 }
 
+/** The one of `choices` that `input` is or is a typo of, by the same leeway as an answer's name; the nearest wins,
+ *  the first of a tie. */
+export function nearest(input: string, choices: string[]): string | undefined {
+  const key = normalize(input);
+  let best: string | undefined;
+  let least = Infinity;
+  for (const choice of choices) {
+    const target = normalize(choice);
+    const most = Math.min(leewayOf(target), least - 1);
+    const d = closeness(key, target, most);
+    if (d <= most) [best, least] = [choice, d];
+  }
+  return best;
+}
+
 export interface Match {
   answer: Rated;
   /** the name or alias matched, as written in the answer list */

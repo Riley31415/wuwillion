@@ -3,6 +3,8 @@
 // tacet mark, draws out, flares, bursts, and the stars land on it.
 // Sizes are in the video's 1280x720 pixels, times in seconds from its cut to black.
 
+import { viewport } from "../viewport.js";
+
 /** the fewest stars a hit needs for a reveal */
 export const REVEAL_STARS = 4;
 const PARTS = ["wave4", "wave", "wave6", "sparkle", "flare", "glow", "halo", "wisp"] as const;
@@ -249,18 +251,18 @@ export async function playConvene(stars: number): Promise<boolean> {
       const [r0, v0] = PACE[next < 0 ? PACE.length - 1 : next - 1]!;
       const [r1, v1] = next < 0 ? [r0 + 1, v0 + 1] : PACE[next]!;
       const t = Math.min(end, v0 + ((real - r0) * (v1 - v0)) / (r1 - r0));
-      if (canvas.width !== Math.round(innerWidth * dpr) || canvas.height !== Math.round(innerHeight * dpr)) {
-        canvas.width = Math.round(innerWidth * dpr);
-        canvas.height = Math.round(innerHeight * dpr);
+      if (canvas.width !== Math.round(viewport.width * dpr) || canvas.height !== Math.round(viewport.height * dpr)) {
+        canvas.width = Math.round(viewport.width * dpr);
+        canvas.height = Math.round(viewport.height * dpr);
       }
-      scale = canvas.width / innerWidth;
+      scale = canvas.width / viewport.width;
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
       ctx.globalCompositeOperation = "source-over";
       ctx.globalAlpha = 1;
       ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, innerWidth, innerHeight);
+      ctx.fillRect(0, 0, viewport.width, viewport.height);
       ctx.globalCompositeOperation = "lighter";
-      draw(t, innerWidth, innerHeight);
+      draw(t, viewport.width, viewport.height);
       if (t < end) {
         requestAnimationFrame(tick);
         return;

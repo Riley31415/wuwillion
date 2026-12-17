@@ -23,41 +23,34 @@ export enum Group {
   Quest = "Quest",
   QuestType = "Quest Type",
   Song = "Song",
-  GameMode = "Game Mode",
   Subregion = "Subregion",
   Currency = "Currency",
-  /** bought with real money in the shop: Lunite, passes, packs and paid cosmetics */
-  MoneyPurchase = "Money Purchase",
-  Utility = "Utility",
+  /** the shop's passes, packs and Lunite top-ups */
+  Bundle = "Bundle",
+  /** what you find and do in the open world: collectables, puzzles, minigames, utilities; its kind is its Exploration
+   *  Type parent */
+  Exploration = "Exploration",
   Craftable = "Craftable",
   Food = "Food",
   Collaboration = "Collaboration",
   Npc = "Npc",
   Faction = "Faction",
-  KuroEmployee = "Kuro Employee",
-  /** theorycrafters, speedrunners and content creators: what each is known for, the Community Type things own */
+  /** the people and sites around the game: theorycrafters, speedrunners, content creators, Kuro's staff, tool sites;
+   *  what each is known for is a Community Type parent */
   CommunityMember = "Community Member",
-  ToolSite = "Tool Site",
-  Collectable = "Collectable",
   /** a box opened from the backpack: echo boxes, material boxes, weapon chests */
   SupplyPack = "Supply Pack",
-  Puzzle = "Puzzle",
-  Minigame = "Minigame",
   Material = "Material",
-  Domain = "Domain",
   /** every look: skins, outfits, projections, phantoms, vehicle parts; its kind is its Cosmetic Type parent */
   Cosmetic = "Cosmetic",
   VisualForm = "Visual Form",
   Banner = "Banner",
   Passive = "Weapon Passive",
   VersionTitle = "Version Title",
-  Companion = "Companion",
 
-  /** what a Resonator is, each a thing owning its Resonators: its element, stars, body model and traits
-   *  (resonator-attributes.ts, resonator-rarities.ts, resonator-models.ts, resonator-traits.ts) */
+  /** what a Resonator is, each a parent of its Resonators: its element, stars, body model and traits */
   ResonatorType = "Resonator Type",
-  /** what a weapon is, each a thing owning its weapons: its type (with the Resonators who use it), stars and
-   *  banner (weapon-types.ts, weapon-rarities.ts) */
+  /** what a weapon is, each a parent of its weapons: its type (with the Resonators who use it), stars and banner */
   WeaponType = "Weapon Type",
 
   // every Resonator, and every weapon
@@ -66,16 +59,18 @@ export enum Group {
 
   // every enemy, its echo, Phantom and Nightmare forms
   Enemy = "Enemy",
-  // Enemy Type: each cost, class and echo trait a thing owning its enemies (enemy-types.ts)
+  // Enemy Type: each cost, class and echo trait a parent of its enemies
   EnemyType = "Enemy Type",
 
-  // Material Type: where a material comes from, each a thing owning its materials (material-types.ts)
-  MaterialType = "Material Type",
-  // Cosmetic Type: what kind of look a cosmetic is, each a thing owning its cosmetics (cosmetic-types.ts)
+  // Cosmetic Type: what kind of look a cosmetic is, each a parent of its cosmetics
   CosmeticType = "Cosmetic Type",
-  // Item Type: what a thing counts as past its own group, each a thing owning those things (item-types.ts)
+  // Item Type: what kind of item a thing is (a flower, a Waveband, synthesizable), each a parent of those things
   ItemType = "Item Type",
-  // Community Type: what a community member is known for, each a thing owning them (community.ts)
+  // Exploration Type: what kind of exploration one is (a puzzle), each a parent of its things
+  ExplorationType = "Exploration Type",
+  // NPC Type: what kind of NPC one is (a companion), each a parent of its NPCs
+  NpcType = "NPC Type",
+  // Community Type: what a community member is known for, each a parent of them
   CommunityType = "Community Type",
 }
 
@@ -90,14 +85,11 @@ export const OWNERS: Partial<Record<Group, Group[]>> = {
   [Group.Debuff]: [Group.Resonator],
   [Group.OutroEffect]: [Group.Resonator],
   [Group.VisualForm]: [Group.Resonator],
-  [Group.Companion]: [Group.Resonator],
   [Group.Cosmetic]: [Group.Resonator, Group.Enemy],
   [Group.Quest]: [Group.Resonator],
   [Group.Subregion]: [Group.MapRegion],
   [Group.Faction]: [Group.MapRegion],
-  [Group.Puzzle]: [Group.MapRegion],
-  [Group.Minigame]: [Group.MapRegion],
-  [Group.Collectable]: [Group.MapRegion],
-  [Group.Npc]: [Group.Faction],
+  [Group.Exploration]: [Group.MapRegion],
+  [Group.Npc]: [Group.Faction, Group.Resonator],
   [Group.Song]: [Group.Song],
 };

@@ -1,0 +1,31 @@
+import { Group } from "../group.js";
+import { things } from "../model.js";
+
+export const WastesSeason = things(Group.WastesSeason, {
+  WhimperingWastesS1: ["Whimpering Wastes S1"],
+  WhimperingWastesS2: ["Whimpering Wastes S2"],
+  WhimperingWastesS3: ["Whimpering Wastes S3"],
+  WhimperingWastesS4: ["Whimpering Wastes S4"],
+  WhimperingWastesS5: ["Whimpering Wastes S5"],
+  WhimperingWastesS6: ["Whimpering Wastes S6"],
+  WhimperingWastesS7: ["Whimpering Wastes S7"],
+  WhimperingWastesS8: ["Whimpering Wastes S8"],
+  WhimperingWastesS9: ["Whimpering Wastes S9"],
+  WhimperingWastesS10: ["Whimpering Wastes S10"],
+  WhimperingWastesS11: ["Whimpering Wastes S11"],
+  WhimperingWastesS12: ["Whimpering Wastes S12"],
+  WhimperingWastesS13: ["Whimpering Wastes S13"],
+  WhimperingWastesS14: ["Whimpering Wastes S14"],
+  WhimperingWastesS15: ["Whimpering Wastes S15"],
+  WhimperingWastesS16: ["Whimpering Wastes S16"],
+  WhimperingWastesS17: ["Whimpering Wastes S17"],
+  WhimperingWastesS18: ["Whimpering Wastes S18"],
+  WhimperingWastesS19: ["Whimpering Wastes S19"],
+  WhimperingWastesS20: ["Whimpering Wastes S20"],
+  WhimperingWastesS21: ["Whimpering Wastes S21"],
+  WhimperingWastesS22: ["Whimpering Wastes S22"],
+  WhimperingWastesS23: ["Whimpering Wastes S23"],
+  WhimperingWastesS24: ["Whimpering Wastes S24"],
+  WhimperingWastesS25: ["Whimpering Wastes S25"],
+  WhimperingWastesS26: ["Whimpering Wastes S26"],
+});

@@ -1,81 +1,55 @@
-import { Difficulty, Family, ask, group, namesOf, owns, pool, query, thingsOf, type Clause, type Question, type QuestionSpec, type Rated } from "./model.js";
-import { Thing } from "./thing.js";
+import { Difficulty, Family, ask, namesOf, pool, query, thingsOf, type Clause, type Question, type QuestionSpec, type Rated, type Thing } from "./model.js";
 import { Group } from "./group.js";
-import { ACTION_TYPES } from "./items/action-types.js";
-import { MOTION_VALUES } from "./items/motion-values.js";
-import { OPTIMIZATION_TECHNIQUES } from "./items/optimization-techniques.js";
-import { ATTACKS } from "./items/attacks.js";
-import { BANNERS } from "./items/banners.js";
-import { COMPANIONS } from "./items/companions.js";
-import { ECHOES } from "./items/echoes.js";
-import { ENDGAME } from "./items/endgame.js";
-import { WASTES_TOKENS } from "./items/wastes-tokens.js";
-import { HEAVY_ATTACKS } from "./items/heavy-attacks.js";
-import { FORTE_CIRCUITS } from "./items/forte-circuits.js";
-import { INTROS } from "./items/intros.js";
-import { LIBERATIONS } from "./items/liberations.js";
-import { OUTROS } from "./items/outros.js";
-import { OUTRO_SKILLS } from "./items/outro-skills.js";
-import { OVERLORDS } from "./items/overlords.js";
-import { PASSIVES } from "./items/passives.js";
-import { PURCHASES } from "./items/purchases.js";
-import { SUPPLY_PACKS } from "./items/supply-packs.js";
-import { RESONATORS } from "./items/resonators.js";
-import { SKILLS } from "./items/skills.js";
-import { VISUAL_FORMS } from "./items/visual-forms.js";
-import { SONATAS } from "./items/sonatas.js";
-import { VERSIONS } from "./items/versions.js";
-import { WEAPONS } from "./items/weapons.js";
-import { RESONATOR_MODELS } from "./items/resonator-models.js";
-import { RESONATOR_TRAITS } from "./items/resonator-traits.js";
-import { MAP_REGIONS } from "./items/map-regions.js";
-import { MATRIX_SEASONS } from "./items/matrix-seasons.js";
-import { TOWER_SEASONS } from "./items/tower-seasons.js";
-import { WASTES_SEASONS } from "./items/wastes-seasons.js";
-import { VERSION_NUMBERS } from "./items/version-numbers.js";
-import { DAMAGE_TYPES } from "./items/damage-types.js";
-import { RESONATOR_ARCHETYPES } from "./items/resonator-archetypes.js";
-import { DEBUFFS } from "./items/debuffs.js";
-import { RESONATOR_STATS } from "./items/resonator-stats.js";
-import { ENEMY_STATS } from "./items/enemy-stats.js";
-import { GAME_EVENTS } from "./items/game-events.js";
-import { COMPANION_QUESTS } from "./items/companion-quests.js";
-import { DAILY_QUESTS } from "./items/daily-quests.js";
-import { MAIN_QUESTS } from "./items/main-quests.js";
-import { EVENT_TYPES } from "./items/event-types.js";
-import { ENEMY_TYPES } from "./items/enemy-types.js";
-import { RESONATOR_RARITIES } from "./items/resonator-rarities.js";
-import { WEAPON_RARITIES } from "./items/weapon-rarities.js";
-import { RESONATOR_ATTRIBUTES } from "./items/resonator-attributes.js";
-import { WEAPON_TYPES } from "./items/weapon-types.js";
-import { QUEST_TYPES } from "./items/quest-types.js";
-import { SIDE_QUESTS } from "./items/side-quests.js";
-import { EXPLORATION_QUESTS } from "./items/exploration-quests.js";
-import { EPISODIC_QUESTS, TALES_QUESTS } from "./items/tales-quests.js";
-import { EVENT_QUESTS } from "./items/event-quests.js";
-import { TUTORIAL_QUESTS } from "./items/tutorial-quests.js";
-import { ALBUMS } from "./items/albums.js";
-import { SONGS } from "./items/songs.js";
-import { GAME_MODES } from "./items/game-modes.js";
-import { SUBREGIONS } from "./items/subregions.js";
-import { CURRENCIES } from "./items/currencies.js";
-import { UTILITIES } from "./items/utilities.js";
-import { CRAFTABLES } from "./items/craftables.js";
-import { FOODS } from "./items/foods.js";
-import { INGREDIENTS } from "./items/ingredients.js";
-import { COLLABORATIONS } from "./items/collaborations.js";
-import { NPCS } from "./items/npcs.js";
-import { FACTIONS } from "./items/organizations.js";
-import { TOOL_SITES, CONTENT_CREATORS, KURO_EMPLOYEES, SPEEDRUNNERS, THEORYCRAFTERS, COMMUNITY_TYPES } from "./items/community.js";
-import { COLLECTABLES } from "./items/collectables.js";
-import { ITEM_TYPES } from "./items/item-types.js";
-import { CRITTERS } from "./items/critters.js";
-import { MINIGAMES } from "./items/minigames.js";
-import { PUZZLES } from "./items/puzzles.js";
-import { MATERIALS } from "./items/materials.js";
-import { MATERIAL_TYPES } from "./items/material-types.js";
-import { DOMAINS } from "./items/domains.js";
-import { COSMETICS, COSMETIC_TYPES } from "./items/cosmetic-types.js";
+import { Action } from "./items/action.js";
+import { ActionType } from "./items/action-type.js";
+import { Banner } from "./items/banner.js";
+import { Bundle } from "./items/bundle.js";
+import { Collaboration } from "./items/collaboration.js";
+import { CommunityMember } from "./items/community-member.js";
+import { CommunityType } from "./items/community-type.js";
+import { Cosmetic } from "./items/cosmetic.js";
+import { CosmeticType } from "./items/cosmetic-type.js";
+import { Craftable } from "./items/craftable.js";
+import { Currency } from "./items/currency.js";
+import { DamageType } from "./items/damage-type.js";
+import { Debuff } from "./items/debuff.js";
+import { Enemy } from "./items/enemy.js";
+import { EnemyStat } from "./items/enemy-stat.js";
+import { EnemyType } from "./items/enemy-type.js";
+import { Event } from "./items/event.js";
+import { EventType } from "./items/event-type.js";
+import { Exploration } from "./items/exploration.js";
+import { ExplorationType } from "./items/exploration-type.js";
+import { Faction } from "./items/faction.js";
+import { Food } from "./items/food.js";
+import { ItemType } from "./items/item-type.js";
+import { MapRegion } from "./items/map-region.js";
+import { Material } from "./items/material.js";
+import { MatrixSeason } from "./items/matrix-season.js";
+import { MotionValue } from "./items/motion-value.js";
+import { Npc } from "./items/npc.js";
+import { NpcType } from "./items/npc-type.js";
+import { OptimizationTechnique } from "./items/optimization-technique.js";
+import { OutroEffect } from "./items/outro-effect.js";
+import { Passive } from "./items/passive.js";
+import { Quest } from "./items/quest.js";
+import { QuestType } from "./items/quest-type.js";
+import { Resonator } from "./items/resonator.js";
+import { ResonatorArchetype } from "./items/resonator-archetype.js";
+import { ResonatorStat } from "./items/resonator-stat.js";
+import { ResonatorType } from "./items/resonator-type.js";
+import { Sonata } from "./items/sonata.js";
+import { Song } from "./items/song.js";
+import { Subregion } from "./items/subregion.js";
+import { SupplyPack } from "./items/supply-pack.js";
+import { TowerSeason } from "./items/tower-season.js";
+import { Version } from "./items/version.js";
+import { VersionTitle } from "./items/version-title.js";
+import { VisualForm } from "./items/visual-form.js";
+import { WastesSeason } from "./items/wastes-season.js";
+import { WastesToken } from "./items/wastes-token.js";
+import { Weapon } from "./items/weapon.js";
+import { WeaponType } from "./items/weapon-type.js";
 import { Rarity, TIERS } from "./tiers.js";
 
 // rarity everywhere is how readily players name it: Dec 2026 popularity, launch and free units, signatures;
@@ -88,67 +62,28 @@ const resonators = (c: Omit<Clause, "group">): Clause[] => RESONATOR.map((group)
 const WEAPON = [Group.Weapon];
 const weapons = (c: Omit<Clause, "group">): Clause[] => WEAPON.map((group) => ({ group, ...c }));
 const ENEMY = [Group.Enemy];
-const ENEMIES = [...ECHOES, ...OVERLORDS, ...ENDGAME];
 const enemies = (c: Omit<Clause, "group">): Clause[] => ENEMY.map((group) => ({ group, ...c }));
 
-export const POOL = pool([
-  group(Group.Resonator, RESONATORS),
-  group(Group.ResonatorType, [
-    ...RESONATOR_ATTRIBUTES, ...RESONATOR_RARITIES, ...RESONATOR_MODELS, ...RESONATOR_TRAITS,
-  ]),
-  group(Group.Weapon, WEAPONS), group(Group.WeaponType, [...WEAPON_TYPES, ...WEAPON_RARITIES]),
-  group(Group.Sonata, SONATAS),
-  group(Group.Action, [
-    ...ATTACKS, ...HEAVY_ATTACKS, ...SKILLS, ...LIBERATIONS, ...FORTE_CIRCUITS, ...INTROS, ...OUTRO_SKILLS
-  ]),
-  group(Group.WastesToken, WASTES_TOKENS), group(Group.DamageType, DAMAGE_TYPES),
-  group(Group.ActionType, ACTION_TYPES), group(Group.MotionValue, MOTION_VALUES),
-  group(Group.ResonatorArchetype, RESONATOR_ARCHETYPES),
-  group(Group.Debuff, DEBUFFS), group(Group.ResonatorStat, RESONATOR_STATS), group(Group.EnemyStat, ENEMY_STATS),
-  group(Group.Event, GAME_EVENTS), group(Group.EventType, EVENT_TYPES), group(Group.QuestType, QUEST_TYPES),
-  group(Group.Song, [...SONGS, ...ALBUMS]),
-  group(Group.Quest, [
-    ...MAIN_QUESTS, ...SIDE_QUESTS, ...COMPANION_QUESTS, ...DAILY_QUESTS, ...EXPLORATION_QUESTS, ...TALES_QUESTS,
-    ...EPISODIC_QUESTS, ...EVENT_QUESTS, ...TUTORIAL_QUESTS,
-  ]),
-  group(Group.GameMode, GAME_MODES), group(Group.Subregion, SUBREGIONS),
-  group(Group.Currency, CURRENCIES), group(Group.MoneyPurchase, PURCHASES), group(Group.Utility, UTILITIES),
-  group(Group.Craftable, CRAFTABLES),
-  group(Group.Food, [...FOODS, ...INGREDIENTS]), group(Group.Collaboration, COLLABORATIONS),
-  group(Group.Npc, NPCS), group(Group.Faction, FACTIONS), group(Group.Collectable, [...COLLECTABLES, ...CRITTERS]),
-  group(Group.SupplyPack, SUPPLY_PACKS), group(Group.Puzzle, PUZZLES), group(Group.Minigame, MINIGAMES),
-  group(Group.Material, MATERIALS), group(Group.MaterialType, MATERIAL_TYPES), group(Group.Domain, DOMAINS),
-  group(Group.OutroEffect, OUTROS),
-  group(Group.Cosmetic, COSMETICS), group(Group.CosmeticType, COSMETIC_TYPES),
-  group(Group.VisualForm, VISUAL_FORMS), group(Group.Passive, PASSIVES), group(Group.VersionTitle, VERSIONS),
-  group(Group.Companion, COMPANIONS),
-  group(Group.Banner, BANNERS),
-  group(Group.Enemy, ENEMIES), group(Group.EnemyType, ENEMY_TYPES),
-  group(Group.MapRegion, MAP_REGIONS),
-  group(Group.CommunityMember, [...THEORYCRAFTERS, ...SPEEDRUNNERS, ...CONTENT_CREATORS]),
-  group(Group.KuroEmployee, KURO_EMPLOYEES),
-  group(Group.ToolSite, TOOL_SITES),
-  group(Group.MatrixSeason, MATRIX_SEASONS),
-  group(Group.TowerSeason, TOWER_SEASONS), group(Group.WastesSeason, WASTES_SEASONS),
-  group(Group.OptimizationTechnique, OPTIMIZATION_TECHNIQUES), group(Group.Version, VERSION_NUMBERS),
-  group(Group.ItemType, ITEM_TYPES), group(Group.CommunityType, COMMUNITY_TYPES),
-]);
-
-// every thing has its entry
-const listed = new Set(POOL.entries.map((e) => e.thing));
-const unlisted = Object.values(Thing).filter((t) => !listed.has(t));
-if (unlisted.length) throw new Error(`no entry for ${unlisted.join(", ")}`);
+export const POOL = pool([Resonator, ResonatorType, Weapon, WeaponType, Sonata, Action, WastesToken, DamageType,
+  ActionType, MotionValue, ResonatorArchetype, Debuff, ResonatorStat, EnemyStat, Event, EventType, QuestType, Song,
+  Quest, Subregion, Currency, Bundle, Exploration, ExplorationType, Craftable, Food, Collaboration, Npc, NpcType,
+  Faction, SupplyPack, Material, OutroEffect, Cosmetic, CosmeticType, VisualForm, Passive, VersionTitle, Banner, Enemy,
+  EnemyType, MapRegion, CommunityMember, MatrixSeason, TowerSeason, WastesSeason, OptimizationTechnique, Version,
+  ItemType, CommunityType]);
 
 // a Resonator ran in each version of every banner featuring it, a selector's too; a pick of Resonators released in
 // different versions (the newcomers' New Voyage) is no run
-const RESONATOR_THINGS = new Set(RESONATORS.map((e) => e.thing));
-const released = new Map(RESONATORS.map((e) => [e.thing, VERSION_NUMBERS.find((v) => owns(v, e.thing))]));
-for (const banner of BANNERS) {
-  const featured = (banner.members ?? []).filter(([t]) => RESONATOR_THINGS.has(t));
-  const versions = VERSION_NUMBERS.filter((v) => owns(v, banner.thing));
-  if (new Set(featured.map(([t]) => released.get(t))).size > 1) continue;
-  for (const [thing] of featured) {
-    for (const v of versions) if (!owns(v, thing)) (v.members ??= []).push([thing]);
+const ENTRY = new Map(POOL.entries.map((e) => [e.thing, e]));
+/** a thing's name, as it reads */
+const named = (t: Thing): string => ENTRY.get(t)!.name;
+const VERSIONS = new Set<Thing>(Object.values(Version));
+const versionsOf = (t: Thing): Thing[] => ENTRY.get(t)!.parents.map(([p]) => p).filter((p) => VERSIONS.has(p));
+const RESONATORS = new Set<Thing>(Object.values(Resonator));
+for (const banner of Object.values(Banner)) {
+  const featured = POOL.entries.filter((e) => RESONATORS.has(e.thing) && e.parents.some(([p]) => p === banner));
+  if (new Set(featured.map((e) => versionsOf(e.thing)[0])).size > 1) continue;
+  for (const e of featured) {
+    for (const v of versionsOf(banner)) if (!e.parents.some(([p]) => p === v)) e.parents.push([v]);
   }
 }
 // a group's things, once the pool is whole
@@ -167,26 +102,27 @@ const turns = <T>(items: T[]): [T, T][] => pairs(items).map(([a, b]): [T, T] =>
 
 // a cosmetic of a kind, every other cosmetic refused; the vehicles' kinds
 const cosmetic = (type: Thing): Clause => ({ group: Group.Cosmetic, any: [type] });
-const VEHICLE = [Thing.BikeLivery, Thing.BikeSticker, Thing.BikeAccessory, Thing.BikeChassis, Thing.BikeModelSet,
-  Thing.GarageTheme, Thing.MechsuitLivery, Thing.MechsuitAppearance];
+const VEHICLE = [CosmeticType.BikeLivery, CosmeticType.BikeSticker, CosmeticType.BikeAccessory, CosmeticType.BikeChassis, CosmeticType.BikeModelSet,
+  CosmeticType.GarageTheme, CosmeticType.MechsuitLivery, CosmeticType.MechsuitAppearance];
 
 // the elements, ranked by how good a One in a Wuwillion theirs is: a pair keeps the better one's
 // the weapon types, each owning its weapons and its users
-const PAIRED_WEAPON_TYPES = [Thing.Broadblade, Thing.Sword, Thing.Pistols, Thing.Gauntlets, Thing.Rectifier];
-const PAIRED_ELEMENTS = [Thing.Havoc, Thing.Fusion, Thing.Aero, Thing.Electro, Thing.Glacio, Thing.Spectro];
+const PAIRED_WEAPON_TYPES = [WeaponType.Broadblade, WeaponType.Sword, WeaponType.Pistols, WeaponType.Gauntlets, WeaponType.Rectifier];
+const PAIRED_ELEMENTS = [ResonatorType.Havoc, ResonatorType.Fusion, ResonatorType.Aero, ResonatorType.Electro, ResonatorType.Glacio, ResonatorType.Spectro];
 
 // an echo has a class or an echo trait; a boss is whatever is fought in a Hologram,
 // the Tower or a Matrix, rated by the first of those it has
-const ECHO: Thing[] = [Thing.OneCost, Thing.ThreeCost, Thing.FourCost, Thing.EchoTransforms, Thing.EchoSummons,
-  Thing.CommonClass, Thing.EliteClass, Thing.OverlordClass, Thing.CalamityClass, Thing.NightmareEcho,
-  Thing.PhantomEcho];
-const BOSS: Clause[] = [...enemies({ any: [Thing.TacticalHologram] }),
+const ECHO: Thing[] = [EnemyType.OneCost, EnemyType.ThreeCost, EnemyType.FourCost, EnemyType.EchoTransforms, EnemyType.EchoSummons,
+  EnemyType.TeamBuff,
+  EnemyType.CommonClass, EnemyType.EliteClass, EnemyType.OverlordClass, EnemyType.CalamityClass, EnemyType.NightmareEcho,
+  CosmeticType.PhantomEcho];
+const BOSS: Clause[] = [...enemies({ any: [Event.TacticalHologram] }),
   ...[Group.TowerSeason, Group.MatrixSeason].flatMap((of) => enemies({ count: [[of, 1]] }))];
 
 // the element pairs and the resonator weapon pairs are one family, the weapon type pairs another: one of each a dive
 function elementPair(one: Thing, other: Thing): QuestionSpec {
   return {
-    prompt: `Name ${article(one!)} ${one} or ${other} Resonator`, family: Family.ResonatorPair,
+    prompt: `Name ${article(named(one))} ${named(one)} or ${named(other)} Resonator`, family: Family.ResonatorPair,
     from: resonators({ any: [one, other] }),
   };
 }
@@ -195,7 +131,7 @@ function elementPair(one: Thing, other: Thing): QuestionSpec {
 // Broadblades)
 function weaponPair(a: Thing, b: Thing): QuestionSpec {
   // one weapon: "a Pistol or Gauntlet weapon", not the type names' plurals
-  const [one, other] = [a, b].map((name) => name.replace(/s$/, ""));
+  const [one, other] = [a, b].map((t) => named(t).replace(/s$/, ""));
   return {
     prompt: `Name ${article(one!)} ${one} or ${other} weapon`, family: Family.Weapon,
     from: weapons({ any: [a, b] }),
@@ -204,47 +140,47 @@ function weaponPair(a: Thing, b: Thing): QuestionSpec {
 
 // a resonator who uses either of two weapon types: the first type's One in a Wuwillion, as the weapons'
 function wielderPair(a: Thing, b: Thing): QuestionSpec {
-  // "Pistols" and "Gauntlets" are plural already
-  const [one, other] = [a, b].map((name) => name.replace(/([^s])$/, "$1s"));
+  // one weapon: "uses a Pistol or Gauntlet", not the type names' plurals
+  const [one, other] = [a, b].map((t) => named(t).replace(/s$/, ""));
   return {
-    prompt: `Name a Resonator who uses ${one} or ${other}`, family: Family.ResonatorPair,
+    prompt: `Name a Resonator who uses ${article(one!)} ${one} or ${other}`, family: Family.ResonatorPair,
     from: resonators({ any: [a, b] }),
   };
 }
 
 const SPECS: QuestionSpec[] = [
   // every other skill is a wrong answer, less a skill that holds one (its tab title is the same attack)
-  ...[Thing.ResonanceLiberation, Thing.ResonanceSkill, Thing.BasicAttack, Thing.HeavyAttack]
+  ...[ActionType.ResonanceLiberation, ActionType.ResonanceSkill, ActionType.BasicAttack, ActionType.HeavyAttack]
     .map((type): QuestionSpec => ({
-      prompt: `Name any ${type}`, family: Family.Attack,
+      prompt: `Name any ${named(type)}`, family: Family.Attack,
       from: [{ group: Group.Action, any: [type] }], difficulty: Difficulty.Hard,
     })),
   // a Forte Circuit move, or one elsewhere in the kit that spends or needs its resource (Scarlet Coda's 6 Notes)
   {
     prompt: "Name a Forte Circuit Attack", family: Family.Attack,
-    from: [{ group: Group.Action, any: [Thing.ForteCircuit] }],
+    from: [{ group: Group.Action, any: [ActionType.ForteCircuit] }],
     difficulty: Difficulty.Hard,
   },
   // at least 500% DMG Multiplier at skill Lv 10, every hit of one press summed (phrololab's kits), the sub-move that
   // carries it as the answer; a kit's own multiplier buffs count, Sequence nodes and teammates don't
   {
     prompt: "Name an attack with at least 500% total Motion Value", family: Family.Attack, difficulty: Difficulty.Hard,
-    from: [{ group: Group.Action, any: [Thing.Over500] }],
+    from: [{ group: Group.Action, any: [MotionValue.Over500] }],
   },
   // a resonator, an Outro's own name, a Shield (no Outro gives one) or a buff without its value is refused
   {
     prompt: "Name an Outro buff or effect", family: Family.ResonatorFact, from: [{ group: Group.OutroEffect }],
-    refuse: [...RESONATOR, Thing.OutroSkill],
+    refuse: [...RESONATOR, ActionType.OutroSkill],
     decoys: ["Shielding", "Shield", ...withoutNumbers(query(POOL, [{ group: Group.OutroEffect }]))],
   },
   ...pairs(PAIRED_ELEMENTS).map(([a, b]) => elementPair(a, b)),
   {
     prompt: "Name a 4★ weapon in Wuthering Waves", family: Family.Weapon,
-    from: weapons({ any: [Thing.FourStarWeapon] }),
+    from: weapons({ any: [WeaponType.FourStarWeapon] }),
   },
   {
     prompt: "Name a 5★ signature weapon", family: Family.Weapon,
-    from: weapons({ any: [Thing.SignatureFiveStarWeapon] }),
+    from: weapons({ any: [WeaponType.SignatureFiveStarWeapon] }),
   },
   // a passive's title or a buff its text names, told by its weapon alone; the weapon's own name is refused
   {
@@ -267,33 +203,42 @@ const SPECS: QuestionSpec[] = [
   // a boss of either class, echo or not; every other enemy is refused
   {
     prompt: "Name an Overlord or Calamity Class boss", family: Family.Echoes,
-    from: enemies({ any: [Thing.OverlordClass, Thing.CalamityClass] }), refuse: ECHO,
+    from: enemies({ any: [EnemyType.OverlordClass, EnemyType.CalamityClass] }), refuse: ECHO,
   },
   {
-    prompt: "Name a 1 Cost Tacet Discord", from: enemies({ any: [Thing.OneCost] }),
+    prompt: "Name a 1 Cost Tacet Discord", from: enemies({ any: [EnemyType.OneCost] }),
       family: Family.Echoes,
     difficulty: Difficulty.Hard, refuse: ECHO,
   },
   {
-    prompt: "Name a 3 Cost Tacet Discord", from: enemies({ any: [Thing.ThreeCost] }),
+    prompt: "Name a 3 Cost Tacet Discord", from: enemies({ any: [EnemyType.ThreeCost] }),
     family: Family.Echoes, difficulty: Difficulty.Hard, refuse: ECHO,
   },
   // a "Nightmare: X" echo, its base echo's name an alias, each by the version it came in
   {
     prompt: "Name a Nightmare echo", family: Family.Echoes, difficulty: Difficulty.Hard,
-    from: enemies({ any: [Thing.NightmareEcho] }), refuse: ECHO,
+    from: enemies({ any: [EnemyType.NightmareEcho] }), refuse: ECHO,
   },
   // a "Phantom: X" skin, its base echo's name an alias (a Nightmare form's Phantom under its base's), each by the
   // version it came in
   {
     prompt: "Name a Phantom echo", family: Family.Echoes, difficulty: Difficulty.Hard,
-    from: [{ group: Group.Cosmetic, any: [Thing.PhantomEcho] }], refuse: ECHO,
+    from: [{ group: Group.Cosmetic, any: [CosmeticType.PhantomEcho] }], refuse: ECHO,
   },
-  // its Echo Skill says "Transform into": a summon is not one, nor plain Hecate (only Nightmare: Hecate); every one
-  // is 4 Cost
+  // its Echo Skill (encore.moe's kit) transforms you; every other echo summons, bar a few that do neither
   {
-    prompt: "Name a 4 Cost echo that transforms you", family: Family.Echoes,
-    from: enemies({ any: [Thing.EchoTransforms] }),
+    prompt: "Name an echo that transforms you", family: Family.Echoes,
+    from: enemies({ any: [EnemyType.EchoTransforms] }),
+    refuse: ECHO,
+  },
+  {
+    prompt: "Name a summoned echo (not transformation)", family: Family.Echoes,
+    from: enemies({ any: [EnemyType.EchoSummons] }),
+    refuse: ECHO,
+  },
+  {
+    prompt: "Name a main slot echo with a team or Outro buff when pressed", family: Family.Echoes,
+    from: enemies({ any: [EnemyType.TeamBuff] }),
     refuse: ECHO,
   },
   {
@@ -305,7 +250,7 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a type of combat action", family: Family.Mechanics,
-    from: [{ group: Group.ActionType }, { any: [Thing.CountsAsActionType] }],
+    from: [{ group: Group.ActionType }],
   },
   // swaps and cancels: what a rotation guide teaches past the casts themselves
   {
@@ -314,11 +259,11 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a Resonator team archetype", family: Family.Mechanics,
-    from: [{ group: Group.ResonatorArchetype }, { any: [Thing.CountsAsResonatorArchetype] }],
+    from: [{ group: Group.ResonatorArchetype }],
   },
   {
     prompt: "Name a Resonator with a movement or exploration mechanic", family: Family.ResonatorFact,
-    from: resonators({ any: [Thing.ExplorationMechanic] }),
+    from: resonators({ any: [ResonatorType.ExplorationMechanic] }),
   },
   {
     prompt: "Name a limited 5★ Resonator whose banner ran four or more times", family: Family.ResonatorFact,
@@ -326,17 +271,17 @@ const SPECS: QuestionSpec[] = [
   },
   // a limited 5★ at Sequence 0; a Rover, 4★ or standard 5★ (Sequences come easily) to S6, its note saying which
   {
-    prompt: "Name a Resonator who heals", from: resonators({ owns: [[[Thing.Healing], 1]] }),
+    prompt: "Name a Resonator who heals", from: resonators({ any: [ResonatorArchetype.Healing] }),
     family: Family.ResonatorFact,
   },
   {
-    prompt: "Name a Resonator who gives a shield", from: resonators({ owns: [[[Thing.Shield], 1]] }),
+    prompt: "Name a Resonator who gives a shield", from: resonators({ any: [ResonatorArchetype.Shield] }),
     family: Family.ResonatorFact,
   },
   // its own Coordinated Attack, Sequences as for heals (Calcharo's S6), checked in both the EN and CN kit text
   {
     prompt: "Name a Resonator with a Coordinated Attack", family: Family.ResonatorFact,
-    from: resonators({ any: [Thing.HasACoordinatedAttack] }),
+    from: resonators({ any: [ResonatorArchetype.HasCoordinatedAttack] }),
   },
   // a visual form: their body or look visibly changed, even a little; a weapon or summon alone is not one
   {
@@ -346,33 +291,33 @@ const SPECS: QuestionSpec[] = [
   // a being the kit names that acts on its own; a form (the transform question's) is not one
   {
     prompt: "Name a Resonator's companion or summon", family: Family.ResonatorFact,
-    from: [{ group: Group.Companion }, { any: [Thing.CountsAsCompanion] }],
+    from: [{ any: [NpcType.Companion] }],
   },
   // by the game's own word, in a profile or the main story's text (encore.moe), as its note tells
   {
     prompt: "Name a Resonator who is at least 100 years old", family: Family.ResonatorFact, difficulty: Difficulty.Hard,
-    from: resonators({ any: [Thing.Centenarian] }),
+    from: resonators({ any: [ResonatorType.Centenarian] }),
   },
   // a Resonator who speaks in the quest (encore.moe's story text; aza.gg's for Thaw of Eons' parts)
   {
     prompt: "Name a Resonator who has appeared in 3 or more main quests", family: Family.ResonatorFact,
     difficulty: Difficulty.Hard,
-    from: resonators({ count: [[Thing.MainQuest, 3]] }),
+    from: resonators({ count: [[QuestType.MainQuest, 3]] }),
   },
   {
     prompt: "Name a Resonator who has more than 1 Resonance Liberation", family: Family.ResonatorFact,
-    from: resonators({ owns: [[Thing.ResonanceLiberation, 2]] }),
+    from: resonators({ owns: [[ActionType.ResonanceLiberation, 2]] }),
   },
   {
     prompt: "Name a faction in Wuthering Waves", family: Family.Story, from: [{ group: Group.Faction }],
   },
   {
     prompt: "Name a Resonator outfit or accessory", family: Family.Cosmetic,
-    from: [Thing.ResonatorAppearance, Thing.DefaultOutfit, Thing.ResonatorAccessory].map(cosmetic),
+    from: [CosmeticType.ResonatorAppearance, CosmeticType.DefaultOutfit, CosmeticType.ResonatorAccessory].map(cosmetic),
   },
   {
     prompt: "Name a weapon projection", family: Family.Cosmetic, difficulty: Difficulty.Hard,
-    from: [cosmetic(Thing.WeaponProjection)],
+    from: [cosmetic(CosmeticType.WeaponProjection)],
   },
   {
     prompt: "Name a type of cosmetic in Wuthering Waves", family: Family.Cosmetic,
@@ -381,25 +326,25 @@ const SPECS: QuestionSpec[] = [
   // the other kinds of cosmetic: gliders and vehicles; the first question's are refused
   {
     prompt: "Name a glider skin or vehicle cosmetic", family: Family.Cosmetic, difficulty: Difficulty.Hard,
-    from: [Thing.GliderSkin, ...VEHICLE].map(cosmetic),
+    from: [CosmeticType.GliderSkin, ...VEHICLE].map(cosmetic),
   },
   // what real money buys, Lunite and paid liveries too; a free skin (Perpetual Spark), a free livery or another
   // currency is a wrong answer
   {
     prompt: "Name a purchasable item or bundle 🐋",
-    from: [{ group: Group.MoneyPurchase }, { any: [Thing.CountsAsMoneyPurchase] }],
+    from: [{ any: [Currency.RealMoney] }],
     difficulty: Difficulty.Hard, family: Family.Purchase,
-    refuse: [Group.Cosmetic, Group.Currency],
+    refuse: [Group.Bundle, Group.Cosmetic, Group.Currency],
   },
   // an outfit or bundle the shop sells for Lunite, or Astrite; an outfit it never sold, or another currency, is a
   // wrong answer
   {
     prompt: "Name something you can buy with Lunite", family: Family.Purchase,
     from: [
-      ...[Group.Cosmetic, Group.Currency, Group.MoneyPurchase].map((group) => ({ group, any: [Thing.Lunite] })),
-      { any: [Thing.Lunite], all: [Thing.CountsAsMoneyPurchase] },
+      ...[Group.Cosmetic, Group.CosmeticType, Group.Currency, Group.Bundle]
+        .map((group) => ({ group, any: [Currency.Lunite] })),
     ],
-    refuse: [...CURRENCIES.map((e) => e.thing), Thing.CountsAsMoneyPurchase],
+    refuse: Object.values(Currency),
   },
   {
     prompt: "Name a Resonator combat or menu stat", family: Family.Mechanics,
@@ -413,7 +358,7 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a Wuthering Waves debuff", family: Family.Mechanics,
-    from: [{ group: Group.Debuff }, { any: [Thing.CountsAsDebuff] }],
+    from: [{ group: Group.Debuff }],
     // the general Tune names: each variant is the answer
     decoys: ["Tune Shifting", "Tune Interfered"],
   },
@@ -422,36 +367,36 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a Wuthering Waves game mode", family: Family.Activity,
-    from: [{ group: Group.GameMode }, { any: [Thing.CountsAsGameMode] }],
+    from: [{ group: Group.Event, any: [EventType.GameMode] }],
   },
   // a reward claimed with Waveplates (the 3.8 data's claim costs); Nightmare Nests, Holograms and the Tower are free,
   // and the items that give Waveplates are refused
   {
     prompt: "Name a place you can spend Waveplates", family: Family.Activity,
-    from: [{ group: Group.GameMode, any: [Thing.Waveplate] }, { any: [Thing.CountsAsGameMode], all: [Thing.Waveplate] },
-      ...[Group.Event, Group.Domain].map((group) => ({ group, any: [Thing.Waveplate] }))],
+    from: [{ group: Group.Event, any: [Currency.Waveplate] }],
     decoys: ["Crystal Solvent", "Waveplate Crystal"],
   },
   {
-    prompt: "Name an exploration tool or utility", family: Family.Exploration, from: [{ group: Group.Utility }],
+    prompt: "Name an exploration tool or utility", family: Family.Exploration,
+    from: [{ any: [ExplorationType.Utility] }],
   },
   {
-    prompt: "Name an exploration minigame or collectable", family: Family.Exploration, refuse: [Group.Utility],
-    from: [{ group: Group.Collectable }, { any: [Thing.CountsAsCollectable] }, { group: Group.Puzzle },
-      { group: Group.Minigame }, { any: [Thing.CountsAsMinigame] }],
+    prompt: "Name an exploration minigame or collectable", family: Family.Exploration,
+    from: [{ any: [ExplorationType.Collectable, ExplorationType.Puzzle, ExplorationType.Minigame] }],
+    refuse: [ExplorationType.Utility],
   },
   {
     prompt: "Name an ascension or synthesis material", family: Family.Item,
-    from: [{ group: Group.Material }, { any: [Thing.CountsAsMaterial] }], difficulty: Difficulty.Hard,
+    from: [{ group: Group.Material }], difficulty: Difficulty.Hard,
   },
   // Cooking's processed ingredients (Tofu) count as food; each refuses the other's answers
   {
     prompt: "Name an ingredient or food you can cook", family: Family.Craft,
-    from: [{ group: Group.Food }], refuse: [Group.Craftable, Thing.CountsAsCraftable],
+    from: [{ group: Group.Food }], refuse: [ItemType.Synthesizable, ItemType.Forgeable],
   },
   {
     prompt: "Name an item you can craft that isn't food", family: Family.Craft,
-    from: [{ group: Group.Craftable }, { any: [Thing.CountsAsCraftable] }], refuse: [Group.Food],
+    from: [{ any: [ItemType.Synthesizable, ItemType.Forgeable] }], refuse: [Group.Food],
   },
   {
     prompt: "Name a Supply Pack", family: Family.Item, from: [{ group: Group.SupplyPack }],
@@ -460,15 +405,15 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a company or IP Wuthering Waves has collabed with", from: [{ group: Group.Collaboration }],
   },
   { prompt: "Name a Wuthering Waves theorycrafter or dataminer", difficulty: Difficulty.Hard, family: Family.Community,
-    from: [{ any: [Thing.Theorycrafter] }], refuse: [Group.CommunityMember] },
+    from: [{ any: [CommunityType.Theorycrafter] }], refuse: [Group.CommunityMember] },
   { prompt: "Name a Wuthering Waves speedrunner or score pusher", difficulty: Difficulty.Hard, family: Family.Community,
-    from: [{ any: [Thing.Speedrunner] }], refuse: [Group.CommunityMember] },
+    from: [{ any: [CommunityType.Speedrunner] }], refuse: [Group.CommunityMember] },
   { prompt: "Name a Wuthering Waves tool or calc website", family: Family.Community,
-    from: [{ group: Group.ToolSite }] },
+    from: [{ any: [CommunityType.ToolSite] }], refuse: [Group.CommunityMember] },
   { prompt: "Name a Kuro Games employee", difficulty: Difficulty.Hard, family: Family.Community,
-    from: [{ group: Group.KuroEmployee }] },
+    from: [{ any: [CommunityType.KuroEmployee] }], refuse: [Group.CommunityMember] },
   { prompt: "Name a Wuthering Waves content creator", family: Family.Community,
-    from: [{ any: [Thing.ContentCreator] }], refuse: [Group.CommunityMember] },
+    from: [{ any: [CommunityType.ContentCreator] }], refuse: [Group.CommunityMember] },
   {
     prompt: "Name a Wuthering Waves version update's title",
     from: [{ group: Group.VersionTitle }],
@@ -480,7 +425,7 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a permanent event in Wuthering Waves", family: Family.Event,
-    from: [{ group: Group.Event, any: [Thing.PermanentEvent] }],
+    from: [{ group: Group.Event, any: [EventType.PermanentEvent] }],
   },
   // the standard and new players' Convenes count too; a resonator or weapon named alone is refused, and the
   // standard weapon one is a choice of banners, not one
@@ -490,7 +435,7 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a past or present non-permanent event", family: Family.Event,
-    from: [{ group: Group.Event, any: [Thing.LimitedEvent] }],
+    from: [{ group: Group.Event, any: [EventType.LimitedEvent] }],
     difficulty: Difficulty.Hard,
   },
   {
@@ -499,9 +444,9 @@ const SPECS: QuestionSpec[] = [
   },
   // a size is the bodies a player would call it: small takes the MS one too
   ...([
-    ["short", [Thing.FemaleS, Thing.FemaleMS, Thing.MaleS]],
-    ["medium", [Thing.FemaleM, Thing.MaleM]],
-    ["tall", [Thing.FemaleXL, Thing.MaleXL, Thing.FemaleZ, Thing.FemaleZ2]],
+    ["short", [ResonatorType.FemaleS, ResonatorType.FemaleMS, ResonatorType.MaleS]],
+    ["medium", [ResonatorType.FemaleM, ResonatorType.MaleM]],
+    ["tall", [ResonatorType.FemaleXL, ResonatorType.MaleXL, ResonatorType.FemaleZ, ResonatorType.FemaleZ2]],
   ] as const).map(([size, bodies]): QuestionSpec => ({
     prompt: `Name a Resonator with a ${size} model`, family: Family.ResonatorModel,
     from: [...RESONATOR, Group.VisualForm].map((group) => ({ group, any: [...bodies] })),
@@ -512,15 +457,15 @@ const SPECS: QuestionSpec[] = [
     difficulty: Difficulty.Hard,
     from: [{
       group: Group.Quest,
-      any: [Thing.MainQuest, Thing.SideQuest, Thing.DailyQuest, Thing.CompanionQuest, Thing.ExplorationQuest],
+      any: [QuestType.MainQuest, QuestType.SideQuest, QuestType.DailyQuest, QuestType.CompanionQuest, QuestType.ExplorationQuest],
     }],
   },
   ...([
-    ["Huanglong or Mengzhou", [Thing.Huanglong, Thing.Mengzhou]],
-    ["the Black Shores", [Thing.TheBlackShores]],
-    ["Rinascita or Septimont", [Thing.Rinascita, Thing.Septimont]],
-    ["Lahai-Roi or Ashinohara", [Thing.LahaiRoi, Thing.Ashinohara]],
-    ["the New Federation", [Thing.TheNewFederation]],
+    ["Huanglong or Mengzhou", [MapRegion.Huanglong, MapRegion.Mengzhou]],
+    ["the Black Shores", [MapRegion.TheBlackShores]],
+    ["Rinascita or Septimont", [MapRegion.Rinascita, MapRegion.Septimont]],
+    ["Lahai-Roi or Ashinohara", [MapRegion.LahaiRoi, MapRegion.Ashinohara]],
+    ["the New Federation", [MapRegion.TheNewFederation]],
   ] as const).map(([nation, tags]): QuestionSpec => ({
     prompt: `Name a Resonator who lives in or originated from ${nation}`,
     from: resonators({ any: [...tags] }),
