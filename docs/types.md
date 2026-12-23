@@ -6,17 +6,18 @@ question can then ask for "an item of type X" (a clause on the item group with `
 
 | Items | Types | Type file |
 |-------|-------|-----------|
-| Material, Food, Craftable, Weapon | Item Type: Enemy Drop, Flower, Ore, Critter, Animal, Ingredient, Synthesizable, Forgeable and others | `item-type.ts` |
-| Bundle, Cosmetic | Item Type: Real Money, for what the store sells for it (see [Currencies](currencies.md)) | `item-type.ts` |
+| Material | Item Type, what it is: Flower, Ore, Critter, Animal (a part of one); and what it is for, as the game sorts it: Ascension Material, Weapon and Skill Material, Resonator or Weapon EXP Material, Echo Development, Medicinal Material (what potions are brewed from), Processed Item, Ingredient (what Cooking takes) | `item-type.ts` |
+| Material | Item Source, what drops it: Enemy Drop, Boss Drop, Weekly Boss Material, Forgery Drop | `item-source.ts` |
+| Material, Consumable, Weapon | Craft Type, how it is made: Synthesizable, Forgeable | `craft-type.ts` |
 | Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts and others | `cosmetic-type.ts` |
 | Quest | Quest Type: Main, Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
-| Event | Event Type: Permanent, Limited, Game Mode, Endgame, Domain, and what an event has you do | `event-type.ts` |
+| Activity (events, game modes, domains) | Activity Type: Permanent, Limited, Game Mode, Endgame, Domain, and what an event has you do | `activity-type.ts` |
 | Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-type.ts` |
 | Resonator | Resonator Type: element, stars, body model, and traits such as an exploration mechanic | `resonator-type.ts` |
 | Resonator | Resonator Archetype: Healing, Shielding, Coordinated Attack and team statuses, each link noted with why; Hypercarry, Quickswap and Dual DPS are names alone, with no Resonators | `resonator-archetype.ts` |
 | Weapon | Weapon Type: weapon type (with its users), stars | `weapon-type.ts` |
-| NPC | NPC Type: Companion (a Resonator's summon or partner; Soliskins, a collectable, count too) | `npc-type.ts` |
-| Exploration | Exploration Type: Collectable, Puzzle, Minigame, Utility (flowers and ores from Material count as collectables, Fishing as a minigame) | `exploration-type.ts` |
+| NPC | NPC Type: Companion (a being or machine that acts for a Resonator, by itself or at their command, never a mere projectile, field, prop or form; Soliskins, a collectable, count too), Resonator NPC (a Resonator you cannot play) | `npc-type.ts` |
+| Exploration | Exploration Type: Collectable, Puzzle, Minigame (won by skill), Combat Challenge (won by defeating enemies), Obstacle, Scenic Spot, Utility (flowers and ores from Material count as collectables, Fishing as a minigame) | `exploration-type.ts` |
 | Enemy | Enemy Type: echo cost, class, and what its echo does (see [Enemies](enemies.md)) | `enemy-type.ts` |
 | Community Member | Community Type: Theorycrafter, Speedrunner, Content Creator, Kuro Employee, Tool Site | `community-type.ts` |
 

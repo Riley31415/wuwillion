@@ -8,7 +8,7 @@ export const Subregion = things(Group.Subregion, {
   // questions whose answers are not resonators or gear: researched lists, a rarity on each tag
   // Source: 3.8.0 release datamine (github Arikatsu/WutheringWaves_Data: BinData/area/area.json + en MultiText titles),
   // cross-checked with the encore.moe map list; nations from Country_*_Title, map layers from State_*_Title.
-  RoyaFrostlands: ["Roya Frostlands", [Version.V3_0], "Roya"],
+  RoyaFrostlands: ["Roya Frostlands", [MapRegion.LahaiRoi, Version.V3_0], "Roya"],
   Jinzhou: ["Jinzhou", [MapRegion.Huanglong, Version.V1_0]],
   Ragunna: ["Ragunna", [MapRegion.Rinascita, Version.V2_0]],
   CentralPlains: ["Central Plains", [MapRegion.Huanglong, Version.V1_0]],
@@ -25,6 +25,7 @@ export const Subregion = things(Group.Subregion, {
   RiccioliIslands: ["Riccioli Islands", [MapRegion.Rinascita, Version.V2_1], "Riccioli"],
   SanguisPlateaus: ["Sanguis Plateaus", [MapRegion.Septimont, Version.V2_5]],
   LandOfXuanfang: ["Land of Xuanfang", [MapRegion.Mengzhou, Version.V2_8], "Xuanfang"],
+  SierraBuffalo: ["Sierra Buffalo", [MapRegion.TheNewFederation, Version.V4_0]],
   ...rarity(Rarity.Uncommon, {
     StartorchAcademy: ["Startorch Academy", [MapRegion.LahaiRoi, Version.V2_8], "Startorch"],
     TowerOfAdversitySubregion: ["Tower of Adversity", [MapRegion.Huanglong, Version.V1_0], "TOA"],
@@ -42,7 +43,8 @@ export const Subregion = things(Group.Subregion, {
     WesternFangPeaks: ["Western Fang Peaks", [MapRegion.Mengzhou, Version.V3_5]],
     SouthernYuanHills: ["Southern Yuan Hills", [MapRegion.Mengzhou, Version.V3_5]],
     EasternXuanPeaks: ["Eastern Xuan Peaks", [MapRegion.Mengzhou, Version.V3_5]],
-    ChronoriftMetropolis: ["Chronorift Metropolis", [Version.V2_8]],
+    ChronoriftMetropolis: ["Chronorift Metropolis", [MapRegion.Ashinohara, Version.V2_8],
+      { note: "what is left of Honami City" }],
     HonamiCity: ["Honami City", [MapRegion.Ashinohara, Version.V2_8]],
     BeohrWaters: ["Beohr Waters", [MapRegion.Rinascita, Version.V2_2], "Beohr"],
     FagaceaePeninsula: ["Fagaceae Peninsula", [MapRegion.Rinascita, Version.V2_0]],
@@ -72,7 +74,6 @@ export const Subregion = things(Group.Subregion, {
     SilentCrag: ["Silent Crag", [MapRegion.LahaiRoi, Version.V3_3]],
     DimmrDeep: ["Dimmr Deep", [MapRegion.LahaiRoi, Version.V3_3]],
     // 4.0's map (the 4.0.8 area table, the wiki's Version/4.0), its places below
-    SierraBuffalo: ["Sierra Buffalo", [MapRegion.TheNewFederation, Version.V4_0]],
     GubeiPass: ["Gubei Pass", [MapRegion.Huanglong, Version.V1_0]],
     CampOverwatch: ["Camp Overwatch", [MapRegion.Huanglong, Version.V1_0]],
     FogveilPagoda: ["Fogveil Pagoda", [MapRegion.Mengzhou, Version.V3_5], "Fogveil"],
@@ -141,7 +142,8 @@ export const Subregion = things(Group.Subregion, {
     Changzhuang: ["Changzhuang", [MapRegion.Huanglong, Version.V1_4]],
     PetalfallVillage: ["Petalfall Village", [Version.V1_4], { note: "Camellya's village as Lady Flora" }],
     CaidongPeak: ["Caidong Peak", [MapRegion.Huanglong, Version.V1_4]],
-    CliffsideHarbor: ["Cliffside Harbor", [Version.V2_4], { note: "lore: Lupa voice line" }],
+    CliffsideHarbor: ["Cliffside Harbor", [MapRegion.Septimont, Version.V2_4],
+      { note: "where visitors clear customs" }],
     JinmenPass: ["Jinmen Pass", [MapRegion.Huanglong, Version.V3_6]],
     TrainOfSouls: ["Train of Souls", [Version.V3_8], { note: "in the Somnoire" }],
     Fangzhou: ["Fangzhou", [MapRegion.Huanglong]],
@@ -300,9 +302,10 @@ export const Subregion = things(Group.Subregion, {
     EarthrendWedge: ["Earthrend Wedge", [MapRegion.Septimont]],
     ThreeHeroesCrest: ["Three Heroes' Crest", [MapRegion.Septimont]],
     TidelineVerge: ["Tideline Verge", [MapRegion.Septimont]],
-    ShashouCafe: ["Shashou Cafe"],
-    SazanamiAvenue: ["Sazanami Avenue"],
-    ShiawaseFountainSquare: ["Shiawase Fountain Square"],
+    // the Chronorift Metropolis's, on the map under the Black Shores but Honami City's, so Ashinohara's (the wiki)
+    ShashouCafe: ["Shashou Cafe", [MapRegion.Ashinohara, Version.V2_8]],
+    SazanamiAvenue: ["Sazanami Avenue", [MapRegion.Ashinohara, Version.V2_8]],
+    ShiawaseFountainSquare: ["Shiawase Fountain Square", [MapRegion.Ashinohara, Version.V2_8]],
     EmberfallBarrows: ["Emberfall Barrows", [MapRegion.LahaiRoi]],
     RisewaySundermereCorridor: ["Riseway-Sundermere Corridor", [MapRegion.LahaiRoi]],
     DawnsipFjord: ["Dawnsip Fjord", [MapRegion.LahaiRoi]],

@@ -1,7 +1,7 @@
 import { Group } from "../group.js";
 import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
-import { EventType } from "./event-type.js";
+import { ActivityType } from "./activity-type.js";
 import { MapRegion } from "./map-region.js";
 import { QuestType } from "./quest-type.js";
 import { Version } from "./version.js";
@@ -30,6 +30,8 @@ export const Quest = things(Group.Quest, {
     Version.V1_3], "To the Shore's End"],
   TheMaidenTheDefierTheDeathCrier: ["Ch.2 Act 4: The Maiden, The Defier, The Death Crier", [QuestType.MainQuest,
     MapRegion.Rinascita, Version.V2_2], "The Maiden, The Defier, The Death Crier", "The Maiden, the Defier"],
+  RustbonesPlaint: ["Ch.5 Act 1: Rustbone's Plaint", [QuestType.MainQuest, MapRegion.TheNewFederation, Version.V4_0],
+    "Rustbone's Plaint"],
   ...rarity(Rarity.Uncommon, {
     ImmortalBlaze: ["Immortal Blaze", [QuestType.CompanionQuest, Version.V1_1]],
   }),
@@ -80,9 +82,7 @@ export const Quest = things(Group.Quest, {
       MapRegion.Mengzhou, Version.V3_5], "The Wind Before the Storm"],
     TheRuckusBeyondTheDust: ["Ch.5 Prologue: The Ruckus Beyond the Dust", [QuestType.MainQuest,
       MapRegion.TheNewFederation, Version.V4_0], "The Ruckus Beyond the Dust"],
-    RustbonesPlaint: ["Ch.5 Act 1: Rustbone's Plaint", [QuestType.MainQuest, MapRegion.TheNewFederation, Version.V4_0],
-      "Rustbone's Plaint"],
-    OldManAndTheWhaleQuest: ["Ch.2 Interlude: Old Man and the Whale", [QuestType.MainQuest], "Old Man and the Whale"],
+    OldManAndTheWhaleQuest: ["Old Man and the Whale", [QuestType.EventQuest]],
     ThePastIsTheFuture: ["The Past is the Future", [QuestType.SideQuest, Version.V1_0],
       "The Past is the Future: Introduction", "The Past is the Future: Continued", "The Past is the Future: Epilogue"],
     SilverHairedEchoTrainer: ["Silver-haired Echo Trainer", [QuestType.SideQuest, Version.V1_0],
@@ -132,8 +132,8 @@ export const Quest = things(Group.Quest, {
       Version.V3_3], "Starlights from Yesterdays", "Starlight from Yesterday"],
     XuanlingSingsStormQuelled: ["Ch.4 Act 2: Xuanling Sings, Storm Quelled", [QuestType.MainQuest, MapRegion.Mengzhou,
       Version.V3_5], "Xuanling Sings, Storm Quelled"],
-    SongOfTheHeartSword: ["Ch.4 Act 3: Song of the Heart Sword", [QuestType.MainQuest, Version.V3_6],
-      "Song of the Heart Sword"],
+    SongOfTheHeartSword: ["Ch.4 Act 3: Song of the Heart Sword", [QuestType.MainQuest, MapRegion.Mengzhou,
+      Version.V3_6], "Song of the Heart Sword"],
     Ch4Act4SimulacrumOfTheHeart: ["Ch.4 Act 4: Simulacrum of the Heart", [QuestType.MainQuest, MapRegion.Mengzhou,
       Version.V3_7], "Simulacrum of the Heart"],
     ABouquetForTomorrow: ["Ch.4 Act 5: A Bouquet for Tomorrow", [QuestType.MainQuest, Version.V3_8],
@@ -370,7 +370,7 @@ export const Quest = things(Group.Quest, {
     YourSummerWillNeverWitherQuest: ["Your Summer Will Never Wither", [QuestType.EventQuest]],
     VirtualCrisis: ["Virtual Crisis", [QuestType.EventQuest], "Virtual Crisis: Frontier Trials",
       "Virtual Crisis: Quadrant Trials"],
-    IfYouGazeIntoTheAbyssOfDreams: ["If You Gaze Into the Abyss of Dreams", [EventType.LimitedEvent,
+    IfYouGazeIntoTheAbyssOfDreams: ["If You Gaze Into the Abyss of Dreams", [ActivityType.LimitedEvent,
       QuestType.EventQuest], "If You Gaze Into the Abyss of Dreams: Epilogue"],
     LolloCampaignQuest: ["Lollo Campaign", [QuestType.EventQuest], "Lollo Campaign, Set Sail!", "Lollo Campaign I",
       "Lollo Campaign II", "Lollo Campaign III", "Lollo Campaign IV", "Lollo Campaign V", "Lollo Campaign VI",
@@ -453,7 +453,7 @@ export const Quest = things(Group.Quest, {
     StarBouncingQuest: ["Star Bouncing", [QuestType.EventQuest]],
     RoamingTillTheEnd: ["Roaming Till the End", [QuestType.EventQuest]],
     AcedCombatMasteryTestQuest: ["Aced! Combat Mastery Test!", [QuestType.EventQuest]],
-    DepthsOfIllusiveRealmChromaticFantasy: ["Depths of Illusive Realm: Chromatic Fantasy", [EventType.LimitedEvent,
+    DepthsOfIllusiveRealmChromaticFantasy: ["Depths of Illusive Realm: Chromatic Fantasy", [ActivityType.LimitedEvent,
       QuestType.EventQuest]],
     KnockOnGateFissure: ["Knock on Gate Fissure", [QuestType.EventQuest]],
     TheStringsRememberQuest: ["The Strings Remember", [QuestType.EventQuest], "The Strings Remember: First String",
@@ -465,7 +465,7 @@ export const Quest = things(Group.Quest, {
     SecondComingOfSolarisCodedDeception: ["Second Coming of Solaris: Coded Deception", [QuestType.EventQuest]],
     ArtisansSearchQuest: ["Artisan's Search", [QuestType.EventQuest]],
     CubieWarsQuest: ["Cubie Wars", [QuestType.EventQuest]],
-    DreamfieldOdyssey: ["Dreamfield Odyssey", [EventType.LimitedEvent, QuestType.EventQuest],
+    DreamfieldOdyssey: ["Dreamfield Odyssey", [ActivityType.LimitedEvent, QuestType.EventQuest],
       "Dreamfield Odyssey: Finale"],
     TidesTheShoresAndTheAquaBlueNight: ["Tides, the Shores, and the Aqua-Blue Night", [QuestType.EventQuest]],
     WelcomeToSecondComingOfSolarisUnwrittenDreams: ["Welcome to Second Coming of Solaris: Unwritten Dreams",
@@ -481,7 +481,7 @@ export const Quest = things(Group.Quest, {
     SomnoireIllusiveRealms: ["Somnoire: Illusive Realms", [QuestType.TutorialQuest]],
     FirstTrial: ["First Trial", [QuestType.TutorialQuest]],
     PedestalDevice: ["Pedestal Device", [QuestType.TutorialQuest]],
-    SecondComingOfSolaris: ["Second Coming of Solaris", [EventType.LimitedEvent, QuestType.TutorialQuest]],
+    SecondComingOfSolaris: ["Second Coming of Solaris", [ActivityType.LimitedEvent, QuestType.TutorialQuest]],
     MoonlitReunion: ["Moonlit Reunion", [QuestType.TutorialQuest]],
     WhenColorsFade: ["When Colors Fade", [QuestType.TutorialQuest]],
     SetSailProAngler: ["Set Sail! Pro Angler!", [QuestType.TutorialQuest]],

@@ -2,12 +2,11 @@ import { Group } from "../group.js";
 import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 import { Currency } from "./currency.js";
-import { ExplorationType } from "./exploration-type.js";
-import { ItemType } from "./item-type.js";
 import { Version } from "./version.js";
 
 export const Food = things(Group.Food, {
-  // Cooking's dishes off the 4.0 datamine (cookformula, specialcook), names from its English text
+  // Cooking's dishes off the 4.0 datamine (cookformula, specialcook), names from its English text;
+  // the ingredients they take are material.ts's
   JinzhouSkewers: ["Jinzhou Skewers", [Version.V1_0]],
   Wuthercake: ["Wuthercake", [Version.V1_0]],
   PizzaClassica: ["Pizza Classica", [Version.V2_0], "Pizza"],
@@ -47,23 +46,6 @@ export const Food = things(Group.Food, {
     LotusSeedSoup: ["Lotus Seed Soup", [Version.V1_0], { note: "Jianxin's special dish" }],
     MistyTea: ["Misty Tea", [Version.V1_0], { note: "Aalto's special dish" }],
     LemonBraisedPork: ["Lemon-Braised Pork", [Version.V1_0]],
-    // the raw ingredients a recipe takes (the wiki's Cooking Ingredient page); those Synthesis takes too are
-    // material.ts's
-    RawMeat: ["Raw Meat", [ItemType.Ingredient]],
-    Rice: ["Rice", [ItemType.Ingredient]],
-    Flour: ["Flour", [ItemType.Ingredient]],
-    BirdEgg: ["Bird Egg", [ItemType.Ingredient]],
-    FowlMeat: ["Fowl Meat", [ItemType.Ingredient]],
-    Fish: ["Fish", [ItemType.Ingredient]],
-    Milk: ["Milk", [ItemType.Ingredient]],
-    Sugar: ["Sugar", [ItemType.Ingredient]],
-    Salt: ["Salt", [ItemType.Ingredient]],
-    Chili: ["Chili", [ItemType.Ingredient]],
-    CookingOil: ["Cooking Oil", [ItemType.Ingredient], "Oil"],
-    Tea: ["Tea", [ItemType.Ingredient]],
-    Beans: ["Beans", [ItemType.Ingredient, Version.V1_0]],
-    Vinegar: ["Vinegar", [ItemType.Ingredient, Version.V1_0]],
-    ShrimpMeat: ["Shrimp Meat", [ItemType.Ingredient, Version.V2_5], "Shrimp"],
   }),
   ...rarity(Rarity.Elusive, {
     RefreshmentTea: ["Refreshment Tea", [Version.V1_0]],
@@ -76,7 +58,6 @@ export const Food = things(Group.Food, {
     JadeMushroomSoup: ["Jade Mushroom Soup", [Version.V3_5]],
     ShuyunHerbalTea: ["Shuyun Herbal Tea", [Version.V1_0]],
     TheDavidMartinez: ["The David Martinez", [Version.V3_4]],
-    // the dishes Bouton de Rose sells the recipes of
     // Rinascita's, cooked from recipes Bouton de Rose sells
     EveryFlavorBelllessCrab: ["Every Flavor Bell-less Crab", [[Currency.AbyssalCoral, undefined, "its recipe"],
       Version.V2_1], "Every Flavor Bell-less Crab Recipe"],
@@ -210,35 +191,5 @@ export const Food = things(Group.Food, {
     GoldrunnersLoadedDog: ["Goldrunner's Loaded Dog", [[Currency.OldBottleCap, undefined, "its recipe"], Version.V4_0],
       "Goldrunner's Loaded Dog Recipe"],
     PalmspringChilledSoup: ["Palmspring Chilled Soup", [Version.V4_0]],
-    Butterfruit: ["Butterfruit", [ItemType.Ingredient, ExplorationType.Collectable, Version.V4_0]],
-    CaltropUrchin: ["Caltrop Urchin", [ItemType.Ingredient, ExplorationType.Collectable, Version.V4_0]],
-    Tumbleglobe: ["Tumbleglobe", [ItemType.Ingredient, ExplorationType.Collectable, Version.V4_0]],
-    TongueBloomstalk: ["Tongue Bloomstalk", [ItemType.Ingredient, ExplorationType.Collectable, Version.V4_0]],
-    // the other raw ingredients
-    KudzuRoot: ["Kudzu Root", [ItemType.Ingredient, Version.V1_0]],
-    AnimalFat: ["Animal Fat", [ItemType.Ingredient, Version.V2_0]],
-    SeaBunnyMeat: ["Sea Bunny Meat", [ItemType.Ingredient, Version.V2_0]],
-    PremiumIncenseOil: ["Premium Incense Oil", [ItemType.Ingredient, Version.V1_0]],
-    PremiumGoldIncenseOil: ["Premium Gold Incense Oil", [ItemType.Ingredient, Version.V1_0]],
-    BellCrab: ["Bell Crab", [ItemType.Ingredient, ExplorationType.Collectable, Version.V2_0]],
-    HeliobaneFungia: ["Heliobane Fungia", [ItemType.Ingredient, ExplorationType.Collectable, Version.V2_0]],
-    SunflareEverlasting: ["Sunflare Everlasting", [ItemType.Ingredient, ExplorationType.Collectable, Version.V2_0]],
-    ViscumBerry: ["Viscum Berry", [ItemType.Ingredient, ExplorationType.Collectable, Version.V2_0]],
-    Oaknut: ["Oaknut", [ItemType.Ingredient, ExplorationType.Collectable, Version.V2_4]],
-    FoxtailKelp: ["Foxtail Kelp", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_1]],
-    Frostwort: ["Frostwort", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_1]],
-    UncrackedJade: ["Uncracked Jade", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_5]],
-    ClimberShoots: ["Climber Shoots", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_5]],
-    JadeHexahedron: ["Jade Hexahedron", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_5]],
-    WhiteJadeBeauty: ["White Jade Beauty", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_5]],
-    OpusStone: ["Opus Stone", [ItemType.Ingredient, ExplorationType.Collectable, Version.V3_5]],
-    // Cooking's processed ingredients, off the 3.8 datamine (cookprocessed), names from its English text
-    HotpotBroth: ["Hotpot Broth", [ItemType.Ingredient, Version.V1_0], "Hot Pot Broth", "Hot Pot Base"],
-    Bouillon: ["Bouillon", [ItemType.Ingredient, Version.V1_0], "Clear Soup"],
-    MasterStock: ["Master Stock", [ItemType.Ingredient, Version.V1_0], "Braising Sauce"],
-    SweetAndSourSauce: ["Sweet & Sour Sauce", [ItemType.Ingredient, Version.V1_0], "Sweet and Sour Sauce"],
-  }),
-  ...rarity(Rarity.Wuwillion, {
-    Tofu: ["Tofu", [ItemType.Ingredient, Version.V1_0]],
   }),
 });

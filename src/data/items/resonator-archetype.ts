@@ -17,6 +17,8 @@ export const ResonatorArchetype = things(Group.ResonatorArchetype, {
     // its kit text calls one of its attacks a Coordinated Attack (a Resonance Chain's too); a buff to others' is not
     // one (Youhu, Jinhsi)
     HasCoordinatedAttack: ["Coordinated Attack", [], "Has a Coordinated Attack", "Coord Attack", "Coord", "Coords"],
+    // the game's six (Spectro Frazzle, Aero Erosion, Havoc Bane, Fusion Burst, Electro Flare, Glacio Chafe): a
+    // Resonator of one is of this too, as is one raising their max stacks
     NegativeStatus: ["Negative Status"],
     DualDPS: ["Dual DPS", [], "Dual Carry"],
     Unison: ["Unison", [], "Unison Response"],

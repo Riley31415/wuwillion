@@ -5,6 +5,8 @@ import { Version } from "./version.js";
 
 // its things named as parents by others of it come first
 const Currency1 = things(Group.Currency, {
+  // what the store sells for money names it, a bundle or a paid cosmetic; it came in no version, as the game's own did
+  RealMoney: ["Real Money", [], "Dollars", "USD", "Cash", "Euro", "Yen", "Yuan"],
   Lunite: ["Lunite", [Version.V1_0], { note: "bought in top-ups, traded 1:1 for Astrite" }],
   OscillatedCoral: ["Oscillated Coral", [Version.V1_0], "Coral", "Corals", { note: "from a 4★ or 3★ pull" }],
   ...rarity(Rarity.Uncommon, {
@@ -17,7 +19,7 @@ const Currency1 = things(Group.Currency, {
     WoodTexturedShard: ["Wood-textured Shard", [Version.V1_0]],
     Monnaie: ["Monnaie", [Version.V2_0]],
     // mode and event currencies (the wiki's currency navbox)
-    PrestigePoint: ["Prestige Point", [], { note: "Peaks of Prestige" }],
+    PrestigePoint: ["Prestige Point", [Version.V2_4], { note: "Peaks of Prestige" }],
   }),
   ...rarity(Rarity.Elusive, {
     VoucherOfReciprocalTides: ["Voucher of Reciprocal Tides", [Version.V1_0]],
@@ -31,19 +33,19 @@ const Currency1 = things(Group.Currency, {
     NamelessCoin: ["Nameless Coin", [Version.V2_1]],
     StardockVoucher: ["Stardock Voucher", [Version.V3_3], { note: "the Stardock Market" }],
     OldBottleCap: ["Old Bottle Cap", [Version.V4_0], "Bottle Cap", { note: "the Collector in Old Eden" }],
-    AbyssalCoral: ["Abyssal Coral", [], { note: "Bouton de Rose" }],
-    SacredSalt: ["Sacred Salt", [], { note: "Fabricatorium of the Deep" }],
-    MatrixCrystal: ["Matrix Crystal", [], { note: "Virtual Crisis" }],
-    LolloStamp: ["Lollo Stamp", [], { note: "Lollo Campaign" }],
-    DreamlandBadge: ["Dreamland Badge", [], { note: "Phantasma Dreamland" }],
-    PalaceLantern: ["Palace Lantern", [], { note: "event" }],
-    AdventureLog: ["Adventure Log", [], { note: "event" }],
-    IllusiveSpecimen: ["Illusive Specimen", [], { note: "Depths of Illusive Realm" }],
-    PreparationCredits: ["Preparation Credits", [], { note: "event" }],
-    SimulationData: ["Simulation Data", [], { note: "event" }],
-    OperationFund: ["Operation Fund", [], { note: "event" }],
-    TDSlayerCoupon: ["\"TD Slayer\" Coupon", [], { note: "event" }],
-    Wish: ["Wish", [], { note: "event" }],
+    AbyssalCoral: ["Abyssal Coral", [Version.V2_1], { note: "Bouton de Rose" }],
+    SacredSalt: ["Sacred Salt", [Version.V2_5], { note: "Fabricatorium of the Deep" }],
+    MatrixCrystal: ["Matrix Crystal", [Version.V2_2], { note: "Virtual Crisis" }],
+    LolloStamp: ["Lollo Stamp", [Version.V1_1], { note: "Lollo Campaign" }],
+    DreamlandBadge: ["Dreamland Badge", [Version.V2_5], { note: "Phantasma Dreamland" }],
+    PalaceLantern: ["Palace Lantern", [Version.V1_2], { note: "event" }],
+    AdventureLog: ["Adventure Log", [Version.V1_4], { note: "event" }],
+    IllusiveSpecimen: ["Illusive Specimen", [Version.V1_0], { note: "Depths of Illusive Realm" }],
+    PreparationCredits: ["Preparation Credits", [Version.V1_2], { note: "event" }],
+    SimulationData: ["Simulation Data", [Version.V2_7], { note: "event" }],
+    OperationFund: ["Operation Fund", [Version.V1_2], { note: "event" }],
+    TDSlayerCoupon: ["\"TD Slayer\" Coupon", [Version.V2_6], { note: "event" }],
+    Wish: ["Wish", [Version.V1_2], { note: "event" }],
     // event ones; past the first, the wiki's list lacks them (the 4.0 iteminfo)
     ConstableToken: ["Constable Token", [Version.V3_5], { note: "the Yard Exchange" }],
     ServiceCredit: ["Service Credit", [Version.V3_0], { note: "rebuilding the Spacetrek Observatory" }],

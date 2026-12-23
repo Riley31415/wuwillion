@@ -1,8 +1,9 @@
 # Wuwillion
 
-A Wuthering Waves rare-answer trivia game, in the style of Krillion. A dive asks seven questions, five easy and two
-hard. You have 25 seconds for each. The rarer the answer you name, the deeper the peeb dives, and the depth is your
-score (10 m to 100 m a question, 700 m at most).
+A Wuthering Waves rare-answer trivia game in the style of Krillion, at https://wuwillion.com/.
+
+A dive asks seven questions, five easy and two hard, with 25 seconds for each. The rarer the answer you name, the deeper
+the peeb dives: 10 m to 100 m a question, 700 m at most. The depth is your score.
 
 Only released or officially announced content is used, never beta.
 
@@ -10,15 +11,15 @@ Only released or officially announced content is used, never beta.
 
 ```
 npm install
-python tools/dev.py      # http://127.0.0.2:8732/ with esbuild --watch and hot reload (VS Code task "dev server")
-npm run build            # one-off build of dist/ (the game and the embed image editor)
-npm run check            # type-check, then answers that share a name or an alias
+python tools/dev.py      # http://127.0.0.2:8732/, rebuilding and reloading on save (VS Code task "dev server")
+npm run check            # type-check, then answers that share a name or an ambiguous alias
+npm run build            # one-off build of dist/
 ```
 
 ## Publishing
 
-The site is https://wuwillion.com/, served by GitHub Pages straight off `main` (its root), with no CI step: `dist/` is
-committed, and `CNAME` holds the domain. Run `npm run build` before pushing so `dist/` is current.
+GitHub Pages serves the root of `main` with no CI step, so `dist/` is committed: run `npm run build` before pushing.
+`CNAME` holds the domain.
 
 ## Docs
 
@@ -27,7 +28,7 @@ committed, and `CNAME` holds the domain. Run `npm run build` before pushing so `
 | [Data model](docs/model.md) | Things, groups, entries, and how each thing names its parents |
 | [Questions](docs/questions.md) | How a question is written, answered and refused; families and difficulty |
 | [Rarity](docs/rarity.md) | The tiers, how to choose an answer's rarity, and how links change it |
-| [Type patterns](docs/types.md) | A group of items whose things name a group of types (Material / Item Type and others) |
+| [Type patterns](docs/types.md) | How a group of items names a group of types (Material / Item Type and others) |
 | [Currencies and purchases](docs/currencies.md) | What currencies and real money buy, and what gives or costs them |
 | [Regions](docs/regions.md) | Map regions, subregions, and where Resonators are from or live |
 | [Enemies and endgame](docs/enemies.md) | Echoes, enemy classes, endgame seasons, versions and banners |

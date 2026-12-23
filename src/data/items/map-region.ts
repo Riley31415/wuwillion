@@ -13,11 +13,11 @@ export const MapRegion = things(Group.MapRegion, {
   Rinascita: ["Rinascita", [Currency.Monnaie, Version.V2_0]],
   Septimont: ["Septimont", [Version.V2_4]],
   LahaiRoi: ["Lahai-Roi", [Currency.Module, Version.V2_7]],
+  TheNewFederation: ["the New Federation", [Currency.OldBottleCap, Version.V4_0], "New Fed"],
   ...rarity(Rarity.Uncommon, {
     NightCity: ["Night City", [Version.V3_4], { note: "Cyberpunk: Edgerunners" }],
   }),
   ...rarity(Rarity.Rare, {
     Ashinohara: ["Ashinohara", [Version.V2_8]],
-    TheNewFederation: ["the New Federation", [Currency.OldBottleCap, Version.V4_0], "New Fed"],
   }),
 });

@@ -50,6 +50,7 @@ export const Debuff = things(Group.Debuff, {
     CrippleMovement: ["Cripple Movement", [Resonator.Lucy]],
     WeaponGlitch: ["Weapon Glitch", [Resonator.Lucy]],
     Cyberpsychosis: ["Cyberpsychosis", [Resonator.Lucy]],
+    Mistune: ["Mistune", [], "Mistuned", { note: "an enemy at full Off-Tune" }],
     ObservationMarker: ["Observation Marker", [Resonator.Mornye]],
     InterferedMarker: ["Interfered Marker", [Resonator.Mornye]],
     HazyDream: ["Hazy Dream", [Resonator.Cantarella]],

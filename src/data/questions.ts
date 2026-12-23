@@ -9,19 +9,21 @@ import { CommunityMember } from "./items/community-member.js";
 import { CommunityType } from "./items/community-type.js";
 import { Cosmetic } from "./items/cosmetic.js";
 import { CosmeticType } from "./items/cosmetic-type.js";
-import { Craftable } from "./items/craftable.js";
+import { Consumable } from "./items/consumable.js";
+import { CraftType } from "./items/craft-type.js";
 import { Currency } from "./items/currency.js";
 import { DamageType } from "./items/damage-type.js";
 import { Debuff } from "./items/debuff.js";
 import { Enemy } from "./items/enemy.js";
 import { EnemyStat } from "./items/enemy-stat.js";
 import { EnemyType } from "./items/enemy-type.js";
-import { Event } from "./items/event.js";
-import { EventType } from "./items/event-type.js";
+import { Activity } from "./items/activity.js";
+import { ActivityType } from "./items/activity-type.js";
 import { Exploration } from "./items/exploration.js";
 import { ExplorationType } from "./items/exploration-type.js";
 import { Faction } from "./items/faction.js";
 import { Food } from "./items/food.js";
+import { ItemSource } from "./items/item-source.js";
 import { ItemType } from "./items/item-type.js";
 import { MapRegion } from "./items/map-region.js";
 import { Material } from "./items/material.js";
@@ -65,11 +67,11 @@ const ENEMY = [Group.Enemy];
 const enemies = (c: Omit<Clause, "group">): Clause[] => ENEMY.map((group) => ({ group, ...c }));
 
 export const POOL = pool([Resonator, ResonatorType, Weapon, WeaponType, Sonata, Action, WastesToken, DamageType,
-  ActionType, MotionValue, ResonatorArchetype, Debuff, ResonatorStat, EnemyStat, Event, EventType, QuestType, Song,
-  Quest, Subregion, Currency, Bundle, Exploration, ExplorationType, Craftable, Food, Collaboration, Npc, NpcType,
-  Faction, SupplyPack, Material, OutroEffect, Cosmetic, CosmeticType, VisualForm, Passive, VersionTitle, Banner, Enemy,
-  EnemyType, MapRegion, CommunityMember, MatrixSeason, TowerSeason, WastesSeason, OptimizationTechnique, Version,
-  ItemType, CommunityType]);
+  ActionType, MotionValue, ResonatorArchetype, Debuff, ResonatorStat, EnemyStat, Activity, ActivityType, QuestType,
+  Song, Quest, Subregion, Currency, Bundle, Exploration, ExplorationType, Consumable, Food, Collaboration, Npc,
+  NpcType, Faction, SupplyPack, Material, OutroEffect, Cosmetic, CosmeticType, VisualForm, Passive, VersionTitle,
+  Banner, Enemy, EnemyType, MapRegion, CommunityMember, MatrixSeason, TowerSeason, WastesSeason,
+  OptimizationTechnique, Version, ItemType, ItemSource, CraftType, CommunityType]);
 
 // a Resonator ran in each version of every banner featuring it, a selector's too; a pick of Resonators released in
 // different versions (the newcomers' New Voyage) is no run
@@ -112,12 +114,12 @@ const PAIRED_WEAPON_TYPES = [WeaponType.Broadblade, WeaponType.Sword, WeaponType
 const PAIRED_ELEMENTS = [ResonatorType.Havoc, ResonatorType.Fusion, ResonatorType.Aero,
   ResonatorType.Electro, ResonatorType.Glacio, ResonatorType.Spectro];
 
-// an echo has a class or an echo trait; a boss is whatever is fought in a Hologram,
+// an echo has a cost, a class or an echo trait; a boss is whatever is fought in a Hologram,
 // the Tower or a Matrix, rated by the first of those it has
 const ECHO: Thing[] = [EnemyType.OneCost, EnemyType.ThreeCost, EnemyType.FourCost, EnemyType.EchoTransforms,
-  EnemyType.EchoSummons, EnemyType.TeamBuff, EnemyType.CommonClass, EnemyType.EliteClass, EnemyType.OverlordClass,
-  EnemyType.CalamityClass, EnemyType.NightmareEcho, CosmeticType.PhantomEcho];
-const BOSS: Clause[] = [...enemies({ any: [Event.TacticalHologram] }),
+  EnemyType.EchoSummons, EnemyType.TeamBuff, EnemyType.OverlordClass, EnemyType.CalamityClass,
+  EnemyType.NightmareEcho, CosmeticType.PhantomEcho];
+const BOSS: Clause[] = [...enemies({ any: [Activity.TacticalHologram] }),
   ...[Group.TowerSeason, Group.MatrixSeason].flatMap((of) => enemies({ count: [[of, 1]] }))];
 
 // the element pairs and the resonator weapon pairs are one family, the weapon type pairs another: one of each a dive
@@ -293,10 +295,10 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name any Resonator's alternate visual form", family: Family.Cosmetic,
     from: [{ group: Group.VisualForm }],
   },
-  // a being the kit names that acts on its own; a form (the transform question's) is not one
+  // a being or machine that acts for its Resonator (npc-type.ts); a form (the transform question's) is not one
   {
     prompt: "Name a Resonator's companion or summon", family: Family.ResonatorFact,
-    from: [{ any: [NpcType.Companion] }], refuse: [Group.VisualForm],
+    from: [{ any: [NpcType.Companion] }], refuse: [Group.VisualForm, ...RESONATOR],
   },
   // by the game's own word, in a profile or the main story's text (encore.moe), as its note tells
   {
@@ -342,9 +344,9 @@ const SPECS: QuestionSpec[] = [
   // currency or the money itself is a wrong answer
   {
     prompt: "Name an item or bundle sold for real money 🐋",
-    from: [{ any: [ItemType.RealMoney] }],
+    from: [{ any: [Currency.RealMoney] }],
     difficulty: Difficulty.Hard, family: Family.Purchase,
-    refuse: [Group.Bundle, Group.Cosmetic, Group.Currency, Group.ItemType],
+    refuse: [Group.Bundle, Group.Cosmetic, Group.Currency],
   },
   // an outfit or bundle the shop sells for Lunite, or Astrite; an outfit it never sold, another currency or real
   // money is a wrong answer
@@ -354,7 +356,7 @@ const SPECS: QuestionSpec[] = [
       ...[Group.Cosmetic, Group.CosmeticType, Group.Currency, Group.Bundle]
         .map((group) => ({ group, any: [Currency.Lunite] })),
     ],
-    refuse: [...Object.values(Currency), ItemType.RealMoney, Group.ItemType],
+    refuse: Object.values(Currency),
   },
   {
     prompt: "Name a Resonator combat or menu stat", family: Family.Mechanics,
@@ -373,19 +375,19 @@ const SPECS: QuestionSpec[] = [
     decoys: ["Tune Shifting", "Tune Interfered"],
   },
   {
-    prompt: "Name an in-game currency", family: Family.Item, from: [{ group: Group.Currency }],
-    // real money (USD, cash), an Item Type, is not one
-    refuse: [Group.ItemType],
+    prompt: "Name an in-game currency", family: Family.Item,
+    // each came in a version; real money (USD, cash), which did not, is refused
+    from: [{ group: Group.Currency, count: [[Group.Version, 1]] }],
   },
   {
     prompt: "Name a Wuthering Waves game mode", family: Family.Activity,
-    from: [{ group: Group.Event, any: [EventType.GameMode] }],
+    from: [{ group: Group.Activity, any: [ActivityType.GameMode] }],
   },
   // a reward claimed with Waveplates (the 4.0 data's claim costs); Nightmare Nests, Holograms and the Tower are free,
   // and the items that give Waveplates are refused
   {
     prompt: "Name a place you can spend Waveplates", family: Family.Activity,
-    from: [{ group: Group.Event, any: [Currency.Waveplate] }],
+    from: [{ group: Group.Activity, any: [Currency.Waveplate] }],
     decoys: ["Crystal Solvent", "Waveplate Crystal"],
   },
   {
@@ -394,23 +396,28 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name an exploration minigame or collectable", family: Family.Exploration,
-    from: [{ any: [ExplorationType.Collectable, ExplorationType.Puzzle, ExplorationType.Minigame] }],
+    from: [{ any: [ExplorationType.Collectable, ExplorationType.Puzzle, ExplorationType.Minigame,
+      ExplorationType.CombatChallenge, ExplorationType.Obstacle, ExplorationType.ScenicSpot] }],
     refuse: [ExplorationType.Utility],
   },
+  // an ingredient counts only if ascension or Synthesis takes it too: what Cooking alone takes is refused
   {
-    prompt: "Name an ascension or synthesis material", family: Family.Item,
-    from: [{ group: Group.Material }], difficulty: Difficulty.Hard,
+    prompt: "Name an ascension or synthesis material", family: Family.Item, difficulty: Difficulty.Hard,
+    from: [
+      { group: Group.Material, none: [ItemType.Ingredient] },
+      { group: Group.Material, any: [ItemType.AscensionMaterial, ItemType.MedicinalMaterial] },
+    ],
   },
-  // Cooking's ingredients count, raw or processed (Tofu), those that are materials too; the next question refuses
-  // them, bar the few that Synthesis makes
+  // Cooking's ingredients count, raw or processed (Tofu); the next question refuses them, bar the few that Synthesis
+  // makes
   {
     prompt: "Name an ingredient or food you can cook", family: Family.Craft,
     from: [{ group: Group.Food }, { any: [ItemType.Ingredient] }],
-    refuse: [ItemType.Synthesizable, ItemType.Forgeable],
+    refuse: [CraftType.Synthesizable, CraftType.Forgeable],
   },
   {
     prompt: "Name an item you can craft that isn't food", family: Family.Craft,
-    from: [{ any: [ItemType.Synthesizable, ItemType.Forgeable] }], refuse: [Group.Food, ItemType.Ingredient],
+    from: [{ any: [CraftType.Synthesizable, CraftType.Forgeable] }], refuse: [Group.Food, ItemType.Ingredient],
   },
   {
     prompt: "Name a Supply Pack", family: Family.Item, from: [{ group: Group.SupplyPack }],
@@ -439,7 +446,7 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a permanent event in Wuthering Waves", family: Family.Event,
-    from: [{ group: Group.Event, any: [EventType.PermanentEvent] }],
+    from: [{ group: Group.Activity, any: [ActivityType.PermanentEvent] }],
   },
   // the standard and new players' Convenes count too; a resonator or weapon named alone is refused, and the
   // standard weapon one is a choice of banners, not one
@@ -449,7 +456,7 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a past or present non-permanent event", family: Family.Event,
-    from: [{ group: Group.Event, any: [EventType.LimitedEvent] }],
+    from: [{ group: Group.Activity, any: [ActivityType.LimitedEvent] }],
     difficulty: Difficulty.Hard,
   },
   {
@@ -467,7 +474,7 @@ const SPECS: QuestionSpec[] = [
   })),
   // an event's own quests are not story ones
   {
-    prompt: "Name a main, side, daily, companion, or exploration quest", family: Family.Story, refuse: [Group.Event],
+    prompt: "Name a main, side, daily, companion, or exploration quest", family: Family.Story, refuse: [Group.Activity],
     difficulty: Difficulty.Hard,
     from: [{
       group: Group.Quest,
@@ -475,6 +482,7 @@ const SPECS: QuestionSpec[] = [
         QuestType.ExplorationQuest],
     }],
   },
+  // NPCs who are Resonators count too; every other NPC is refused
   ...([
     ["Huanglong or Mengzhou", [MapRegion.Huanglong, MapRegion.Mengzhou]],
     ["the Black Shores", [MapRegion.TheBlackShores]],
@@ -483,7 +491,7 @@ const SPECS: QuestionSpec[] = [
     ["the New Federation", [MapRegion.TheNewFederation]],
   ] as const).map(([nation, tags]): QuestionSpec => ({
     prompt: `Name a Resonator who lives in or originated from ${nation}`,
-    from: resonators({ any: [...tags] }),
+    from: [...resonators({ any: [...tags] }), { group: Group.Npc, all: [NpcType.ResonatorNpc, [...tags]] }],
     family: Family.ResonatorNation,
   })),
 ];

@@ -3,15 +3,15 @@ import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 import { Bundle } from "./bundle.js";
 import { Currency } from "./currency.js";
-import { Event } from "./event.js";
+import { Activity } from "./activity.js";
 import { Version } from "./version.js";
 
 // the boxes opened from the backpack (the wiki's Supply Pack and Random Echo Item lists, the 3.8 iteminfo), a
 // series one box with its parts as aliases; store bundles are purchases, the open world's chests collectables
 export const SupplyPack = things(Group.SupplyPack, {
   // echo boxes (the Random Echo Item type): Morphable gives a random echo, Molded and Malleable one you pick
-  MorphableEcho: ["Morphable Echo", [Event.TacetField, Bundle.PioneerPodcast, Version.V1_0, Version.V2_0, Version.V4_0],
-    "Morphable Echo - Freezing Frost", "Morphable Echo - Molten Rift", "Morphable Echo - Void Thunder",
+  MorphableEcho: ["Morphable Echo", [Activity.TacetField, Bundle.PioneerPodcast, Version.V1_0, Version.V2_0,
+    Version.V4_0], "Morphable Echo - Freezing Frost", "Morphable Echo - Molten Rift", "Morphable Echo - Void Thunder",
     "Morphable Echo - Sierra Gale", "Morphable Echo - Celestial Light", "Morphable Echo - Havoc Eclipse",
     "Morphable Echo - Rejuvenating Glow", "Morphable Echo - Moonlit Clouds", "Morphable Echo - Lingering Tunes",
     "Morphable Overlord Class Echo", "Morphable Elite Class Echo", "Morphable Common Class Echo",
@@ -27,7 +27,7 @@ export const SupplyPack = things(Group.SupplyPack, {
     "Morphable Echo - Flash of Electric Reflection", "Morphable Echo - Flower of Tinged Yearning",
     "Morphable Echo - Thorns of Ambition", "Morphable Echo - Vow for Tomorrow",
     { note: "a random collected Echo, of a class or Sonata where named" }],
-  FiveStarWeaponSupplyChest: ["5-star Weapon Supply Chest", [Event.AwakeningJourney, Version.V1_0],
+  FiveStarWeaponSupplyChest: ["5-star Weapon Supply Chest", [Activity.AwakeningJourney, Version.V1_0],
     "5-Star Weapon Supply Chest - Synth Armament", "5-Star Weapon Supply Chest - New Voyage", "5★ Weapon Supply Chest",
     { note: "a 5★ standard weapon at Union Level 45" }],
   ...rarity(Rarity.Uncommon, {
@@ -62,7 +62,7 @@ export const SupplyPack = things(Group.SupplyPack, {
       "Advanced Enclosure Tank - New Federation", "Premium Enclosure Tank - New Federation", "Basic Enclosure Tank IV",
       "Medium Enclosure Tank IV", "Advanced Enclosure Tank IV", "Premium Enclosure Tank IV",
       { note: "weapon and skill materials, from events" }],
-    WeeklyChallengeSupplyPack: ["Weekly Challenge Supply Pack", [Event.WeeklyChallenge, Currency.IllusiveCoral,
+    WeeklyChallengeSupplyPack: ["Weekly Challenge Supply Pack", [Activity.WeeklyChallenge, Currency.IllusiveCoral,
       Version.V2_3, Version.V3_4, Version.V3_7, Version.V4_0], "Weekly Challenge Supply Pack II",
       "Weekly Challenge Supply Pack III", "Weekly Challenge Supply Pack IV", "Weekly Challenge New Voyage Supply Pack",
       "Weekly Challenge Supply Pack V", "Weekly Challenge Supply Pack VI", "Weekly Challenge Supply Pack VII",
@@ -77,9 +77,9 @@ export const SupplyPack = things(Group.SupplyPack, {
       "Pioneer Association Premium Supply", "Pioneer Association Medium Supply II",
       "Pioneer Association Advanced Supply II", "Pioneer Association Premium Supply II",
       "Pioneer Association Medium Supply III", "Pioneer Association Advanced Supply III",
-      "Pioneer Association Premium Supply III", "Battle Pass Supply",
-      "Battle Pass Basic Supply", "Battle Pass Medium Supply", "Battle Pass Advanced Supply",
-      "Battle Pass Premium Supply", { note: "Podcast level rewards" }],
+      "Pioneer Association Premium Supply III", "Battle Pass Supply", "Battle Pass Basic Supply",
+      "Battle Pass Medium Supply", "Battle Pass Advanced Supply", "Battle Pass Premium Supply",
+      { note: "Podcast level rewards" }],
     OriginiteWeaponSupplyChest: ["Originite Weapon Supply Chest", [Version.V1_0],
       { note: "Shilang's shop in Tiger's Maw" }],
   }),
@@ -94,11 +94,11 @@ export const SupplyPack = things(Group.SupplyPack, {
       "Gleaner's Ascension Supply II", "Gleaner's Ascension Supply III", "Gleaner's Ascension Supply IV",
       "Gleaner's Ascension Supply V", "Gleaner's Ascension Supply VI", "Gleaner's Ascension Supply VII",
       { note: "Resonator Ascension materials" }],
-    PodcastSupplyPack: ["Podcast Supply Pack", [Bundle.PioneerPodcast, Version.V2_3],
-      "Podcast Basic Supply Pack", "Podcast Medium Supply Pack", "Podcast Advanced Supply Pack",
-      "Podcast Premium Supply Pack", "Podcast New Voyage Supply Pack", "Battle Pass Basic Supply Pack",
-      "Battle Pass Medium Supply Pack", "Battle Pass Advanced Supply Pack", "Battle Pass Premium Supply Pack",
-      "Battle Pass New Voyage Supply Pack", { note: "Podcast level rewards" }],
+    PodcastSupplyPack: ["Podcast Supply Pack", [Bundle.PioneerPodcast, Version.V2_3], "Podcast Basic Supply Pack",
+      "Podcast Medium Supply Pack", "Podcast Advanced Supply Pack", "Podcast Premium Supply Pack",
+      "Podcast New Voyage Supply Pack", "Battle Pass Basic Supply Pack", "Battle Pass Medium Supply Pack",
+      "Battle Pass Advanced Supply Pack", "Battle Pass Premium Supply Pack", "Battle Pass New Voyage Supply Pack",
+      { note: "Podcast level rewards" }],
     PioneerPodcastSupplyPack: ["Pioneer Podcast Supply Pack", [Bundle.PioneerPodcast, Version.V2_3],
       "Pioneer Podcast Supply Pack II", "Battle Pass Supply Pack", "Battle Pass Supply Pack II",
       { note: "a Golden Eternal weapon or Premium Tuners" }],

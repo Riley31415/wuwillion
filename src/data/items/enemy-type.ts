@@ -7,8 +7,6 @@ export const EnemyType = things(Group.EnemyType, {
   OneCost: ["1C echo", [], "1 Cost", "1 Cost Echo", "1-cost"],
   ThreeCost: ["3C echo", [], "3 Cost", "3 Cost Echo", "3-cost"],
   FourCost: ["4C echo", [], "4 Cost", "4 Cost Echo", "4-cost"],
-  CommonClass: ["Common Class", [], "Common", "Common enemy"],
-  EliteClass: ["Elite Class", [], "Elite", "Elite enemy"],
   OverlordClass: ["Overlord Class", [], "Overlord", "Overlord enemy"],
   CalamityClass: ["Calamity Class", [], "Calamity", "Calamity enemy"],
   EchoTransforms: ["Echo Skill transforms", [], "Transformation Echo"],

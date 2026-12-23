@@ -18,8 +18,9 @@ export enum Group {
   Debuff = "Debuff",
   ResonatorStat = "Resonator Stat",
   EnemyStat = "Enemy Stat",
-  Event = "Event",
-  EventType = "Event Type",
+  /** the events, game modes and domains; which it is, its Activity Type parent */
+  Activity = "Activity",
+  ActivityType = "Activity Type",
   Quest = "Quest",
   QuestType = "Quest Type",
   Song = "Song",
@@ -30,7 +31,9 @@ export enum Group {
   /** what you find and do in the open world: collectables, puzzles, minigames, utilities; its kind is its Exploration
    *  Type parent */
   Exploration = "Exploration",
-  Craftable = "Craftable",
+  /** what is made or bought to be used up: Synthesis's potions, sprays and tablets, a Resonator's Wavebands */
+  Consumable = "Consumable",
+  /** Cooking's dishes; the ingredients they take are Materials */
   Food = "Food",
   Collaboration = "Collaboration",
   Npc = "Npc",
@@ -64,8 +67,12 @@ export enum Group {
 
   // Cosmetic Type: what kind of look a cosmetic is, each a parent of its cosmetics
   CosmeticType = "Cosmetic Type",
-  // Item Type: what kind of item a thing is (a flower, a Waveband, synthesizable), each a parent of those things
+  // Item Type: what kind of item a thing is (a flower), each a parent of those things
   ItemType = "Item Type",
+  // Item Source: what drops an item (a boss), each a parent of its items
+  ItemSource = "Item Source",
+  // Craft Type: how an item is made (Synthesis), each a parent of what it makes
+  CraftType = "Craft Type",
   // Exploration Type: what kind of exploration one is (a puzzle), each a parent of its things
   ExplorationType = "Exploration Type",
   // NPC Type: what kind of NPC one is (a companion), each a parent of its NPCs
@@ -75,7 +82,7 @@ export enum Group {
 }
 
 /** groups whose things only say what a thing counts as, as a group does: never told in an explanation */
-export const UNTOLD: Group[] = [Group.ItemType];
+export const UNTOLD: Group[] = [Group.ItemType, Group.ItemSource, Group.CraftType];
 
 /** whose a group's things are: an answer's explanation names its parents of these groups (a passive's weapon) */
 export const OWNERS: Partial<Record<Group, Group[]>> = {

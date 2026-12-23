@@ -24,6 +24,8 @@ export const VisualForm = things(Group.VisualForm, {
     BreakdownForm: ["Breakdown Form", [Resonator.Denia], { note: "a Threnodian form" }],
     NewMoon: ["New Moon", [Resonator.Iuno, Version.V2_6], "Lunar Cycle - New Moon",
       { note: "her Lunar Cycle's other state" }],
+    EclipsePhantomVisualForm: ["Eclipse Phantom", [Resonator.Anna, Version.V4_0], "Crescent Moon Form",
+      { note: "her Crescent Moon form" }],
   }),
   ...rarity(Rarity.Elusive, {
     Incarnation: ["Incarnation", [Resonator.Jinhsi, Version.V2_4], { note: "dragon horns" }],

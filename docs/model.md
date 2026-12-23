@@ -28,8 +28,9 @@ so on. Each group is a section of the dev menu's Answers tab. A group is never a
 
 A group says what a thing is, and each thing is in one group: its file's. Everyone knows a Resonator is a Resonator,
 so a group carries no rarity. Anything else a thing counts as is a parent. The Item Type group
-(`src/data/items/item-type.ts`) holds such parents for items, whatever group they are in. Ingredient is a parent of the
-foods and materials that Cooking takes, so the cooking question asks by it beside the Food group. The Community Type
+(`src/data/items/item-type.ts`) holds such parents for items, whatever group they are in; Item Source and Craft Type
+do so for what drops an item and how it is made. Ingredient is a parent of the materials that Cooking takes, raw or
+processed, so the cooking question asks by it beside the Food group, which holds the dishes alone. The Community Type
 group does the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro Employee and Tool Site are each
 a parent of everyone known for it, Maygi of both Theorycrafter and Content Creator.
 

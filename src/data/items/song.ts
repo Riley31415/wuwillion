@@ -1,7 +1,7 @@
 import { Group } from "../group.js";
 import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
-import { EventType } from "./event-type.js";
+import { ActivityType } from "./activity-type.js";
 import { MapRegion } from "./map-region.js";
 import { Quest } from "./quest.js";
 import { Version } from "./version.js";
@@ -149,8 +149,8 @@ export const Song = things(Group.Song, {
   AgainstTheTide: ["Against the Tide", [Song1.ThousandIslandAftertune, Version.V2_7],
     { note: "Album: Thousand Island Aftertune" }],
   ...rarity(Rarity.Rare, {
-    ByMoonsGraceSong: ["By Moon's Grace", [[EventType.LimitedEvent, undefined, "Moon-Chasing Festival event"],
-      EventType.LeisureEvent, Song1.WakingOfAWorld, Version.V1_2], "By Moons Grace",
+    ByMoonsGraceSong: ["By Moon's Grace", [[ActivityType.LimitedEvent, undefined, "Moon-Chasing Festival event"],
+      ActivityType.LeisureEvent, Song1.WakingOfAWorld, Version.V1_2], "By Moons Grace",
       { note: "Album: Waking of a World" }],
     DancingThroughFantasies: ["Dancing Through Fantasies", [Song1.ThroughTheSilentVeil, Version.V2_0],
       { note: "Album: Through the Silent Veil" }],
@@ -260,21 +260,16 @@ export const Song = things(Group.Song, {
       { note: "Album: Beneath Frostlands, the Startorch Burns" }],
     SunkenSilhouettes: ["Sunken Silhouettes", [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound, Version.V4_0],
       { note: "Album: Rustbound Trail, Westbound" }],
-    DaybreakOverMetropolis: ["Daybreak over Metropolis",
-      [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound, Version.V4_0],
-      { note: "Album: Rustbound Trail, Westbound" }],
-    LongingFoldedIntoYesterday: ["Longing, Folded into Yesterday",
-      [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound, Version.V4_0],
-      { note: "Album: Rustbound Trail, Westbound" }],
-    ASilentHeartbeatForYou: ["A Silent Heartbeat for You",
-      [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound, Version.V4_0],
-      { note: "Album: Rustbound Trail, Westbound" }],
-    UndercurrentsInDownTown: ["Undercurrents in Down Town",
-      [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound, Version.V4_0],
-      { note: "Album: Rustbound Trail, Westbound" }],
-    TheSunThatNeverSets: ["The Sun That Never Sets",
-      [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound, Version.V4_0],
-      { note: "Album: Rustbound Trail, Westbound" }],
+    DaybreakOverMetropolis: ["Daybreak over Metropolis", [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound,
+      Version.V4_0], { note: "Album: Rustbound Trail, Westbound" }],
+    LongingFoldedIntoYesterday: ["Longing, Folded into Yesterday", [Song1.OldLandBrokenDreams,
+      Song1.RustboundTrailWestbound, Version.V4_0], { note: "Album: Rustbound Trail, Westbound" }],
+    ASilentHeartbeatForYou: ["A Silent Heartbeat for You", [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound,
+      Version.V4_0], { note: "Album: Rustbound Trail, Westbound" }],
+    UndercurrentsInDownTown: ["Undercurrents in Down Town", [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound,
+      Version.V4_0], { note: "Album: Rustbound Trail, Westbound" }],
+    TheSunThatNeverSets: ["The Sun That Never Sets", [Song1.OldLandBrokenDreams, Song1.RustboundTrailWestbound,
+      Version.V4_0], { note: "Album: Rustbound Trail, Westbound" }],
     GleaningsOfOldDreams: ["Gleanings of Old Dreams", [Song1.OldLandBrokenDreams, Version.V4_0],
       { note: "Album: Old Land, Broken Dreams" }],
     // the 4.0 radio's other tracks, and some of the 4.0 OST's (Apple Music)

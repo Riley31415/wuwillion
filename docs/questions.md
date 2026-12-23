@@ -41,8 +41,9 @@ answers is not a decoy.
 
 An answer's rarity in a question starts from its base. The link the clause asks it by is then added on top. A
 question over a group can also ask by an item type, such as `{ any: [ItemType.Ingredient] }` beside
-`{ group: Group.Food }`, so the materials that Cooking takes are answers too, rated through that link. See
-[Rarity](rarity.md).
+`{ group: Group.Food }`, so the materials that Cooking takes are answers too, rated through that link. The
+ascension and synthesis question does the reverse: it takes the materials with `none: [ItemType.Ingredient]`, then
+adds back the ingredients that are an Ascension or Medicinal Material too. See [Rarity](rarity.md).
 
 ## Families and difficulty
 

@@ -7,12 +7,9 @@ that is also an NPC or Resonator is a thing in each group.
 
 Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
 
-| Enemy class | Echo cost |
-|-------------|-----------|
-| Common Class | 1C echo |
-| Elite Class | 3C echo |
-| Overlord Class | 4C echo |
-| Calamity Class | 4C echo |
+- Its echo's cost: 1C, 3C or 4C echo. In the game a 1 Cost is always Common Class and a 3 Cost always Elite Class, so
+  those two classes are not things.
+- A boss's class: Overlord Class or Calamity Class.
 
 It also names what its Echo Skill does (transforms, summons or buffs the team), and "Nightmare Echo" marks a Nightmare
 form, which is a thing of its own. Phantom echoes are cosmetics (see [Type patterns](types.md)).
