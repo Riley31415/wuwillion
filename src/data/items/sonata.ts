@@ -46,7 +46,7 @@ export const Sonata = things(Group.Sonata, {
     FlashOfElectricReflection: ["Flash of Electric Reflection", [Version.V3_7]],
     FlowerOfTingedYearning: ["Flower of Tinged Yearning", [Version.V3_7]],
     ShadowOfShatteredDreams: ["Shadow of Shattered Dreams", [Version.V3_4]],
-    // 4.0's two, as announced
+    // 4.0's two
     ThornsOfAmbition: ["Thorns of Ambition", [Version.V4_0]],
     VowForTomorrow: ["Vow for Tomorrow", [Version.V4_0]],
   }),

@@ -18,5 +18,6 @@
 - `python tools/dev.py` serves at 127.0.0.2:8732 with `esbuild --watch` and hot reload (phrololab's takes 8731). It
   runs as the VS Code task `dev server` (`.vscode/tasks.json`, started when the folder opens); never start it, or any
   other long-lived server, from Claude (a Claude task dies with the session, a separate window pops up): if it is down,
-  tell me to run the task
+  tell me to run the task. To restart a running one, end the python process listening on 8732: the task starts it
+  again in its own terminal
 - prompts and answers live in `src/data/questions.ts`, rarities in `src/data/tiers.ts`

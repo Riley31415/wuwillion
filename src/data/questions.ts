@@ -53,7 +53,7 @@ import { WeaponType } from "./items/weapon-type.js";
 import { Rarity, TIERS } from "./tiers.js";
 
 // rarity everywhere is how readily players name it: Dec 2026 popularity, launch and free units, signatures;
-// the One in a Wuwillion: known of but rarely named (see the README); a meme only where asked indirectly.
+// the One in a Wuwillion: known of but rarely named (see docs/rarity.md); a meme only where asked indirectly.
 // An answer's rarity in a question is its own through the link the question asks it by (model.ts's through())
 // every Resonator, and every weapon, is one group; their stars are things owning them
 const RESONATOR = [Group.Resonator];
@@ -102,20 +102,21 @@ const turns = <T>(items: T[]): [T, T][] => pairs(items).map(([a, b]): [T, T] =>
 
 // a cosmetic of a kind, every other cosmetic refused; the vehicles' kinds
 const cosmetic = (type: Thing): Clause => ({ group: Group.Cosmetic, any: [type] });
-const VEHICLE = [CosmeticType.BikeLivery, CosmeticType.BikeSticker, CosmeticType.BikeAccessory, CosmeticType.BikeChassis, CosmeticType.BikeModelSet,
-  CosmeticType.GarageTheme, CosmeticType.MechsuitLivery, CosmeticType.MechsuitAppearance];
+const VEHICLE = [CosmeticType.BikeLivery, CosmeticType.BikeSticker, CosmeticType.BikeAccessory,
+  CosmeticType.BikeChassis, CosmeticType.BikeModelSet, CosmeticType.GarageTheme, CosmeticType.MechsuitLivery,
+  CosmeticType.MechsuitAppearance];
 
-// the elements, ranked by how good a One in a Wuwillion theirs is: a pair keeps the better one's
-// the weapon types, each owning its weapons and its users
-const PAIRED_WEAPON_TYPES = [WeaponType.Broadblade, WeaponType.Sword, WeaponType.Pistols, WeaponType.Gauntlets, WeaponType.Rectifier];
-const PAIRED_ELEMENTS = [ResonatorType.Havoc, ResonatorType.Fusion, ResonatorType.Aero, ResonatorType.Electro, ResonatorType.Glacio, ResonatorType.Spectro];
+// the weapon types, each owning its weapons and its users, and the elements
+const PAIRED_WEAPON_TYPES = [WeaponType.Broadblade, WeaponType.Sword, WeaponType.Pistols,
+  WeaponType.Gauntlets, WeaponType.Rectifier];
+const PAIRED_ELEMENTS = [ResonatorType.Havoc, ResonatorType.Fusion, ResonatorType.Aero,
+  ResonatorType.Electro, ResonatorType.Glacio, ResonatorType.Spectro];
 
 // an echo has a class or an echo trait; a boss is whatever is fought in a Hologram,
 // the Tower or a Matrix, rated by the first of those it has
-const ECHO: Thing[] = [EnemyType.OneCost, EnemyType.ThreeCost, EnemyType.FourCost, EnemyType.EchoTransforms, EnemyType.EchoSummons,
-  EnemyType.TeamBuff,
-  EnemyType.CommonClass, EnemyType.EliteClass, EnemyType.OverlordClass, EnemyType.CalamityClass, EnemyType.NightmareEcho,
-  CosmeticType.PhantomEcho];
+const ECHO: Thing[] = [EnemyType.OneCost, EnemyType.ThreeCost, EnemyType.FourCost, EnemyType.EchoTransforms,
+  EnemyType.EchoSummons, EnemyType.TeamBuff, EnemyType.CommonClass, EnemyType.EliteClass, EnemyType.OverlordClass,
+  EnemyType.CalamityClass, EnemyType.NightmareEcho, CosmeticType.PhantomEcho];
 const BOSS: Clause[] = [...enemies({ any: [Event.TacticalHologram] }),
   ...[Group.TowerSeason, Group.MatrixSeason].flatMap((of) => enemies({ count: [[of, 1]] }))];
 
@@ -127,8 +128,7 @@ function elementPair(one: Thing, other: Thing): QuestionSpec {
   };
 }
 
-// a weapon of either of two types: the first type's One in a Wuwillion (each type's own: Beguiling Melody's for
-// Broadblades)
+// a weapon of either of two types
 function weaponPair(a: Thing, b: Thing): QuestionSpec {
   // one weapon: "a Pistol or Gauntlet weapon", not the type names' plurals
   const [one, other] = [a, b].map((t) => named(t).replace(/s$/, ""));
@@ -138,7 +138,7 @@ function weaponPair(a: Thing, b: Thing): QuestionSpec {
   };
 }
 
-// a resonator who uses either of two weapon types: the first type's One in a Wuwillion, as the weapons'
+// a resonator who uses either of two weapon types
 function wielderPair(a: Thing, b: Thing): QuestionSpec {
   // one weapon: "uses a Pistol or Gauntlet", not the type names' plurals
   const [one, other] = [a, b].map((t) => named(t).replace(/s$/, ""));
@@ -241,6 +241,11 @@ const SPECS: QuestionSpec[] = [
     from: enemies({ any: [EnemyType.TeamBuff] }),
     refuse: ECHO,
   },
+  // the launch echoes, any cost; every later one is refused
+  {
+    prompt: "Name an echo from version 1.0", family: Family.Echoes,
+    from: enemies({ all: [Version.V1_0, [EnemyType.OneCost, EnemyType.ThreeCost, EnemyType.FourCost]] }), refuse: ECHO,
+  },
   {
     prompt: "Name a region in Wuthering Waves", from: [{ group: Group.MapRegion }, { group: Group.Subregion }],
   },
@@ -291,7 +296,7 @@ const SPECS: QuestionSpec[] = [
   // a being the kit names that acts on its own; a form (the transform question's) is not one
   {
     prompt: "Name a Resonator's companion or summon", family: Family.ResonatorFact,
-    from: [{ any: [NpcType.Companion] }],
+    from: [{ any: [NpcType.Companion] }], refuse: [Group.VisualForm],
   },
   // by the game's own word, in a profile or the main story's text (encore.moe), as its note tells
   {
@@ -303,6 +308,11 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a Resonator who has appeared in 3 or more main quests", family: Family.ResonatorFact,
     difficulty: Difficulty.Hard,
     from: resonators({ count: [[QuestType.MainQuest, 3]] }),
+  },
+  // the wiki's Companion Story list: Zani's (2.3) is the last
+  {
+    prompt: "Name a Resonator with a Companion Story", family: Family.ResonatorFact,
+    from: resonators({ count: [[QuestType.CompanionQuest, 1]] }),
   },
   {
     prompt: "Name a Resonator who has more than 1 Resonance Liberation", family: Family.ResonatorFact,
@@ -328,23 +338,23 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a glider skin or vehicle cosmetic", family: Family.Cosmetic, difficulty: Difficulty.Hard,
     from: [CosmeticType.GliderSkin, ...VEHICLE].map(cosmetic),
   },
-  // what real money buys, Lunite and paid liveries too; a free skin (Perpetual Spark), a free livery or another
-  // currency is a wrong answer
+  // what real money buys, Lunite's top-ups and paid liveries too; a free skin (Perpetual Spark), a free livery, a
+  // currency or the money itself is a wrong answer
   {
-    prompt: "Name a purchasable item or bundle 🐋",
-    from: [{ any: [Currency.RealMoney] }],
+    prompt: "Name an item or bundle sold for real money 🐋",
+    from: [{ any: [ItemType.RealMoney] }],
     difficulty: Difficulty.Hard, family: Family.Purchase,
-    refuse: [Group.Bundle, Group.Cosmetic, Group.Currency],
+    refuse: [Group.Bundle, Group.Cosmetic, Group.Currency, Group.ItemType],
   },
-  // an outfit or bundle the shop sells for Lunite, or Astrite; an outfit it never sold, or another currency, is a
-  // wrong answer
+  // an outfit or bundle the shop sells for Lunite, or Astrite; an outfit it never sold, another currency or real
+  // money is a wrong answer
   {
     prompt: "Name something you can buy with Lunite", family: Family.Purchase,
     from: [
       ...[Group.Cosmetic, Group.CosmeticType, Group.Currency, Group.Bundle]
         .map((group) => ({ group, any: [Currency.Lunite] })),
     ],
-    refuse: Object.values(Currency),
+    refuse: [...Object.values(Currency), ItemType.RealMoney, Group.ItemType],
   },
   {
     prompt: "Name a Resonator combat or menu stat", family: Family.Mechanics,
@@ -364,12 +374,14 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name an in-game currency", family: Family.Item, from: [{ group: Group.Currency }],
+    // real money (USD, cash), an Item Type, is not one
+    refuse: [Group.ItemType],
   },
   {
     prompt: "Name a Wuthering Waves game mode", family: Family.Activity,
     from: [{ group: Group.Event, any: [EventType.GameMode] }],
   },
-  // a reward claimed with Waveplates (the 3.8 data's claim costs); Nightmare Nests, Holograms and the Tower are free,
+  // a reward claimed with Waveplates (the 4.0 data's claim costs); Nightmare Nests, Holograms and the Tower are free,
   // and the items that give Waveplates are refused
   {
     prompt: "Name a place you can spend Waveplates", family: Family.Activity,
@@ -389,14 +401,16 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name an ascension or synthesis material", family: Family.Item,
     from: [{ group: Group.Material }], difficulty: Difficulty.Hard,
   },
-  // Cooking's processed ingredients (Tofu) count as food; each refuses the other's answers
+  // Cooking's ingredients count, raw or processed (Tofu), those that are materials too; the next question refuses
+  // them, bar the few that Synthesis makes
   {
     prompt: "Name an ingredient or food you can cook", family: Family.Craft,
-    from: [{ group: Group.Food }], refuse: [ItemType.Synthesizable, ItemType.Forgeable],
+    from: [{ group: Group.Food }, { any: [ItemType.Ingredient] }],
+    refuse: [ItemType.Synthesizable, ItemType.Forgeable],
   },
   {
     prompt: "Name an item you can craft that isn't food", family: Family.Craft,
-    from: [{ any: [ItemType.Synthesizable, ItemType.Forgeable] }], refuse: [Group.Food],
+    from: [{ any: [ItemType.Synthesizable, ItemType.Forgeable] }], refuse: [Group.Food, ItemType.Ingredient],
   },
   {
     prompt: "Name a Supply Pack", family: Family.Item, from: [{ group: Group.SupplyPack }],
@@ -442,7 +456,7 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name an NPC from the story or world", family: Family.Story,
     from: [{ group: Group.Npc }], refuse: [...RESONATOR],
   },
-  // a size is the bodies a player would call it: small takes the MS one too
+  // a size is the bodies a player would call it: short takes the MS one too
   ...([
     ["short", [ResonatorType.FemaleS, ResonatorType.FemaleMS, ResonatorType.MaleS]],
     ["medium", [ResonatorType.FemaleM, ResonatorType.MaleM]],
@@ -457,7 +471,8 @@ const SPECS: QuestionSpec[] = [
     difficulty: Difficulty.Hard,
     from: [{
       group: Group.Quest,
-      any: [QuestType.MainQuest, QuestType.SideQuest, QuestType.DailyQuest, QuestType.CompanionQuest, QuestType.ExplorationQuest],
+      any: [QuestType.MainQuest, QuestType.SideQuest, QuestType.DailyQuest, QuestType.CompanionQuest,
+        QuestType.ExplorationQuest],
     }],
   },
   ...([

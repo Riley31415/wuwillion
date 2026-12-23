@@ -28,12 +28,12 @@ so on. Each group is a section of the dev menu's Answers tab. A group is never a
 
 A group says what a thing is, and each thing is in one group: its file's. Everyone knows a Resonator is a Resonator,
 so a group carries no rarity. Anything else a thing counts as is a parent. The Item Type group
-(`src/data/items/item-type.ts`) holds a "Counts as" parent for groups whose question takes things from elsewhere, such
-as "Counts as Material" for the critters; that question asks by it beside its own group. The Community Type group does
-the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro Employee and Tool Site are each a parent
-of everyone known for it, Maygi of both Theorycrafter and Content Creator.
+(`src/data/items/item-type.ts`) holds such parents for items, whatever group they are in. Ingredient is a parent of the
+foods and materials that Cooking takes, so the cooking question asks by it beside the Food group. The Community Type
+group does the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro Employee and Tool Site are each
+a parent of everyone known for it, Maygi of both Theorycrafter and Content Creator.
 
-A few groups hold tags that no question asks for alone, such as "1C echo", "Overlord enemy" or
+A few groups hold tags that are never answers themselves, such as "1C echo", "Overlord Class" or
 "500%+ Motion Value".
 
 ## Entries
@@ -62,7 +62,7 @@ written once, by the narrower thing:
 
 - a place, quest or person names its region
 - a boss names its seasons
-- a Resonator names the main quests it is in
+- a Resonator names the main quests it is in, and its Companion Story
 - a signature weapon, Action, skin, outfit, form or companion names its Resonator
 - a passive names its weapon, and a Resonator its banners
 - an item names its types (see [Type patterns](types.md))
@@ -82,10 +82,10 @@ shown by `explain()`):
    an Action its Resonator.
 2. **Which way it fits**: what its clause asks by that it has or owns. A Sword-or-Pistol weapon gives "Pistols", a
    Resonator in 3+ main quests gives those quests.
-3. **The note**: the one on the link it was asked by, else its own.
+3. **The note**: its own, then the one on the link it was asked by.
 
 A fact is left out when every answer of the question gives it (it restates the prompt), when it is in an `UNTOLD`
-group (Item Type's "Counts as …", a group in all but name), or when the answer's own name already says it
+group (Item Type, whose things only say what an item counts as), or when the answer's own name already says it
 (Phantom: Gulpuff's Gulpuff). A list past three names ends "+N more".
 
 ## Load-time checks
@@ -96,4 +96,5 @@ group (Item Type's "Counts as …", a group in all but name), or when the answer
 - a parent has no entry
 - a group is gathered twice, or is also a thing
 
-It also fills in versions. A Resonator joins the version of each banner that features it alone.
+It also fills in versions. A Resonator joins the versions of each banner that features it, unless the banner is a pick
+of Resonators first released in different versions.

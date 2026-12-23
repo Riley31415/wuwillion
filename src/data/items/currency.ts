@@ -5,15 +5,13 @@ import { Version } from "./version.js";
 
 // its things named as parents by others of it come first
 const Currency1 = things(Group.Currency, {
-  // what the shop sells for money (bundle.ts) names it, a paid cosmetic too
-  RealMoney: ["Real Money", [], "Dollars", "USD", "Cash", "Euro", "Yen", "Yuan"],
   Lunite: ["Lunite", [Version.V1_0], { note: "bought in top-ups, traded 1:1 for Astrite" }],
-  OscillatedCoral: ["Oscillated Coral", [Version.V1_0], { note: "from a 4★ or 3★ pull" }],
+  OscillatedCoral: ["Oscillated Coral", [Version.V1_0], "Coral", "Corals", { note: "from a 4★ or 3★ pull" }],
   ...rarity(Rarity.Uncommon, {
     AfterglowCoral: ["Afterglow Coral", [Version.V1_0], { note: "from 5★ and 4★ pulls" }],
   }),
   ...rarity(Rarity.Rare, {
-    IllusiveCoral: ["Illusive Coral", [Version.V3_4], { note: "the 3.4 collab shop's" }],
+    IllusiveCoral: ["Illusive Coral", [Version.V3_4], { note: "the Cyberpunk collab shop's" }],
     HazardRecord: ["Hazard Record", [Version.V1_0]],
     DataSet: ["Data Set", [Version.V1_0]],
     WoodTexturedShard: ["Wood-textured Shard", [Version.V1_0]],
@@ -32,6 +30,7 @@ const Currency1 = things(Group.Currency, {
     NightmarketToken: ["Nightmarket Token", [Version.V2_3]],
     NamelessCoin: ["Nameless Coin", [Version.V2_1]],
     StardockVoucher: ["Stardock Voucher", [Version.V3_3], { note: "the Stardock Market" }],
+    OldBottleCap: ["Old Bottle Cap", [Version.V4_0], "Bottle Cap", { note: "the Collector in Old Eden" }],
     AbyssalCoral: ["Abyssal Coral", [], { note: "Bouton de Rose" }],
     SacredSalt: ["Sacred Salt", [], { note: "Fabricatorium of the Deep" }],
     MatrixCrystal: ["Matrix Crystal", [], { note: "Virtual Crisis" }],
@@ -45,6 +44,22 @@ const Currency1 = things(Group.Currency, {
     OperationFund: ["Operation Fund", [], { note: "event" }],
     TDSlayerCoupon: ["\"TD Slayer\" Coupon", [], { note: "event" }],
     Wish: ["Wish", [], { note: "event" }],
+    // event ones; past the first, the wiki's list lacks them (the 4.0 iteminfo)
+    ConstableToken: ["Constable Token", [Version.V3_5], { note: "the Yard Exchange" }],
+    ServiceCredit: ["Service Credit", [Version.V3_0], { note: "rebuilding the Spacetrek Observatory" }],
+    StarfallCoin: ["Starfall Coin", [Version.V3_1], { note: "Forever Fest" }],
+    LolloVoucher: ["Lollo Voucher", [Version.V3_1], { note: "event" }],
+    LumenCoin: ["Lumen Coin", [Version.V3_3], { note: "event" }],
+    Spindrift: ["Spindrift", [Version.V3_3], { note: "Bountiful Waves" }],
+    CredChip: ["CredChip", [Version.V3_4], { note: "the Cyberpunk collab's" }],
+    PullTabs: ["Pull Tabs", [Version.V3_4], "Pull Tab", { note: "the AI Variety Store" }],
+    OpCredit: ["Op Credit", [Version.V3_5], { note: "event" }],
+    ShowCoin: ["Show Coin", [Version.V3_7], { note: "the Backstage Store" }],
+    RiceDango: ["Rice Dango", [Version.V2_8], { note: "Honami City" }],
+    FirstAnniversaryCoin: ["1st Anniversary Coin", [Version.V2_3], "First Anniversary Coin", "Anniversary Coin",
+      { note: "Second Coming of Solaris" }],
+    SecondAnniversaryCoin: ["2nd Anniversary Coin", [Version.V3_3], "Second Anniversary Coin", "Anniversary Coin",
+      { note: "Second Coming of Solaris" }],
   }),
   ...rarity(Rarity.Wuwillion, {
     RiccioliFisheryCoin: ["Riccioli Fishery Coin", [Version.V2_1]],
@@ -52,11 +67,11 @@ const Currency1 = things(Group.Currency, {
 });
 
 const Currency2 = things(Group.Currency, {
-  // encore.moe's live currency, Convene and shop items (region, mode and fishing shops; one-off events left out);
-  // Waveplates spend like one
+  // encore.moe's live currency, Convene and shop items (region, mode, fishing and event shops); Waveplates spend like
+  // one
   Astrite: ["Astrite", [Currency1.Lunite, Version.V1_0],
     { note: "the premium currency, for pulls and Waveplate refills" }],
-  ShellCredit: ["Shell Credit", [Currency1.OscillatedCoral, Version.V1_0],
+  ShellCredit: ["Shell Credit", [Currency1.OscillatedCoral, Version.V1_0], "Credit", "Credits", "Shells",
     { note: "the everyday money, for levelling and shops" }],
   ...rarity(Rarity.Elusive, {
     DreamcatcherTide: ["Dreamcatcher Tide", [Currency1.IllusiveCoral, Version.V3_4], { note: "a collab Convene pull" }],
@@ -68,9 +83,9 @@ const Currency2 = things(Group.Currency, {
 export const Currency = things(Group.Currency, {
   // the wiki.gg page's Uses
   RadiantTide: ["Radiant Tide", [Currency2.Astrite, Currency2.AfterglowCoral, Currency2.OscillatedCoral, Version.V1_0],
-    { note: "a limited Convene pull" }],
+    "Tide", "Tides", { note: "a limited Convene pull" }],
   LustrousTide: ["Lustrous Tide", [Currency2.Astrite, Currency2.AfterglowCoral, Currency2.OscillatedCoral,
-    Version.V1_0], { note: "a standard Convene pull" }],
+    Version.V1_0], "Tide", "Tides", { note: "a standard Convene pull" }],
   ...rarity(Rarity.Uncommon, {
     // what its rewards are claimed with (the 3.8 data's exchangereward cost, item 5)
     Waveplate: ["Waveplate", [Currency2.Astrite, Version.V1_0], { note: "stamina" }],

@@ -14,6 +14,13 @@ answer row's. The end screen shows over the dimmed sea until Surface brings back
 `src/style.css` is the look: dark glass panels, a warm gold accent, diamond markers, and tiers in the game's rarity
 colours. `src/dom.ts` holds the small element helpers.
 
+Small screens keep the same layout, with these differences:
+
+- The page is placed by the screen as it is with a phone browser's bars showing (`--vh`), as `ocean.ts` measures it.
+- A result's row too narrow for its question beside its answer puts the answer under it.
+- On a screen too short to leave the rows room, the whole end screen scrolls, not the rows alone.
+- An explanation too long for the room over the peeb lifts the result above it.
+
 ## The sea (`src/sea/`)
 
 - `ocean.ts`: the full-screen sea and the peeb's dive, with lanes of little peebs swimming across.

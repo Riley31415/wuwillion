@@ -15,9 +15,9 @@ body.embed-editor { height: auto; overflow: auto; background: var(--ink); }
 .embed-frame { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
 /* the sliders, and under Glitch one for each tagline word */
 .embed-controls, .embed-glitches {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px 32px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 10px 32px;
 }
-.embed-slider { display: grid; grid-template-columns: 76px 1fr 64px; align-items: center; gap: 10px; }
+.embed-slider { display: grid; grid-template-columns: 86px 1fr 64px; align-items: center; gap: 10px; }
 .embed-slider > span:first-child, .embed-label {
   font: 600 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
 }

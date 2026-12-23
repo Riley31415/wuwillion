@@ -25,8 +25,9 @@ A question asks for "a [group] that is or has [things or groups]":
 | `count` | Be linked to at least N of a list: `[[Group.Version, 4]]` means 4 or more versions |
 | `owns` | Be the parent of at least N of a list |
 
-In these lists, a group means its things, and a thing means its children. `any`, `all`, `none` and `count` ask for
-an answer's parents; `owns` asks for its children.
+In `any`, `all` and `none`, a group means being in it. In `count` and `owns`, a group or thing given alone is short for
+a list: a group its things, a thing its children. `any`, `all`, `none` and `count` ask for an answer's parents; `owns`
+asks for its children.
 
 ## Refusals and decoys
 
@@ -39,15 +40,15 @@ answers is not a decoy.
 ## Rarity in a question
 
 An answer's rarity in a question starts from its base. The link the clause asks it by is then added on top. A
-question over a group also asks by its item type, such as `{ any: [ItemType.CountsAsMaterial] }` beside
-`{ group: Group.Material }`, so things that count as one from elsewhere are rated through that link. See
+question over a group can also ask by an item type, such as `{ any: [ItemType.Ingredient] }` beside
+`{ group: Group.Food }`, so the materials that Cooking takes are answers too, rated through that link. See
 [Rarity](rarity.md).
 
 ## Families and difficulty
 
 - `difficulty` is easy unless set. A hard question is one where a player might not know a single answer.
 - `family` groups variations of one question, such as the element pairs, the weapon-type pairs or the nations. A
-  dive asks at most one question of each family.
+  dive asks at most one question of each family. The questions with none count as one more family.
 
 ## Helpers
 

@@ -14,10 +14,16 @@ among its parents.
 |------|---------------|
 | `currency.ts` | Every currency |
 | `bundle.ts` | The shop's passes, packs, subscriptions and Lunite top-ups |
-| `cosmetic.ts` | The skins and accessories, those the shop sells naming Lunite |
+| `cosmetic.ts` | The skins and accessories, those the shop sells naming what they cost: Lunite, Astrite or real money |
+| `item-type.ts` | Real Money, an Item Type |
 
-Anything sold directly for real money (a pass, a Lunite top-up, a paid livery) names the Real Money currency as a
-parent; Lunite itself is not sold, only its top-ups.
+Anything sold directly for real money (a pass, a Lunite top-up, a paid livery) names Real Money, an Item Type, as a
+parent. It is no in-game currency: the currency question refuses it ("USD", "Cash") with the other Item Types. Lunite
+itself is not sold, only its top-ups. A known price is the link's note:
+
+```ts
+[ItemType.RealMoney, undefined, "$9.99"],
+```
 
 What a coral buys is defined where it belongs (a Waveband is an Item Type, a recipe's dish is a Food, a box is a
 Supply Pack) and names the coral as a parent. A recipe is never its own thing: its dish takes the recipe's name as an

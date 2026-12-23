@@ -6,6 +6,7 @@ const DARK_METRES = 60; // the depth at which the dark is about two thirds close
 const DARKEST = 0.73; // the most the dark covers
 // a fixed run of noise, ±half a level, read from a random start each draw: cheaper than a random number a pixel
 const NOISE = Float32Array.from({ length: 4096 }, () => Math.random() - 0.5);
+const NOISE_MASK = NOISE.length - 1;
 
 /** how closed in the dark is at `metres` deep, 0 at the surface to 1 */
 export const deepness = (metres: number): number => 1 - Math.exp(-Math.max(0, metres) / DARK_METRES);
@@ -73,13 +74,25 @@ export class Shade {
       const reach2 = (520 - 300 * d) ** 2;
       const sway = 28 * Math.sin(py / 90 + seconds * 0.9) + 10 * Math.sin(py / 37 - seconds * 1.6);
       const row = Math.exp(-(((py - cy) * 1.1) ** 2) / reach2);
-      // past `near` the light is under a level, so not worked out; the data clamps and rounds, the noise dithering it
+      // past `near` the light is under a level, so not worked out: the row is lit from `from` up to `to` only
       const near = row > 0.002 ? 2.6 * Math.sqrt(reach2) : 0;
-      for (let x = 0; x < w; x++, i += 4, k++) {
-        const dx = x * CELL - sway - cx;
-        const lit = dx < near && dx > -near ? row * Math.exp(-(dx * dx) / reach2) : 0;
-        data[i] = dark * (1 - lit) + NOISE[k & (NOISE.length - 1)]!;
+      const mid = sway + cx;
+      const from = Math.min(w, Math.max(0, Math.floor((mid - near) / CELL) + 1));
+      const to = Math.max(from, Math.min(w, Math.ceil((mid + near) / CELL)));
+      // the light's bell curve stepped along the row, each pixel's from the last by a ratio itself shrinking steadily:
+      // the same curve with no exponential a pixel. The data clamps and rounds, the noise dithering it
+      const dx = from * CELL - mid;
+      let lit = row * Math.exp(-(dx * dx) / reach2);
+      let ratio = Math.exp(-(CELL * (2 * dx + CELL)) / reach2);
+      const shrink = Math.exp((-2 * CELL * CELL) / reach2);
+      let x = 0;
+      for (; x < from; x++, i += 4, k++) data[i] = dark + NOISE[k & NOISE_MASK]!;
+      for (; x < to; x++, i += 4, k++) {
+        data[i] = dark * (1 - lit) + NOISE[k & NOISE_MASK]!;
+        lit *= ratio;
+        ratio *= shrink;
       }
+      for (; x < w; x++, i += 4, k++) data[i] = dark + NOISE[k & NOISE_MASK]!;
     }
     this.ctx.putImageData(this.image, 0, 0);
   }

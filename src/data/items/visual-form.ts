@@ -2,13 +2,16 @@ import { Group } from "../group.js";
 import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 import { Resonator } from "./resonator.js";
+import { ResonatorType } from "./resonator-type.js";
 import { Version } from "./version.js";
 
 // a visual form: a Resonator's body or look visibly changed, even a little (a weapon or summon alone is not); a being
-// of its own is a companion (companions.ts)
+// of its own is a companion (companions.ts). One built on a body of its own names it
 export const VisualForm = things(Group.VisualForm, {
-  FleurdelysVisualForm: ["Fleurdelys", [Resonator.Cartethyia, Version.V2_2], { note: "her other self" }],
-  AemeathMech: ["Aemeath's Mech", [Resonator.Aemeath, Version.V3_1], "Aemeath Mech", "Mech", { note: "a mech" }],
+  FleurdelysVisualForm: ["Fleurdelys", [Resonator.Cartethyia, [ResonatorType.FemaleZ, Rarity.Uncommon], Version.V2_2],
+    { note: "her other self" }],
+  AemeathMech: ["Aemeath's Mech", [Resonator.Aemeath, [ResonatorType.FemaleZ2, Rarity.Uncommon], Version.V3_1],
+    "Aemeath Mech", "Mech", { note: "a mech" }],
   ...rarity(Rarity.Uncommon, {
     MoonFox: ["Moon Fox", [Resonator.Hsin, Version.V3_7], { note: "a fox" }],
     InfernoMode: ["Inferno Mode", [Resonator.Zani], { note: "her tie off and burning white hair" }],

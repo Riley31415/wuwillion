@@ -18,6 +18,6 @@ export const MapRegion = things(Group.MapRegion, {
   }),
   ...rarity(Rarity.Rare, {
     Ashinohara: ["Ashinohara", [Version.V2_8]],
-    TheNewFederation: ["the New Federation", [Version.V4_0]],
+    TheNewFederation: ["the New Federation", [Currency.OldBottleCap, Version.V4_0], "New Fed"],
   }),
 });

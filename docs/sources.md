@@ -1,25 +1,26 @@
 # Sources
 
 Only released or officially announced content is used, never beta. An upcoming version comes from Kuro's
-announcements and Version Preview until its datamine replaces them.
+announcements and Version Preview until its datamine replaces them. The 4.0 data is from the live 4.0.8 build
+(Dec 22 2026). A price that no source gives is left out.
 
 | Data | Source |
 |------|--------|
-| Game tables (quests, items, regions, events, endgame waves, crafting, dialogue) | The public datamine at github Arikatsu/WutheringWaves_Data |
+| Game tables (quests, items, regions, events, crafting, dialogue, 4.0's weapons and echoes) | The public datamine at github Arikatsu/WutheringWaves_Data, a branch for each version |
+| Tower, Matrix and Wastes seasons | The same datamine's floor, wave and token tables |
 | Weapons, sonata sets, bosses, echoes | encore.moe's weapon, echo and monster lists, checked against nanoka |
 | Skills, Outros, movement kits | encore.moe's and nanoka's character text |
 | Kits, stats, 500% attacks | phrololab's kits and encore.moe's stat names |
 | Skins and accessories | encore.moe's character and item data, and gamewith's accessory list |
-| Banners | The fandom wiki's Convene list |
+| Banners | The fandom wiki's Convene list, and Kuro's Version Preview for 4.0's |
+| Companion Stories, factions, dishes, ingredients, supply packs, exploration challenges | The wiki's page for each |
 | Where Resonators are from and live | The fandom wiki's resonator list and encore.moe's profiles |
 | Game modes | prydwen's, bluestacks' and game8's guides |
-| Collaborations | Announcements and news coverage |
-| Exploration | wuthering.gg's map markers |
+| Collaborations | Announcements, news coverage and the Huiji wiki's collab list (联动列表); the fandom wiki's Collaboration Events for Twitch and pixiv |
+| Exploration | wuthering.gg's map markers and the wiki's Exploration page |
 | Model bodies | The datamine's asset paths (FemaleS, FemaleMS, FemaleM, FemaleXL and the male ones) |
-| Music | The official label's releases on MusicBrainz, checked against Apple Music |
-| Purchase prices | The PS Store and top-up guides |
+| Music | The official label's releases on MusicBrainz, checked against Apple Music; the in-game radio's tracks and albums from the datamine's Phonograph tables |
+| Purchases | Names from encore.moe's items and the datamine's paid goods; prices from the PS Store, the wiki's Bundles page and top-up guides |
 
 The wiki used for checks is https://wutheringwaves.wiki.gg/. When a page cannot be fetched automatically, use
 [the browse tool](tools.md#browse-tool-toolsbrowsepy).
-
-Which endgame modes each boss appeared in is unsourced.

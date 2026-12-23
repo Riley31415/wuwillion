@@ -5,7 +5,7 @@ import { ItemType } from "./item-type.js";
 import { Version } from "./version.js";
 
 export const Craftable = things(Group.Craftable, {
-  // Synthesis outputs off the 3.8 datamine (synthesisformula), names from its English text; ascension and
+  // Synthesis outputs off the 4.0 datamine (synthesisformula), names from its English text; ascension and
   // Synthesis materials are MATERIALS's
   BasicRevivalInhaler: ["Basic Revival Inhaler", [Version.V1_0, ItemType.Synthesizable], "Revival Inhaler"],
   PremiumRevivalInhaler: ["Premium Revival Inhaler", [Version.V1_0, ItemType.Synthesizable]],

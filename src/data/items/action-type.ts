@@ -3,16 +3,16 @@ import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 
 export const ActionType = things(Group.ActionType, {
-  BasicAttack: ["Basic Attack", [], "Basic", "Normal Attack", "Normal"],
-  HeavyAttack: ["Heavy Attack", [], "Heavy", "Charged Attack", "Charged"],
-  ResonanceSkill: ["Resonance Skill", [], "Skill"],
-  ResonanceLiberation: ["Resonance Liberation", [], "Liberation", "Ultimate", "Ult"],
+  BasicAttack: ["Basic Attack", [], "BA", "Basic", "Normal Attack", "Normal"],
+  HeavyAttack: ["Heavy Attack", [], "HA", "Heavy", "Charged Attack", "Charged"],
+  ResonanceSkill: ["Resonance Skill", [], "Skill", "Res Skill"],
+  ResonanceLiberation: ["Resonance Liberation", [], "Liberation", "Lib", "Ultimate", "Ult"],
   ForteCircuit: ["Forte Circuit", [], "Forte"],
   IntroSkill: ["Intro Skill", [], "Intro"],
   OutroSkill: ["Outro Skill", [], "Outro"],
   EchoSkill: ["Echo Skill", [], "Echo"],
-  Swap: ["Swap"],
-  DodgeCounter: ["Dodge Counter"],
+  Swap: ["Swap", [], "Switch", "Quick Swap"],
+  DodgeCounter: ["Dodge Counter", [], "Counter", "Dodge Counterattack"],
   PerfectDodge: ["Perfect Dodge", [], "Dodge"],
   ...rarity(Rarity.Uncommon, {
     Parry: ["Parry", [], "Counterattack"],

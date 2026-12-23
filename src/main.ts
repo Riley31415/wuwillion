@@ -66,6 +66,9 @@ const DIVE_KEY = "wuwillion.dive";
 const DAILY_DONE_KEY = "wuwillion.dailyDone";
 let dive: Dive = { mode: "daily", seed: 0, index: today(), answers: [] };
 const saveDive = (): void => localStorage.setItem(DIVE_KEY, JSON.stringify(dive));
+// an open prompt's clock to the last moment, as the page is closed, reloaded or put away
+addEventListener("pagehide", () => dive.left !== undefined && saveDive());
+document.addEventListener("visibilitychange", () => document.hidden && dive.left !== undefined && saveDive());
 const dailyDone = (): boolean => localStorage.getItem(DAILY_DONE_KEY) === String(today());
 
 function loadDive(): Dive | undefined {
@@ -257,6 +260,9 @@ function showStart(): void {
   const lastTab = last && button("", "last-tab", () => showRun(last));
   // the label and the depth
   lastTab?.append(el("span", "Last dive"), el("b", `${last!.total} m`));
+  // no card on the start: laid out as on a first visit, whatever prompt came before
+  cardSize.disconnect();
+  app.style.removeProperty("--card-h");
   show("intro", 0,
     titleBlock(),
     box("begin-wrap", start,
@@ -353,11 +359,14 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   const endsAt = performance.now() + ms;
   const timer = setInterval(() => {
     const ms = Math.max(0, endsAt - performance.now());
+    const left = Math.ceil(ms / 1000);
+    const second = digits.textContent !== String(left);
+    const typed = dive.typed !== input.value;
     dive.left = ms;
     dive.typed = input.value;
-    saveDive();
-    const left = Math.ceil(ms / 1000);
-    digits.textContent = String(left);
+    // saved as the second or the box changes, and as the page goes (below)
+    if (second || typed) saveDive();
+    if (second) digits.textContent = String(left);
     timerRing.style.setProperty("--left", (ms / (SECONDS * 1000)).toFixed(3));
     dock.classList.toggle("hot", left <= HOT_SECONDS);
     if (left === 0) submit(true);
@@ -589,7 +598,8 @@ function showRun(run: Run): void {
   // whatever was on screen (the start, opened from it) fades out under the results fading in
   for (const node of screen.children) linger(node);
   show("done", round.length - 1, done);
-  main.focus();
+  // on a screen too short for it all, it opens at its top, not scrolled down to Close
+  main.focus({ preventScroll: true });
 }
 
 function shareText(run: Run): string {

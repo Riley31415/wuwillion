@@ -3,7 +3,19 @@ import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 import { Version } from "./version.js";
 
-// every Convene's title through 3.8 (the fandom wiki's Convene/List): featured, Reverbs, standard and new players',
+// the weapons that had a featured Convene, each titled "Absolute Pulsation: <weapon>" (the wiki's Convene/List)
+const FEATURED_WEAPONS = [
+  "Ages of Harvest", "Azure Oath", "Blazing Brilliance", "Blazing Justice", "Blooming Jadehaven",
+  "Daybreaker's Spine", "Defier's Thorn", "Emerald Sentence", "Everbright Polestar", "Firstlight's Herald",
+  "Forged Dwarf Star", "Freeze Frame", "Frostburn", "Glint of Clouds", "Kumokiri", "Lethean Elegy", "Lullaby",
+  "Luminous Hymn", "Lux & Umbra", "Meow", "Moongazer's Sigil", "Nightmare's Desire", "Red Spring",
+  "Rime-Draped Sprouts", "Skull Thrasher", "Solsworn Ciphers", "Spectral Trigger", "Spectrum Blaster",
+  "Starfield Calibrator", "Stellar Symphony", "Stringmaster", "The Last Dance", "Thousandfold Deliverance",
+  "Thunderflare Dominion", "Tragicomedy", "Unflickering Valor", "Unspoken Rue", "Verdant Summit", "Verity's Handle",
+  "Whispers of Sirens", "Wildfire Mark", "Woodland Aria",
+];
+
+// every Convene's title through 4.0 (the fandom wiki's Convene/List): featured, Reverbs, standard and new players',
 // the weapon ones as one; a rerun keeps its title, so a banner lists each version it ran in
 export const Banner = things(Group.Banner, {
   StarpathReverbs: ["Starpath Reverbs", [Version.V3_5]],
@@ -21,10 +33,12 @@ export const Banner = things(Group.Banner, {
     BlessingsFromDewyWinds: ["Blessings From Dewy Winds", [Version.V3_5, Version.V3_8]],
     VoicesOnAzureFeathers: ["Voices on Azure Feathers", [Version.V3_5, Version.V3_8]],
     BloomOfYesterdaysDreamsoil: ["Bloom of Yesterday's Dreamsoil", [Version.V3_8]],
-    // 4.0's first half (Kuro's Version Preview, Dec 11)
+    // 4.0's two new ones (Kuro's Version Preview, Dec 11), the second from Jan 14 2027
     NightDrownedInCrimson: ["Night Drowned in Crimson", [Version.V4_0]],
-    // every featured weapon's Convene, one answer: its title less the weapon
-    AbsolutePulsation: ["Absolute Pulsation", [Version.V1_0], { note: "featured weapons" }],
+    AubadeOfSandsAndTears: ["Aubade of Sands and Tears", [Version.V4_0]],
+    // every featured weapon's Convene, one answer: its title less the weapon, each full title an alias
+    AbsolutePulsation: ["Absolute Pulsation", [Version.V1_0],
+      ...FEATURED_WEAPONS.map((weapon) => `Absolute Pulsation: ${weapon}`), { note: "featured weapons" }],
   }),
   ...rarity(Rarity.Rare, {
     // the New Voyage Convenes, for accounts made since 2.4 (30 days from Union Level 5): a pick of the 1.0-1.4 limited
@@ -67,12 +81,12 @@ export const Banner = things(Group.Banner, {
       Version.V4_0]],
     TakeFlightInSpring: ["Take Flight in Spring", [Version.V3_1, Version.V3_5, Version.V4_0]],
     WhenWinterThaws: ["When Winter Thaws", [Version.V3_1, Version.V3_5]],
-    FalsePromiseForTomorrow: ["False Promise for Tomorrow", [Version.V3_3, Version.V3_6]],
+    FalsePromiseForTomorrow: ["False Promise for Tomorrow", [Version.V3_3, Version.V3_6, Version.V4_0]],
     DreamingUponTheMoon: ["Dreaming Upon the Moon", [Version.V3_4, Version.V4_0]],
     RekindledEmbersOfRage: ["Rekindled Embers of Rage", [Version.V3_4, Version.V4_0]],
     TomorrowInTheFrame: ["Tomorrow in the Frame", [Version.V3_4, Version.V3_7]],
     WhereSantuBeckons: ["Where Santu Beckons", [Version.V3_6]],
-    WindOfTranscendence: ["Wind of Transcendence", [Version.V3_6]],
+    WindOfTranscendence: ["Wind of Transcendence", [Version.V3_6, Version.V4_0]],
     AsFullAsTonightForever: ["As Full as Tonight, Forever", [Version.V3_7]],
     NineDeathsOneUnbentHeart: ["Nine Deaths, One Unbent Heart", [Version.V3_7]],
     WinterBrumeBroadblade: ["Winter Brume: Broadblade", [Version.V1_0], { note: "standard weapon banner" }],

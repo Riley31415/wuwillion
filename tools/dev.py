@@ -8,7 +8,8 @@ Everything is served no-store so a reload never shows a stale bundle or sheet; i
 /__livereload and reloads once any watched file's mtime changes. The watch is a thread asleep in
 ReadDirectoryChangesW, woken by a change to a watched file, not a scan on a timer (that walked .git
 and node_modules every 0.4 s, a steady slice of a core); off Windows it scans, pruned, every 2 s.
-127.0.0.2, not localhost: Windows
+The server is a child of this script (--child, same terminal), started again when dev.py is saved or its
+process ends: to restart it, end the process on the port. 127.0.0.2, not localhost: Windows
 tries the IPv6 loopback first and stalls ~200ms per connection before falling back. .2, as browsers keep zoom per
 host (not port): phrololab is 127.0.0.1, wuwa_extract 127.0.0.3.
 """
@@ -35,6 +36,7 @@ SKIP_DIRS = {"node_modules", ".git", "krillion", "logs", "__pycache__"}
 POLL_SECONDS = 2.0  # the fallback scan, where no change watcher could be set up
 SETTLE_SECONDS = 0.15  # after a change, the rest of the same save or rebuild before the scan
 RESCAN_SECONDS = 30  # a scan anyway, should an event be lost
+FAILED_SECONDS = 3  # a server that ends sooner failed: not started again until dev.py changes
 
 _stamp = "0"
 _lock = threading.Lock()
@@ -167,6 +169,62 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
         pass  # the livereload poll would flood the console
 
 
+def compiles() -> bool:
+    try:
+        compile(Path(__file__).read_text(encoding="utf-8"), __file__, "exec")
+        return True
+    except (OSError, SyntaxError, ValueError) as e:
+        print(f"dev.py changed but does not compile, the running server stays: {e}", flush=True)
+        return False
+
+
+def supervise() -> int:
+    """run the server as a child, and again when dev.py is saved or the server's process is ended (not by ctrl-c)"""
+    me = Path(__file__).resolve()
+    seen = me.stat().st_mtime_ns
+    while True:
+        began, child = time.monotonic(), subprocess.Popen([sys.executable, str(me), *sys.argv[1:], "--child"])
+        try:
+            while child.poll() is None:
+                time.sleep(0.5)
+                if me.stat().st_mtime_ns != seen:
+                    seen = me.stat().st_mtime_ns
+                    if compiles():
+                        print("dev.py changed: restarting", flush=True)
+                        child.terminate()
+                        child.wait()
+                        began = 0.0
+            if child.returncode == 0:
+                return 0
+            if time.monotonic() - began < FAILED_SECONDS:
+                print(f"the server ended at once (code {child.returncode}): waiting for dev.py to change", flush=True)
+                while me.stat().st_mtime_ns == seen:
+                    time.sleep(0.5)
+                seen = me.stat().st_mtime_ns
+            elif began:
+                print(f"the server ended (code {child.returncode}): starting it again", flush=True)
+        except KeyboardInterrupt:
+            child.wait()
+            return 0
+
+
+def _end_children_with_me() -> None:
+    """a job Windows ends with this process: a stopped server never leaves its esbuild running"""
+    if os.name != "nt":
+        return
+    k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    k32.CreateJobObjectW.restype = k32.GetCurrentProcess.restype = ctypes.c_void_p
+    k32.CreateJobObjectW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p]
+    k32.SetInformationJobObject.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+    k32.AssignProcessToJobObject.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    job = k32.CreateJobObjectW(None, None)  # its handle stays open, never closed, until this process ends
+    # JOBOBJECT_EXTENDED_LIMIT_INFORMATION (9), 144 bytes: LimitFlags at 16, KILL_ON_JOB_CLOSE
+    limits = ctypes.create_string_buffer(144)
+    ctypes.c_uint32.from_buffer(limits, 16).value = 0x2000
+    if job and k32.SetInformationJobObject(job, 9, limits, len(limits)):
+        k32.AssignProcessToJobObject(job, k32.GetCurrentProcess())
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     port = int(args[0]) if args else DEFAULT_PORT
@@ -174,6 +232,7 @@ def main() -> None:
         if s.connect_ex(("127.0.0.2", port)) == 0:
             print(f"port {port} is already in use: http://127.0.0.2:{port}/")
             return
+    _end_children_with_me()
     watcher = None
     if "--serve-only" not in sys.argv:
         if not ESBUILD.exists():
@@ -193,4 +252,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    if "--child" not in sys.argv:
+        sys.exit(supervise())
     main()

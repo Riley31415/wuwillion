@@ -6,16 +6,19 @@ question can then ask for "an item of type X" (a clause on the item group with `
 
 | Items | Types | Type file |
 |-------|-------|-----------|
-| Material | Item Type: Enemy Drop, Flower, Ore, Critter, Animal, Ingredient, Waveband, Synthesizable, Forgeable and others | `item-type.ts` |
-| Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts | `cosmetic-type.ts` |
+| Material, Food, Craftable, Weapon | Item Type: Enemy Drop, Flower, Ore, Critter, Animal, Ingredient, Synthesizable, Forgeable and others | `item-type.ts` |
+| Bundle, Cosmetic | Item Type: Real Money, for what the store sells for it (see [Currencies](currencies.md)) | `item-type.ts` |
+| Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts and others | `cosmetic-type.ts` |
 | Quest | Quest Type: Main, Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
 | Event | Event Type: Permanent, Limited, Game Mode, Endgame, Domain, and what an event has you do | `event-type.ts` |
 | Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-type.ts` |
-| Resonator | Resonator Type: element, stars, body model | `resonator-type.ts` |
-| Resonator | Resonator Archetype: Healing, Shielding, Coordinated Attack and team statuses, each link noted with why | `resonator-archetype.ts` |
+| Resonator | Resonator Type: element, stars, body model, and traits such as an exploration mechanic | `resonator-type.ts` |
+| Resonator | Resonator Archetype: Healing, Shielding, Coordinated Attack and team statuses, each link noted with why; Hypercarry, Quickswap and Dual DPS are names alone, with no Resonators | `resonator-archetype.ts` |
 | Weapon | Weapon Type: weapon type (with its users), stars | `weapon-type.ts` |
 | NPC | NPC Type: Companion (a Resonator's summon or partner; Soliskins, a collectable, count too) | `npc-type.ts` |
 | Exploration | Exploration Type: Collectable, Puzzle, Minigame, Utility (flowers and ores from Material count as collectables, Fishing as a minigame) | `exploration-type.ts` |
+| Enemy | Enemy Type: echo cost, class, and what its echo does (see [Enemies](enemies.md)) | `enemy-type.ts` |
+| Community Member | Community Type: Theorycrafter, Speedrunner, Content Creator, Kuro Employee, Tool Site | `community-type.ts` |
 
 A type's `base` rarity says how readily players name the type itself. Its `aliases` hold the plain names players use
 ("Skin" for Resonator Appearance).

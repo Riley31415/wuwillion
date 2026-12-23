@@ -3,7 +3,7 @@ import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 import { Resonator } from "./resonator.js";
 
-// a debuff is owned by the Resonators inflicting it (resonators.ts)
+// a debuff is owned by the Resonators inflicting it (resonators.ts), an Interfered one by those responding to it
 export const Debuff = things(Group.Debuff, {
   SpectroFrazzleDebuff: ["Spectro Frazzle", [Resonator.RoverSpectro, Resonator.Phoebe], "Frazzle"],
   AeroErosionDebuff: ["Aero Erosion", [Resonator.RoverAero, Resonator.Cartethyia, Resonator.Ciaccona], "Erosion"],
@@ -15,7 +15,7 @@ export const Debuff = things(Group.Debuff, {
     Stagnation: ["Stagnation", [Resonator.Hiyuki, [Resonator.Brant, undefined, "at Resonance Chain 1"],
       Resonator.Mornye, Resonator.RoverElectro, Resonator.Rebecca, [Resonator.Hsin, undefined,
       "with 50 Heart of Thunder"], Resonator.Suoming, Resonator.Cartethyia, Resonator.Sigrika, Resonator.Qiuyuan,
-      Resonator.Phoebe, Resonator.Zani, Resonator.Lucy, Resonator.Phrolova, Resonator.Chisa,
+      Resonator.Phoebe, Resonator.Zani, Resonator.Lucy, Resonator.Phrolova, Resonator.Chisa, Resonator.Anna,
       [Resonator.YangyangXuanling, undefined, "at Resonance Chain 1"]], "Stagnate"],
     Frozen: ["Frozen", [Resonator.Hiyuki, Resonator.Suisui, Resonator.Lucilla], "Freeze",
       { note: "Glacio Chafe at full stacks" }],
@@ -28,14 +28,15 @@ export const Debuff = things(Group.Debuff, {
     Shimmer: ["Shimmer", [Resonator.RoverSpectro]],
     SinnersMark: ["Sinner's Mark", [Resonator.Yinlin]],
     GlacioBite: ["Glacio Bite", [Resonator.Hiyuki]],
-    TuneRuptureShifting: ["Tune Rupture - Shifting", [Resonator.Aemeath, Resonator.Lynae]],
+    TuneRuptureShifting: ["Tune Rupture - Shifting", [Resonator.Aemeath, Resonator.Lynae, Resonator.Anna]],
     TuneStrainShifting: ["Tune Strain - Shifting", [Resonator.Denia, Resonator.Qingxiao, Resonator.Lynae,
       Resonator.LuukHerssen]],
   }),
   ...rarity(Rarity.Elusive, {
-    TuneRuptureInterfered: ["Tune Rupture - Interfered", [Resonator.Aemeath, Resonator.Mornye, Resonator.Lynae]],
+    TuneRuptureInterfered: ["Tune Rupture - Interfered", [Resonator.Aemeath, Resonator.Mornye, Resonator.Lynae,
+      Resonator.Anna, Resonator.Lucielle]],
     TuneStrainInterfered: ["Tune Strain - Interfered", [Resonator.Denia, Resonator.Qingxiao, Resonator.LuukHerssen]],
-    TuneConcordShifting: ["Tune Concord - Shifting", [Resonator.Anna, Resonator.Lucielle]],
+    TuneConcordShifting: ["Tune Concord - Shifting", [Resonator.Anna]],
     TuneConcordInterfered: ["Tune Concord - Interfered", [Resonator.Anna, Resonator.Lucielle]],
     HackShifting: ["Hack - Shifting", [Resonator.Rebecca, Resonator.Lucy]],
     HackInterfered: ["Hack - Interfered", [Resonator.Rebecca, Resonator.Lucy]],
@@ -44,7 +45,11 @@ export const Debuff = things(Group.Debuff, {
     Frostbind: ["Frostbind", [Resonator.Hiyuki]],
     Mindlock: ["Mindlock", [Resonator.Qingxiao]],
     Deconstruction: ["Deconstruction", [Resonator.Carlotta]],
+    // Lucy's Spoofing Programs, less the one that only deals DMG (Synapse Burnout)
     BreachProtocol: ["Breach Protocol", [Resonator.Lucy]],
+    CrippleMovement: ["Cripple Movement", [Resonator.Lucy]],
+    WeaponGlitch: ["Weapon Glitch", [Resonator.Lucy]],
+    Cyberpsychosis: ["Cyberpsychosis", [Resonator.Lucy]],
     ObservationMarker: ["Observation Marker", [Resonator.Mornye]],
     InterferedMarker: ["Interfered Marker", [Resonator.Mornye]],
     HazyDream: ["Hazy Dream", [Resonator.Cantarella]],

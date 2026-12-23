@@ -7,6 +7,9 @@ export const ResonatorArchetype = things(Group.ResonatorArchetype, {
   Shield: ["Shielding", [], "Shield", "Shield Stacking"],
   SpectroFrazzle: ["Spectro Frazzle"],
   AeroErosion: ["Aero Erosion"],
+  // how a team shares its time on field, as players name it
+  Hypercarry: ["Hypercarry"],
+  Quickswap: ["Quickswap", [], "Quick Swap"],
   ...rarity(Rarity.Uncommon, {
     HPDrain: ["HP Drain", [], "HP Consumption", "Self-damage"],
   }),
@@ -15,6 +18,7 @@ export const ResonatorArchetype = things(Group.ResonatorArchetype, {
     // one (Youhu, Jinhsi)
     HasCoordinatedAttack: ["Coordinated Attack", [], "Has a Coordinated Attack", "Coord Attack", "Coord", "Coords"],
     NegativeStatus: ["Negative Status"],
+    DualDPS: ["Dual DPS", [], "Dual Carry"],
     Unison: ["Unison", [], "Unison Response"],
     TuneStrain: ["Tune Strain"],
     TuneRupture: ["Tune Rupture"],

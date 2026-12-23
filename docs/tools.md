@@ -46,6 +46,8 @@ python tools/dev.py 9000          # another port
 python tools/dev.py --serve-only  # the server alone, no esbuild
 ```
 
+It restarts itself in its own terminal when `dev.py` is saved or the process on its port ends.
+
 It runs `esbuild --watch` and a no-cache static server with hot reload. It uses 127.0.0.2 rather than localhost to
 avoid a slow IPv6 fallback on Windows. phrololab's server takes port 8731.
 
@@ -78,4 +80,4 @@ Playwright over CDP and keeps a profile between runs.
 - LF line endings.
 - Comments of one or two lines.
 - No line over 120 columns (imports excepted), and no file over 2000 lines (unless it is a single enum).
-- `npm run check` type-checks.
+- `npm run check` type-checks, then fails on answers that share a name or an ambiguous alias.

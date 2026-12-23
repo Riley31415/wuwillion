@@ -60,5 +60,5 @@ is:
 2. then the one with the fewest parents, the least told of;
 3. then the one through the earliest link, then the first of that parent's children, then the first in its group.
 
-So a question asked by one link, such as the Broadblade wielders, keeps a link-rated One in a Wuwillion over the base
+So a question asked by one link, such as the Resonators who heal, keeps a link-rated One in a Wuwillion over the base
 ones, and among base ones the least linked.

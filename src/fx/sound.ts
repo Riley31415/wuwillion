@@ -74,15 +74,20 @@ const volumes = {
   wrong: volume(0.353, out),
 };
 
-/** a long, dark hall the rarest cue rings into: a beat of pre-delay, its highs rolled off */
-const hall = ctx.createConvolver();
-hall.buffer = impulse(4.5);
-const hallDelay = ctx.createDelay(0.1);
-hallDelay.delayTime.value = 0.05;
-const hallTone = ctx.createBiquadFilter();
-hallTone.type = "lowpass";
-hallTone.frequency.value = 3200;
-hallDelay.connect(hall).connect(hallTone).connect(volumes.convene);
+let hallIn: DelayNode | undefined;
+/** a long, dark hall the rarest cue rings into: a beat of pre-delay, its highs rolled off; built when first wanted */
+function hall(): DelayNode {
+  if (hallIn) return hallIn;
+  const room = ctx.createConvolver();
+  room.buffer = impulse(4.5);
+  hallIn = ctx.createDelay(0.1);
+  hallIn.delayTime.value = 0.05;
+  const tone = ctx.createBiquadFilter();
+  tone.type = "lowpass";
+  tone.frequency.value = 3200;
+  hallIn.connect(room).connect(tone).connect(volumes.convene);
+  return hallIn;
+}
 
 const load = (file: string): Promise<AudioBuffer> => fetch(`./res/sound/${file}`).then((r) => {
   if (!r.ok) throw new Error(`${file}: ${r.status}`);
@@ -130,7 +135,7 @@ export function conveneCue(stars: number, burst: number): () => void {
   if (fx.hall) {
     const send = ctx.createGain();
     send.gain.value = fx.hall;
-    gain.connect(send).connect(hallDelay);
+    gain.connect(send).connect(hall());
   }
   if (fx.impact) impact(ctx.currentTime + burst, fx.impact, gain);
   // its peaks squashed: the boom trimmed, not flattened
@@ -475,7 +480,8 @@ export function startAmbience(metres: () => number, speed: () => number): void {
     bubbles?.playbackRate.setTargetAtTime(0.75 + 0.6 * v, now, 0.12);
   };
   tick();
-  setInterval(tick, 100);
+  // nothing to steer while the sound is asleep (muted, or not yet woken)
+  setInterval(() => ctx.state === "running" && tick(), 100);
 }
 
 /** `seconds` of stereo noise from `next`, a sample at a time, looping without a click: its end crossfaded (equal

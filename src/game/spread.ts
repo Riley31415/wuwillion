@@ -36,7 +36,8 @@ function svg<K extends keyof SVGElementTagNameMap>(
 export function spread(total: number, rounds: number): HTMLElement {
   const odds = totals(rounds);
   const max = odds.length - 1;
-  const smooth = odds.map((_, x) => odds.reduce((sum, p, t) => sum + p * Math.exp(-(((x - t) / BLUR) ** 2) / 2), 0));
+  const blur = odds.map((_, d) => Math.exp(-((d / BLUR) ** 2) / 2));
+  const smooth = odds.map((_, x) => odds.reduce((sum, p, t) => sum + p * blur[Math.abs(x - t)]!, 0));
   const peak = Math.max(...smooth);
   const height = (x: number): number => smooth[Math.round(x)]! / peak;
   // the share of dives a total goes deeper than, half of those that tie it
@@ -102,7 +103,8 @@ export function spread(total: number, rounds: number): HTMLElement {
     dot.style.top = `${y}%`;
     passed.setAttribute("width", x.toFixed(2));
     for (const [k, v] of [["x1", x], ["x2", x], ["y2", y]] as const) mark.setAttribute(k, v.toFixed(2));
-    said.textContent = `Deeper than ${Math.floor(deeperAt(Math.round(x)) * 100)}% of divers`;
+    const words = `Deeper than ${Math.floor(deeperAt(Math.round(x)) * 100)}% of divers`;
+    if (said.textContent !== words) said.textContent = words;
   };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     place(total);

@@ -1,3 +1,4 @@
+may need to add a 3 2 1 countdown
 
 fix regions
 fix gamemode

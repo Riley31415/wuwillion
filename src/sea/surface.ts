@@ -26,7 +26,7 @@ const GRAVITY = 22;
 // of each train's sharpness limit: summed over a band it stays under 1, so no crest folds over itself
 const STEEP = 0.7;
 const ABOVE = 40; // px of canvas above the waterline, for the crests
-const BELOW = 50; // px under it, for the bands to fade out in
+export const BELOW = 50; // px under it, for the bands to fade out in
 const STEP = 3; // px between the points a band's line is drawn through
 
 const FAR: Band[] = [
@@ -43,25 +43,30 @@ const NEAR: Band[] = [
     { length: 95, amp: 1.4, dir: -1, phase: 1 }, { length: 55, amp: 0.7, dir: 1, phase: 3 }] },
 ];
 
-/** a train's constants, worked out once: its wavenumber (signed by its way), how fast it runs, how far it pulls x */
+/** a train's constants, worked out once: its wavenumber (signed by its way), how fast it runs, how far it pulls x,
+ *  and the cosine and sine of its angle's turn from one drawn point to the next */
 interface Train {
   k: number;
   omega: number;
   pull: number;
   amp: number;
   phase: number;
+  stepCos: number;
+  stepSin: number;
 }
-const TRAINS = new Map([...FAR, ...NEAR].map((band) => [band, band.waves.map((w): Train => {
+const trainsOf = (band: Band): Train[] => band.waves.map((w) => {
   const k = (2 * Math.PI) / w.length;
+  const turn = w.dir * k * STEP;
   return { k: w.dir * k, omega: Math.sqrt(GRAVITY * k), pull: w.dir * (STEEP / (k * band.waves.length)), amp: w.amp,
-    phase: w.phase };
-})]));
+    phase: w.phase, stepCos: Math.cos(turn), stepSin: Math.sin(turn) };
+});
+const NEAR_TRAINS = trainsOf(NEAR[0]!);
 
-/** The point of a band's surface whose rest position is x0, at t seconds: [x, y up from its rest line]. */
-function point(band: Band, x0: number, t: number): [number, number] {
+/** The point of the near band's surface whose rest position is x0, at t seconds: [x, y up from its rest line]. */
+function point(x0: number, t: number): [number, number] {
   let x = x0;
   let y = 0;
-  for (const w of TRAINS.get(band)!) {
+  for (const w of NEAR_TRAINS) {
     const theta = w.k * x0 - w.omega * t + w.phase;
     x -= w.pull * Math.sin(theta);
     y += w.amp * Math.cos(theta);
@@ -71,8 +76,10 @@ function point(band: Band, x0: number, t: number): [number, number] {
 
 /** The sea surface, drawn afresh each frame on two canvases: the far bands behind the peeb, the near one before. */
 export class Surface {
-  readonly back = canvas();
-  readonly front = canvas();
+  private readonly far = new Sheet(FAR);
+  private readonly near = new Sheet(NEAR);
+  readonly back = this.far.canvas;
+  readonly front = this.near.canvas;
   /** px wide, both canvases alike: kept as they resize, so a frame never has to lay out the page to read it */
   private width = 0;
 
@@ -85,92 +92,117 @@ export class Surface {
   heightAt(x: number, t: number): number {
     // the band's x is displaced from its rest x: a few steps of correction find the point over x
     let x0 = x;
-    for (let i = 0; i < 3; i++) x0 += x - point(NEAR[0]!, x0, t)[0];
-    return point(NEAR[0]!, x0, t)[1];
+    for (let i = 0; i < 3; i++) x0 += x - point(x0, t)[0];
+    return point(x0, t)[1];
   }
 
   draw(t: number): void {
     this.width ||= this.back.clientWidth;
-    paint(this.back, FAR, t, this.width);
-    paint(this.front, NEAR, t, this.width);
+    this.far.draw(t, this.width);
+    this.near.draw(t, this.width);
   }
 }
 
-function canvas(): HTMLCanvasElement {
-  const c = document.createElement("canvas");
-  c.className = "surface";
-  return c;
+/** a band as it is drawn: its rest line down the canvas, the most its crests reach over it, its two gradients */
+interface Drawn {
+  band: Band;
+  trains: Train[];
+  rest: number;
+  reach: number;
+  fill: CanvasGradient;
+  shine: CanvasGradient;
 }
 
-function paint(c: HTMLCanvasElement, bands: Band[], t: number, w: number): void {
-  // past 2x the waves look no sharper, only cost more to fill
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  const h = ABOVE + BELOW;
-  if (c.width !== Math.round(w * dpr)) {
-    c.width = Math.round(w * dpr);
-    c.height = Math.round(h * dpr);
+/** One of the two canvases, with what its bands need that no frame changes. */
+class Sheet {
+  readonly canvas = document.createElement("canvas");
+  private readonly g = this.canvas.getContext("2d")!;
+  private readonly bands: Drawn[];
+
+  constructor(bands: Band[]) {
+    this.canvas.className = "surface";
+    this.bands = bands.map((band) => {
+      const rest = ABOVE - band.lift;
+      const reach = band.waves.reduce((sum, wave) => sum + wave.amp, 0);
+      // lighter at the crests, solid past the lowest trough, then gone into the water just under it
+      const h = ABOVE + BELOW;
+      const fill = this.g.createLinearGradient(0, rest - reach, 0, h);
+      const at = (y: number): number => Math.min(1, Math.max(0, (y - (rest - reach)) / (h - (rest - reach))));
+      fill.addColorStop(0, band.top);
+      fill.addColorStop(at(rest + reach), band.fill);
+      fill.addColorStop(at(ABOVE + reach + 4), band.fill);
+      fill.addColorStop(at(ABOVE + reach + 20), "rgba(29,63,97,0)");
+      // the highlight: strong on the tallest crests, gone by the troughs
+      const shine = this.g.createLinearGradient(0, rest - reach, 0, rest);
+      shine.addColorStop(0, `rgba(${band.crest},${band.shine})`);
+      shine.addColorStop(1, `rgba(${band.crest},0)`);
+      return { band, trains: trainsOf(band), rest, reach, fill, shine };
+    });
   }
-  // the sea is laid out from the screen's centre, so a wider or narrower window shows more or less of the same sea
-  const half = w / 2;
-  const g = c.getContext("2d")!;
-  g.setTransform(dpr, 0, 0, dpr, half * dpr, 0);
-  g.clearRect(-half, 0, w, h);
-  for (const band of bands) {
-    const rest = ABOVE - band.lift;
-    const reach = band.waves.reduce((sum, wave) => sum + wave.amp, 0);
+
+  draw(t: number, w: number): void {
+    // past 2x the waves look no sharper, only cost more to fill
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const h = ABOVE + BELOW;
+    const { canvas, g } = this;
+    if (canvas.width !== Math.round(w * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    // the sea is laid out from the screen's centre, so a wider or narrower window shows more or less of the same sea
+    const half = w / 2;
+    g.setTransform(dpr, 0, 0, dpr, half * dpr, 0);
+    g.clearRect(-half, 0, w, h);
+    for (const drawn of this.bands) this.drawBand(drawn, t, half);
+  }
+
+  private drawBand({ band, trains, rest, reach, fill, shine }: Drawn, t: number, half: number): void {
+    const { g } = this;
+    const h = ABOVE + BELOW;
     const path = new Path2D();
-    const crests: [number, number][] = [];
+    const crests: number[] = []; // x, y, x, y ...
+    const left = -half - 60;
     let lastX = 0;
     let lastY = Infinity;
     let rising = false;
     // point() along the line: each train's angle turns by the same step from one point to the next, so its sine
     // and cosine are turned by that step, not worked out afresh
-    const trains = TRAINS.get(band)!;
-    const cos = trains.map((w) => Math.cos(w.k * (-half - 60) - w.omega * t + w.phase));
-    const sin = trains.map((w) => Math.sin(w.k * (-half - 60) - w.omega * t + w.phase));
-    const turn = trains.map((w) => [Math.cos(w.k * STEP), Math.sin(w.k * STEP)] as const);
-    for (let x0 = -half - 60; x0 <= half + 60; x0 += STEP) {
+    const n = trains.length;
+    const cos = trains.map((w) => Math.cos(w.k * left - w.omega * t + w.phase));
+    const sin = trains.map((w) => Math.sin(w.k * left - w.omega * t + w.phase));
+    for (let x0 = left; x0 <= half + 60; x0 += STEP) {
       let x = x0;
       let up = 0;
-      trains.forEach((w, i) => {
-        const [c, s] = [cos[i]!, sin[i]!];
-        const [dc, ds] = turn[i]!;
+      for (let i = 0; i < n; i++) {
+        const w = trains[i]!;
+        const c = cos[i]!;
+        const s = sin[i]!;
         x -= w.pull * s;
         up += w.amp * c;
-        cos[i] = c * dc - s * ds;
-        sin[i] = s * dc + c * ds;
-      });
+        cos[i] = c * w.stepCos - s * w.stepSin;
+        sin[i] = s * w.stepCos + c * w.stepSin;
+      }
       const y = rest - up;
-      if (x0 === -half - 60) path.moveTo(x, y);
-      else path.lineTo(x, y);
+      path.lineTo(x, y);
       // a crest: where the line stops climbing (y shrinks up the screen)
-      if (rising && y > lastY) crests.push([lastX, lastY]);
+      if (rising && y > lastY) crests.push(lastX, lastY);
       rising = y < lastY;
       lastX = x;
       lastY = y;
     }
     const body = new Path2D(path);
     body.lineTo(half + 60, h);
-    body.lineTo(-half - 60, h);
+    body.lineTo(left, h);
     body.closePath();
-    // lighter at the crests, solid past the lowest trough, then gone into the water just under it
-    const fill = g.createLinearGradient(0, rest - reach, 0, h);
-    const at = (y: number): number => Math.min(1, Math.max(0, (y - (rest - reach)) / (h - (rest - reach))));
-    fill.addColorStop(0, band.top);
-    fill.addColorStop(at(rest + reach), band.fill);
-    fill.addColorStop(at(ABOVE + reach + 4), band.fill);
-    fill.addColorStop(at(ABOVE + reach + 20), "rgba(29,63,97,0)");
     g.fillStyle = fill;
     g.fill(body);
-    // the highlight: strong on the tallest crests, gone by the troughs
-    const shine = g.createLinearGradient(0, rest - reach, 0, rest);
-    shine.addColorStop(0, `rgba(${band.crest},${band.shine})`);
-    shine.addColorStop(1, `rgba(${band.crest},0)`);
     g.strokeStyle = shine;
     g.lineWidth = 1.5;
     g.stroke(path);
     // glints catching the light on the crests, each flickering on its own beat
-    for (const [x, y] of crests) {
+    for (let i = 0; i < crests.length; i += 2) {
+      const x = crests[i]!;
+      const y = crests[i + 1]!;
       const glint = band.shine * Math.max(0, Math.sin(t * 2.3 + x * 0.071)) * Math.min(1, (rest - y) / reach + 0.3);
       if (glint < 0.05) continue;
       g.fillStyle = `rgba(${band.crest},${glint.toFixed(2)})`;

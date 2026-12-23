@@ -2,7 +2,7 @@ import { viewport } from "../viewport.js";
 import { PEEBS, peebSrc } from "./peebs.js";
 import { seeded } from "../game/random.js";
 import { Shade, deepness } from "./shade.js";
-import { Surface } from "./surface.js";
+import { BELOW as SURFACE_BELOW, Surface } from "./surface.js";
 
 const PX_PER_METRE = 20;
 export const SIZE = 64; // the peeb's width and height
@@ -569,9 +569,11 @@ export class Ocean {
     // each pass as the dive gets as far on as a dive from `passFrom` would be there
     this.progress = p === 1 ? 1 : e;
     const span = this.to - this.passFrom;
-    const due = this.passes.filter(([y]) => p === 1 || (span && this.progress >= (y - this.passFrom - 0.5) / span));
-    this.passes = this.passes.filter((pass) => !due.includes(pass));
-    for (const [, call] of due) call();
+    if (this.passes.length) {
+      const due = this.passes.filter(([y]) => p === 1 || (span && this.progress >= (y - this.passFrom - 0.5) / span));
+      this.passes = this.passes.filter((pass) => !due.includes(pass));
+      for (const [, call] of due) call();
+    }
     if (p === 1 && this.arrive) {
       const arrive = this.arrive;
       this.arrive = undefined;
@@ -618,7 +620,7 @@ export class Ocean {
     // the sea, drawn only while the surface is on screen; at it, the peeb rides the near waves; the waves keep to
     // the wall clock (seconds since 1970), so a visit back finds them as far on as the time away
     const seconds = this.still ? 0 : Date.now() / 1000;
-    const onScreen = this.view - this.zero < viewport.height;
+    const onScreen = this.worldTop + this.zero + SURFACE_BELOW > 0;
     if (onScreen) this.surf.draw(seconds);
     const afloat = Math.max(0, 1 - Math.abs(this.y - this.zero) / 40);
     const ride = afloat && onScreen ? afloat * this.float * this.surf.heightAt(this.x, seconds) : 0;

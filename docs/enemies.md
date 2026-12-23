@@ -2,7 +2,7 @@
 
 ## Enemies and echoes
 
-Every enemy is in `enemy.ts`: the 1 and 3 Cost echoes, the 4 Cost overlords, and the endgame-only bosses. An enemy
+Every enemy is in `enemy.ts`: the 1 and 3 Cost echoes, the 4 Cost bosses, and the bosses without an echo. An enemy
 that is also an NPC or Resonator is a thing in each group.
 
 Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
@@ -14,8 +14,8 @@ Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
 | Overlord Class | 4C echo |
 | Calamity Class | 4C echo |
 
-It also names what its Echo Skill does (transforms or summons), and "Nightmare Echo" marks a Nightmare form and the
-echo it comes from. Phantom echoes are cosmetics (see [Type patterns](types.md)).
+It also names what its Echo Skill does (transforms, summons or buffs the team), and "Nightmare Echo" marks a Nightmare
+form, which is a thing of its own. Phantom echoes are cosmetics (see [Type patterns](types.md)).
 
 ## Endgame seasons
 
