@@ -85,7 +85,9 @@ shown by `explain()`):
    an Action its Resonator, a material what it is for, who upgrades with it and what drops it.
 2. **Which way it fits**: what its clause asks by that it has or owns. A Sword-or-Pistol weapon gives "Pistols", a
    Resonator in 3+ main quests gives those quests.
-3. **The note**: its own, then the one on the link it was asked by.
+3. **What the question tells**: the things its `tell` names, or those of its groups, that the answer has or owns. A
+   banner gives who and what it features.
+4. **The note**: its own, then the one on the link it was asked by.
 
 A fact is left out when every answer of the question gives it (it restates the prompt), when it is in an `UNTOLD`
 group (Item Source, whose things only say how an item is got), or when the answer's own name already says it

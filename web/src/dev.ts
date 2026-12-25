@@ -320,6 +320,7 @@ function pickDev(i: number): void {
     detailLine("Difficulty", difficultyOf(q)),
     detailLine("Query", box("dev-from",
       ...(q.from ?? []).flatMap((c, i) => (i ? [el("span", "+"), clauseBoxes(c)] : [clauseBoxes(c)])))),
+    ...(q.tell ? [detailLine("Told by", box("dev-from", ...q.tell.map(tagChip)))] : []),
     ...raritySections(q.answers.map((a) => [a.rarity, (color) =>
       devChip(a.name, color, () => openTag(a.thing), ...(explain(a) ? [el("span", explain(a))] : []))])),
   );

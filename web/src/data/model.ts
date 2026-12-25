@@ -94,13 +94,14 @@ export interface Clause {
   any?: (Thing | Group)[];
   all?: (Thing | Group | (Thing | Group)[])[];
   none?: (Thing | Group)[];
-  /** at least so many of each list, a group alone its things and a thing its children: [[Group.Version, 4]] is linked
+  /** at least so many of each list, a group its things and a thing alone its children: [[Group.Version, 4]] is linked
    *  to 4 or more versions, [[QuestType.MainQuest, 3]] to 3 or more main quests */
-  count?: [of: Thing | Group | (Thing | Group)[], least: number][];
-  /** at least so many of each list among its own children, a thing alone its children:
-   *  [[ActionType.ResonanceLiberation, 2]] owns 2 or more Liberations */
-  owns?: [of: Thing | Thing[], least: number][];
+  count?: Least[];
+  /** at least so many of each list among its own children: [[ActionType.ResonanceLiberation, 2]] owns 2 or more
+   *  Liberations */
+  owns?: Least[];
 }
+type Least = [of: Thing | Group | (Thing | Group)[], least: number];
 
 /** a question's family (the element pairs, say): a dive asks at most one of a family */
 export enum Family {
@@ -133,6 +134,9 @@ export enum Difficulty {
 export interface QuestionSpec {
   prompt: string;
   from: Clause[];
+  /** what its answers are told by past what fits them: those of these things, or of these groups' things, that each
+   *  answer has or owns (a banner's Resonators). It changes no answer nor rarity */
+  tell?: (Thing | Group)[];
   /** easy unless set */
   difficulty?: Difficulty;
   /** refused too: every thing in a group here, or a child of a thing here */
@@ -153,6 +157,7 @@ export interface Question {
   family?: Family;
   /** the clauses it answers from, as written (the dev menu shows them) */
   from?: readonly Clause[];
+  tell?: readonly (Thing | Group)[];
 }
 
 export const nameOf = (entry: Entry): string => entry.name;
@@ -201,8 +206,6 @@ function index(pool: Pool): Index {
   INDEXES.set(pool, built);
   return built;
 }
-/** a group's things, in their order */
-export const thingsOf = (pool: Pool, group: Group): Thing[] => [...index(pool).groups.get(group)?.keys() ?? []];
 /** the groups a thing is in */
 export const groupsOf = (pool: Pool, of: Thing): Group[] => index(pool).groupsOf.get(of) ?? [];
 /** its parents: the things owning this one (a Tower season for its boss) */
@@ -228,8 +231,8 @@ function asker(pool: Pool) {
   const has = (a: Thing, x: Thing | Group): boolean => via(a, x) !== undefined;
   const holds = (a: Thing, all: Thing | Group | (Thing | Group)[]): boolean =>
     (Array.isArray(all) ? all : [all]).some((x) => has(a, x));
-  const listOf = (of: Thing | Group | (Thing | Group)[]): (Thing | Group)[] => (Array.isArray(of) ? of
-    : isGroup(of) ? [...ix.groups.get(of)!.keys()] : ix.children.get(of)!.map(([t]) => t));
+  const listOf = (of: Least[0]): Thing[] => [of].flat().flatMap((x) => (isGroup(x) ? [...ix.groups.get(x)!.keys()]
+    : Array.isArray(of) ? [x] : ix.children.get(x)!.map(([t]) => t)));
   /** what a clause asks by, in the order it rates */
   const askedBy = (c: Clause): (Thing | Group)[] =>
     [...c.any ?? [], ...(c.all ?? []).flat(), ...(c.count ?? []).flatMap(([of]) => listOf(of))];
@@ -238,16 +241,18 @@ function asker(pool: Pool) {
     && (c.all ?? []).every((x) => holds(a, x)) && !(c.none ?? []).some((x) => has(a, x))
     && (c.count ?? []).every(([of, least]) => listOf(of).filter((x) => has(a, x)).length >= least)
     && (c.owns ?? []).every(([of, least]) =>
-      listOf(of).filter((x) => ix.parents.get(x as Thing)!.has(a)).length >= least);
+      listOf(of).filter((x) => ix.parents.get(x)!.has(a)).length >= least);
   return { ix, isGroup, via, has, listOf, askedBy, fits };
 }
 
 /** every thing of the clauses with the clause it is of, at its base through the first link of the clause it has (an
  * `owns` clause's link the answer's own member). One alone is a One in a Wuwillion, the best of the rarest: of those
  * their links rated the earliest link's, else the one with the fewest parents (the least told of) */
-function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Clause }[] {
+function rate(
+  pool: Pool, from: readonly Clause[], tell: readonly (Thing | Group)[] = [],
+): { answer: Rated; clause: Clause }[] {
   const { ix, isGroup, via, has, listOf, askedBy, fits } = asker(pool);
-  const ownedBy = (c: Clause): (Thing | Group)[] => (c.owns ?? []).flatMap(([of]) => listOf(of));
+  const ownedBy = (c: Clause): Thing[] => (c.owns ?? []).flatMap(([of]) => listOf(of));
   const order = from.flatMap((c) => [...askedBy(c), ...ownedBy(c)]);
   const placeIn = (list: Iterable<Thing>, a: Thing): number => [...list].indexOf(a);
   const rated = pool.entries.flatMap((e, at) => {
@@ -266,13 +271,16 @@ function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Cla
     ];
     const [parents, asks] = [ix.parents.get(e.thing)!.size, asked ? order.indexOf(asked) : order.length];
     const rank = [...link?.[1] || rarity !== baseOf(e) ? [0, asks, parents] : [1, parents, asks], ...place];
-    // whose it is (OWNERS), then what its clause asks by that it has or owns
+    // whose it is (OWNERS), what its clause asks by that it has or owns, then what its question tells that it does
     const owners = (ix.groupsOf.get(e.thing) ?? []).flatMap((g) => OWNERS[g] ?? [])
       .flatMap((g) => [...ix.parents.get(e.thing)!.keys()].filter((p) => ix.groups.get(g)!.has(p)));
+    const linked = [...ix.parents.get(e.thing)!.keys(), ...ix.children.get(e.thing)!.map(([m]) => m)];
     const way = [...askedBy(clause).filter((x) => has(e.thing, x)),
-      ...ownedBy(clause).filter((m) => ix.parents.get(m as Thing)!.has(e.thing))]
+      ...ownedBy(clause).filter((m) => ix.parents.get(m)!.has(e.thing))]
       .filter((x) => !owners.includes(x as Thing));
-    const facts = [owners, [...new Set(way)]];
+    const told = tell.flatMap((t) => linked.filter((x) => (isGroup(t) ? ix.groups.get(t)!.has(x) : t === x)))
+      .filter((x) => !owners.includes(x) && !way.includes(x));
+    const facts = [owners, [...new Set(way)], [...new Set(told)]];
     // its own note, then the note on the link that made it an answer (a price on its currency)
     const note = [e.note, link?.[2]].filter(Boolean).join(", ") || undefined;
     return [{ answer: { ...e, name: nameOf(e), rarity, note }, clause, rank, facts }];
@@ -314,18 +322,20 @@ function ahead(a: number[], b: number[]): boolean {
   const i = a.findIndex((x, j) => x !== b[j]);
   return i >= 0 && a[i]! < b[i]!;
 }
-export const query = (pool: Pool, from: readonly Clause[]): Rated[] => rate(pool, from).map((r) => r.answer);
+export const query = (pool: Pool, from: readonly Clause[], tell?: readonly (Thing | Group)[]): Rated[] =>
+  rate(pool, from, tell).map((r) => r.answer);
 
 // a question refuses every other thing of its groups and what its `refuse` names, less the names its own answers
 // share (plain "Rover")
 export function ask(pool: Pool, spec: QuestionSpec): Question {
   const { has } = asker(pool);
-  const answers = query(pool, spec.from);
+  const answers = query(pool, spec.from, spec.tell);
   const own = new Set(answers.flatMap(namesOf));
   const refusals = [...spec.from.flatMap((c) => (c.group ? [c.group] : [])), ...spec.refuse ?? []];
   const refused = pool.entries.filter((e) => refusals.some((r) => has(e.thing, r)));
   const decoys = [...new Set([...refused.flatMap(namesOf), ...(spec.decoys ?? [])])].filter((n) => !own.has(n));
   return {
     prompt: spec.prompt, difficulty: spec.difficulty, answers, decoys, family: spec.family, from: spec.from,
+    tell: spec.tell,
   };
 }

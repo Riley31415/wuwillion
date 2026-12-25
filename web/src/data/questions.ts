@@ -1,4 +1,4 @@
-import { Difficulty, Family, ask, namesOf, pool, query, thingsOf, type Clause, type Question, type QuestionSpec, type Rated, type Thing } from "./model.js";
+import { Difficulty, Family, ask, namesOf, pool, query, type Clause, type Question, type QuestionSpec, type Rated, type Thing } from "./model.js";
 import { Group } from "./group.js";
 import { Action } from "./items/action.js";
 import { ActionType } from "./items/action-type.js";
@@ -93,8 +93,6 @@ for (const banner of Object.values(Banner)) {
     for (const v of versionsOf(banner)) if (!e.parents.some(([p]) => p === v)) e.parents.push([v]);
   }
 }
-// a group's things, once the pool is whole
-const thingsIn = (g: Group): Thing[] => thingsOf(POOL, g);
 
 // a buff's names with its value taken out: "Basic Amp" alone is refused where the answer is "Basic Amp 38%"
 const withoutNumbers = (items: Rated[]): string[] =>
@@ -111,8 +109,8 @@ const turns = <T>(items: T[], circle = items): [T, T][] => pairs(items).map(([a,
     ? [a, b] : [b, a];
 });
 
-// a cosmetic of a kind, every other cosmetic refused; the vehicles' kinds
-const cosmetic = (type: Thing): Clause => ({ group: Group.Cosmetic, any: [type] });
+// a cosmetic of any of these kinds, every other cosmetic refused; the vehicles' kinds
+const cosmetic = (...types: Thing[]): Clause => ({ group: Group.Cosmetic, any: types });
 const VEHICLE = [CosmeticType.BikeLivery, CosmeticType.BikeSticker, CosmeticType.BikeAccessory,
   CosmeticType.BikeChassis, CosmeticType.BikeModelSet, CosmeticType.GarageTheme, CosmeticType.MechsuitLivery,
   CosmeticType.MechsuitAppearance];
@@ -190,7 +188,7 @@ const SPECS: QuestionSpec[] = [
   ...turns(PAIRED_ELEMENTS, ELEMENT_CIRCLE).map(([a, b]) => elementPair(a, b)),
   {
     prompt: "Name a 4★ weapon in Wuthering Waves", family: Family.Weapon,
-    from: weapons({ all: [WeaponType.FourStarWeapon, PAIRED_WEAPON_TYPES] }),
+    from: weapons({ any: [WeaponType.FourStarWeapon] }), tell: PAIRED_WEAPON_TYPES,
   },
   {
     prompt: "Name a 5★ signature weapon", family: Family.Weapon,
@@ -272,9 +270,9 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a type of combat action", family: Family.Mechanics,
     from: [{ group: Group.ActionType }],
   },
-  // swaps and cancels: what a rotation guide teaches past the casts themselves
+  // swaps, cancels and how a team shares its turns: what a rotation guide teaches past the casts themselves
   {
-    prompt: "Name a rotation optimization technique", family: Family.Mechanics, difficulty: Difficulty.Hard,
+    prompt: "Name a rotation style or optimization technique", family: Family.Mechanics, difficulty: Difficulty.Hard,
     from: [{ group: Group.OptimizationTechnique }],
   },
   {
@@ -303,10 +301,11 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a Resonator with a Coordinated Attack", family: Family.ResonatorFact,
     from: resonators({ any: [ResonatorArchetype.HasCoordinatedAttack] }),
   },
-  // a visual form: their body or look visibly changed, even a little; a weapon or summon alone is not one
+  // a visual form: their body or look visibly changed, even a little; a weapon or summon alone is not one; any outfit
+  // but the default one counts
   {
     prompt: "Name any Resonator's alternate visual form", family: Family.Cosmetic,
-    from: [{ group: Group.VisualForm }],
+    from: [{ group: Group.VisualForm }, cosmetic(CosmeticType.ResonatorAppearance)],
   },
   // a being or machine that acts for its Resonator (npc-type.ts); a form (the transform question's) is not one
   {
@@ -341,10 +340,10 @@ const SPECS: QuestionSpec[] = [
   },
   {
     prompt: "Name a Resonator outfit or accessory", family: Family.Cosmetic,
-    from: [CosmeticType.ResonatorAppearance, CosmeticType.DefaultOutfit, CosmeticType.ResonatorAccessory].map(cosmetic),
+    from: [cosmetic(CosmeticType.ResonatorAppearance, CosmeticType.DefaultOutfit, CosmeticType.ResonatorAccessory)],
   },
   {
-    prompt: "Name a weapon projection", family: Family.Cosmetic, difficulty: Difficulty.Hard,
+    prompt: "Name a weapon projection (skin)", family: Family.Cosmetic, difficulty: Difficulty.Hard,
     from: [cosmetic(CosmeticType.WeaponProjection)],
   },
   {
@@ -354,7 +353,7 @@ const SPECS: QuestionSpec[] = [
   // the other kinds of cosmetic: gliders and vehicles; the first question's are refused
   {
     prompt: "Name a glider skin or vehicle cosmetic", family: Family.Cosmetic, difficulty: Difficulty.Hard,
-    from: [CosmeticType.GliderSkin, ...VEHICLE].map(cosmetic),
+    from: [cosmetic(CosmeticType.GliderSkin, ...VEHICLE)],
     refuse: [Group.CosmeticType],
   },
   // what real money buys, Lunite's top-ups and paid liveries too; a free skin (Perpetual Spark), a free livery, a
@@ -369,11 +368,8 @@ const SPECS: QuestionSpec[] = [
   // money is a wrong answer
   {
     prompt: "Name something you can buy with Lunite", family: Family.Purchase,
-    from: [
-      ...[Group.Cosmetic, Group.CosmeticType, Group.Currency, Group.Bundle]
-        .map((group) => ({ group, any: [Currency.Lunite] })),
-    ],
-    refuse: Object.values(Currency),
+    from: [{ any: [Currency.Lunite] }],
+    refuse: [Group.Cosmetic, Group.CosmeticType, Group.Currency, Group.Bundle, ...Object.values(Currency)],
   },
   {
     prompt: "Name a Resonator combat or menu stat", family: Family.Mechanics,
@@ -469,9 +465,7 @@ const SPECS: QuestionSpec[] = [
   // standard weapon one is a choice of banners, not one
   {
     prompt: "Name a banner in Wuthering Waves",
-    // told by whom or what it features, then those featuring nothing here
-    from: [{ group: Group.Banner, owns: [[[...thingsIn(Group.Resonator), ...thingsIn(Group.Weapon)], 1]] },
-      { group: Group.Banner }],
+    from: [{ group: Group.Banner }], tell: [Group.Resonator, Group.Weapon],
     refuse: [...RESONATOR, ...WEAPON], decoys: ["Standard Weapon Convene"],
   },
   {
@@ -496,14 +490,12 @@ const SPECS: QuestionSpec[] = [
   {
     prompt: "Name a main, side, daily, companion, or exploration quest", family: Family.Story, refuse: [Group.Activity],
     difficulty: Difficulty.Hard,
-    // a companion quest is told by its Resonator
     from: [{
-      group: Group.Quest, any: [QuestType.CompanionQuest], owns: [[thingsIn(Group.Resonator), 1]],
-    }, {
       group: Group.Quest,
       any: [QuestType.MainQuest, QuestType.MainQuestPart, QuestType.SideQuest, QuestType.DailyQuest,
         QuestType.CompanionQuest, QuestType.ExplorationQuest],
     }],
+    tell: [Group.Resonator],
   },
   ...([
     ["Huanglong or Mengzhou", [MapRegion.Huanglong, MapRegion.Mengzhou]],

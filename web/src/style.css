@@ -834,20 +834,23 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .world { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
 /* holds the peeb's filter (ocean.ts), nothing to see: not display: none, which can switch its filters off */
 .filters { position: absolute; width: 0; height: 0; }
-.sky { position: absolute; top: 0; left: 0; right: 0; height: var(--surface); }
+/* --sky-top: how far the sky starts under the world's top, to meet the screen's (ocean.ts) */
+.sky, .snowfall { position: absolute; top: var(--sky-top, 0px); left: 0; right: 0; overflow: hidden; }
+.sky { height: calc(var(--surface) - var(--sky-top, 0px)); }
 /* the night sky (assets/skies, tools/sky_assets.py; index.html preloads it), sized by the sky's height, its top at the
    screen's (its bottom cut under the sea) and centred, so a resize only shows more or less of its sides; it is 6
    times as wide as high */
-.sky { overflow: hidden; background: #080a18; }
+.sky { background: #080a18; }
 .sky-art {
   position: absolute; left: 50%; top: 0; height: max(130%, calc(100vw / 6)); aspect-ratio: 6;
   background: url("../assets/skies/night.webp") center / 100% 100% no-repeat; transform: translateX(-50%);
 }
 /* the Christmas event switched off (winter.ts) */
 .no-winter :is(.snowfall, .snow-cap, .crumbs, .peeb-hat, .peeb-christmas) { display: none; }
-/* snow falling to the sea (snowfall.ts), out of sight behind the waves: each sheet a tile of flakes repeated, falling a
-   tile and starting over, swaying as it goes; the nearer, the larger and faster. Off while the sky is out of view */
-.snowfall { position: absolute; inset: 0; }
+/* snow falling to the sea (snowfall.ts), before the far waves and out of sight behind the near one, cut off under its
+   lowest trough: each sheet a tile of flakes repeated, falling a tile and starting over, swaying as it goes; the nearer,
+   the larger and faster. Off while the sky is out of view */
+.snowfall { height: calc(var(--surface) - var(--sky-top, 0px) + 12px); }
 .snowfall.off { display: none; }
 .flakes {
   position: absolute; inset: calc(-1 * var(--tile)) -32px 0; will-change: transform, translate;

@@ -55,6 +55,7 @@ A click on a letter shakes it and knocks its snow off, till the page is loaded a
 hidden and shown: its picture is taken apart into grains, flung off by the letter's own shaking, that fall in clumps
 and powder, fading, and are gone at the waves (`src/fx/crumble.ts`). A small letter gives fewer grains, to keep phones smooth.
 Flakes fall across the whole sky to the sea: three sheets of them in CSS alone, off while the sky is out of view.
+Both snows fall in front of the far waves and are gone at the near one, for depth.
 
 ## The sea (`src/sea/`)
 

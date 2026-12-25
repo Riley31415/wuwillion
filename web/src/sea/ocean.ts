@@ -283,8 +283,9 @@ export class Ocean {
     this.world.style.setProperty("--surface", `${this.zero}px`);
 
     this.water.style.background = waterBackground(maxMetres);
-    this.sky.append(this.skyArt, this.snow);
-    this.world.append(this.sky, this.water, this.surf.back, this.lanesEnd);
+    this.sky.append(this.skyArt);
+    // the snow falling between the far waves and the near one
+    this.world.append(this.sky, this.water, this.surf.back, this.snow, this.lanesEnd);
     // none when motion is reduced: a school that cannot swim would only hang there; each lane's height and pace
     // come from its number, so every visit has the same lanes
     for (let lane = 0, y = this.zero + SCHOOL_TOP; !this.still && y < this.height - 40; lane++) {
@@ -580,6 +581,8 @@ export class Ocean {
     const dt = this.last ? Math.min(50, now - this.last) : 16;
     this.last = now;
     requestAnimationFrame(this.frame);
+    // a browser can give two frames one time: a pace over no time is no number, and would stay so
+    if (dt <= 0) return;
     this.time += dt;
     const t = this.time;
     const p = this.ms ? Math.min(1, (t - this.start) / this.ms) : 1;
@@ -595,10 +598,9 @@ export class Ocean {
     const camera = Math.max(0, Math.min(this.view - this.zero, this.height - viewport.height));
     const shift = this.waterline - this.zero;
     if (shift !== this.shift) {
-      // the sky reaching up (or cut back) to the screen's top again
+      // the sky and its snow reaching up (or cut back) to the screen's top again
       this.shift = shift;
-      this.sky.style.top = `${-shift}px`;
-      this.sky.style.height = `${this.zero + shift}px`;
+      this.world.style.setProperty("--sky-top", `${-shift}px`);
     }
     this.worldTop = shift - camera;
     this.world.style.transform = `translate3d(0, ${this.worldTop.toFixed(2)}px, 0)`;

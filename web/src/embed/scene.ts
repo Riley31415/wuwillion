@@ -45,11 +45,11 @@ export function startScene(): void {
     built = key;
     line = Math.round(innerHeight * 0.5); // ocean.ts's waterline
     surface = new Surface(line);
-    const sky = box("sky", box("sky-art"), snowfall());
+    const sky = box("sky", box("sky-art"));
     const water = box("water");
     water.style.background = waterBackground(ROUNDS * TIERS[Rarity.Wuwillion].metres);
     sinker = box("sinker", peebNode(DEFAULT_PEEBS[0]!));
-    const world = box("world", sky, water, surface.back, box("snow"), sinker, surface.front);
+    const world = box("world", sky, water, surface.back, snowfall(), box("snow"), sinker, surface.front);
     world.style.height = "100%";
     world.style.setProperty("--surface", `${line}px`);
     const app = document.createElement("main");

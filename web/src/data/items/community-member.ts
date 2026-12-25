@@ -55,6 +55,11 @@ export const CommunityMember = things(Group.CommunityMember, {
   // tool sites: calculators, optimizers, databases, trackers and maps; guide sites that show their calcs count too
   Prydwen: ["Prydwen", [CommunityType.ToolSite], "prydwen.gg"],
   WuwaTracker: ["WuWaTracker", [CommunityType.ToolSite], "wuwatracker.com", { note: "pull tracker and planner" }],
+  Nanoka: ["Nanoka", [CommunityType.ToolSite], "nanoka.cc", { note: "game data database, for other games too" }],
+  WuwaLab: ["WuWa Lab", [CommunityType.ToolSite], "wuwalab", { note: "rotation and damage simulator" }],
+  TheWuwaCalculator: ["The Wuwa Calculator", [CommunityType.ToolSite], "thewuwacalculator.com", "thewuwacalculator"],
+  WutheringTools: ["Wuthering Tools", [CommunityType.ToolSite], "wutheringtools.com", "wutheringtools",
+    "Wuwa Tools", { note: "calculator and optimizer" }],
   ...rarity(Rarity.Uncommon, {
     ChemX32: ["ChemX32", [CommunityType.Theorycrafter, CommunityType.KuroEmployee,
       [CommunityType.Speedrunner, Rarity.Uncommon], [CommunityType.ContentCreator, Rarity.Rare]], "Chem"],
@@ -67,14 +72,10 @@ export const CommunityMember = things(Group.CommunityMember, {
     RiceChan: ["Rice Chan", [CommunityType.ContentCreator], "Rice"],
     // beats the whole game in days, a clever answer beside the endgame runners
     Rhinne: ["Rhinne", [CommunityType.Speedrunner, [CommunityType.ContentCreator, Rarity.Uncommon]]],
-    WuwaLab: ["WuWa Lab", [CommunityType.ToolSite], "wuwalab", { note: "rotation and damage simulator" }],
-    TheWuwaCalculator: ["The Wuwa Calculator", [CommunityType.ToolSite], "thewuwacalculator.com", "thewuwacalculator"],
-    WutheringTools: ["Wuthering Tools", [CommunityType.ToolSite], "wutheringtools.com", "wutheringtools",
-      "Wuwa Tools", { note: "calculator and optimizer" }],
+    Claude: ["Claude", [CommunityType.ToolSite], "Claude AI", "Claude Code", "claude.ai", { note: "Anthropic's AI" }],
     // this game, a clever answer
     WuwillionSite: ["Wuwillion", [CommunityType.ToolSite], "One in a Wuwillion", { note: "this game" }],
     EncoreMoe: ["encore.moe", [CommunityType.ToolSite], "Encore moe", { note: "game data database" }],
-    MapGenie: ["MapGenie", [CommunityType.ToolSite], "Map Genie", "mapgenie.io"],
   }),
   ...rarity(Rarity.Rare, {
     Thundah: ["Thundah", [CommunityType.Theorycrafter]],
@@ -96,6 +97,7 @@ export const CommunityMember = things(Group.CommunityMember, {
     Kazahana: ["Kazahana", [CommunityType.ContentCreator]],
     Frenchtutor: ["frenchtutor_", [CommunityType.ContentCreator], "frenchtutor"],
     Dong: ["Dong", [CommunityType.KuroEmployee], "东策划", "Dong Ce Hua", { note: "senior producer; hosts broadcasts" }],
+    MapGenie: ["MapGenie", [CommunityType.ToolSite], "Map Genie", "mapgenie.io"],
     Phrololab: ["Phrololab", [CommunityType.ToolSite], "phrololab.com", "Riley calcs", "Skittle calcs",
       { note: "calculator and tier list" }],
     TethysGg: ["Tethys.gg", [CommunityType.ToolSite], "Tethys", { note: "Resonator guides and calculated builds" }],
@@ -108,7 +110,7 @@ export const CommunityMember = things(Group.CommunityMember, {
       "Maygi's Damage Calculator"],
     Game8: ["Game8", [CommunityType.ToolSite], "game8.co"],
     ChemX32sSheet: ["ChemX32's Sheet", [CommunityType.ToolSite], "Chem's Sheet", "ChemX32 sheet", "DPR Calc Results"],
-    ChemCalcs: ["ChemCalcs", [CommunityType.ToolSite], "chemcalcs.vercel.app", "Chem calcs"],
+    ChemCalcs: ["ChemCalcs", [CommunityType.ToolSite], "chemcalcs.vercel.app", "Chem calcs", "Chem"],
     Krow: ["Krow", [CommunityType.ContentCreator]],
     AMZ: ["AMZ", [CommunityType.ContentCreator]],
     West: ["west", [CommunityType.ContentCreator]],
@@ -1396,7 +1398,6 @@ export const CommunityMember = things(Group.CommunityMember, {
     TacetLab: ["Tacet Lab", [CommunityType.ToolSite]],
     Resonata: ["Resonata", [CommunityType.ToolSite], "resonata.ca"],
     QiqisNotebook: ["Qiqi's Notebook", [CommunityType.ToolSite], "Qiqi's Notebook map"],
-    Nanoka: ["Nanoka", [CommunityType.ToolSite], "nanoka.cc", { note: "game data database, for other games too" }],
     WUTHERINGTHGL: ["WUTHERING.TH.GL", [CommunityType.ToolSite], "th.gl", "The Hidden Gaming Lair",
       { note: "interactive map and database" }],
     OkWw: ["ok-ww", [CommunityType.ToolSite], "ok-wuthering-waves", { note: "automation bot for combat and dailies" }],

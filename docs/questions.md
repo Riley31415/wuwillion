@@ -25,9 +25,13 @@ A question asks for "a [group] that is or has [things or groups]":
 | `count` | Be linked to at least N of a list: `[[Group.Version, 4]]` means 4 or more versions |
 | `owns` | Be the parent of at least N of a list |
 
-In `any`, `all` and `none`, a group means being in it. In `count` and `owns`, a group or thing given alone is short for
-a list: a group its things, a thing its children. `any`, `all`, `none` and `count` ask for an answer's parents; `owns`
+In `any`, `all` and `none`, a group means being in it. In `count` and `owns`, a group, alone or in a list, is short for
+its things, and a thing given alone for its children. `any`, `all`, `none` and `count` ask for an answer's parents; `owns`
 asks for its children.
+
+`from` only says what fits. What the answers are told by past that goes in `tell`, things or groups, and changes no
+answer or rarity: the banner question has `tell: [Group.Resonator, Group.Weapon]`, so each banner names who and what it
+features. See [Explanations](model.md#explanations).
 
 ## NPCs who are Resonators
 
