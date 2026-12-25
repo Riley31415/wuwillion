@@ -44,28 +44,37 @@ function deal(pool: Question[], random: () => number): Question[] {
   return dive;
 }
 
-/** the `index`th dive of `seed`'s run, dealt from every question: easy and hard ones come back as each runs out */
-export function diveAt(seed: number, index: number): Question[] {
+/** the `index`th dive of `seed`'s run, dealt from every question not `asked` before it: easy and hard ones come back as
+ *  each runs out */
+export function diveAt(seed: number, index: number, asked: readonly Question[] = []): Question[] {
   const random = seeded(seed);
-  const pool = shuffled(QUESTIONS, random);
+  const pool = shuffled(QUESTIONS.filter((q) => !asked.includes(q)), random);
   for (let n = 0; n < index; n++) deal(pool, random);
   return deal(pool, random);
 }
 
-/** the dailies' run: another seed asks other questions every day, the days gone by too */
-export const DAILY_SEED = 49157;
-/** a new endless dive's seed: any but the dailies', whose first dive is day 0's */
+/** the dailies' seeds, from #1: each day the first dive of its own, and past the end the last one's run. The questions'
+ *  order decides what a seed asks: set a day's seed before that day */
+const DAILY_SEEDS = [49157, 1982647, 4298892, 750127, 1824006, 4130831, 1558595];
+export const dailySeed = (index: number): number => DAILY_SEEDS[Math.min(index, DAILY_SEEDS.length) - 1]!;
+/** the prompts of daily `index`: past the seeds' own days, none asked on a day before it while there are others left */
+export function dailyAt(index: number): Question[] {
+  const past = index - DAILY_SEEDS.length - 1;
+  return past < 0 ? diveAt(dailySeed(index), 0)
+    : diveAt(dailySeed(index), past, DAILY_SEEDS.flatMap((seed) => diveAt(seed, 0)));
+}
+/** a new endless dive's seed: any but the dailies', whose first dives are theirs */
 export function newSeed(): number {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0]!;
-  return seed === DAILY_SEED ? newSeed() : seed;
+  return DAILY_SEEDS.includes(seed) ? newSeed() : seed;
 }
-// when Daily Dive #0 began, the release day; each daily starts at its time of day, 00:00 UTC
-const FIRST_DAY = Date.UTC(2026, 11, 24);
+// when Daily Dive #1 began, the release day; each daily starts at its time of day, 00:00 UTC
+const FIRST_DAY = Date.UTC(2026, 11, 25);
 const DAY_MS = 86400000;
 /** today's daily dive number, by UTC: everyone plays the same dive at the same time */
-export const today = (): number => Math.max(0, Math.floor((Date.now() - FIRST_DAY) / DAY_MS));
-/** the `index`th daily's number, as players see it: the first is #0 */
+export const today = (): number => Math.max(0, Math.floor((Date.now() - FIRST_DAY) / DAY_MS)) + 1;
+/** the `index`th daily's number, as players see it */
 export const dailyNumber = (index: number): string => `#${index}`;
 /** the UTC date the `index`th daily starts on, in the reader's own date format */
 export const dailyDate = (index: number): string =>
-  new Date(FIRST_DAY + index * DAY_MS).toLocaleDateString(undefined, { timeZone: "UTC" });
+  new Date(FIRST_DAY + (index - 1) * DAY_MS).toLocaleDateString(undefined, { timeZone: "UTC" });

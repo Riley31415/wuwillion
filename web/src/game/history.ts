@@ -16,9 +16,9 @@ export interface RunAnswer {
 /** a dive as scored on its last answer */
 export interface Run {
   mode: Mode;
-  /** with `index`, the dive's prompts: an endless dive's seed is its own, the daily's is DAILY_SEED */
+  /** with `index`, the dive's prompts: an endless dive's seed is its own, the daily's is its day's */
   seed: number;
-  /** the daily's day; 0 for an endless dive */
+  /** the daily's number, from 1; 0 for an endless dive */
   index: number;
   /** when it was begun, in ms since 1970; missing from older runs */
   started?: number;

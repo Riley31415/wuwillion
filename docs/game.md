@@ -12,9 +12,10 @@ A seed's run deals its dives from one pool of questions and takes out each one a
 questions cannot fill a dive's next prompt, those of that difficulty asked before the dive go back in, and the other
 difficulty's are left alone. The pool never holds a question twice.
 
-- **Daily Dive**: day N of one shared run (`DAILY_SEED`), the same for everyone. Day 0 (#0) is the release day, Dec
-  24 2026 UTC, day 1 is Dec 25, and the day changes for everyone at once, at 00:00 UTC (6 PM US Central, 7 PM in
-  summer).
+- **Daily Dive**: the same for everyone. Each day has its own seed in `DAILY_SEEDS`, from #1 on, picked for a good set
+  that repeats none of the week's questions. Once the list ends, its last seed's run goes on, a dive a day, from a pool
+  without the questions the days before asked. #1 is the release day, Dec 25 2026 UTC, and the day changes for everyone
+  at once, at 00:00 UTC (6 PM US Central, 7 PM in summer).
 - **Endless Dive**: the first dive of a new random seed, never the dailies' own, so it can ask anything. Its link is
   `?seed=` and the seed, in the page's address once it is begun and with its results, and in the text Copy and Share
   send. A seed asks the same questions only while `questions.ts` and the answers it draws from stay the same.

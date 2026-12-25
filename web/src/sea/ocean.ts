@@ -5,7 +5,7 @@ import { Shade } from "./shade.js";
 import { snowfall } from "./snowfall.js";
 import { BELOW as SURFACE_BELOW, Surface } from "./surface.js";
 
-const PX_PER_METRE = 20;
+const PX_PER_METRE = 30;
 export const SIZE = 64; // the peeb's width and height
 // the share of the peeb, up from its bottom, under its depth line: afloat, under the water (Ocean's `below`)
 export const BELOW = 0.2;
@@ -39,8 +39,8 @@ const easeDive: Ease = (t) => (1 - Math.cos(Math.PI * t)) / 2 + DIVE_PACE * t * 
 export const STEP_METRES = 5;
 /** ms the first step takes on top of its own, getting under way */
 const WINDUP_MS = 230;
-/** ms the last steps take on top of theirs, the very last first: a slight ease out */
-const SETTLE_MS = [100, 45, 20];
+/** ms the last steps take on top of theirs, the very last first: a long, even ease out */
+const SETTLE_MS = [300, 115, 75, 52, 37, 25, 15, 8];
 /** the least a step takes, ms: the dive's full pace */
 const STEP_MIN_MS = 55;
 const stepMs = (n: number): number => Math.max(STEP_MIN_MS, 210 * 0.85 ** n);

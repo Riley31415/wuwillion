@@ -11,6 +11,9 @@ The layout follows Krillion's:
 Once answered, the peeb dives, after any convene reveal. The result then takes the card's place, and Next takes the
 answer row's. The end screen shows over the dimmed sea until Surface brings back the start screen.
 
+At the foot of the start screen are the last dive's results and the resonator chooser, with a small grey disclaimer
+under them that Kuro Games has no part in it.
+
 `src/style.css` is the look: dark glass panels, a warm gold accent, diamond markers, and tiers in the game's rarity
 colours. `src/dom.ts` holds the small element helpers.
 
@@ -75,10 +78,10 @@ Deeper down, items cross in place of some schools (`dress` in `ocean.ts`):
   ten, bunched up. They never wear hats. The pictures are in `assets/items/`.
 The emotes are all drawn facing left, so a school swimming right is mirrored: a new one must face left too.
 
-The site's icon is Phoebe without the hat (`assets/peebs/1506.png`): `favicon.ico` at 16, 32 and 48 px, and
-`assets/touch-icon.png` on a night blue for phone home screens. `favicon_christmas.ico` and
-`assets/touch-icon_christmas.png` are the same in the hat; `index.html` and `embed.html` link the ones in use, now the
-Christmas ones.
+The site's icon is Phoebe without the hat (`assets/peebs/1506.png`): `favicon.ico` at 16, 32 and 48 px, cropped in a
+little so she reads larger on a tab, and `assets/touch-icon.png` on a night blue for phone home screens.
+`favicon_christmas.ico` and `assets/touch-icon_christmas.png` are the same in the hat; `index.html` and `embed.html`
+link the ones in use, now the Christmas ones.
 
 ## Convene reveal (`src/fx/convene.ts`)
 

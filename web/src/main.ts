@@ -1,5 +1,5 @@
 import { conveneBurst, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
-import { DAILY_SEED, ROUNDS, dailyDate, dailyNumber, diveAt, newSeed, today } from "./game/dives.js";
+import { ROUNDS, dailyAt, dailyDate, dailyNumber, dailySeed, diveAt, newSeed, today } from "./game/dives.js";
 import { addRun, runs, type Mode, type Run } from "./game/history.js";
 import { findAnswer, nearest } from "./game/match.js";
 import { Ocean, STEP_METRES } from "./sea/ocean.js";
@@ -72,7 +72,8 @@ interface Dive {
 }
 /** the begun dives not finished, the last played at the end */
 const DIVES_KEY = "wuwillion.dive";
-let dive: Dive = { mode: "daily", seed: DAILY_SEED, index: today(), answers: [] };
+const newDaily = (index = today()): Dive => ({ mode: "daily", seed: dailySeed(index), index, answers: [] });
+let dive = newDaily();
 /** what tells one dive, or the run it was scored as, from another */
 type DiveId = Pick<Dive, "mode" | "seed" | "index">;
 const sameDive = (a: DiveId, b: DiveId): boolean => a.mode === b.mode && a.seed === b.seed && a.index === b.index;
@@ -263,7 +264,7 @@ function card(question: Question, ...rest: Node[]): HTMLElement {
 // make a dive the one in play: its prompts drawn again from the seed, its answers looked up by name
 function take(saved: Dive): void {
   dive = saved;
-  round = diveAt(saved.seed, saved.index);
+  round = saved.mode === "daily" ? dailyAt(saved.index) : diveAt(saved.seed, saved.index);
   results.length = 0;
   const answers = saved.answers.slice(0, round.length);
   results.push(...answers.map((name, i) => round[i]!.answers.find((a) => a.name === name)));
@@ -288,7 +289,7 @@ function lastUnfinished(): Dive | undefined {
 function nextDive(seed?: number): void {
   const last = seed === undefined ? lastUnfinished() : undefined;
   if (last) return take(last);
-  const daily: Dive = { mode: "daily", seed: DAILY_SEED, index: today(), answers: [] };
+  const daily = newDaily();
   const next: Dive = seed === undefined && !runs().some((run) => sameDive(run, daily))
     ? daily : { mode: "endless", seed: seed ?? newSeed(), index: 0, answers: [] };
   take(loadDives().find((d) => sameDive(d, next)) ?? next);
@@ -332,7 +333,8 @@ function showStart(): void {
     box("begin-wrap", start,
       box("meta", `${round.length - results.length} questions`, el("span", "◆"), `${SECONDS} seconds each`,
         ...(seeded ? [box("meta-seed", el("span", "◆"), `Seed ${dive.seed}`)] : []))),
-    box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab));
+    box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab),
+    box("disclaimer", "Not affiliated with or endorsed by Kuro Games"));
   // Safari scrolls late, to whatever has the focus by then: the end of the results, if they open over this
   start.focus({ preventScroll: true });
 }
