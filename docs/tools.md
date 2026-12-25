@@ -21,8 +21,8 @@ as an answer's is, with the same leeway; its number is never changed.
 
 ## Embed image editor (`embed.html`, `src/embed/`)
 
-`/embed.html` makes `assets/embed.png`, the picture link embeds show. Its scene is the start screen as the page lays it
-out in a window the size of the editor's own: the title and tagline in the night sky, and the default peeb afloat on
+`/embed.html` makes `assets/embed.png`, the picture link embeds' own is cut from. Its scene is the start screen as the
+page lays it out in a window the size of the editor's own: the title and tagline in the night sky, and the default peeb afloat on
 the waves. The preview shows it through a camera at the image's shape. The scene sits in a frame (`embed.html?scene`),
 and the sliders under it hold every moving part at one moment:
 
@@ -41,7 +41,12 @@ asks the dev server for `/__embed.png`: `tools/embed_shot.py` opens the scene in
 that moment. It screenshots the camera's part at twice the image's size and scales it down to 1200×630, so zoomed parts
 stay sharp. It needs `tools/dev.py`, because a browser's own copy of the page (an SVG `foreignObject`) drops a letter of
 the title's gradient now and then. Copy the saved file over `assets/embed.png` to use it. `assets/embed_christmas.png`
-is the same picture with the santa hat on; `og:image` in `index.html` links the one in use, now the Christmas one.
+is the same picture with the santa hat on.
+
+Link embeds show `assets/embed-small.png` or `assets/embed-small_christmas.png`, cut from those two at (60, 90) to
+(1120, 612) and scaled to 260×128: Discord shows a picture at its own size, up to 400 px wide, so a small file keeps
+the embed small. `og:image` in `index.html` links the one in use, now the Christmas one. `theme-color` is the bar
+beside it, the site's `--gold`.
 
 ## Dev server (`tools/dev.py`)
 
