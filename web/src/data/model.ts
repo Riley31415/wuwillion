@@ -243,8 +243,8 @@ function asker(pool: Pool) {
 }
 
 /** every thing of the clauses with the clause it is of, at its base through the first link of the clause it has (an
- * `owns` clause's link the answer's own member). One alone is a One in a Wuwillion, the best of the rarest: one its
- * link rated, then one with the fewest parents (the least told of), then the earliest link's */
+ * `owns` clause's link the answer's own member). One alone is a One in a Wuwillion, the best of the rarest: of those
+ * their links rated the earliest link's, else the one with the fewest parents (the least told of) */
 function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Clause }[] {
   const { ix, isGroup, via, has, listOf, askedBy, fits } = asker(pool);
   const ownedBy = (c: Clause): (Thing | Group)[] => (c.owns ?? []).flatMap(([of]) => listOf(of));
@@ -264,8 +264,8 @@ function rate(pool: Pool, from: readonly Clause[]): { answer: Rated; clause: Cla
         : placeIn(ix.children.get(by)!.map(([m]) => m), e.thing),
       clause.group ? placeIn(ix.groups.get(clause.group)!.keys(), e.thing) : at,
     ];
-    const rank = [link?.[1] || rarity !== baseOf(e) ? 0 : 1, ix.parents.get(e.thing)!.size,
-      asked ? order.indexOf(asked) : order.length, ...place];
+    const [parents, asks] = [ix.parents.get(e.thing)!.size, asked ? order.indexOf(asked) : order.length];
+    const rank = [...link?.[1] || rarity !== baseOf(e) ? [0, asks, parents] : [1, parents, asks], ...place];
     // whose it is (OWNERS), then what its clause asks by that it has or owns
     const owners = (ix.groupsOf.get(e.thing) ?? []).flatMap((g) => OWNERS[g] ?? [])
       .flatMap((g) => [...ix.parents.get(e.thing)!.keys()].filter((p) => ix.groups.get(g)!.has(p)));

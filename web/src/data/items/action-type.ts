@@ -22,10 +22,14 @@ export const ActionType = things(Group.ActionType, {
     CoordinatedAttackActionType: ["Coordinated Attack", [], "Coord Attack", "Coord", "Coords"],
   }),
   ...rarity(Rarity.Rare, {
-    TuneBreak: ["Tune Break"],
+    TuneBreak: ["Tune Break", [], { note: "cast on an enemy at full Off-Tune" }],
     Dash: ["Dash", [], "Dashing", "Running", "Sprint", "Sprinting"],
     MidAirAttack: ["Mid-air Attack", [], "Mid-air", "Aerial Attack", "Aerial", "Plunging Attack",
       "Plunging", "Plunge", "Jump Attack"],
+  }),
+  ...rarity(Rarity.Elusive, {
+    // the Pistols' aiming state, a heading of its own in Ciaccona's kit
+    AimedAttack: ["Aimed Attack", [], "Aimed Shot", "Aimed", "Aim", "Aiming", "Aiming Mode"],
   }),
   ...rarity(Rarity.Wuwillion, {
     Jump: ["Jump", [], "Jumping"],

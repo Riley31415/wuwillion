@@ -5,8 +5,8 @@ import { Rarity } from "../tiers.js";
 export const ResonatorArchetype = things(Group.ResonatorArchetype, {
   Healing: ["Healing", [], "Heal", "Heal over Time", "Healer", "Healers", "Sustain"],
   Shield: ["Shielding", [], "Shield", "Shield Stacking"],
-  SpectroFrazzle: ["Spectro Frazzle"],
-  AeroErosion: ["Aero Erosion"],
+  SpectroFrazzle: ["Spectro Frazzle", [], { note: "Rover: Spectro, Phoebe, Zani" }],
+  AeroErosion: ["Aero Erosion", [], { note: "Rover: Aero, Cartethyia, Ciaccona" }],
   // how a team shares its time on field, as players name it
   Hypercarry: ["Hypercarry"],
   Quickswap: ["Quickswap", [], "Quick Swap", "QS"],
@@ -22,7 +22,7 @@ export const ResonatorArchetype = things(Group.ResonatorArchetype, {
     HasCoordinatedAttack: ["Coordinated Attack", [], "Has a Coordinated Attack", "Coord Attack", "Coord", "Coords"],
     // the game's six (Spectro Frazzle, Aero Erosion, Havoc Bane, Fusion Burst, Electro Flare, Glacio Chafe): a
     // Resonator of one is of this too, as is one raising their max stacks
-    NegativeStatus: ["Negative Status"],
+    NegativeStatus: ["Negative Status", [], { note: "Spectro Frazzle, Aero Erosion and the like" }],
     DualDPS: ["Dual DPS", [], "Dual Carry", "Double DPS", "Two DPS"],
     Unison: ["Unison", [], "Unison Response", { note: "Hsin, Suoming, Jinhsi" }],
     TuneStrain: ["Tune Strain", [], { note: "Denia, Qingxiao, Luuk Herssen, Mornye, Lynae" }],

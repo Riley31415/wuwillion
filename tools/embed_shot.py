@@ -19,9 +19,9 @@ SUPERSAMPLE = 2
 
 # the small pictures: their size, and the part of a window shown there; a window this short has the sea close under the
 # title, as the page lays it out
-SMALL_SIZE = (260, 96)
-SMALL_WINDOW = {"width": 1100, "height": 584}
-SMALL_PART = {"x": 185, "y": 53, "width": 730, "height": 270}
+SMALL_SIZE = (260, 106)
+SMALL_WINDOW = {"width": 1100, "height": 664}
+SMALL_PART = {"x": 185, "y": 65, "width": 730, "height": 298}
 SMALL_STATE = {"waves": 32.04, "title": 1680, "glitch": [0, 0, 0, 0], "float": 0.8, "waterline": 0.5, "zoom": 1,
                **SMALL_WINDOW}
 # the scene at a moment, once its fonts and pictures are in and it has been drawn

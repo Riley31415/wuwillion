@@ -44,11 +44,11 @@ stay sharp. It needs `tools/dev.py`, because a browser's own copy of the page (a
 the title's gradient now and then. Copy the saved file over `assets/embed.png` to use it. `assets/embed_christmas.png`
 is the same picture with the santa hat on.
 
-Link embeds show a smaller picture, `assets/embed-small.png` or `assets/embed-small_christmas.png`, 260×96: Discord
+Link embeds show a smaller picture, `assets/embed-small.png` or `assets/embed-small_christmas.png`, 260×106: Discord
 shows a picture at its own size, up to 400 px wide, so a small file keeps the embed small. `python tools/embed_shot.py`
 draws both from the same scene (the dev server must be up), in a window short enough that the sea sits close under the
-title. `og:image` in `index.html` links the one in use, now the Christmas one; raise its `?v=` when the picture
-changes, as Discord keeps the old one by its address. `theme-color` is the bar beside it, the site's `--gold`.
+title. `og:image` in `index.html` links the one in use, now the Christmas one. `theme-color` is the bar beside
+it, the site's `--gold`.
 
 ## Dev server (`tools/dev.py`)
 

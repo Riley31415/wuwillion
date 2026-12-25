@@ -16,8 +16,6 @@ export const Bundle = things(Group.Bundle, {
     "Battle Pass Insider Channel",
     "Paid Battle Pass", "Premium Battle Pass", "Paid BP", "Premium BP", "Insider Podcast",
     { note: "Pioneer Podcast paid tier" }],
-  ConnoisseurChannel: ["Connoisseur Channel", [[Currency.RealMoney, undefined, "$19.99"], Version.V1_0], "Connoisseur",
-    "Battle Pass Connoisseur Channel", { note: "Pioneer Podcast top tier" }],
   // the shop's Lunite top-ups: Lunite itself is not sold, only these
   Lunite60: ["60 Lunite", [[Currency.RealMoney, undefined, "$0.99"]], "Lunite", "60 Lunites", "Lunite x60"],
   Lunite300: ["300 Lunite", [[Currency.RealMoney, undefined, "$4.99"]], "Lunite", "300 Lunites", "Lunite x300"],
@@ -25,6 +23,10 @@ export const Bundle = things(Group.Bundle, {
   Lunite1980: ["1980 Lunite", [[Currency.RealMoney, undefined, "$29.99"]], "Lunite", "1980 Lunites", "Lunite x1980"],
   Lunite3280: ["3280 Lunite", [[Currency.RealMoney, undefined, "$49.99"]], "Lunite", "3280 Lunites", "Lunite x3280"],
   Lunite6480: ["6480 Lunite", [[Currency.RealMoney, undefined, "$99.99"]], "Lunite", "6480 Lunites", "Lunite x6480"],
+  ...rarity(Rarity.Uncommon, {
+    ConnoisseurChannel: ["Connoisseur Channel", [[Currency.RealMoney, undefined, "$19.99"], Version.V1_0],
+      "Connoisseur", "Battle Pass Connoisseur Channel", { note: "Pioneer Podcast top tier" }],
+  }),
   ...rarity(Rarity.Rare, {
     WeeklySubscription: ["Weekly Subscription", [Currency.RealMoney, Version.V3_1], "Weekly Pass",
       "New Voyage Weekly Subscription", { note: "login rewards over 15 days" }],

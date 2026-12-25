@@ -17,7 +17,7 @@ The old 4★ Epic has been merged into Elusive and is left commented out in the 
 6★ again, and the 6★ convene reveal and cue (kept unused) play for a One in a Wuwillion.
 
 Each tier's `share` is a model of how often divers end on it, since there are no real scores yet. The end screen's
-curve uses it.
+curve uses it: an average dive is 240 m.
 
 ## Choosing rarities
 
@@ -33,6 +33,9 @@ Nightmare echo, and Mech Abomination, the launch boss whose echo no one equips.
 **Too Clever** is the answer everyone expects to be rare, so everyone gives it. Examples are the famous unused
 characters (Lingyang, Yuanwu, Jianxin) and trick answers (Aemeath as a tall model, for her Mech). An answer that is
 only somewhat less named than the commons is Rare, not Too Clever.
+
+In a question of Resonators, short lists as they are, the One in a Wuwillion is usually a 4★ one (Danjin of the Swords,
+Taoqi of Havoc), unless none fits.
 
 The size of the list matters. A long one (regions, songs, materials) is mostly Elusive. A short one has less room for
 rare answers, because the category itself is better known: an Elusive there needs a real reason.
@@ -63,8 +66,13 @@ One in a Wuwillion, the best of the rarest is raised to it; any other One in a W
 is:
 
 1. one whose link sets a rarity or made it rarer, over one at its base;
-2. then the one with the fewest parents, the least told of;
-3. then the one through the earliest link, then the first of that parent's children, then the first in its group.
+2. then, of those whose links did, the one through the earliest link the question asks by; of those at their base, the
+   one with the fewest parents, the least told of;
+3. then the other of those two, then the first of that parent's children, then the first in its group.
+
+So each element and weapon type has one Resonator its link rates One in a Wuwillion, and a pair's is that of the one it
+names first (Youhu in "Glacio or Aero"). `turns()` in `src/data/questions.ts` shares out who is first: each weapon type
+twice, each element twice or three times.
 
 So a question asked by one link, such as the Resonators who heal, keeps a link-rated One in a Wuwillion over the base
 ones, and among base ones the least linked.

@@ -2,8 +2,8 @@ import { Group } from "../group.js";
 import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
 
-// what an event is, each a parent of its events: the Events menu's Permanent or Limited, or a game mode (endgame's
-// among them) or a domain; then what the Events menu's tag says it has you do, one for a whole series
+// what an event is, each a parent of its events: Permanent or Limited, a game mode (endgame's, and a minigame or puzzle
+// event) or a domain; then what the Events menu's tag says it has you do, one for a whole series
 export const ActivityType = things(Group.ActivityType, {
   PermanentEvent: ["Permanent Event", [], "Permanent"],
   LimitedEvent: ["Limited Event", [], "Limited", "Limited-Time Event", "Time-Limited Event"],

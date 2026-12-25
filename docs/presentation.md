@@ -6,7 +6,8 @@ The layout follows Krillion's:
 
 - a diamond per prompt, centred at the top
 - the depth (the score) on the left, level with the peeb
-- End dive top left, in red: back to the start screen, the dive saved to be resumed
+- top left, the credits on the start screen alone, and while diving End dive, in red: back to the start screen, the
+  dive saved to be resumed
 - the prompt card above the peeb, and the answer row below it (timer ring, answer box, Dive)
 
 Once answered, the peeb dives, after any convene reveal. The result then takes the card's place, and Next takes the
@@ -17,6 +18,9 @@ under them that Kuro Games has no part in it.
 
 `src/style.css` is the look: dark glass panels, a warm gold accent, diamond markers, and tiers in the game's rarity
 colours. `src/dom.ts` holds the small element helpers.
+
+`src/credits.ts` is the credits' list: where to report a bug, and who made the icons, sounds and font. The peebs with an
+`artist` note are listed by it, with their pictures. Anything new that someone else made goes in it, and in `LICENSE.md`.
 
 Small screens keep the same layout, with these differences:
 
@@ -101,8 +105,8 @@ screen, smaller on a small one so they fit beside the question diamonds and over
 - **Effects**: the game's 5★ convene cue, glass bells for each tier, and a soft knock for an answer not accepted.
 - **Dings**: a bubble and a short chirp, Krillion's, as each 5 m step of a dive ends, climbing the pentatonic scale from
   C4 as Minellion's do.
-- **Water**: bubbles while the peeb moves, and a splash as it lands or surfaces: Wikimedia Commons recordings, credited
-  in the mute button's tooltip.
+- **Water**: bubbles while the peeb moves, and a splash as it lands or surfaces: Wikimedia Commons recordings, named in
+  the credits.
 
 A hidden tab makes no sound. Each sound has a WAV fallback for browsers without an Opus decoder. The asset scripts are
 `tools/sound_assets.py` and `tools/recording_assets.py`.

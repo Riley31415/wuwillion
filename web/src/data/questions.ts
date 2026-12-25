@@ -97,9 +97,13 @@ const withoutNumbers = (items: Rated[]): string[] =>
 const article = (word: string): string => (/^[AEIOU]/.test(word) ? "an" : "a");
 // every pair of the items, in their order
 const pairs = <T>(items: T[]): [T, T][] => items.flatMap((a, i) => items.slice(i + 1).map((b): [T, T] => [a, b]));
-// every pair, ordered round the circle of the items so each comes first about as often (twice each, of five)
-const turns = <T>(items: T[]): [T, T][] => pairs(items).map(([a, b]): [T, T] =>
-  ((items.indexOf(b) - items.indexOf(a)) * 2 <= items.length ? [a, b] : [b, a]));
+// every pair, ordered round a circle of the items so each comes first about as often (twice each, of five): the first
+// asked gives the pair's One in a Wuwillion
+const turns = <T>(items: T[], circle = items): [T, T][] => pairs(items).map(([a, b]): [T, T] => {
+  const ahead = (circle.indexOf(b) - circle.indexOf(a) + circle.length) % circle.length;
+  return ahead * 2 < circle.length || (ahead * 2 === circle.length && circle.indexOf(a) < circle.indexOf(b))
+    ? [a, b] : [b, a];
+});
 
 // a cosmetic of a kind, every other cosmetic refused; the vehicles' kinds
 const cosmetic = (type: Thing): Clause => ({ group: Group.Cosmetic, any: [type] });
@@ -112,6 +116,9 @@ const PAIRED_WEAPON_TYPES = [WeaponType.Broadblade, WeaponType.Sword, WeaponType
   WeaponType.Gauntlets, WeaponType.Rectifier];
 const PAIRED_ELEMENTS = [ResonatorType.Havoc, ResonatorType.Fusion, ResonatorType.Aero,
   ResonatorType.Electro, ResonatorType.Glacio, ResonatorType.Spectro];
+// the elements' turns: Glacio before Aero, as Youhu is rarer than Jianxin
+const ELEMENT_CIRCLE = [ResonatorType.Havoc, ResonatorType.Fusion, ResonatorType.Glacio,
+  ResonatorType.Electro, ResonatorType.Aero, ResonatorType.Spectro];
 
 // an echo has a cost, a class or an echo trait; a boss is whatever is fought in a Hologram,
 // the Tower or a Matrix, rated by the first of those it has
@@ -174,7 +181,7 @@ const SPECS: QuestionSpec[] = [
     refuse: [...RESONATOR, ActionType.OutroSkill],
     decoys: ["Shielding", "Shield", ...withoutNumbers(query(POOL, [{ group: Group.OutroEffect }]))],
   },
-  ...pairs(PAIRED_ELEMENTS).map(([a, b]) => elementPair(a, b)),
+  ...turns(PAIRED_ELEMENTS, ELEMENT_CIRCLE).map(([a, b]) => elementPair(a, b)),
   {
     prompt: "Name a 4★ weapon in Wuthering Waves", family: Family.Weapon,
     from: weapons({ all: [WeaponType.FourStarWeapon, PAIRED_WEAPON_TYPES] }),
@@ -507,11 +514,10 @@ export const QUESTIONS: Question[] = SPECS.map((spec) => ask(POOL, spec));
 
 // a question has exactly one One in a Wuwillion answer, and at least one of every other rarity but the miss
 for (const q of QUESTIONS) {
-  // off while links are re-rated after the rework
-  // const top = q.answers.filter((a) => a.rarity === Rarity.Wuwillion).length;
-  // if (top !== 1) throw new Error(`"${q.prompt}" has ${top} One in a Wuwillion answers, not 1`);
-  // const missing = Object.values(Rarity).filter((r) => r !== Rarity.Miss && !q.answers.some((a) => a.rarity === r));
-  // if (missing.length) {
-  //   throw new Error(`"${q.prompt}" has no ${missing.map((r) => TIERS[r].label).join(", ")} answer`);
-  // }
+  const top = q.answers.filter((a) => a.rarity === Rarity.Wuwillion).length;
+  if (top !== 1) throw new Error(`"${q.prompt}" has ${top} One in a Wuwillion answers, not 1`);
+  const missing = Object.values(Rarity).filter((r) => r !== Rarity.Miss && !q.answers.some((a) => a.rarity === r));
+  if (missing.length) {
+    throw new Error(`"${q.prompt}" has no ${missing.map((r) => TIERS[r].label).join(", ")} answer`);
+  }
 }

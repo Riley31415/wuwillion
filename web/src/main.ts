@@ -3,7 +3,8 @@ import { ROUNDS, dailyAt, dailyDate, dailyNumber, dailySeed, diveAt, newSeed, to
 import { addRun, runs, type Mode, type Run } from "./game/history.js";
 import { findAnswer, nearest } from "./game/match.js";
 import { Ocean, STEP_METRES } from "./sea/ocean.js";
-import { DEV_KEY, box, button, el, tinted } from "./dom.js";
+import { creditsButton } from "./credits.js";
+import { DEV_KEY, box, button, el, menu, outLink, tinted } from "./dom.js";
 import { titleBlock } from "./title.js";
 import { WINTER, winterToggle } from "./winter.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, dressPeeb, eraOf, peebNode, type Peeb } from "./sea/peebs.js";
@@ -124,9 +125,10 @@ const screen = box("screen");
 app.append(screen);
 const corner = soundControls();
 if (WINTER) corner.prepend(winterToggle());
-// the corner across from it: End dive, there while the dive has a prompt left (show)
+// the corner across from it: the credits on the start, End dive while the dive has a prompt left (show)
+const credits = creditsButton();
 const endButton = button("End dive", "end-dive", endDive);
-const leftCorner = box("left-corner", endButton);
+const leftCorner = box("left-corner", credits, endButton);
 document.body.append(corner, leftCorner);
 startBubbles(() => ocean.speed);
 ocean.splashed = splash;
@@ -160,32 +162,16 @@ const picks = inOrder.map((p) => {
   return pick;
 });
 // the artist's credit, worded and linked as on phrololab
-const artist = el("a", "@yumetheyumyum");
-artist.href = "https://carrotbang.carrd.co/";
-artist.target = "_blank";
-artist.rel = "noopener";
-artist.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9'
-  + 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>');
-artist.setAttribute("aria-label", "@yumetheyumyum (opens in a new tab)");
+const artist = outLink("@yumetheyumyum", "https://carrotbang.carrd.co/");
 const credit = box("picker-credit", "Most icons by ", artist);
 // the peebs not by @yumetheyumyum, a line for each note: "Brant, Lupa, …: artist unknown"
 const notes = [...new Set(PEEBS.flatMap((p) => p.artist ?? []))];
 credit.title = notes.map((n) => `${PEEBS.filter((p) => p.artist === n).map((p) => p.name).join(", ")}: ${n}`)
   .join("\n");
-const picker = el("dialog");
-picker.className = "picker";
-picker.append(
-  box("picker-head", box("picker-title", "Choose your resonator"), credit,
-    button("×", "picker-close", () => picker.close())),
-  box("peeb-grid", ...picks.flatMap((pick, i) => {
-    const era = eraOf(inOrder[i]!);
-    return i && era === eraOf(inOrder[i - 1]!) ? [pick] : [box("era", el("span", era)), pick];
-  })),
-);
-// a click on the backdrop, outside the panel, closes it
-picker.addEventListener("click", (e) => {
-  if (e.target === picker) picker.close();
-});
+const picker = menu("peebs", "Choose your resonator", [credit], box("peeb-grid", ...picks.flatMap((pick, i) => {
+  const era = eraOf(inOrder[i]!);
+  return i && era === eraOf(inOrder[i - 1]!) ? [pick] : [box("era", el("span", era)), pick];
+})));
 document.body.append(picker);
 
 if (DEV) {
@@ -222,6 +208,7 @@ let clock = 0;
 function show(phase: string, at: number, ...kids: Node[]): void {
   clearInterval(clock);
   app.dataset.phase = phase;
+  credits.hidden = phase !== "intro";
   endButton.hidden = !(phase === "answering" || phase === "feedback") || results.length === round.length;
   ocean.think(phase === "answering");
   ocean.grabbable = phase !== "done";
@@ -341,7 +328,7 @@ function showStart(): void {
   show("intro", 0,
     titleBlock(),
     box("begin-wrap", start,
-      box("meta", `${round.length - results.length} questions`, el("span", "◆"), `${SECONDS} seconds each`,
+      box("meta", `${round.length} questions`, el("span", "◆"), `${SECONDS} seconds each`,
         ...(seeded ? [box("meta-seed", el("span", "◆"), `Seed ${dive.seed}`)] : []))),
     box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab),
     box("disclaimer", "Not affiliated with or endorsed by Kuro Games"));
@@ -604,9 +591,14 @@ function showFeedback(reveal: boolean): void {
   }
 }
 
-// leave the dive for the start screen, saved to be resumed there
+// leave the dive for the start screen, saved to be resumed there; an endless one with nothing answered is thrown away
 function endDive(): void {
-  if (asking()) saveDive();
+  if (dive.mode === "endless" && !results.length) {
+    saveDive(false);
+    nextDive();
+  } else if (asking()) {
+    saveDive();
+  }
   ocean.diveTo(0);
   showStart();
 }

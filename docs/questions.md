@@ -58,6 +58,6 @@ also builds every pair of elements or weapon types with `pairs()` and `turns()`.
 
 ## The One in a Wuwillion check
 
-Each question has exactly one One in a Wuwillion answer (see [Rarity](rarity.md)), and should have at least one
-answer of every other rarity. The checks for both are at the end of `questions.ts`, commented out while links are
-being re-rated.
+Each question has exactly one One in a Wuwillion answer (see [Rarity](rarity.md)), and at least one answer of every
+other rarity. The end of `questions.ts` checks both and refuses to load when a question fails, so a re-rating or a new
+question that empties a tier must fill it again.

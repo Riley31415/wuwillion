@@ -9,11 +9,13 @@ export const CosmeticType = things(Group.CosmeticType, {
   ResonatorAppearance: ["Resonator Appearance", [Currency.Lunite], "Resonator Skin", "Skin", "Outfit",
     "Resonator Outfit", "Costume", "Character Skin", "Character Outfit", "Premium Outfit", "Deluxe Outfit",
     "Signature Outfit", "Appearance", "Clothes", "Clothing"],
+  ...rarity(Rarity.Uncommon, {
+    PhantomEcho: ["Phantom Echo", [], "Phantom", "Echo Skin", "Phantom Skin"],
+  }),
   ...rarity(Rarity.Rare, {
     WeaponProjection: ["Weapon Projection", [], "Projection", "Weapon Skin", "Weapon Outfit", "Weapon Appearance",
       "Weapon Cosmetic", { note: "one weapon's look on any other of its type" }],
     GliderSkin: ["Glider Skin", [], "Glider", "Wings", "Wing Skin", "Flight Skin", "Paraglider"],
-    PhantomEcho: ["Phantom Echo", [], "Phantom", "Echo Skin", "Phantom Skin"],
     BikeLivery: ["Bike Livery", [], "Livery", "Custom Livery", "Motorbike Livery", "Vehicle Livery", "Bike Skin",
       "Motorbike Skin", "Motorcycle Skin", "Motor Skin", "Vehicle Skin", "Liveries", "Paint Job",
       { note: "a design for the motorbike's fenders, front and rear" }],

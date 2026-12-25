@@ -21,6 +21,33 @@ export function button(text: string, cls: string, onClick: () => void): HTMLButt
   return b;
 }
 
+/** a link to another site, opening in a new tab, with the mark for it after */
+export function outLink(text: string, href: string): HTMLAnchorElement {
+  const a = el("a", text);
+  a.className = "out-link";
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9'
+    + 'M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>');
+  a.setAttribute("aria-label", `${text} (opens in a new tab)`);
+  return a;
+}
+
+/** a menu over the dimmed page: its title, what else its head holds, a × and `body`; a click outside closes it too */
+export function menu(cls: string, title: string, inHead: Node[], ...body: Node[]): HTMLDialogElement {
+  const dialog = el("dialog");
+  dialog.className = `picker ${cls}`;
+  const close = button("×", "picker-close", () => dialog.close());
+  close.setAttribute("aria-label", "Close");
+  dialog.append(box("picker-head", box("picker-title", title), ...inHead, close), ...body);
+  // a click on the backdrop, outside the panel
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  return dialog;
+}
+
 /** A corner button: `draw` its icon, and its label and tooltip from `label`, again after each click. */
 export function iconToggle(
   className: string, label: () => string, draw: () => string, click: () => void,

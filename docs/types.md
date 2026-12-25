@@ -10,7 +10,7 @@ question can then ask for "an item of type X" (a clause on the item group with `
 | Material, Consumable, Weapon | Item Source, where it comes from: Enemy Drop, Boss Drop, Weekly Boss Material, Forgery Drop, Overworld Collection (picked up in the world, by the game's own list of an item's sources), Synthesizable, Forgeable | `item-source.ts` |
 | Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts and others | `cosmetic-type.ts` |
 | Quest | Quest Type: Main, Main Quest Part (a part of an act: the act is the Main Quest), Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
-| Activity (events, game modes, domains) | Activity Type: Permanent, Limited, Game Mode, Endgame, Domain, and what an event has you do | `activity-type.ts` |
+| Activity (events, game modes, domains) | Activity Type: Permanent, Limited, Game Mode (an event that is a minigame or puzzle too), Endgame, Domain, and what an event has you do | `activity-type.ts` |
 | Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-type.ts` |
 | Resonator | Resonator Type: element, stars, body model, and traits such as an exploration mechanic | `resonator-type.ts` |
 | Resonator | Resonator Archetype: Healing, Shielding, Coordinated Attack and team statuses, each link noted with why; Hypercarry, Quickswap and Dual DPS are names alone, with no Resonators | `resonator-archetype.ts` |

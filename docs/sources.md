@@ -5,11 +5,12 @@ is from the live 4.0.8 build (Dec 22 2026). A price that no source gives is left
 
 | Data | Source |
 |------|--------|
-| Game tables (quests, items, regions, events, crafting, dialogue, 4.0's weapons and echoes) | The public datamine at github Arikatsu/WutheringWaves_Data, a branch for each version |
+| Game tables (quests, items, regions, events, crafting, dialogue, 4.0's weapons and echoes, and the effects and descriptions noted on dishes, consumables, weapons, statuses, enemies, regions and factions) | The public datamine at github Arikatsu/WutheringWaves_Data, a branch for each version |
 | Tower, Matrix and Wastes seasons | The same datamine's floor, wave and token tables |
 | Weapons, sonata sets, bosses, echoes | encore.moe's weapon, echo and monster lists, checked against nanoka |
 | Skills, Outros, movement kits | encore.moe's and nanoka's character text |
 | Kits, stats, 500% attacks | phrololab's kits and encore.moe's stat names |
+| Phantom echoes | The datamine's item access paths, then the wiki's event and store pages and Game8's phantom list |
 | Skins and accessories | encore.moe's character and item data, and gamewith's accessory list |
 | Banners | The fandom wiki's Convene list, and Kuro's Version Preview for 4.0's |
 | Companion Stories, factions, dishes, ingredients, supply packs, exploration challenges | The wiki's page for each |

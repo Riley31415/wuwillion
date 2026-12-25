@@ -12,7 +12,14 @@ Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
 - A boss's class: Overlord Class or Calamity Class.
 
 It also names what its Echo Skill does (transforms, summons or buffs the team), and "Nightmare Echo" marks a Nightmare
-form, which is a thing of its own. Phantom echoes are cosmetics (see [Type patterns](types.md)).
+form, which is a thing of its own. Phantom echoes are cosmetics (see [Type patterns](types.md)): each names the event or
+quest it is from, and its note says any other way it is got and the version that added it.
+
+An enemy's own note says what it is, from its in-game description. The Nightmare forms share one description, so theirs
+says what the echo does instead.
+
+A note on a transforms or summons link quotes the first few words of the echo's in-game skill text (encore.moe), in “ ”,
+with "..." where it is cut short.
 
 ## Endgame seasons
 

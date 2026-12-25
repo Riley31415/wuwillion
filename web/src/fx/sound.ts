@@ -396,15 +396,11 @@ function loop(name: string, out: AudioNode): Promise<AudioBufferSourceNode> {
 // a speaker, crossed out while muted
 const speaker = (): string => '<path d="M4 9h4l5-4v14l-5-4H4z"/>'
   + (muted ? '<path d="M16 9l6 6M22 9l-6 6"/>' : '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');
-/** the recordings, credited in the button's tooltip */
-const CREDIT = "Water bubbles chortling by stephan (public domain), "
-  + "Jump into Water by Gravity Sound (CC BY 4.0), from Wikimedia Commons";
-
 /** The mute button, silencing every sound: the page places it. */
 export function soundControls(): HTMLElement {
   const controls = document.createElement("div");
   controls.className = "sound";
-  const mute = iconToggle("mute", () => `${muted ? "Unmute" : "Mute"} sound\n${CREDIT}`, speaker, () => {
+  const mute = iconToggle("mute", () => (muted ? "Unmute sound" : "Mute sound"), speaker, () => {
     muted = !muted;
     localStorage.setItem(MUTED_KEY, muted ? "1" : "0");
     out.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.05);

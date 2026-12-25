@@ -1,0 +1,53 @@
+import { box, el, iconToggle, menu, outLink } from "./dom.js";
+import { PEEBS, peebNode, picture } from "./sea/peebs.js";
+
+const COMMONS = "https://commons.wikimedia.org/wiki/File:";
+/** a picture, its name on hover */
+function pictured(node: HTMLElement, name: string): HTMLElement {
+  node.title = name;
+  return node;
+}
+/** the peebs so named, hatless, as the hat is another artist's */
+const peebs = (...names: string[]): HTMLElement[] =>
+  names.map((name) => pictured(peebNode(PEEBS.find((p) => p.name === name)!.file, true, null), name));
+/** some of @yumetheyumyum's, shown as examples, the rest counted */
+const BY_YUME = ["Phrolova", "Anna", "Iya", "Gordia", "Shorekeeper", "Carlotta", "Camellya", "Zani"];
+const MORE = PEEBS.filter((p) => !p.artist).length - BY_YUME.length;
+/** who made what the site uses, by section, and where to report a bug */
+const CREDITS: [string, (string | Node)[][]][] = [
+  ["Bugs and suggestions", [
+    [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new")],
+    ["Or message ", el("b", "@rileyy._."), " on Discord"],
+  ]],
+  ["Art", [
+    ["Most resonator icons by ", outLink("@yumetheyumyum", "https://carrotbang.carrd.co/")],
+    [box("credits-pics", ...peebs(...BY_YUME)), `+ ${MORE} more...`],
+    ["Artist unknown or account deleted: ", box("credits-pics",
+      ...peebs(...PEEBS.filter((p) => p.artist).map((p) => p.name)),
+      pictured(picture("./assets/santa-hat.png", "", true), "Santa hat"))],
+  ]],
+  ["Sound", [
+    [outLink("Water bubbles chortling", `${COMMONS}Water_bubbles_chortling.ogg`), " by stephan (public domain)"],
+    [outLink("Jump into Water", `${COMMONS}Jump_into_Water_(Gravity_Sound).mp3`), " by Gravity Sound (",
+      outLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), "), shortened"],
+  ]],
+  ["Font", [[outLink("Lagu Sans", "https://alessiolaiso.com/lagu-sans"), " by Alessio Laiso"]]],
+  ["Inspired by", [
+    [outLink("Krillion", "https://krillion.io/")], [outLink("Minellion", "https://minellion.io/")],
+  ]],
+  ["Wuthering Waves", [
+    ["The game, its names, art and sounds belong to Kuro Games. Wuwillion is a fan project, not affiliated with or "
+      + "endorsed by Kuro Games."],
+  ]],
+];
+
+// an i in a circle
+const ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>';
+
+/** The button that opens the credits: the page places it. */
+export function creditsButton(): HTMLButtonElement {
+  const credits = menu("credits", "Credits", [], box("credits-list", ...CREDITS.flatMap(([title, lines]) =>
+    [box("era", el("span", title)), ...lines.map((line) => box("credits-line", ...line))])));
+  document.body.append(credits);
+  return iconToggle("credits-open", () => "Credits", () => ICON, () => credits.showModal());
+}
