@@ -7,10 +7,9 @@ question can then ask for "an item of type X" (a clause on the item group with `
 | Items | Types | Type file |
 |-------|-------|-----------|
 | Material | Item Type, what it is: Flower, Ore, Critter, Animal (a part of one); and what it is for, as the game sorts it: Ascension Material, Weapon and Skill Material, Resonator or Weapon EXP Material, Echo Development, Medicinal Material (what potions are brewed from), Processed Item, Ingredient (what Cooking takes) | `item-type.ts` |
-| Material | Item Source, what drops it: Enemy Drop, Boss Drop, Weekly Boss Material, Forgery Drop | `item-source.ts` |
-| Material, Consumable, Weapon | Craft Type, how it is made: Synthesizable, Forgeable | `craft-type.ts` |
+| Material, Consumable, Weapon | Item Source, where it comes from: Enemy Drop, Boss Drop, Weekly Boss Material, Forgery Drop, Overworld Collection (picked up in the world, by the game's own list of an item's sources), Synthesizable, Forgeable | `item-source.ts` |
 | Cosmetic | Cosmetic Type: Resonator Appearance, Resonator Accessory, Weapon Projection, Glider Skin, Phantom Echo, bike and mechsuit parts and others | `cosmetic-type.ts` |
-| Quest | Quest Type: Main, Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
+| Quest | Quest Type: Main, Main Quest Part (a part of an act: the act is the Main Quest), Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
 | Activity (events, game modes, domains) | Activity Type: Permanent, Limited, Game Mode, Endgame, Domain, and what an event has you do | `activity-type.ts` |
 | Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-type.ts` |
 | Resonator | Resonator Type: element, stars, body model, and traits such as an exploration mechanic | `resonator-type.ts` |

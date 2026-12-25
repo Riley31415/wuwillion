@@ -21,32 +21,73 @@ Small screens keep the same layout, with these differences:
 - On a screen too short to leave the rows room, the whole end screen scrolls, not the rows alone.
 - An explanation too long for the room over the peeb lifts the result above it.
 
+## The Christmas event (`src/winter.ts`)
+
+`WINTER` puts the event on the site: the snow, the peebs' Santa hats, and a snowflake button left of the music's that
+hides them and swaps the tab's icon for the plain one. The choice is kept in localStorage; the embed image ignores it.
+
+Snow lies on the title's letters, each letter's a picture of its own (`assets/snow/`, by its place in the title) that
+moves with it, so no two are alike. Flakes fall across the whole sky to the sea: three sheets of them in CSS alone, off
+while the sky is out of view.
+
 ## The sea (`src/sea/`)
 
-- `ocean.ts`: the full-screen sea and the peeb's dive, with lanes of little peebs swimming across.
-- `surface.ts`: the waves, drawn each frame from overlapping wave trains.
+- `ocean.ts`: the full-screen sea and the peeb's dive, with lanes of little peebs swimming across. A dive goes in 5 m
+  steps paced as Minellion's dig: each quicker than the last, down to 55 ms, but for a slight ease out over the last
+  three. 100 m takes 2.1 s.
+- `surface.ts`: the waves, drawn from overlapping wave trains: each frame up to 90 Hz, fewer on a faster screen
+  (`WAVES_MS` in `ocean.ts`), as they move too slowly to need more.
+- In the water the peeb's own colours turn the near wave's blue (`turnBlue` in `ocean.ts`), the same at every depth. It
+  is never dimmed, and only the near wave is drawn over it: a layer of water would make it look see-through, as
+  would the specks and the grain, so both are drawn behind it.
 - `shade.ts`: the dark closing in as the peeb dives, with a pool of light round it; how its edge and the dark are
   drawn are picked in two dropdowns beside Dev, and kept between visits.
-- The sky is one picture, `res/skies/night.webp`, set as a background in `src/style.css`.
+- The sky is one picture, `assets/skies/night.webp`, set as a background in `src/style.css`.
 
 The sea runs on the wall clock, and each school is drawn from its crossing's number. Every visitor sees the same sea
 at the same moment.
 
 ## Peebs (`src/sea/peebs.ts`)
 
-The peeb emotes in `res/peebs/` are by @yumetheyumyum, copied from phrololab. Those with an `artist` note are by
+The peeb emotes in `assets/peebs/` are by @yumetheyumyum, copied from phrololab. Those with an `artist` note are by
 someone else. The start screen's picker sets the peeb you dive as and keeps it in localStorage.
+
+Everywhere a peeb shows, `peebNode` draws it: the emote, and over it the Santa hat (`assets/santa-hat.png`, artist
+unknown) while `WINTER` is on. Each peeb's hat is flipped, tilted and shifted a little, drawn from its file name
+(`hatOf`), so it is always the same. A peeb with its own `hat` uses that instead: Phoebe's is the usual place, and
+Lupa's is scaled and turned for her head.
+
+In the sea, about 30% of schools wear hats (`HATTED` in `ocean.ts`), every peeb of one or none. Each peeb there gets a
+hat of its own at random (`randomHat`), not its emote's usual one.
+
+Deeper down, items cross in place of some schools (`dress` in `ocean.ts`):
+
+- **Items**, 20% of groups from 100 m: `ITEMS` gives the depth each starts at (Astrite 100 m, Lustrous Tide 200, Radiant
+  Tide 300, Forging Tide 400, Lunite 500), and each is seen only down to the next one's. 30% of item groups are a full
+  ten, bunched up. They never wear hats. The pictures are in `assets/items/`.
+The emotes are all drawn facing left, so a school swimming right is mirrored: a new one must face left too.
+
+The site's icon is Phoebe without the hat (`assets/peebs/1506.png`): `favicon.ico` at 16, 32 and 48 px, and
+`assets/touch-icon.png` on a night blue for phone home screens. `favicon_christmas.ico` and
+`assets/touch-icon_christmas.png` are the same in the hat; `index.html` and `embed.html` link the ones in use, now the
+Christmas ones.
 
 ## Convene reveal (`src/fx/convene.ts`)
 
 A 4★ or 5★ hit plays a convene reveal before its dive. Its stars land on the game's traced gold line, then flare one
-by one. A click skips it. The textures are built by `tools/convene_assets.py` into `res/convene/`.
+by one. A click skips it. The textures are built by `tools/convene_assets.py` into `assets/convene/`.
+
+As the page loads, `preloadConvene` draws the reveal's moments (`WARM`) off screen. A browser prepares its GPU for each
+kind of drawing the first time it meets it, which would otherwise freeze the first reveal, most of all at its burst. A
+new kind of drawing in the reveal needs a moment there that shows it.
 
 ## Sound (`src/fx/sound.ts`)
 
 One mute button covers all sound, and its state is kept in localStorage.
 
 - **Effects**: the game's 5★ convene cue, glass bells for each tier, and a soft knock for an answer not accepted.
+- **Dings**: a bubble and a short chirp, Krillion's, as each 5 m step of a dive ends, climbing the pentatonic scale from
+  C4 as Minellion's do.
 - **Ambience**: waves, bubbles while diving, and a splash. These are Wikimedia Commons recordings, credited in the mute
   button's tooltip.
 

@@ -1,7 +1,7 @@
 // fails when a question's answers are ambiguous: a thing listed twice, two answers with the same name, or a name an
 // answer lists that the game resolves to an answer of another rarity, unless it is that answer's own name
-import { QUESTIONS } from "../src/data/questions.js";
-import { findAnswer, normalize } from "../src/game/match.js";
+import { QUESTIONS } from "../web/src/data/questions.js";
+import { findAnswer, normalize } from "../web/src/game/match.js";
 
 const problems: string[] = [];
 for (const q of QUESTIONS) {

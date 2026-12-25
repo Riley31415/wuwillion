@@ -1,0 +1,112 @@
+import { Group } from "../group.js";
+import { rarity, things } from "../model.js";
+import { Rarity } from "../tiers.js";
+import { Version } from "./version.js";
+
+// the weapons that had a featured Convene, each titled "Absolute Pulsation: <weapon>" (the wiki's Convene/List)
+const FEATURED_WEAPONS = [
+  "Ages of Harvest", "Azure Oath", "Blazing Brilliance", "Blazing Justice", "Blooming Jadehaven",
+  "Daybreaker's Spine", "Defier's Thorn", "Emerald Sentence", "Everbright Polestar", "Firstlight's Herald",
+  "Forged Dwarf Star", "Freeze Frame", "Frostburn", "Glint of Clouds", "Kumokiri", "Lethean Elegy", "Lullaby",
+  "Luminous Hymn", "Lux & Umbra", "Meow", "Moongazer's Sigil", "Nightmare's Desire", "Red Spring",
+  "Rime-Draped Sprouts", "Skull Thrasher", "Solsworn Ciphers", "Spectral Trigger", "Spectrum Blaster",
+  "Starfield Calibrator", "Stellar Symphony", "Stringmaster", "The Last Dance", "Thousandfold Deliverance",
+  "Thunderflare Dominion", "Tragicomedy", "Unflickering Valor", "Unspoken Rue", "Verdant Summit", "Verity's Handle",
+  "Whispers of Sirens", "Wildfire Mark", "Woodland Aria",
+];
+
+// every Convene's title through 4.0 (the fandom wiki's Convene/List): featured, Reverbs, standard and new players',
+// the weapon ones as one; a rerun keeps its title, so a banner lists each version it ran in
+export const Banner = things(Group.Banner, {
+  StarpathReverbs: ["Starpath Reverbs", [Version.V3_5], "Starpath", { note: "pick which past Resonator is featured" }],
+  TideforgeReverbs: ["Tideforge Reverbs", [Version.V3_5], "Tideforge", { note: "pick which past weapon is featured" }],
+  StarpathReverbsII: ["Starpath Reverbs II", [Version.V3_8], "Reverb", "Starpath II",
+    { note: "pick which past Resonator is featured" }],
+  TideforgeReverbsII: ["Tideforge Reverbs II", [Version.V3_8], "Tideforge II",
+    { note: "pick which past weapon is featured" }],
+  BeginnersChoiceConvene: ["Beginner's Choice Convene", [Version.V1_0], "Beginner's Choice", "New Player Banner",
+    { note: "new players" }],
+  TidalChorus: ["Tidal Chorus", [Version.V1_0], "Standard Resonator Convene", "Standard Convene", "Standard Banner",
+    { note: "standard resonator banner" }],
+  ...rarity(Rarity.Uncommon, {
+    WandererKnowsNoFarAndNear: ["Wanderer Knows No Far and Near", [Version.V2_7, Version.V3_2, Version.V3_8]],
+    WhenTheRunesGlitter: ["When the Runes Glitter", [Version.V3_2, Version.V3_8]],
+    ThousandFuturesMirroredInSnow: ["Thousand Futures Mirrored in Snow", [Version.V3_3, Version.V3_6, Version.V3_8]],
+    BlessingsFromDewyWinds: ["Blessings From Dewy Winds", [Version.V3_5, Version.V3_8]],
+    VoicesOnAzureFeathers: ["Voices on Azure Feathers", [Version.V3_5, Version.V3_8]],
+    BloomOfYesterdaysDreamsoil: ["Bloom of Yesterday's Dreamsoil", [Version.V3_8]],
+    // 4.0's two new ones (Kuro's Version Preview, Dec 11), the second from Jan 14 2027
+    NightDrownedInCrimson: ["Night Drowned in Crimson", [Version.V4_0]],
+    AubadeOfSandsAndTears: ["Aubade of Sands and Tears", [Version.V4_0]],
+    // every featured weapon's Convene, one answer: its title less the weapon, each full title an alias
+    AbsolutePulsation: ["Absolute Pulsation", [Version.V1_0],
+      ...FEATURED_WEAPONS.map((weapon) => `Absolute Pulsation: ${weapon}`), { note: "featured weapons" }],
+  }),
+  ...rarity(Rarity.Rare, {
+    WinterBrumeBroadblade: ["Winter Brume: Broadblade", [Version.V1_0], { note: "standard weapon banner" }],
+    WinterBrumeGauntlets: ["Winter Brume: Gauntlets", [Version.V1_0], { note: "standard weapon banner" }],
+    WinterBrumePistols: ["Winter Brume: Pistols", [Version.V1_0], { note: "standard weapon banner" }],
+    WinterBrumeRectifier: ["Winter Brume: Rectifier", [Version.V1_0], { note: "standard weapon banner" }],
+    WinterBrumeSword: ["Winter Brume: Sword", [Version.V1_0], { note: "standard weapon banner" }],
+    SynthArmamentBroadblade: ["Synth Armament: Broadblade", [Version.V3_0], { note: "standard weapon banner" }],
+    SynthArmamentGauntlets: ["Synth Armament: Gauntlets", [Version.V3_0], { note: "standard weapon banner" }],
+    SynthArmamentPistols: ["Synth Armament: Pistols", [Version.V3_0], { note: "standard weapon banner" }],
+    SynthArmamentRectifier: ["Synth Armament: Rectifier", [Version.V3_0], { note: "standard weapon banner" }],
+    SynthArmamentSword: ["Synth Armament: Sword", [Version.V3_0], { note: "standard weapon banner" }],
+    TakeFlightInSpring: ["Take Flight in Spring", [Version.V3_1, Version.V3_5, Version.V4_0]],
+    DistantMayTheStarlightsBe: ["Distant May the Starlights Be", [Version.V3_0, Version.V3_3, Version.V3_6,
+      Version.V4_0]],
+    FalsePromiseForTomorrow: ["False Promise for Tomorrow", [Version.V3_3, Version.V3_6, Version.V4_0]],
+    DreamingUponTheMoon: ["Dreaming Upon the Moon", [Version.V3_4, Version.V4_0]],
+    RekindledEmbersOfRage: ["Rekindled Embers of Rage", [Version.V3_4, Version.V4_0]],
+    WindOfTranscendence: ["Wind of Transcendence", [Version.V3_6, Version.V4_0]],
+    // the New Voyage Convenes, for accounts made since 2.4 (30 days from Union Level 5): a pick of the 1.0-1.4 limited
+    // 5★ (the 2.4 notice), swapped in the 3.5 rework for 2.x ones (u7buy's list; the 3.5 notice names none)
+    NewVoyageCompanionsI: ["New Voyage Companions I", [Version.V2_4], "New Voyage Companions",
+      "New Voyage Resonator Convene", "New Voyage Convene", { note: "new players" }],
+    NewVoyageCompanionsII: ["New Voyage Companions II", [Version.V3_5], { note: "new players" }],
+    // a pick of 8 signatures: the first run's of 1.0 to 1.4, the second's of 2.x (the 3.8 gacha view table's pools)
+    NewVoyageArmsI: ["New Voyage Arms I", [Version.V2_4], "New Voyage Arms", "New Voyage Weapon Convene",
+      { note: "new players" }],
+    NewVoyageArmsII: ["New Voyage Arms II", [Version.V3_5], { note: "new players" }],
+    UtteranceOfMarvels: ["Utterance of Marvels", [Version.V1_0], { note: "50 pity, 20% discount" }],
+  }),
+  ...rarity(Rarity.Elusive, {
+    PrevailTheLastingNight: ["Prevail the Lasting Night", [Version.V1_0, Version.V1_3, Version.V2_3]],
+    WhenThunderPours: ["When Thunder Pours", [Version.V1_0, Version.V1_4, Version.V2_3]],
+    ThawbornRenewal: ["Thawborn Renewal", [Version.V1_1, Version.V2_0, Version.V2_3]],
+    VermillionsPloy: ["Vermillion's Ploy", [Version.V1_1, Version.V2_1, Version.V2_3]],
+    CelestialRevelation: ["Celestial Revelation", [Version.V1_2, Version.V1_4, Version.V2_3]],
+    ChromaticProse: ["Chromatic Prose", [Version.V1_2, Version.V2_0, Version.V2_3]],
+    TillTheSeaTurnsClear: ["Till the Sea Turns Clear", [Version.V1_3, Version.V2_2, Version.V2_6]],
+    EndOfLostTrail: ["End of Lost Trail", [Version.V1_4, Version.V2_2]],
+    StageInTheBox: ["Stage in the Box", [Version.V2_0, Version.V2_3, Version.V2_5]],
+    WhenSilenceTolls: ["When Silence Tolls", [Version.V2_0, Version.V2_3, Version.V2_6]],
+    BlazeAcrossTheDeep: ["Blaze Across the Deep", [Version.V2_1, Version.V2_3, Version.V2_5]],
+    WithHushedWhispers: ["With Hushed Whispers", [Version.V2_1, Version.V2_3, Version.V2_8, Version.V3_2]],
+    NeptunesLullaby: ["Neptune's Lullaby", [Version.V2_2, Version.V2_5, Version.V2_8]],
+    ThroughVersesAndRhythms: ["Through Verses and Rhythms", [Version.V2_3, Version.V2_6, Version.V3_0]],
+    BetweenLightAndShadow: ["Between Light and Shadow", [Version.V2_3, Version.V2_7, Version.V3_2]],
+    RoarOfTriumph: ["Roar of Triumph", [Version.V2_4, Version.V2_7, Version.V3_1]],
+    DanceInTheStormsWake: ["Dance in the Storm's Wake", [Version.V2_4, Version.V3_0, Version.V3_4]],
+    RequiemWithoutEnd: ["Requiem Without End", [Version.V2_5, Version.V2_8, Version.V3_3]],
+    EternalRadianceOnTheCrown: ["Eternal Radiance on the Crown", [Version.V2_6, Version.V3_0]],
+    AcrossTimesWaxesAndWanes: ["Across Time's Waxes and Wanes", [Version.V2_6, Version.V3_0, Version.V3_3,
+      Version.V3_7]],
+    FromAshes: ["From Ashes", [Version.V2_7, Version.V3_1]],
+    HorizonOfDawnbreak: ["Horizon of Dawnbreak", [Version.V2_8, Version.V3_1, Version.V3_3, Version.V3_7]],
+    UndefinedSpectrum: ["Undefined Spectrum", [Version.V3_0, Version.V3_2, Version.V3_5, Version.V3_7]],
+    WhenWinterThaws: ["When Winter Thaws", [Version.V3_1, Version.V3_5]],
+    TomorrowInTheFrame: ["Tomorrow in the Frame", [Version.V3_4, Version.V3_7]],
+    WhereSantuBeckons: ["Where Santu Beckons", [Version.V3_6]],
+    AsFullAsTonightForever: ["As Full as Tonight, Forever", [Version.V3_7]],
+    NineDeathsOneUnbentHeart: ["Nine Deaths, One Unbent Heart", [Version.V3_7]],
+    CleansingReflections: ["Cleansing Reflections", [Version.V1_0], { note: "new players" }],
+    FrostyGusto: ["Frosty Gusto", [Version.V1_0], { note: "new players" }],
+    NatureCalling: ["Nature Calling", [Version.V1_0], { note: "new players" }],
+    PhantomHunters: ["Phantom Hunters", [Version.V1_0], { note: "new players" }],
+  }),
+  ...rarity(Rarity.Wuwillion, {
+    WoolyCountingGame: ["Wooly-counting Game", [Version.V1_0], { note: "new players" }],
+  }),
+});

@@ -1,4 +1,4 @@
-"""Build the recorded water sounds in res/sound/: the sea's waves and the dive's bubbles, each a seamless loop, and
+"""Build the recorded water sounds in assets/sound/: the sea's waves and the dive's bubbles, each a seamless loop, and
 the splash of landing in the water, each in Ogg Opus with a WAV of it for a browser that cannot decode Opus (VS Code's
 built-in one).
 
@@ -19,14 +19,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sound_assets import packet_samples, page  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "res" / "sound"
+OUT = Path(__file__).resolve().parent.parent / "assets" / "sound"
 RATE = 48000
 HIGHPASS = 120
 # each sound's level (RMS, dBFS), its peaks held under PEAK
 LEVEL = -24
 PEAK = -1
-# each sound, by its path under res/sound: [original, seconds in, seconds long, seconds of a loop's crossfade (0 for a
+# each sound, by its path under assets/sound: [original, seconds in, seconds long, seconds of a loop's crossfade (0 for a
 # one-shot, its last 0.3 s faded out instead), title, author, licence, its Commons page]
 RECORDINGS = {
     "loops/crashing": ["Oceanwavescrushing.ogg", 3, 50, 2, "Oceanwavescrushing", "Luftrum", "CC BY 3.0",

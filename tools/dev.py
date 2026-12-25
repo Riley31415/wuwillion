@@ -4,10 +4,10 @@
     python tools/dev.py 9000          ->  ...on another port
     python tools/dev.py --serve-only  ->  the server alone, no esbuild
 
-Everything is served no-store so a reload never shows a stale bundle or sheet; index.html polls
+web/ is the site, and assets/ its /assets/. Everything is served no-store so a reload never shows a stale bundle or sheet; index.html polls
 /__livereload and reloads once any watched file's mtime changes. The watch is a thread asleep in
-ReadDirectoryChangesW, woken by a change to a watched file, not a scan on a timer (that walked .git
-and node_modules every 0.4 s, a steady slice of a core); off Windows it scans, pruned, every 2 s.
+ReadDirectoryChangesW, woken by a change to a watched file, not a scan on a timer (that walked
+node_modules every 0.4 s, a steady slice of a core); off Windows it scans, pruned, every 2 s.
 The server is a child of this script (--child, same terminal), started again when dev.py is saved or its
 process ends: to restart it, end the process on the port. 127.0.0.2, not localhost: Windows
 tries the IPv6 loopback first and stalls ~200ms per connection before falling back. .2, as browsers keep zoom per
@@ -26,13 +26,14 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ESBUILD = ROOT / "node_modules" / "esbuild" / "bin" / "esbuild"
+WEB = ROOT / "web"  # the site
+ESBUILD = WEB / "node_modules" / "esbuild" / "bin" / "esbuild"
 DEFAULT_PORT = 8732  # phrololab's dev.py takes 8731
 # the game (dist/main.js) and the embed image's editor (dist/embed.js)
 ESBUILD_ARGS = ["src/main.ts", "src/embed.ts", "--bundle", "--format=esm", "--minify", "--sourcemap",
                 "--outdir=dist", "--log-level=warning"]
 WATCH_EXTS = {".html", ".css", ".js"}
-SKIP_DIRS = {"node_modules", ".git", "krillion", "logs", "__pycache__"}
+SKIP_DIRS = {"node_modules"}
 POLL_SECONDS = 2.0  # the fallback scan, where no change watcher could be set up
 SETTLE_SECONDS = 0.15  # after a change, the rest of the same save or rebuild before the scan
 RESCAN_SECONDS = 30  # a scan anyway, should an event be lost
@@ -50,7 +51,7 @@ def _wanted(rel: str) -> bool:
 
 def _snapshot() -> dict:
     state = {}
-    for folder, dirs, files in os.walk(ROOT):
+    for folder, dirs, files in os.walk(WEB):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for f in files:
             p = os.path.join(folder, f)
@@ -108,7 +109,7 @@ def _watch_folder(folder: Path) -> bool:
 def _watch_loop() -> None:
     global _stamp
     last = None
-    polling = not _watch_folder(ROOT)
+    polling = not _watch_folder(WEB)
     if polling:
         print(f"hot reload by scanning every {POLL_SECONDS:g} s (no change watcher)")
     while True:
@@ -131,6 +132,11 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, must-revalidate")
         super().end_headers()
+
+    def translate_path(self, path):
+        """a file of web/, but for /assets/: the root's"""
+        rel = Path(super().translate_path(path)).relative_to(WEB)
+        return str((ROOT if rel.parts[:1] == ("assets",) else WEB) / rel)
 
     def do_GET(self):
         if self.path == "/__livereload":
@@ -236,10 +242,10 @@ def main() -> None:
     watcher = None
     if "--serve-only" not in sys.argv:
         if not ESBUILD.exists():
-            sys.exit("esbuild is missing: run `npm install` first")
-        watcher = subprocess.Popen(["node", str(ESBUILD), *ESBUILD_ARGS, "--watch=forever"], cwd=ROOT)
+            sys.exit("esbuild is missing: run `npm install` in web/ first")
+        watcher = subprocess.Popen(["node", str(ESBUILD), *ESBUILD_ARGS, "--watch=forever"], cwd=WEB)
     threading.Thread(target=_watch_loop, daemon=True).start()
-    server = ThreadingHTTPServer(("127.0.0.2", port), partial(NoCacheHandler, directory=str(ROOT)))
+    server = ThreadingHTTPServer(("127.0.0.2", port), partial(NoCacheHandler, directory=str(WEB)))
     print(f"serving http://127.0.0.2:{port}/  (ctrl-c stops)")
     try:
         server.serve_forever()

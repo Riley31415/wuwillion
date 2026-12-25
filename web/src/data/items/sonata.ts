@@ -1,0 +1,78 @@
+import { Group } from "../group.js";
+import { rarity, things } from "../model.js";
+import { Rarity } from "../tiers.js";
+import { Version } from "./version.js";
+
+export const Sonata = things(Group.Sonata, {
+  // every sonata set (encore.moe's echo list): the launch elements and supports first, the newest last
+  CelestialLight: ["Celestial Light", [Version.V1_0], { note: "Spectro DMG +30% after Intro" }],
+  MoltenRift: ["Molten Rift", [Version.V1_0], { note: "Fusion DMG +30% after Resonance Skill" }],
+  VoidThunder: ["Void Thunder", [Version.V1_0], { note: "Heavy Attacks and Resonance Skill stack Electro DMG" }],
+  SierraGale: ["Sierra Gale", [Version.V1_0], { note: "Aero DMG +30% after Intro" }],
+  HavocEclipse: ["Havoc Eclipse", [Version.V2_0], "Sun-sinking Eclipse",
+    { note: "Basic and Heavy Attacks stack Havoc DMG" }],
+  FreezingFrost: ["Freezing Frost", [Version.V1_0], { note: "Basic and Heavy Attacks stack Glacio DMG" }],
+  MoonlitClouds: ["Moonlit Clouds", [Version.V1_0], "Moonlit", { note: "Outro: next Resonator's ATK +22.5%" }],
+  RejuvenatingGlow: ["Rejuvenating Glow", [Version.V1_0], "Rejuv", { note: "healing gives the team ATK +15%" }],
+  MidnightVeil: ["Midnight Veil", [Version.V2_0], { note: "Outro deals Havoc DMG, next Resonator's Havoc DMG +15%" }],
+  EmpyreanAnthem: ["Empyrean Anthem", [Version.V2_0], { note: "Coordinated Attack DMG +80%, its crits raise ATK" }],
+  EternalRadiance: ["Eternal Radiance", [Version.V2_0], { note: "Crit. Rate and Spectro DMG from Spectro Frazzle" }],
+  FrostyResolve: ["Frosty Resolve", [Version.V2_0], { note: "Skill raises Glacio DMG, Liberation raises Skill DMG" }],
+  TidebreakingCourage: ["Tidebreaking Courage", [Version.V2_0], "Tidebreaker",
+    { note: "ATK +15%, all Attribute DMG +30% at 250% Energy Regen" }],
+  GustsOfWelkin: ["Gusts of Welkin", [Version.V2_0], { note: "Aero Erosion raises the team's Aero DMG" }],
+  WindwardPilgrimage: ["Windward Pilgrimage", [Version.V2_4], { note: "Crit. Rate and Aero DMG against Aero Erosion" }],
+  FlamingClawprint: ["Flaming Clawprint", [Version.V2_4],
+    { note: "Liberation: team Fusion DMG +15%, own Liberation DMG +20%" }],
+  ...rarity(Rarity.Uncommon, {
+    LingeringTunes: ["Lingering Tunes", [Version.V1_0], { note: "ATK stacks while on the field, Outro DMG +60%" }],
+  }),
+  ...rarity(Rarity.Rare, {
+    CrownOfValor: ["Crown of Valor", [Version.V2_6], { note: "3-piece: shields stack ATK and Crit. DMG" }],
+    LawOfHarmony: ["Law of Harmony", [Version.V2_6],
+      { note: "3-piece: Echo Skills raise Heavy Attack and team Echo Skill DMG" }],
+    FlamewingsShadow: ["Flamewing's Shadow", [Version.V2_7],
+      { note: "3-piece: Echo Skill and Heavy Attack raise each other's Crit. Rate" }],
+    ThreadOfSeveredFate: ["Thread of Severed Fate", [Version.V2_8],
+      { note: "3-piece: ATK and Liberation DMG after Havoc Bane" }],
+    HaloOfStarryRadiance: ["Halo of Starry Radiance", [Version.V3_0],
+      { note: "healing gives the team ATK by Off-Tune Buildup Rate" }],
+    PactOfNeonlightLeap: ["Pact of Neonlight Leap", [Version.V3_0],
+      { note: "Outro: next Resonator's ATK +15%, more with Tune Break Boost" }],
+    RiteOfGildedRevelation: ["Rite of Gilded Revelation", [Version.V3_0],
+      { note: "Basic Attacks stack Spectro DMG, then Liberation raises their DMG" }],
+    TrailblazingStar: ["Trailblazing Star", [Version.V3_1],
+      { note: "Crit. Rate and Fusion DMG after Fusion Burst or Tune Rupture" }],
+    WishesOfQuietSnowfall: ["Wishes of Quiet Snowfall", [Version.V3_3],
+      { note: "Glacio DMG after Glacio Chafe, then Crit. Rate after Liberation" }],
+    SongOfFeatheredTrace: ["Song of Feathered Trace", [Version.V3_5],
+      { note: "Havoc Bane raises Heavy Attack DMG, Glacio Chafe the team's ATK" }],
+    ChromaticFoam: ["Chromatic Foam", [Version.V3_1],
+      { note: "Fusion DMG after Fusion Burst, more for the next Resonator on Outro" }],
+    SoundOfTrueName: ["Sound of True Name", [Version.V3_1],
+      { note: "Echo Skill hits raise Echo Skill Crit. Rate and Aero DMG" }],
+    ReelOfSplicedMemories: ["Reel of Spliced Memories", [Version.V3_3],
+      { note: "Tune Rupture or Strain raises the team's Tune Break Boost" }],
+    HeartOfEvilsPurge: ["Heart of Evil's Purge", [Version.V3_5], { note: "Crit. DMG and Aero DMG after Tune Strain" }],
+    LampOfNetherRoad: ["Lamp of Nether Road", [Version.V3_5], { note: "shields stack Crit. Rate, then Fusion DMG" }],
+  }),
+  ...rarity(Rarity.Elusive, {
+    HeartOfSwornVigil: ["Heart of Sworn Vigil", [Version.V3_7],
+      { note: "Crit. Rate and Electro DMG after Electro Flare or Unison" }],
+    FlashOfElectricReflection: ["Flash of Electric Reflection", [Version.V3_7],
+      { note: "Electro DMG after Electro Flare, more for the next Resonator on Outro" }],
+    FlowerOfTingedYearning: ["Flower of Tinged Yearning", [Version.V3_7],
+      { note: "healing gives the team ATK +10%, Unison raises your own" }],
+    ShadowOfShatteredDreams: ["Shadow of Shattered Dreams", [Version.V3_4],
+      { note: "1-piece: Basic and Heavy Attack DMG +35% after a Hack" }],
+    // 4.0's two
+    ThornsOfAmbition: ["Thorns of Ambition", [Version.V4_0],
+      { note: "self-healing and Tune Concord, then Outro: next Resonator's ATK +40%" }],
+    VowForTomorrow: ["Vow for Tomorrow", [Version.V4_0], { note: "healing and losing HP: team DMG by Energy Regen" }],
+  }),
+  ...rarity(Rarity.Wuwillion, {
+    // the 3-piece set every player saw on the Nightmare echoes and no one built
+    DreamOfTheLost: ["Dream of the Lost", [Version.V2_5],
+      { note: "3-piece: Crit. Rate and Echo Skill DMG at 0 Resonance Energy" }],
+  }),
+});

@@ -9,19 +9,27 @@ Only released or officially announced content is used, never beta.
 
 ## Running it
 
+The site and its npm package are in `web/`, so npm runs there; its pictures, sounds and fonts are in `assets/`, served
+and published as the site's `/assets/`. The scripts in `tools/` run from the root.
+
 ```
-npm install
 python tools/dev.py      # http://127.0.0.2:8732/, rebuilding and reloading on save (VS Code task "dev server")
+
+cd web
+npm install
 npm run check            # type-check, then answers that share a name or an ambiguous alias
-npm run build            # one-off build of dist/
+npm run build            # one-off build of web/dist/
 ```
 
 ## Publishing
 
-GitHub Pages serves the root of `main` with no CI step, so `dist/` is committed: run `npm run build` before pushing.
-`CNAME` holds the domain.
+A push to `main` publishes the site: `.github/workflows/pages.yml` builds `web/` and deploys it with `assets/` to GitHub
+Pages, without the TypeScript, source maps and npm files. `web/dist/` is not committed. The domain is set in the repo's
+Pages settings.
 
 ## Docs
+
+In the docs, `src/` and the HTML pages are those in `web/`.
 
 | Doc | What it covers |
 |-----|----------------|
@@ -40,5 +48,5 @@ GitHub Pages serves the root of `main` with no CI step, so `dist/` is committed:
 ## License
 
 All rights reserved: the code is here to read, not to use, copy, modify or publish (see [LICENSE.md](LICENSE.md)).
-Wuthering Waves content belongs to Kuro Games, the peeb emotes to their artists, and the recordings to their authors;
+Wuthering Waves content belongs to Kuro Games, the resonator icons to their respective artists, and the recordings to their authors;
 none of it is licensed here.

@@ -1,8 +1,7 @@
 # Sources
 
-Only released or officially announced content is used, never beta. An upcoming version comes from Kuro's
-announcements and Version Preview until its datamine replaces them. The 4.0 data is from the live 4.0.8 build
-(Dec 22 2026). A price that no source gives is left out.
+An upcoming version comes from Kuro's announcements and Version Preview until its datamine replaces them. The 4.0 data
+is from the live 4.0.8 build (Dec 22 2026). A price that no source gives is left out.
 
 | Data | Source |
 |------|--------|

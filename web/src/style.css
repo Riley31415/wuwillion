@@ -1,0 +1,878 @@
+/* Wuwillion: Krillion's layout (HUD on top, prompt card, answer dock at the bottom) in a Wuthering Waves dress:
+   dark glass panels, a warm gold accent, diamond markers and the game's rarity colours */
+
+*, *::before, *::after { box-sizing: border-box; }
+button, input, select { font: inherit; }
+
+/* Lagu Sans, the site's one face: its four weights (600, asked for often, takes the Bold); text waits for them
+   (briefly, index.html preloading them) rather than shifting as they swap in */
+@font-face { font-family: "Lagu Sans"; font-weight: 400; font-display: block;
+  src: url("../assets/fonts/lagu-sans/LaguSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Lagu Sans"; font-weight: 500; font-display: block;
+  src: url("../assets/fonts/lagu-sans/LaguSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Lagu Sans"; font-weight: 700; font-display: block;
+  src: url("../assets/fonts/lagu-sans/LaguSans-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Lagu Sans"; font-weight: 900; font-display: block;
+  src: url("../assets/fonts/lagu-sans/LaguSans-Black.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  --ink:      #07090e;
+  --panel:    rgba(12, 15, 22, .86);
+  --panel-hi: rgba(22, 27, 38, .92);
+  --line:     rgba(236, 226, 200, .14);
+  --text:     #eeeae0;
+  --dim:      #8f95a3;
+  --gold:     #d9b46a;
+  --gold-hi:  #f4dc9f;
+  --sea:      #9fdcf0;
+  --link:     #5b9cff;
+  --danger:   #ee6a50;
+  /* Lagu Sans for the whole site (assets/fonts/lagu-sans, as wuwa_calc's), the old faces until it loads */
+  --display: "Lagu Sans", Bahnschrift, "DIN Alternate", "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --sans: "Lagu Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  /* the sea's waterline as ocean.ts places it, halfway down the screen: the page sits around it */
+  --vh: 1vh;
+  --waterline: calc(50 * var(--vh));
+}
+/* the screen as it is with a phone browser's bars showing, as ocean.ts measures it: vh counts it without them */
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--text);
+  font: 15px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- buttons and the answer box ---- */
+button {
+  padding: 10px 20px 9px;
+  border: 0;
+  background: var(--panel-hi);
+  color: var(--text);
+  font: 600 16px var(--display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: filter .15s, transform .1s, box-shadow .15s;
+}
+button:hover { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); }
+button:active { transform: translateY(1px); }
+/* an input shows its focus in its own border, not a second one round it */
+button:focus-visible, select:focus-visible { outline: 1px solid var(--gold-hi); outline-offset: 3px; }
+.primary {
+  background: linear-gradient(var(--gold-hi), var(--gold));
+  color: var(--ink);
+  box-shadow: 0 0 10px rgba(217, 180, 106, .18);
+}
+.primary:hover { color: var(--ink); filter: brightness(1.08); box-shadow: 0 0 16px rgba(217, 180, 106, .3); }
+.begin { min-width: 220px; padding: 13px 34px 12px; font-size: 22px; }
+
+input {
+  width: 100%;
+  padding: 11px 14px 10px;
+  border: 1px solid var(--line);
+  border-bottom: 2px solid var(--gold);
+  background: rgba(7, 9, 14, .9);
+  color: var(--text);
+  font-size: 20px;
+  caret-color: var(--gold-hi);
+  outline: none;
+  transition: border-color .2s;
+}
+input:focus { border-color: rgba(217, 180, 106, .5); border-bottom-color: var(--gold-hi); }
+input::placeholder { color: var(--dim); opacity: .6; }
+
+/* ---- the page over the sea: #app fills the screen, letting clicks through to nothing but its panels ---- */
+#app {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  /* the peeb's centre stays 13px over the waterline at every depth: the prompt card and the answer's result end
+     --gap over it and the answer box (and Dive, and Next) starts --gap under it, the same gap either side: 120px,
+     less on a screen too short to fit the prompt card (--card-h, main.ts) between its top and the gap, once the
+     card is as high as it goes */
+  --gap: clamp(45px, var(--waterline) - 13px - var(--card-top) - var(--card-h, 90px), 120px);
+  /* the title's top, and the prompt card's level with it, never over the HUD */
+  --hud: 62px;
+  --title-top: max(40px, calc(15 * var(--vh)));
+  --card-top: max(var(--hud), min(var(--title-top), var(--waterline) - 58px - var(--card-h, 90px)));
+  --answer-top: calc(var(--waterline) - 13px + var(--gap));
+  --prompt-bottom: calc(var(--waterline) - 13px - var(--gap));
+}
+#app :is(button, input, .done) { pointer-events: auto; }
+.screen { position: absolute; inset: 0; }
+
+/* labels: small capitals, spaced, after a diamond */
+.count, .hint, .meta, .feedback {
+  font: 600 11px var(--display);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---- the HUD: a diamond per prompt, centred at the top; shown only while diving ---- */
+.hud {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+  display: flex; justify-content: center;
+  padding: 10px 12px 0;
+  opacity: 0; transform: translateY(-70px);
+  transition: transform .5s cubic-bezier(.34, 1.4, .64, 1), opacity .4s;
+}
+#app:is([data-phase=answering], [data-phase=feedback]) .hud { opacity: 1; transform: none; }
+/* the depth on the left, no panel: a line in from the edge at the waterline, 30% up the peeb, the number under it
+   as a depth mark's label sits under its line */
+.gauge {
+  position: absolute; left: 0; top: var(--waterline); z-index: 3;
+  display: flex; flex-direction: column; gap: 4px;
+  opacity: 0; transform: translate(-40px, -1px);
+  transition: transform .5s cubic-bezier(.34, 1.4, .64, 1), opacity .4s;
+}
+.gauge::before {
+  content: ""; border-top: 2px solid var(--text); box-shadow: 0 0 8px rgba(238, 234, 224, .5);
+}
+#app:is([data-phase=answering], [data-phase=feedback]) .gauge { opacity: 1; transform: translate(0, -1px); }
+.depth {
+  padding: 0 14px;
+  font: 600 26px/1 var(--display); font-variant-numeric: tabular-nums;
+  color: var(--text); text-shadow: 0 0 12px rgba(238, 234, 224, .35), 0 1px 4px #000;
+}
+.depth-unit { display: inline; margin-left: 3px; font-size: 15px; }
+.hud-mid { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.dots { display: flex; gap: 9px; }
+.dots i {
+  width: 10px; height: 10px; transform: rotate(45deg);
+  background: rgba(12, 15, 22, .9); box-shadow: 0 0 0 1px var(--line);
+  transition: background .4s, box-shadow .4s;
+}
+.dots i.hit { background: var(--tc); box-shadow: 0 0 0 1px var(--ink), 0 0 9px var(--tc); }
+.dots i.miss { background: transparent; box-shadow: 0 0 0 1px rgba(143, 149, 163, .45); }
+.dots i.cur { background: var(--gold); box-shadow: 0 0 0 1px var(--ink), 0 0 10px var(--gold); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+
+/* ---- the corner's buttons, top right over everything but the convene reveal: winter (winter.ts), then music and mute
+   (sound.ts) ---- */
+.sound { position: fixed; top: 10px; right: 12px; z-index: 5; display: flex; gap: 6px; }
+.icon-toggle {
+  display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0;
+  background: var(--panel); color: var(--dim);
+}
+.icon-toggle svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+/* dev: top left, opening every question and its answers */
+.dev-bar { position: fixed; top: 10px; left: 12px; z-index: 5; display: flex; gap: 6px; }
+.dev-open { height: 40px; min-height: 0; padding: 0 12px; background: var(--panel); color: var(--dim); font-size: 14px; }
+.picker.dev {
+  width: min(61rem, calc(100vw - 24px)); height: min(720px, calc(100dvh - 40px)); max-height: none; overflow: hidden;
+}
+.dev-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 4px 14px 14px; }
+.dev-rows { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+/* a phone: the list over what it opens */
+@media (max-width: 640px) {
+  .dev-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+.dev .row { --tc: var(--line); grid-template-columns: 1fr; text-align: left; }
+.dev .row-prompt { color: var(--text); }
+/* a question's row: its prompt | its answer count; over each family's rows of a difficulty, that difficulty */
+.dev .dev-q { grid-template-columns: 1fr auto; align-items: center; }
+.dev-q-count { grid-column: 2; color: var(--gold-hi); font-size: 13px; white-space: nowrap; }
+.dev-sub {
+  margin: 4px 0 0 4px; color: var(--sea); font: 600 11px var(--display); letter-spacing: .2em; text-transform: uppercase;
+}
+/* the tabs' one search, pushed to the far edge against the × */
+.dev-search {
+  flex: 0 1 20rem; margin-left: auto; padding: 5px 10px 4px; border-bottom: 1px solid var(--line); font-size: 14px;
+}
+.dev-search:focus { border-bottom-color: rgba(217, 180, 106, .5); }
+/* the clauses a question answers from, under its count: a box each for its family and tags, between their words */
+.dev-from, .dev-clause { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.dev-from { color: var(--dim); font-size: 12px; }
+.dev-from .dev-answer-tag { padding: 2px 6px 1px; font-size: 12px; }
+/* the hidden tab, and what its search does not find */
+.dev [hidden] { display: none; }
+/* the tabs, Questions and Answers: titles, the shown one lit */
+.dev .dev-tab { padding: 4px 2px; background: none; box-shadow: none; color: var(--dim); }
+.dev .dev-tab:hover { color: var(--gold-hi); }
+.dev .dev-tab.on { color: var(--gold-hi); box-shadow: inset 0 -2px 0 var(--gold); }
+/* a family's answers, wrapping, each with its default rarity's stars */
+.dev-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.dev-tag {
+  padding: 4px 8px 3px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line);
+  font: 500 13px var(--sans); letter-spacing: 0; text-transform: none;
+}
+.dev-tag span { margin-left: 6px; color: var(--tc, var(--dim)); font-size: 11px; }
+.dev-tag.on { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); }
+/* the open answer: its name, group, default rarity, aliases and note, then its parents and children */
+.dev-detail { gap: 8px; }
+.dev-detail-name { color: var(--text); font: 600 18px var(--display); }
+.dev-detail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text); font-size: 13px; }
+.dev-detail-line b { flex: none; min-width: 4.5rem; color: var(--dim); font-weight: 400; }
+/* a box picked by a click for Ctrl+C, opened on the Answers tab by a double click (which selects no text) */
+.dev-pick { cursor: pointer; user-select: none; }
+.dev-pick.on { box-shadow: inset 2px 0 0 var(--tc), inset 0 0 0 1px var(--gold); }
+.dev-detail .era span { color: var(--tc); }
+.dev-answer-tag {
+  padding: 3px 8px 2px; background: var(--panel); box-shadow: inset 2px 0 0 var(--tc), inset 0 0 0 1px var(--line);
+  font-size: 13px;
+}
+.dev-answer-tag b { margin-left: 6px; color: var(--tc); font-weight: 400; font-size: 11px; }
+.dev-answer-tag span { margin-left: 6px; color: var(--dim); font-size: 12px; }
+/* an answer's rarity in its detail: its tier's colour alone, no box */
+.dev-rarity { color: var(--tc); font-size: 13px; }
+.dev-rarity b { min-width: 0; margin-left: 6px; color: var(--tc); font-weight: 400; font-size: 11px; }
+/* a narrow screen's HUD reaches the corner: while it shows, the controls wait in the bottom corner */
+@media (max-width: 640px) {
+  #app:is([data-phase=answering], [data-phase=feedback]) ~ .dev-bar {
+    top: auto; bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  #app:is([data-phase=answering], [data-phase=feedback]) ~ .sound {
+    top: auto; bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  /* the end has no HUD, so the controls stay up top: its total starts under them */
+  #app .done { padding-top: 66px; }
+}
+
+/* ---- the prompt card under the HUD ---- */
+/* the space over the peeb, from under the HUD to --gap over it: the answer's result sits at its bottom, or,
+   on a screen too short for it, at its top and as near the peeb as it must */
+.over-peeb {
+  position: absolute; top: var(--hud); left: 0; right: 0; z-index: 3; height: max(0px, var(--prompt-bottom) - var(--hud));
+  display: flex; flex-direction: column; justify-content: safe flex-end; align-items: center;
+}
+/* the prompt card's own: its top level with the start's title */
+.over-peeb.asking {
+  top: var(--card-top); height: max(0px, var(--prompt-bottom) - var(--card-top)); justify-content: flex-start;
+}
+.card {
+  width: min(660px, calc(100vw - 24px));
+  padding: 14px 20px 14px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line), inset 3px 0 0 var(--gold);
+  animation: card-in .5s cubic-bezier(.2, 1.3, .4, 1) backwards;
+  pointer-events: auto;
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(-14px); } }
+.prompt { margin: 4px 0 6px; font: 600 clamp(24px, 6vw, 32px)/1.1 var(--display); letter-spacing: .01em; }
+
+/* ---- the answer dock at the bottom: timer, answer box, Dive ---- */
+/* one spot under the peeb for every press: Dive, the answer box, and Next with where the answer landed under it */
+.dock, .next-wrap { position: absolute; top: var(--answer-top); left: 0; right: 0; z-index: 2; padding: 0 12px; }
+.dock-inner { display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 0 auto; }
+.input-col { flex: 1; min-width: 0; }
+.dock-inner > button { flex: none; padding: 13px 20px 12px; font-size: 18px; }
+
+/* the timer: a dark dial in a crisp rim, the seconds glowing in
+   the middle; a thin arc on the rim runs down with the time, all red in the last few */
+.ring {
+  --ring: var(--gold);
+  position: relative; flex: none; display: grid; place-items: center;
+  width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle, rgba(8, 14, 26, .95) 40%, rgba(16, 26, 44, .9));
+  box-shadow: 0 0 0 2px #060b14, 0 0 0 4px rgba(236, 226, 200, .14), 0 0 16px rgba(217, 180, 106, .18);
+}
+/* the time left: a 3px arc just inside the rim */
+.ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--ring) calc(var(--left, 1) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+.digits {
+  position: relative; font: 600 22px var(--display); font-variant-numeric: tabular-nums;
+  color: var(--ring); text-shadow: 0 0 12px var(--ring);
+}
+.dock.hot .ring { --ring: var(--danger); animation: ring-flash 1s ease-in-out infinite; }
+/* the last seconds: the timer flaring red and back once a second */
+@keyframes ring-flash {
+  50% { filter: brightness(1.45); box-shadow: 0 0 0 2px #060b14, 0 0 0 4px rgba(238, 106, 80, .5), 0 0 22px rgba(238, 106, 80, .6); }
+}
+.dock.hot input { border-bottom-color: var(--danger); }
+
+/* a correction or a refusal, just under the answer box */
+.feedback {
+  position: absolute; left: 50%; top: calc(var(--answer-top) + 68px); z-index: 2;
+  transform: translateX(-50%); max-width: calc(100vw - 24px);
+  padding: 7px 14px 6px; background: var(--panel); color: var(--text); letter-spacing: .12em;
+}
+.feedback:empty { display: none; }
+.feedback.reject { color: var(--danger); animation: shake .35s linear; }
+@keyframes shake { 25% { margin-left: -6px; } 75% { margin-left: 6px; } }
+
+/* ---- after an answer: the rarity, the answer and its metres in the prompt card's place, Next at the answer box's;
+   all in a colour blended frame by frame from tier to tier as the dive passes their depths ---- */
+.said {
+  position: relative; width: min(660px, calc(100vw - 24px));
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  text-align: center; color: var(--tc); text-shadow: 0 0 22px var(--tc);
+  animation: said-in .5s cubic-bezier(.2, 1.3, .4, 1) backwards;
+}
+@keyframes said-in { from { opacity: 0; transform: scale(.85); } }
+.said-tier {
+  font: 600 18px var(--display); letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 0 10px var(--tc);
+  visibility: hidden;
+}
+/* its room kept while hidden, so the answer under it never moves */
+.said.landed .said-tier { visibility: visible; animation: tier-in .45s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+@keyframes tier-in { from { opacity: 0; translate: 0 8px; } }
+.said-answer { font: 600 clamp(26px, 7vw, 36px)/1.1 var(--display); letter-spacing: .1em; }
+.said-pts { font: 600 22px var(--display); text-shadow: 0 0 14px var(--tc); font-variant-numeric: tabular-nums; }
+/* the explanation, grey, hung under the metres in the room over the peeb, so the rest stays put; only one too long
+   for that room lifts the rest, from the start (its own room kept till landing) */
+.said-why {
+  --room: max(0px, var(--gap) - 44px);
+  align-self: stretch; margin: 2px 0 calc(-6px - var(--room)); min-height: var(--room);
+  color: var(--dim); font-size: 16px; line-height: 1.35; text-shadow: none; visibility: hidden;
+}
+.said.landed .said-why { visibility: visible; animation: why-in .45s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+/* the explanation drops in from above */
+@keyframes why-in { from { opacity: 0; translate: 0 -8px; } }
+.next-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+/* Next rises into place as the dive lands */
+.next-wrap > button {
+  min-width: 200px; padding: 12px 30px 11px; font-size: 20px;
+  animation: next-in .5s cubic-bezier(.2, 1.3, .4, 1) backwards;
+}
+@keyframes next-in { from { opacity: 0; translate: 0 14px; } }
+
+/* ---- the start: the title in the sky, the rules and Dive in the dock ---- */
+/* fading in whenever the start comes up: the site's load, or the results closed over it */
+.title-block {
+  position: absolute; top: var(--title-top); left: 0; right: 0; z-index: 2;
+  text-align: center; text-shadow: 0 2px 14px rgba(0, 0, 0, .7);
+  animation: fade-in .5s ease-out backwards;
+}
+.title-block h1 {
+  margin: 0; font: 600 clamp(48px, min(13vw, 17vh), 100px)/.95 var(--display);
+  letter-spacing: .1em; text-transform: uppercase;
+  filter: drop-shadow(0 0 18px rgba(255, 200, 90, .4));
+}
+/* each letter its own gold, bobbing and tilting a little, one after another, so a slow wave runs across the title */
+.title-block h1 span {
+  position: relative; display: inline-block;
+  /* a bright, warm gold: cream at the top, through yellow gold, to amber at the foot */
+  background: linear-gradient(#fff7dc 15%, #ffd970 55%, #f2ad32);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* the bob and the tilt each swing back and forth, eased once a swing so neither stops short, the tilt a quarter
+     behind: the same wave, smooth; their own layer, so only it moves */
+  animation:
+    bob 1.2s ease-in-out calc(var(--i) * .16s - 2.4s) infinite alternate,
+    tilt 1.2s ease-in-out calc(var(--i) * .16s - 2.7s) infinite alternate;
+  will-change: translate, rotate;
+}
+/* the snow on a letter, moving with it: a picture of the letter's box and .2em round it (tools/snow_assets.py) */
+.snow-cap { position: absolute; left: -.2em; top: -.2em; height: 1.35em; user-select: none; }
+@keyframes bob { from { translate: 0 .04em; } to { translate: 0 -.06em; } }
+@keyframes tilt { from { rotate: 2deg; } to { rotate: -3deg; } }
+/* the title's gradient, whiter: white at the top to a pale gold at the foot, glowing as it does, under faint
+   scanlines; and a glitch as Aemeath's weapon banner's (its "GuZhang"), fx/glitch.ts picking the characters and when */
+.tagline {
+  position: relative; display: inline-block; margin-top: 10px;
+  font: 600 clamp(14px, 3.6vw, 19px) var(--display); letter-spacing: .34em; text-transform: uppercase;
+  text-shadow: none;
+  filter: drop-shadow(0 0 10px rgba(255, 220, 140, .3)) drop-shadow(0 2px 6px rgba(0, 0, 0, .6));
+}
+/* the gradient on each character: a clip to text leaves out a positioned child's */
+.tagline .glitch {
+  position: relative; display: inline-block;
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .1) 2px 3px),
+    linear-gradient(#ffffff 15%, #fff6dc 55%, #f3d48c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tagline .glitch::before, .tagline .glitch::after {
+  content: attr(data-text);
+  position: absolute; inset: 0;
+  mix-blend-mode: screen; pointer-events: none;
+  visibility: hidden;
+}
+.tagline .glitch::before { color: #ff0000; --dir: -1; }
+.tagline .glitch::after { color: #00deff; --dir: 1; }
+.tagline .glitching { animation: glitch-jitter .4s steps(1, end); }
+.tagline .glitching::before, .tagline .glitching::after { animation: glitch-split .4s steps(1, end); }
+/* the copies split off whole, red left and cyan right, now and then torn to a band across */
+@keyframes glitch-split {
+  0%, 40%, 80% { visibility: visible; clip-path: inset(0); translate: calc(var(--dir) * 2px) 0; }
+  20% { visibility: visible; clip-path: inset(15% 0 50% 0); translate: calc(var(--dir) * 3px) 0; }
+  60% { visibility: visible; clip-path: inset(55% 0 10% 0); translate: calc(var(--dir) * 3px) 0; }
+  100% { visibility: hidden; }
+}
+@keyframes glitch-jitter {
+  0%, 100% { translate: 0; }
+  25% { translate: 1px 0; }
+  60% { translate: -1px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tagline .glitching, .tagline .glitching::before, .tagline .glitching::after { animation: none; }
+}
+/* Dive and its line, under the peeb at the answer box's spot */
+.begin-wrap {
+  position: absolute; top: var(--answer-top); left: 0; right: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.begin-wrap .begin { padding-inline: 20px; }
+/* a linked dive's seed goes on a second line where there is no room */
+.meta-seed { display: flex; gap: 10px; }
+.meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; color: var(--text); opacity: .8; text-shadow: 0 1px 6px #000; }
+.meta span { color: var(--gold); font-size: .8em; }
+
+/* the start's bottom, centred: the last dive's results (once there is one) beside the resonator chooser */
+.start-tabs {
+  position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 3;
+  transform: translateX(-50%);
+  display: flex; align-items: stretch; gap: 14px; width: max-content;
+}
+/* the two the same height, each its label then a 40px picture or the depth */
+.peeb-tab, .last-tab {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 16px 6px 8px; background: var(--panel); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
+  outline: 1px solid var(--gold-hi); outline-offset: 3px;
+  font-size: 12px; letter-spacing: .22em;
+}
+/* no picture: the label in from the edge as far as the other's text, the same height */
+.last-tab { min-height: 52px; padding-left: 16px; }
+.last-tab b { margin-left: auto; padding-left: 12px; color: var(--gold-hi); font: 600 14px var(--display); letter-spacing: .08em; }
+:is(.peeb-tab, .last-tab):hover { color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
+:is(.peeb-tab, .last-tab):active { transform: translateY(1px); }
+/* four peebs, two by two, at the tab's right end after its label */
+.peeb-tab { padding: 6px 8px 6px 16px; }
+.peeb-quad { flex: none; margin-left: auto; display: grid; grid-template-columns: 18px 18px; gap: 4px; width: 40px; height: 40px; }
+.peeb-quad .peeb { width: 18px; }
+
+/* a small phone: the two in closer, to fit side by side */
+@media (max-width: 385px) {
+  .start-tabs { gap: 10px; }
+  .peeb-tab, .last-tab { gap: 8px; font-size: 11px; letter-spacing: .08em; }
+  .peeb-tab { padding-left: 12px; }
+  .last-tab { padding: 6px 12px; }
+  .last-tab b { padding-left: 4px; }
+}
+
+/* a peeb (peebs.ts), square, as wide as its place makes it; its hat, drawn for a 128px peeb, reaches out past it,
+   flipped, turned and scaled about its brim's middle (peebs.ts's Hat) */
+.peeb { position: relative; aspect-ratio: 1; user-select: none; }
+.peeb img { display: block; width: 100%; height: 100%; }
+.peeb .peeb-hat {
+  position: absolute; left: calc((var(--x, 0) - 2) / 128 * 100%); top: calc((var(--y, 0) - 22) / 128 * 100%);
+  width: calc(158 / 128 * 100%); height: calc(87 / 128 * 100%); transform-origin: calc(64 / 158 * 100%) calc(62 / 87 * 100%);
+  rotate: calc(var(--turn, 0) * 1deg); scale: calc(var(--scale, 1) * var(--flip, 1)) var(--scale, 1);
+}
+
+/* the peeb picker: a grid of every emote over the dimmed page */
+/* a menu: a gold line across its top and bottom; the whole box scrolls, its scrollbar along its side, but only
+   what is under its head moves, the head held at the top */
+.picker {
+  width: min(620px, calc(100vw - 24px)); max-height: min(640px, calc(100dvh - 40px));
+  padding: 0; overflow-y: auto; overscroll-behavior: contain;
+  border: solid var(--line); border-width: 3px 1px; border-color: var(--gold) var(--line);
+  background: rgba(12, 15, 22, .96); color: var(--text);
+}
+.picker[open] { display: flex; flex-direction: column; }
+.picker::backdrop { background: rgba(7, 9, 14, .65); }
+/* drops in like the prompt card, quicker, as the page behind dims */
+.picker[open] { animation: picker-in .3s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.picker[open]::backdrop { animation: fade-in .3s ease-out backwards; }
+@keyframes picker-in { from { opacity: 0; translate: 0 -14px; } }
+@media (prefers-reduced-motion: reduce) { .picker[open], .picker[open]::backdrop { animation: none; } }
+.picker-head {
+  position: sticky; top: 0; z-index: 1; flex: none; display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px 8px 18px; background: rgb(12, 15, 22);
+}
+.picker-title { font: 600 18px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-hi); }
+.picker-close { flex: none; padding: 2px 12px 4px; font-size: 22px; letter-spacing: 0; }
+.peeb-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 6px;
+  flex: none; padding: 4px 14px 10px;
+}
+
+/* a section's divider across the grid: its name, then a line to the edge */
+.era {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  color: var(--gold); font: 600 13px var(--display); letter-spacing: .2em; text-transform: uppercase;
+}
+.era:first-child { margin-top: 0; }
+.era::after { content: ""; flex: 1; border-top: 1px solid rgba(217, 180, 106, .35); }
+/* a dev section's header folds it: an arrow before its name, pointing right while folded (a glyph of its own: a
+   rotated one jitters as nearby buttons animate) */
+.dev-fold { cursor: pointer; user-select: none; }
+.dev-fold::before { content: "\25be"; display: inline-block; width: 1em; text-align: center; }
+.dev-fold.folded::before { content: "\25b8"; }
+.dev-fold:hover { filter: brightness(1.25); }
+.peeb-pick {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 11px 4px 4px;
+  font: 500 11px/1.6 var(--sans); letter-spacing: 0; text-transform: none;
+}
+.peeb-pick .peeb { width: 52px; }
+.peeb-pick span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); }
+.peeb-pick.on { box-shadow: inset 0 0 0 2px var(--gold); background: rgba(217, 180, 106, .14); }
+.peeb-pick.on span { color: var(--gold-hi); }
+/* the artist's credit, as phrololab words it: small, bold and dim, the handle a link underlined on hover */
+.picker-credit { margin-left: auto; color: var(--dim); font-size: 12px; font-weight: 650; white-space: nowrap; }
+.picker-credit a { color: var(--link); text-decoration: none; }
+.picker-credit a:hover { text-decoration: underline; }
+/* the new-tab mark after it */
+.picker-credit svg {
+  width: 12px; height: 12px; margin-left: 3px; vertical-align: -1px;
+  fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+}
+/* a phone: the title and × on one row, the credit under them */
+@media (max-width: 520px) {
+  .picker-head { flex-wrap: wrap; row-gap: 2px; }
+  .picker-title { flex: 1; font-size: 16px; }
+  .picker-credit { order: 1; width: 100%; margin-left: 0; }
+}
+
+/* ---- the end: the whole dive over the dimmed sea ---- */
+.done {
+  position: absolute; inset: 0; z-index: 4; overflow: hidden;
+  padding: 36px 18px calc(30px + env(safe-area-inset-bottom));
+  background: linear-gradient(rgba(7, 9, 14, .86), rgba(7, 9, 14, .7) 35%, rgba(7, 9, 14, .8));
+  animation: fade-in .25s ease-out backwards;
+}
+@keyframes fade-in { from { opacity: 0; } }
+/* closed: back out the way it came in, over the start, nothing in it pressable */
+.screen > .arriving { animation: fade-in .5s ease-in backwards; }
+/* the results come in quicker than they go, the screen under them fading out meanwhile */
+.screen > .done.arriving { animation: fade-in .25s ease-out backwards; }
+.leaving { animation: fade-out .5s ease-in forwards !important; pointer-events: none !important; }
+/* the results go 30% quicker than other screens */
+.screen > .done.leaving { animation-duration: .35s !important; }
+.leaving * { pointer-events: none !important; }
+@keyframes fade-out { to { opacity: 0; } }
+/* a screen tall, never more: the depth and its graph at its top, the rows stacked on Close at its bottom; short of
+   room, the rows alone scroll */
+.done-inner {
+  display: flex; flex-direction: column; height: 100%; max-width: 30rem; margin: 0 auto; text-align: center;
+}
+.done-when { margin-bottom: 10px; color: var(--dim); font: 600 13px var(--display); letter-spacing: .2em; text-transform: uppercase; }
+.done-total { color: var(--gold-hi); font: 600 64px/1 var(--display); text-shadow: 0 0 24px rgba(217, 180, 106, .45); }
+.done-total span { font-size: 22px; letter-spacing: .12em; color: var(--gold); text-shadow: none; }
+/* how every dive spreads by total, yours marked: a sea-blue curve over its axis, you a gold dot on it */
+.spread { margin: 26px 0 22px; }
+.spread-plot { position: relative; height: 120px; }
+.spread-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.spread-curve { fill: none; stroke: var(--sea); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.spread-curve.spread-passed { stroke: var(--gold-hi); }
+.spread-base { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.spread-mark { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.spread-you {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%);
+  background: var(--gold-hi); box-shadow: 0 0 12px var(--gold);
+}
+.spread-you::before {
+  content: "You"; position: absolute; bottom: 8px; left: 10px;
+  color: var(--gold-hi); font: 600 11px var(--display); letter-spacing: .2em; text-transform: uppercase;
+}
+.spread-you.left::before { left: auto; right: 10px; }
+.spread-axis { position: relative; height: 18px; margin-top: 6px; }
+.spread-axis span {
+  position: absolute; transform: translateX(-50%); color: var(--dim);
+  font: 600 11px var(--display); letter-spacing: .08em; font-variant-numeric: tabular-nums;
+}
+.spread-axis span:first-child { transform: none; }
+.spread-axis span:last-child { transform: translateX(-100%); }
+.spread-said { margin-top: 6px; color: var(--sea); font: 600 13px var(--display); letter-spacing: .2em; text-transform: uppercase; }
+/* the prompts, and opened from a row's ›, every answer to one in a box as big beside them: the pair widens out
+   from the middle, the prompts moving left */
+.review {
+  display: grid; grid-template-columns: minmax(0, 1fr) 0fr; grid-template-rows: minmax(0, 1fr);
+  flex: 0 1 auto; min-height: 0; gap: 0; align-self: center; width: 100%;
+  margin: auto 0 22px; text-align: left; transition: width .4s ease, grid-template-columns .4s ease, gap .4s ease;
+}
+.review.open { width: min(61rem, calc(100vw - 36px)); grid-template-columns: minmax(0, 1fr) 1fr; gap: 14px; }
+.rows {
+  display: flex; flex-direction: column; gap: 6px; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  container-type: inline-size;
+}
+.rows > .row { flex: none; }
+.row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto auto; gap: 0 12px;
+  padding: 8px 6px 8px 16px;
+  background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), inset 3px 0 0 var(--tc);
+}
+.row { cursor: pointer; transition: box-shadow .15s; }
+.row:hover, .row.on { box-shadow: inset 0 0 0 1px var(--gold), inset 3px 0 0 var(--tc); }
+.row-more {
+  /* no taller than its mark, so a one-line row is only as tall as its line */
+  grid-column: 4; align-self: center; display: grid; padding: 0 6px;
+  background: none; box-shadow: none; color: var(--dim);
+}
+.row-more svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.row:hover .row-more, .row.on .row-more { box-shadow: none; color: var(--gold-hi); }
+/* the answers box: as tall as the rows, its list scrolling inside */
+.answers { position: relative; overflow: hidden; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+/* as wide as the box is when open, so opening and closing only uncover and cover it, never reflow it */
+.list-scroll {
+  position: absolute; top: 0; bottom: 0; left: 0; width: calc((min(61rem, 100vw - 36px) - 14px) / 2);
+  overflow-y: auto; overscroll-behavior: contain; padding: 10px 14px 12px;
+}
+.answers-back { display: none; }
+/* too narrow for both side by side: one box's width, the answers sliding in over the rows from the right, Back at
+   their top left sliding them out again */
+@media (max-width: 760px) {
+  .review, .review.open { width: 100%; grid-template-columns: 100% 100%; gap: 0; overflow: hidden; transition: none; }
+  .review > * { transition: translate .35s ease; }
+  .review.open > * { translate: -100% 0; }
+  .answers-back {
+    display: flex; align-items: center; gap: 4px; position: absolute; top: 8px; left: 8px; z-index: 1;
+    padding: 4px 10px 4px 4px; background: none; box-shadow: none;
+    color: var(--dim); font: 400 15px var(--sans); letter-spacing: 0; text-transform: none;
+  }
+  .answers-back:hover { box-shadow: none; color: var(--gold-hi); }
+  .answers-back svg {
+    width: 18px; height: 18px;
+    fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .answers .list-scroll { top: 44px; width: 100%; }
+}
+.list-tier + .list-tier { margin-top: 12px; }
+.list-head {
+  display: flex; justify-content: space-between; padding-bottom: 3px; margin-bottom: 3px;
+  border-bottom: 1px solid var(--line); color: var(--tc);
+  font: 600 11px var(--display); letter-spacing: .2em; text-transform: uppercase;
+}
+.list-answer { padding: 2px 0; }
+.list-answer span { margin-left: 8px; color: var(--dim); font-size: 12px; }
+.list-answer.yours::after {
+  content: "Yours"; margin-left: 8px; color: var(--gold-hi); font: 600 10px var(--display); letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.row.miss { --tc: rgba(143, 149, 163, .4); }
+.row-prompt { grid-column: 1; color: var(--dim); font-size: 13px; }
+/* a result's row: its question, "answer" and depth */
+.row-q { grid-column: 1; align-self: center; color: var(--dim); font-size: 15px; }
+.row-answer {
+  grid-column: 2; align-self: center; max-width: 14rem; color: var(--tc); font-size: 15px;
+}
+.row-pts {
+  grid-column: 3; align-self: center; color: var(--tc); font: 700 15px var(--display);
+}
+/* too narrow for a question beside its answer: the answer under it, the depth and the chevron beside both */
+@container (max-width: 420px) {
+  .rows > .row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .rows .row-answer { grid-area: 2 / 1; max-width: none; }
+  .rows .row-pts { grid-area: 1 / 2 / span 2; }
+  .rows .row-more { grid-area: 1 / 3 / span 2; }
+}
+/* Close in one half of the row; Copy and Share (where the device has a share sheet) splitting the other */
+.done-actions, .done-send { display: flex; gap: 10px; }
+.done-actions > *, .done-send > * { flex: 1; min-width: 0; }
+.done-actions button { padding-inline: 12px; }
+/* Copy and Share in smaller type, so each fits its quarter */
+.done-send button { padding-inline: 8px; font-size: 16px; letter-spacing: .1em; gap: 7px; }
+/* Close: the gold dimmed and its glow softened, beside Share */
+.done-actions .primary { filter: brightness(.8) saturate(.85); box-shadow: 0 0 8px rgba(217, 180, 106, .15); }
+/* Close, focused on opening so Enter closes, with no focus ring round it */
+.done-actions .primary:focus-visible { outline: none; }
+.done-actions .primary:hover { filter: brightness(.9) saturate(.9); box-shadow: 0 0 14px rgba(217, 180, 106, .28); }
+.share { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.share svg {
+  flex: none; width: .9em; height: .9em;
+  fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+@media (max-width: 520px) {
+  .done-actions button { font-size: 17px; }
+  .done-send button { font-size: 13px; }
+}
+
+/* a screen too short to leave the rows any room: the whole end scrolls, not the rows alone */
+@media (max-height: 600px) {
+  .done { overflow-y: auto; overscroll-behavior: contain; }
+  .done-inner { height: auto; min-height: 100%; }
+  .review { flex: none; }
+}
+/* a phone on its side, or a very small one: a smaller prompt, and the title up from the peeb */
+@media (max-height: 500px), (max-width: 340px) {
+  .card { padding-block: 8px; }
+  .prompt { font-size: 20px; }
+}
+@media (max-height: 500px) { #app { --title-top: 22px; --hud: 48px; } }
+/* short screens: a tighter result */
+@media (max-height: 620px) {
+  .said-answer { font-size: 24px; }
+  .said-tier { font-size: 15px; }
+}
+@media (max-height: 620px) and (max-width: 640px), (max-height: 500px) {
+  .said-why { font-size: 13px; line-height: 1.25; }
+}
+@media (max-height: 500px) {
+  .said { gap: 2px; }
+  .said-tier { font-size: 13px; }
+  .said-answer { font-size: 20px; letter-spacing: .05em; }
+  .said-pts { font-size: 17px; }
+}
+
+/* touch screens: text iOS will not zoom into, and buttons a fingertip can hit */
+@media (pointer: coarse) {
+  input { font-size: 18px; }
+  button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app * { animation: none !important; transition: none !important; }
+}
+
+/* ---- the sea (ocean.ts) ---- */
+.ocean { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #05070c; }
+/* the dark round the peeb, its light, closing in with depth (shade.ts draws it) */
+.shade { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
+.shade canvas { position: absolute; top: 0; left: 0; display: block; }
+/* a faint grain over the sea, behind the peeb, dithering the water and its dark */
+.grain { position: absolute; inset: 0; pointer-events: none; }
+.world { position: absolute; top: 0; left: 0; right: 0; will-change: transform; }
+/* holds the peeb's filter (ocean.ts), nothing to see: not display: none, which can switch its filters off */
+.filters { position: absolute; width: 0; height: 0; }
+.sky { position: absolute; top: 0; left: 0; right: 0; height: var(--surface); }
+/* the night sky (assets/skies, tools/sky_assets.py; index.html preloads it), sized by the sky's height, its top at the
+   screen's (its bottom cut under the sea) and centred, so a resize only shows more or less of its sides; it is 6
+   times as wide as high */
+.sky { overflow: hidden; background: #080a18; }
+.sky-art {
+  position: absolute; left: 50%; top: 0; height: max(130%, calc(100vw / 6)); aspect-ratio: 6;
+  background: url("../assets/skies/night.webp") center / 100% 100% no-repeat; transform: translateX(-50%);
+}
+/* the Christmas event switched off (winter.ts) */
+.no-winter :is(.snowfall, .snow-cap, .peeb-hat) { display: none; }
+/* snow falling to the sea (snowfall.ts), out of sight behind the waves: each sheet a tile of flakes repeated, falling a
+   tile and starting over, swaying as it goes; the nearer, the larger and faster. Off while the sky is out of view */
+.snowfall { position: absolute; inset: 0; }
+.snowfall.off { display: none; }
+.flakes {
+  position: absolute; inset: calc(-1 * var(--tile)) -32px 0; will-change: transform, translate;
+  animation: snow-fall linear infinite, snow-sway ease-in-out infinite alternate;
+}
+.flakes:nth-child(1) {
+  --tile: 380px; opacity: 0.55; animation-duration: 11s, 4.3s;
+  background-size: 420px 380px; background-image:
+    radial-gradient(circle at 254px 149px, #fff 0.8px, transparent 1.8px),
+    radial-gradient(circle at 353px 191px, #fff 0.6px, transparent 1.4px),
+    radial-gradient(circle at 128px 297px, #fff 0.6px, transparent 1.3px),
+    radial-gradient(circle at 307px 114px, #fff 0.6px, transparent 1.3px),
+    radial-gradient(circle at 56px 21px, #fff 0.9px, transparent 2.0px),
+    radial-gradient(circle at 197px 365px, #fff 0.7px, transparent 1.6px);
+}
+.flakes:nth-child(2) {
+  --tile: 510px; opacity: 0.75; animation-duration: 10s, 5.1s;
+  background-size: 560px 510px; background-image:
+    radial-gradient(circle at 329px 70px, #fff 1.0px, transparent 2.2px),
+    radial-gradient(circle at 392px 273px, #fff 1.1px, transparent 2.5px),
+    radial-gradient(circle at 40px 207px, #fff 1.3px, transparent 2.8px),
+    radial-gradient(circle at 239px 357px, #fff 1.1px, transparent 2.4px),
+    radial-gradient(circle at 455px 153px, #fff 1.1px, transparent 2.4px),
+    radial-gradient(circle at 107px 473px, #fff 1.0px, transparent 2.3px);
+}
+.flakes:nth-child(3) {
+  --tile: 640px; opacity: 0.9; animation-duration: 9s, 6.7s;
+  background-size: 730px 640px; background-image:
+    radial-gradient(circle at 215px 606px, #fff 1.6px, transparent 3.6px),
+    radial-gradient(circle at 389px 406px, #fff 1.6px, transparent 3.6px),
+    radial-gradient(circle at 29px 171px, #fff 1.9px, transparent 4.2px),
+    radial-gradient(circle at 606px 263px, #fff 1.3px, transparent 2.8px),
+    radial-gradient(circle at 511px 466px, #fff 1.6px, transparent 3.5px),
+    radial-gradient(circle at 691px 65px, #fff 1.9px, transparent 4.3px);
+}
+@keyframes snow-fall { to { transform: translateY(var(--tile)); } }
+@keyframes snow-sway { from { translate: -28px 0; } to { translate: 28px 0; } }
+@media (prefers-reduced-motion: reduce) { .flakes { animation: none; } }
+.water, .snow { position: absolute; top: var(--surface); bottom: 0; left: 0; right: 0; }
+/* specks hanging in the water: they ride the world, so they stream past as the view moves */
+.snow {
+  opacity: .45;
+  pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 30px 40px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 140px 90px, #cfe8ff, transparent),
+    radial-gradient(1.5px 1.5px at 90px 170px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 200px 220px, #cfe8ff, transparent),
+    radial-gradient(1px 1px at 60px 250px, #cfe8ff, transparent);
+  background-size: 240px 270px;
+}
+
+/* schools of little peebs (ocean.ts) crossing on a slant (--rise over the screen), weaving up and down (--weave)
+   tilted along it (--tilt), each peeb wiggling; a leftward school runs the slant backwards. The emotes are drawn
+   facing left, so a rightward school is mirrored */
+.school { position: absolute; left: 0; pointer-events: none; animation: swim linear infinite; }
+.school.leftward { animation-direction: reverse; }
+.school:not(.leftward) .peeb { scale: -1 1; }
+.shoal { position: relative; animation: weave ease-in-out infinite alternate; }
+/* a crossing may be items (assets/items) instead of peebs */
+.school :is(.peeb, .item) { position: absolute; animation: wiggle ease-in-out infinite alternate; }
+@keyframes swim {
+  from { transform: translate(calc(-1 * var(--span)), 0); }
+  to { transform: translate(calc(100vw + 20px), var(--rise)); }
+}
+@keyframes weave {
+  from { transform: rotate(var(--tilt)) translateY(calc(-1 * var(--weave))); }
+  to { transform: rotate(var(--tilt)) translateY(var(--weave)); }
+}
+@keyframes wiggle {
+  from { transform: translateY(-3px) rotate(-7deg); }
+  to { transform: translateY(3px) rotate(7deg); }
+}
+
+/* the surface's two canvases (surface.ts), redrawn as they move: behind the peeb and in front of it */
+.surface { position: absolute; left: 0; width: 100%; height: 90px; pointer-events: none; }
+
+.mark {
+  position: absolute; left: 0; right: 0;
+  padding: 3px 0 0 14px;
+  border-top: 1px dashed rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .35); font: 600 11px var(--display); letter-spacing: .12em; text-align: left;
+}
+.mark.hidden { visibility: hidden; }
+.sinker { position: absolute; left: calc(50% - 32px); top: 0; width: 64px; height: 64px; will-change: transform; }
+/* grabbed and dragged about (ocean.ts) on the start, a question and its result */
+.sinker.grabbable { cursor: grab; touch-action: none; }
+.sinker.held { cursor: grabbing; }
+.bubble, .splash { position: absolute; pointer-events: none; }
+.bubble {
+  width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  border: 1px solid rgba(190, 230, 255, .7);
+  animation: rise 1.6s ease-out forwards;
+}
+@keyframes rise {
+  from { transform: translateY(0) scale(var(--s)); opacity: .9; }
+  to { transform: translateY(calc(-1 * var(--rise))) scale(calc(var(--s) * 1.4)); opacity: 0; }
+}
+.splash {
+  width: 90px; height: 14px; margin: -1px 0 0 -45px; border-radius: 50%;
+  border: 2px solid rgba(190, 230, 255, .8);
+  animation: splash .7s ease-out forwards;
+}
+@keyframes splash {
+  from { transform: scale(.3); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+/* ---- the full-screen reveal (convene.ts), over everything: its light screened onto the page (its own black
+   dropping out) over a layer darkening the page by half ---- */
+.convene, .convene-dim {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 100;
+  transition: opacity .55s ease-out;
+}
+.convene { cursor: pointer; mix-blend-mode: screen; }
+.convene-dim { background: rgb(0 0 0 / .5); pointer-events: none; }
+.convene.out, .convene-dim.out { opacity: 0; pointer-events: none; }
+/* the 6★: everything, whites too, in a redder gold */
+.convene.six { filter: sepia(.45) hue-rotate(-28deg) saturate(1.8); }
+/* the 4★: everything, whites too, in purple */
+.convene.four { filter: sepia(.5) hue-rotate(235deg) saturate(1.7); }
+/* each uncaught error: a see-through red box at the bottom left, as wide as its text, with its stack, copied and
+   selected by a click; several stack up */
+.errors {
+  position: fixed; bottom: 12px; left: 12px; z-index: 100;
+  max-width: calc(100vw - 24px); max-height: 70vh; overflow: auto;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+}
+.error-box {
+  flex: none; margin: 0; padding: 12px 14px; background: rgba(122, 18, 24, .72); box-shadow: inset 0 0 0 1px #ff5a64;
+  color: #fff; backdrop-filter: blur(4px);
+  font: 12px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; cursor: copy;
+}

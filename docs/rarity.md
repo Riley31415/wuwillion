@@ -34,6 +34,12 @@ Nightmare echo, and Mech Abomination, the launch boss whose echo no one equips.
 characters (Lingyang, Yuanwu, Jianxin) and trick answers (Aemeath as a tall model, for her Mech). An answer that is
 only somewhat less named than the commons is Rare, not Too Clever.
 
+The size of the list matters. A long one (regions, songs, materials) is mostly Elusive. A short one has less room for
+rare answers, because the category itself is better known: an Elusive there needs a real reason.
+
+Judge what an answer accepts, not only its full name. When a plain word alone gives it ("bread", "4-3"), it is not
+Elusive.
+
 ## Rarity through a link
 
 `through(base, link)` in `src/data/model.ts` gives a thing's rarity in a question. It adds how far each of the two is

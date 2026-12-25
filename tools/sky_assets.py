@@ -1,4 +1,4 @@
-"""Build res/skies/, the skies over the sea, each WIDE times as wide as high: mornye.webp from Mornye's convene
+"""Build assets/skies/, the skies over the sea, each WIDE times as wide as high: mornye.webp from Mornye's convene
 backdrop (T_LuckdrawBgMoNing_R) and the convene scene's starfield (T_Star), and the rest from BACKDROPS, other
 backdrops of the game's, and LOADING, its loading screens, each cut at its horizon, its sides carried out (`carried`).
 
@@ -21,10 +21,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-OUT = Path(__file__).resolve().parent.parent / "res" / "skies"
+OUT = Path(__file__).resolve().parent.parent / "assets" / "skies"
 BG = "Client/Content/Aki/UI/UIResources/Common/Image/BgCgBig/{}.png"
 ART = BG.format("T_LuckdrawBgMoNing_R")
-SKY = (8, 10, 24)  # src/style.css's .sky background colour
+SKY = (8, 10, 24)  # web/src/style.css's .sky background colour
 UNDER = 90  # px of planet kept under the arch's ends
 FADE = 0.35  # of the height, from the top, faded into SKY
 STARS = "Client/Content/Aki/Scene/NewGacha/Textures/T_Star.png"

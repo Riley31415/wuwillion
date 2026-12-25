@@ -28,11 +28,11 @@ so on. Each group is a section of the dev menu's Answers tab. A group is never a
 
 A group says what a thing is, and each thing is in one group: its file's. Everyone knows a Resonator is a Resonator,
 so a group carries no rarity. Anything else a thing counts as is a parent. The Item Type group
-(`src/data/items/item-type.ts`) holds such parents for items, whatever group they are in; Item Source and Craft Type
-do so for what drops an item and how it is made. Ingredient is a parent of the materials that Cooking takes, raw or
-processed, so the cooking question asks by it beside the Food group, which holds the dishes alone. The Community Type
-group does the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro Employee and Tool Site are each
-a parent of everyone known for it, Maygi of both Theorycrafter and Content Creator.
+(`src/data/items/item-type.ts`) holds such parents for items, whatever group they are in; Item Source does so for where
+an item comes from: what drops it, what makes it, or the overworld. Ingredient is a parent of the materials that
+Cooking takes, raw or processed, so the cooking question asks by it beside the Food group, which holds the dishes
+alone. The Community Type group does the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro
+Employee and Tool Site are each a parent of everyone known for it, Maygi of both Theorycrafter and Content Creator.
 
 A few groups hold tags that are never answers themselves, such as "1C echo", "Overlord Class" or
 "500%+ Motion Value".
@@ -80,13 +80,13 @@ Each answer of a question is told with why it fits, past what the prompt already
 shown by `explain()`):
 
 1. **Whose it is**: its parents in the groups `OWNERS` (`group.ts`) names for its group. A passive gives its weapon,
-   an Action its Resonator.
+   an Action its Resonator, a material what it is for, who upgrades with it and what drops it.
 2. **Which way it fits**: what its clause asks by that it has or owns. A Sword-or-Pistol weapon gives "Pistols", a
    Resonator in 3+ main quests gives those quests.
 3. **The note**: its own, then the one on the link it was asked by.
 
 A fact is left out when every answer of the question gives it (it restates the prompt), when it is in an `UNTOLD`
-group (Item Type, whose things only say what an item counts as), or when the answer's own name already says it
+group (Item Source, whose things only say how an item is got), or when the answer's own name already says it
 (Phantom: Gulpuff's Gulpuff). A list past three names ends "+N more".
 
 ## Load-time checks

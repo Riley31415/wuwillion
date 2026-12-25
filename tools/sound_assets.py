@@ -1,4 +1,4 @@
-"""Build res/sound/: the game's convene sounds, repacked from Wwise Opus into Ogg Opus that browsers decode.
+"""Build assets/sound/: the game's convene sounds, repacked from Wwise Opus into Ogg Opus that browsers decode.
 
     python -I tools/sound_assets.py ../wuwa_extract/out/sound
 
@@ -12,8 +12,7 @@ import sys
 import zlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "res" / "sound"
+OUT = Path(__file__).resolve().parent.parent / "assets" / "sound"
 # the event each sound plays in game, and its media (ssr_chouka_ui_popup326.wav, streamed)
 SOUNDS = {
     "convene": ("play_ssr_chouka_ui_popup", 146836439),

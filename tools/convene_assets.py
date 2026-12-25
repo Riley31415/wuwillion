@@ -1,4 +1,4 @@
-"""Build res/convene/: the 5★ reveal's textures, light on black, for drawing additively (canvas "lighter").
+"""Build assets/convene/: the 5★ reveal's textures, light on black, for drawing additively (canvas "lighter").
 
     python -I tools/convene_assets.py ../wuwa_extract/out/convene <frames>
 
@@ -15,8 +15,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "res" / "convene"
+OUT = Path(__file__).resolve().parent.parent / "assets" / "convene"
 GOLD = (1.0, 0.84, 0.5)
 WARM = (1.0, 0.9, 0.74)
 # the line's box in the 1280x720 video, centred on the screen centre where the stars sit, and its upscale
