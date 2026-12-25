@@ -87,7 +87,8 @@ new kind of drawing in the reveal needs a moment there that shows it.
 
 ## Sound (`src/fx/sound.ts`)
 
-One mute button covers all sound, and its state is kept in localStorage.
+One mute button covers all sound, and its state is kept in localStorage. It, the music's and winter's stay top right on
+every screen, smaller on a small one so they fit beside the question diamonds and over the prompt card.
 
 - **Effects**: the game's 5★ convene cue, glass bells for each tier, and a soft knock for an answer not accepted.
 - **Dings**: a bubble and a short chirp, Krillion's, as each 5 m step of a dive ends, climbing the pentatonic scale from

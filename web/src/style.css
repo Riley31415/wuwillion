@@ -159,9 +159,16 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 
 /* ---- the corner's buttons, top right over everything but the convene reveal: winter (winter.ts), then music and mute
    (sound.ts) ---- */
-.sound { position: fixed; top: 10px; right: 12px; z-index: 5; display: flex; gap: 6px; }
+.sound {
+  --size: 40px;
+  position: fixed; top: calc(10px + var(--view-top, 0px)); right: 12px; z-index: 5; display: flex; gap: 6px;
+}
+/* a small screen: small enough to fit over the prompt card and beside the HUD's diamonds (62px from the middle) */
+@media (max-width: 640px), (max-height: 500px) {
+  .sound { --size: min(36px, (50vw - 86px) / 3); right: 8px; gap: 4px; }
+}
 .icon-toggle {
-  display: grid; place-items: center; width: 40px; height: 40px; min-height: 0; padding: 0;
+  display: grid; place-items: center; width: var(--size); height: var(--size); min-height: 0; padding: 0;
   background: var(--panel); color: var(--dim);
 }
 .icon-toggle svg {
@@ -229,15 +236,12 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 /* an answer's rarity in its detail: its tier's colour alone, no box */
 .dev-rarity { color: var(--tc); font-size: 13px; }
 .dev-rarity b { min-width: 0; margin-left: 6px; color: var(--tc); font-weight: 400; font-size: 11px; }
-/* a narrow screen's HUD reaches the corner: while it shows, the controls wait in the bottom corner */
+/* a narrow screen's HUD reaches the dev bar: while it shows, the bar waits in the bottom corner */
 @media (max-width: 640px) {
   #app:is([data-phase=answering], [data-phase=feedback]) ~ .dev-bar {
     top: auto; bottom: calc(12px + env(safe-area-inset-bottom));
   }
-  #app:is([data-phase=answering], [data-phase=feedback]) ~ .sound {
-    top: auto; bottom: calc(12px + env(safe-area-inset-bottom));
-  }
-  /* the end has no HUD, so the controls stay up top: its total starts under them */
+  /* the end's total starts under the corner's buttons */
   #app .done { padding-top: 66px; }
 }
 
