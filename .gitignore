@@ -4,5 +4,6 @@ logs/
 # built by the deploy workflow, and by the dev server
 dist/
 .claude/
-# krillion.io's own code, kept to compare sounds against: not ours to commit
+# krillion.io's and minellion.io's own code, kept to compare against: not ours to commit
 krillion/
+minellion/

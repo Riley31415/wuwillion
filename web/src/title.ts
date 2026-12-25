@@ -17,10 +17,9 @@ function wobbly(title: string): HTMLElement {
     span.style.setProperty("--i", String(i));
     if (WINTER) {
       const cap = el("img");
-      cap.className = "snow-cap";
       cap.alt = "";
       cap.src = `./assets/snow/${i}.webp`;
-      span.append(cap);
+      span.prepend(box("snow-cap", cap));
     }
     return span;
   }));

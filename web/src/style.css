@@ -35,7 +35,8 @@ button, input, select { font: inherit; }
   --vh: 1vh;
   --waterline: calc(50 * var(--vh));
 }
-/* the screen as it is with a phone browser's bars showing, as ocean.ts measures it: vh counts it without them */
+/* the screen as it is with a phone browser's bars showing: vh counts it without them; viewport.ts then sets it, less
+   a phone's keyboard, as ocean.ts measures it */
 @supports (height: 1dvh) { :root { --vh: 1dvh; } }
 
 body {
@@ -74,7 +75,7 @@ button:focus-visible, select:focus-visible { outline: 1px solid var(--gold-hi); 
 .primary:hover { color: var(--ink); filter: brightness(1.08); box-shadow: 0 0 16px rgba(217, 180, 106, .3); }
 .begin { min-width: 220px; padding: 13px 34px 12px; font-size: 22px; }
 
-input {
+input, textarea {
   width: 100%;
   padding: 11px 14px 10px;
   border: 1px solid var(--line);
@@ -86,12 +87,14 @@ input {
   outline: none;
   transition: border-color .2s;
 }
-input:focus { border-color: rgba(217, 180, 106, .5); border-bottom-color: var(--gold-hi); }
-input::placeholder { color: var(--dim); opacity: .6; }
+:is(input, textarea):focus { border-color: rgba(217, 180, 106, .5); border-bottom-color: var(--gold-hi); }
+:is(input, textarea)::placeholder { color: var(--dim); opacity: .6; }
+/* the answer box (main.ts): one line, as an input */
+textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 
 /* ---- the page over the sea: #app fills the screen, letting clicks through to nothing but its panels ---- */
 #app {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  position: fixed; inset: var(--view-top, 0px) 0 0; z-index: 1; pointer-events: none;
   /* the peeb's centre stays 13px over the waterline at every depth: the prompt card and the answer's result end
      --gap over it and the answer box (and Dive, and Next) starts --gap under it, the same gap either side: 120px,
      less on a screen too short to fit the prompt card (--card-h, main.ts) between its top and the gap, once the
@@ -104,7 +107,7 @@ input::placeholder { color: var(--dim); opacity: .6; }
   --answer-top: calc(var(--waterline) - 13px + var(--gap));
   --prompt-bottom: calc(var(--waterline) - 13px - var(--gap));
 }
-#app :is(button, input, .done) { pointer-events: auto; }
+#app :is(button, input, textarea, .done) { pointer-events: auto; }
 .screen { position: absolute; inset: 0; }
 
 /* labels: small capitals, spaced, after a diamond */
@@ -292,7 +295,7 @@ input::placeholder { color: var(--dim); opacity: .6; }
 @keyframes ring-flash {
   50% { filter: brightness(1.45); box-shadow: 0 0 0 2px #060b14, 0 0 0 4px rgba(238, 106, 80, .5), 0 0 22px rgba(238, 106, 80, .6); }
 }
-.dock.hot input { border-bottom-color: var(--danger); }
+.dock.hot textarea { border-bottom-color: var(--danger); }
 
 /* a correction or a refusal, just under the answer box */
 .feedback {
@@ -355,8 +358,10 @@ input::placeholder { color: var(--dim); opacity: .6; }
 /* each letter its own gold, bobbing and tilting a little, one after another, so a slow wave runs across the title */
 .title-block h1 span {
   position: relative; display: inline-block;
-  /* a bright, warm gold: cream at the top, through yellow gold, to amber at the foot */
-  background: linear-gradient(#fff7dc 15%, #ffd970 55%, #f2ad32);
+  /* a bright, warm gold: cream at the top, through yellow gold, to amber at the foot; the cream goes on up into the
+     padding, as phones set the font higher */
+  padding-top: .1em; margin-top: -.1em;
+  background: #fff7dc linear-gradient(#fff7dc 15%, #ffd970 55%, #f2ad32) no-repeat content-box;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   /* the bob and the tilt each swing back and forth, eased once a swing so neither stops short, the tilt a quarter
      behind: the same wave, smooth; their own layer, so only it moves */
@@ -365,8 +370,10 @@ input::placeholder { color: var(--dim); opacity: .6; }
     tilt 1.2s ease-in-out calc(var(--i) * .16s - 2.7s) infinite alternate;
   will-change: translate, rotate;
 }
-/* the snow on a letter, moving with it: a picture of the letter's box and .2em round it (tools/snow_assets.py) */
-.snow-cap { position: absolute; left: -.2em; top: -.2em; height: 1.35em; user-select: none; }
+/* the snow on a letter, moving with it: a picture of the letter with room round it (tools/snow_assets.py), hung from
+   a point on the letter's baseline, as how high a line sets its text differs by device */
+.snow-cap { position: relative; display: inline-block; width: 0; height: 0; }
+.snow-cap img { position: absolute; left: -.2em; bottom: -.254em; height: 1.35em; user-select: none; }
 @keyframes bob { from { translate: 0 .04em; } to { translate: 0 -.06em; } }
 @keyframes tilt { from { rotate: 2deg; } to { rotate: -3deg; } }
 /* the title's gradient, whiter: white at the top to a pale gold at the foot, glowing as it does, under faint
@@ -712,7 +719,7 @@ input::placeholder { color: var(--dim); opacity: .6; }
 
 /* touch screens: text iOS will not zoom into, and buttons a fingertip can hit */
 @media (pointer: coarse) {
-  input { font-size: 18px; }
+  input, textarea { font-size: 18px; }
   button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -720,7 +727,7 @@ input::placeholder { color: var(--dim); opacity: .6; }
 }
 
 /* ---- the sea (ocean.ts) ---- */
-.ocean { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: #05070c; }
+.ocean { position: fixed; inset: var(--view-top, 0px) 0 0; z-index: 0; overflow: hidden; background: #05070c; }
 /* the dark round the peeb, its light, closing in with depth (shade.ts draws it) */
 .shade { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
 .shade canvas { position: absolute; top: 0; left: 0; display: block; }

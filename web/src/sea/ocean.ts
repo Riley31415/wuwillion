@@ -314,13 +314,13 @@ export class Ocean {
       if (!this.sinker.classList.contains("grabbable") || e.button) return;
       e.preventDefault();
       this.sinker.setPointerCapture(e.pointerId);
-      this.grab(e.clientX - viewport.width / 2, e.clientY);
+      this.grab(e.clientX - viewport.width / 2, e.clientY - viewport.top);
     });
     this.sinker.addEventListener("pointermove", (e) => {
       if (!this.held) return;
       // the hand kept on the screen
       this.held.sx = Math.max(-viewport.width / 2, Math.min(viewport.width / 2, e.clientX - viewport.width / 2));
-      this.held.sy = Math.max(0, Math.min(viewport.height, e.clientY));
+      this.held.sy = Math.max(0, Math.min(viewport.height, e.clientY - viewport.top));
     });
     for (const type of ["pointerup", "pointercancel"]) this.sinker.addEventListener(type, () => this.letGo());
     requestAnimationFrame(this.frame);

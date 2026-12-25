@@ -16,7 +16,11 @@ colours. `src/dom.ts` holds the small element helpers.
 
 Small screens keep the same layout, with these differences:
 
-- The page is placed by the screen as it is with a phone browser's bars showing (`--vh`), as `ocean.ts` measures it.
+- The page is placed by the part of the screen in view (`--vh`, kept by `src/viewport.ts`), as the sea is: less a
+  phone browser's bars, and its keyboard while it is up. Android shrinks the page for the keyboard itself
+  (`interactive-widget` in `index.html`); an iPhone lays it over the page, and may move the view (`--view-top`).
+- The answer box is a one-line `textarea`: over an input's keyboard, Chrome on Android shows a bar of passwords,
+  cards and addresses.
 - A result's row too narrow for its question beside its answer puts the answer under it.
 - On a screen too short to leave the rows room, the whole end screen scrolls, not the rows alone.
 - An explanation too long for the room over the peeb lifts the result above it.
@@ -27,8 +31,8 @@ Small screens keep the same layout, with these differences:
 hides them and swaps the tab's icon for the plain one. The choice is kept in localStorage; the embed image ignores it.
 
 Snow lies on the title's letters, each letter's a picture of its own (`assets/snow/`, by its place in the title) that
-moves with it, so no two are alike. Flakes fall across the whole sky to the sea: three sheets of them in CSS alone, off
-while the sky is out of view.
+moves with it, so no two are alike. It hangs from the letter's baseline, as devices set the font at different heights.
+Flakes fall across the whole sky to the sea: three sheets of them in CSS alone, off while the sky is out of view.
 
 ## The sea (`src/sea/`)
 

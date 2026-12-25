@@ -49,6 +49,9 @@ Nightmare: Crownless, not Crownless.
 
 A typed number is never corrected. A guess nearer one of the question's decoys than to an answer is not accepted.
 
+A guess not accepted stays in the box, selected, to be typed over or put right, as in Minellion (Krillion keeps it
+too).
+
 What comes before a name's last colon only says which kind is meant ("Phantom" of "Phantom: Crownless"). A guess is
 split where it fits best, and each side may be off by 40% of its own letters, so "Nitemare Kelpie" is Nightmare:
 Kelpie but "Phantom: asdf" matches nothing. A guess that carries the part before the colon is cut short only after it,

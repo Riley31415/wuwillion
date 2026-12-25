@@ -338,9 +338,14 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   saveDive();
   const digits = box("digits", String(Math.ceil(ms / 1000)));
   const timerRing = box("ring", digits);
-  const input = el("input");
+  // a textarea, as Chrome on Android puts its bar of passwords, cards and addresses over the keyboard for an input
+  const input = el("textarea");
+  input.rows = 1;
   input.autocomplete = "off";
+  input.autocapitalize = "off";
+  input.setAttribute("autocorrect", "off");
   input.spellcheck = false;
+  input.enterKeyHint = "go";
   input.placeholder = "type your answer...";
   input.setAttribute("aria-label", "Your answer");
   input.value = dive.typed ?? "";
@@ -412,7 +417,8 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
       feedback.className = "feedback";
       feedback.textContent = "Corrected: Enter to lock it in";
     } else if (text) {
-      input.value = "";
+      // kept, to be put right, and selected, to be typed over
+      input.select();
       feedback.className = "feedback reject";
       feedback.textContent = `Not accepted: ${text}`;
       wrong();
@@ -444,6 +450,13 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
     input.value = match.name;
     feedback.className = "feedback";
     feedback.textContent = "Corrected: Enter to lock it in";
+  });
+
+  // Enter, a phone keyboard's too, submits rather than starting a new line
+  input.addEventListener("beforeinput", (e) => {
+    if (e.inputType !== "insertLineBreak") return;
+    e.preventDefault();
+    form.requestSubmit();
   });
 
   form.addEventListener("submit", (e) => {
@@ -702,7 +715,7 @@ preloadSound();
 // answer box and an open dialog keep their own Enter
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || document.querySelector("dialog[open]") || e.target instanceof HTMLInputElement
-    || e.target instanceof HTMLSelectElement) return;
+    || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
   e.preventDefault();
   const main = [...app.querySelectorAll<HTMLButtonElement>("button.primary")]
     .find((b) => !b.closest(".arriving, .leaving"));

@@ -24,6 +24,7 @@ FONT = ASSETS / "fonts" / "lagu-sans" / "LaguSans-Bold.woff2"
 TITLE = "WUWILLION"
 SEED = 7  # another draws all the snow afresh
 LINE = 0.95  # the title's line height
+BASE = 0.896  # em: how far down the line its baseline is, which the page hangs the snow from
 PAD = 0.2
 EM = 800  # px, drawn at
 SHARP = 200  # px an em is saved at: twice the title's largest
@@ -36,16 +37,15 @@ GROOVE = 0.04  # em: how wide a groove is where its snow ends
 DEEP = 0.03  # em: the shallowest groove that gathers any
 LAP = 0.022  # em: how far a groove's snow laps over its sides
 
-DRAW = """async ([font, letter, em, line, pad]) => {
+DRAW = """async ([font, letter, em, line, base, pad]) => {
   const face = new FontFace("Title", `url(data:font/woff2;base64,${font})`);
   document.fonts.add(await face.load());
   const c = document.createElement("canvas"), x = c.getContext("2d");
   x.font = `${em}px Title`;
-  const m = x.measureText(letter), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
-  c.width = Math.round(m.width + 2 * pad * em);
+  c.width = Math.round(x.measureText(letter).width + 2 * pad * em);
   c.height = Math.round((line + 2 * pad) * em);
   x.font = `${em}px Title`;
-  x.fillText(letter, pad * em, pad * em + (line * em - up - down) / 2 + up);
+  x.fillText(letter, pad * em, (pad + base) * em);
   return c.toDataURL().split(",")[1];
 }"""
 
@@ -164,7 +164,7 @@ def main() -> None:
         browser = p.chromium.launch(channel="chrome")
         tab = browser.new_page()
         for letter in dict.fromkeys(TITLE):
-            png = base64.b64decode(tab.evaluate(DRAW, [font, letter, EM, LINE, PAD]))
+            png = base64.b64decode(tab.evaluate(DRAW, [font, letter, EM, LINE, BASE, PAD]))
             inks[letter] = Image.open(io.BytesIO(png)).getchannel("A")
         browser.close()
     OUT.mkdir(exist_ok=True)
