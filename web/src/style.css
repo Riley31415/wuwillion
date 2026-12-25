@@ -31,7 +31,7 @@ button, input, select, textarea { font: inherit; }
   /* Lagu Sans for the whole site (assets/fonts/lagu-sans, as wuwa_calc's), the old faces until it loads */
   --display: "Lagu Sans", Bahnschrift, "DIN Alternate", "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   --sans: "Lagu Sans", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
-  /* the sea's waterline as ocean.ts places it, halfway down the screen: the page sits around it */
+  /* the waterline, halfway down the screen: the page sits around it, and the sea keeps to it (main.ts's level) */
   --vh: 1vh;
   --waterline: calc(50 * var(--vh));
 }
@@ -109,6 +109,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 }
 #app :is(button, input, textarea, .done) { pointer-events: auto; }
 .screen { position: absolute; inset: 0; }
+.level { position: absolute; top: 0; height: var(--waterline); visibility: hidden; }
 
 /* labels: small capitals, spaced, after a diamond */
 .count, .hint, .meta, .feedback {
@@ -462,6 +463,10 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   .peeb-tab { padding-left: 12px; }
   .last-tab { padding: 6px 12px; }
   .last-tab b { padding-left: 4px; }
+  /* and the answer row, so its box fits its hint */
+  .dock-inner { gap: 8px; }
+  .dock-inner > button { padding-inline: 14px; }
+  textarea { padding-inline: 10px; }
 }
 
 /* a peeb (peebs.ts), square, as wide as its place makes it; its hat, drawn for a 128px peeb, reaches out past it,
@@ -725,8 +730,13 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 @media (pointer: coarse) {
   input, textarea { font-size: 18px; }
   button { min-height: 44px; }
-  /* a keyboard up (viewport.ts): the answer row just over it, and a refusal over the row */
-  .keyboard #app[data-phase=answering] { --answer-top: calc(100 * var(--vh) - 70px); }
+  /* a keyboard up (viewport.ts): the prompt card at the top, the answer row (70px with its gap) just over the keyboard,
+     the peeb midway between them, and a refusal over the row */
+  .keyboard #app {
+    --card-top: var(--hud);
+    --gap: calc((100 * var(--vh) - 70px - var(--card-top) - var(--card-h, 90px)) / 2);
+    --waterline: calc(var(--card-top) + var(--card-h, 90px) + var(--gap) + 13px);
+  }
   .keyboard .feedback { top: calc(var(--answer-top) - 10px); transform: translate(-50%, -100%); }
 }
 @media (prefers-reduced-motion: reduce) {

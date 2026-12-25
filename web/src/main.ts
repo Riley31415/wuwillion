@@ -115,7 +115,10 @@ function loadDives(): Dive[] {
 // with the peeb, the depth marks passing it
 const dots = box("dots");
 const count = box("count");
-app.append(box("hud", box("hud-mid", dots, count)), box("gauge", ocean.depth));
+// as tall as the waterline is far down the page, so the sea keeps to where style.css puts it
+const level = box("level");
+new ResizeObserver(([e]) => { ocean.waterline = Math.round(e!.contentRect.height); }).observe(level);
+app.append(level, box("hud", box("hud-mid", dots, count)), box("gauge", ocean.depth));
 const screen = box("screen");
 app.append(screen);
 const corner = soundControls();

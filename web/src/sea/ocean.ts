@@ -182,15 +182,17 @@ export class Ocean {
   private readonly reading = document.createTextNode("0");
   /** the depth marks by their metres, the one the readout shows hidden so the two never sit together */
   private readonly marks = new Map<string, HTMLElement>();
-  /** where 0 m is, y down the world: halfway down the screen it was built in (style.css's --waterline) */
+  /** where 0 m is, y down the world: halfway down the screen it was built in */
   private readonly zero = Math.round(viewport.height * 0.5);
+  /** where the page puts the waterline, px down the screen (style.css's --waterline, kept by main.ts) */
+  waterline = this.zero;
   /** the share of the peeb under its depth line */
   below = BELOW;
   /** the peeb's centre, px above its depth line */
   private get centre(): number {
     return SIZE * (0.5 - this.below);
   }
-  /** how far a resize since has shifted the world, to keep the waterline halfway */
+  /** how far the world is shifted from where it was built, to keep the waterline where the page puts it */
   private shift = 0;
   private readonly height: number;
   private readonly still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -585,7 +587,7 @@ export class Ocean {
     // the view follows the course, not the bob, the waves or a drag, so the sky and sea hold still; it keeps the
     // course on the line the peeb floats at on the surface, so the page around it sits the same at every depth
     const camera = Math.max(0, Math.min(this.view - this.zero, this.height - viewport.height));
-    const shift = Math.round(viewport.height * 0.5) - this.zero;
+    const shift = this.waterline - this.zero;
     if (shift !== this.shift) {
       // the sky reaching up (or cut back) to the screen's top again
       this.shift = shift;
