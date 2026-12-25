@@ -249,9 +249,12 @@ function linger(node: Element): void {
   setTimeout(() => node.remove(), FADE_MS);
 }
 
-// the prompt card's height, kept on the page (style.css's --card-h) so the gaps round the peeb can make room for it
-const cardSize = new ResizeObserver(([e]) =>
-  app.style.setProperty("--card-h", `${Math.ceil(e!.target.getBoundingClientRect().height)}px`));
+// the prompt card's height, kept on the page (style.css's --card-h) so the gaps round the peeb can make room for it;
+// set on the next frame, as it can move the waterline, whose own observer (level) may not run twice in one
+const cardSize = new ResizeObserver(([e]) => {
+  const height = Math.ceil(e!.target.getBoundingClientRect().height);
+  requestAnimationFrame(() => app.style.setProperty("--card-h", `${height}px`));
+});
 
 function card(question: Question, ...rest: Node[]): HTMLElement {
   return box("card", box("prompt", question.prompt), ...rest);
