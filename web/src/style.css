@@ -2,7 +2,7 @@
    dark glass panels, a warm gold accent, diamond markers and the game's rarity colours */
 
 *, *::before, *::after { box-sizing: border-box; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 
 /* Lagu Sans, the site's one face: its four weights (600, asked for often, takes the Bold); text waits for them
    (briefly, index.html preloading them) rather than shifting as they swap in */
@@ -725,6 +725,9 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 @media (pointer: coarse) {
   input, textarea { font-size: 18px; }
   button { min-height: 44px; }
+  /* a keyboard up (viewport.ts): the answer row just over it, and a refusal over the row */
+  .keyboard #app[data-phase=answering] { --answer-top: calc(100 * var(--vh) - 70px); }
+  .keyboard .feedback { top: calc(var(--answer-top) - 10px); transform: translate(-50%, -100%); }
 }
 @media (prefers-reduced-motion: reduce) {
   #app * { animation: none !important; transition: none !important; }
