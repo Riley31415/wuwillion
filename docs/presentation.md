@@ -19,8 +19,9 @@ under them that Kuro Games has no part in it.
 `src/style.css` is the look: dark glass panels, a warm gold accent, diamond markers, and tiers in the game's rarity
 colours. `src/dom.ts` holds the small element helpers.
 
-`src/credits.ts` is the credits' list: where to report a bug, and who made the icons, sounds and font. The peebs with an
-`artist` note are listed by it, with their pictures. Anything new that someone else made goes in it, and in `LICENSE.md`.
+`src/credits.ts` is the credits' list: first that Wuwillion is based on Wuthering Waves, which is Kuro Games', then
+who made the icons, sounds and font, and last where to report a bug. The peebs with an `artist` note are listed by it,
+with their pictures. Anything new that someone else made goes in it, and in `LICENSE.md`.
 
 Small screens keep the same layout, with these differences:
 

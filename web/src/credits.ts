@@ -13,11 +13,12 @@ const peebs = (...names: string[]): HTMLElement[] =>
 /** some of @yumetheyumyum's, shown as examples, the rest counted */
 const BY_YUME = ["Phrolova", "Anna", "Iya", "Gordia", "Shorekeeper", "Carlotta", "Camellya", "Zani"];
 const MORE = PEEBS.filter((p) => !p.artist).length - BY_YUME.length;
-/** who made what the site uses, by section, and where to report a bug */
+/** the game it is based on, who made what the site uses, and where to report a bug, by section */
 const CREDITS: [string, (string | Node)[][]][] = [
-  ["Bugs and suggestions", [
-    [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new")],
-    ["Or message ", el("b", "@rileyy._."), " on Discord"],
+  ["Wuthering Waves", [
+    ["Wuwillion is a trivia game based on Wuthering Waves."],
+    ["Wuthering Waves, its names, art and sounds belong to Kuro Games, which is not affiliated with Wuwillion and does "
+      + "not endorse it."],
   ]],
   ["Art", [
     ["Most resonator icons by ", outLink("@yumetheyumyum", "https://carrotbang.carrd.co/")],
@@ -35,9 +36,9 @@ const CREDITS: [string, (string | Node)[][]][] = [
   ["Inspired by", [
     [outLink("Krillion", "https://krillion.io/")], [outLink("Minellion", "https://minellion.io/")],
   ]],
-  ["Wuthering Waves", [
-    ["The game, its names, art and sounds belong to Kuro Games. Wuwillion is a fan project, not affiliated with or "
-      + "endorsed by Kuro Games."],
+  ["Bugs and suggestions", [
+    [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new")],
+    ["Or message ", el("b", "@rileyy._."), " on Discord"],
   ]],
 ];
 
