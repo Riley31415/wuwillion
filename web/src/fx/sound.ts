@@ -1,7 +1,5 @@
-// Every sound: the effects (the game's 5★ convene cue, assets/sound by tools/sound_assets.py, the synthesised
-// knock, and the dings and question start after krillion.io's) and the ambience (the sea's and the dive's recorded
-// loops and the splash, tools/recording_assets.py), all under the mute button; the music button silences the
-// ambience alone.
+// Every sound, all under the one mute button: the game's 5★ convene cue (tools/sound_assets.py), the synthesised knock,
+// the dings and question start after krillion.io's, and the recorded bubbles and splash (tools/recording_assets.py).
 import { iconToggle } from "../dom.js";
 
 /** the cue's boom, in seconds from the start of its file: lined up with the reveal's burst */
@@ -13,8 +11,6 @@ const CUE_FX: Record<number, { level: number; hall: number; impact: number; rate
   5: { level: 1, hall: 0, impact: 0, rate: 1, squash: false },
   6: { level: 1, hall: 1.6, impact: 1.5, rate: 1, squash: false },
 };
-/** the depth at which the sea is about two-thirds of the way to fully muffled */
-const MUFFLE_METRES = 125;
 
 /** a dive's dings: krillion.io's tier-line chirp (a triangle gliding up an octave through a 2.5 kHz lowpass), climbing
  *  as Minellion's do: the pentatonic scale from C4 to the DING_TOPth, then back and forth on the top two */
@@ -43,22 +39,12 @@ let muted = localStorage.getItem(MUTED_KEY) === "1";
 const out = ctx.createGain();
 out.gain.value = muted ? 0 : 1;
 out.connect(limiter);
-/** the ambience goes through `ambience` into `out`, silenced while `ambienceOff`, kept between visits */
-const AMBIENCE_KEY = "wuwillion.ambienceOff";
-let ambienceOff = localStorage.getItem(AMBIENCE_KEY) === "1";
-const ambience = ctx.createGain();
-ambience.gain.value = ambienceOff ? 0 : 1;
-ambience.connect(out);
-
-// the sea, muffled the deeper the peeb goes by two lowpasses in a row, steep as water is
-const muffles = [ctx.createBiquadFilter(), ctx.createBiquadFilter()];
-muffles[0]!.connect(muffles[1]!).connect(ambience);
 // the dive's sound, louder and brighter the faster the peeb goes
 const diveTone = ctx.createBiquadFilter();
 diveTone.type = "lowpass";
 const diveGain = ctx.createGain();
 diveGain.gain.value = 0;
-diveTone.connect(diveGain).connect(ambience);
+diveTone.connect(diveGain).connect(out);
 
 /** a gain at `level` into `out`, for one sound's own volume */
 function volume(level: number, out: AudioNode): GainNode {
@@ -69,9 +55,8 @@ function volume(level: number, out: AudioNode): GainNode {
 }
 // each sound's volume, all of it passing through (its echo too), as picked by ear
 const volumes = {
-  waves: volume(0.052, muffles[0]!),
   bubbles: volume(0.08, diveTone),
-  splash: volume(0.048, ambience),
+  splash: volume(0.048, out),
   convene: volume(0.276, out),
   wrong: volume(0.353, out),
 };
@@ -118,6 +103,8 @@ const wake = (): void => {
 };
 for (const e of ["pointerdown", "keydown"]) addEventListener(e, wake, { capture: true });
 document.addEventListener("visibilitychange", () => (document.hidden ? void ctx.suspend() : wake()));
+// loaded in a tab behind another, it waits for that tab to be opened
+if (document.hidden) void ctx.suspend();
 
 /** Fetch and decode the convene cue now, so the first reveal has it at once. */
 export function preloadSound(): void {
@@ -409,37 +396,29 @@ function loop(name: string, out: AudioNode): Promise<AudioBufferSourceNode> {
 // a speaker, crossed out while muted
 const speaker = (): string => '<path d="M4 9h4l5-4v14l-5-4H4z"/>'
   + (muted ? '<path d="M16 9l6 6M22 9l-6 6"/>' : '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');
-// a pair of beamed notes, struck through while the ambience is off
-const notes = (): string => '<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'
-  + (ambienceOff ? '<path d="M3 3l18 18"/>' : "");
-/** the ambience's recordings, credited in the button's tooltip */
-const CREDIT = "Oceanwavescrushing by Luftrum (CC BY 3.0), Water bubbles chortling by stephan (public domain), "
+/** the recordings, credited in the button's tooltip */
+const CREDIT = "Water bubbles chortling by stephan (public domain), "
   + "Jump into Water by Gravity Sound (CC BY 4.0), from Wikimedia Commons";
 
-/** The mute button, silencing every sound, and the music button, the ambience alone: the page places them. */
+/** The mute button, silencing every sound: the page places it. */
 export function soundControls(): HTMLElement {
   const controls = document.createElement("div");
   controls.className = "sound";
-  const music = iconToggle("music", () => `${ambienceOff ? "Play" : "Mute"} ambient sound\n${CREDIT}`, notes, () => {
-    ambienceOff = !ambienceOff;
-    localStorage.setItem(AMBIENCE_KEY, ambienceOff ? "1" : "0");
-    ambience.gain.setTargetAtTime(ambienceOff ? 0 : 1, ctx.currentTime, 0.05);
-  });
-  const mute = iconToggle("mute", () => (muted ? "Unmute sound" : "Mute sound"), speaker, () => {
+  const mute = iconToggle("mute", () => `${muted ? "Unmute" : "Mute"} sound\n${CREDIT}`, speaker, () => {
     muted = !muted;
     localStorage.setItem(MUTED_KEY, muted ? "1" : "0");
     out.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.05);
     if (muted) setTimeout(() => muted && void ctx.suspend(), 300);
     else wake();
   });
-  controls.append(music, mute);
+  controls.append(mute);
   return controls;
 }
 
-/** A splash as the peeb lands in the water or surfaces, part of the ambience: only while the sound is live, so a peeb
+/** A splash as the peeb lands in the water or surfaces: only while the sound is live, so a peeb
  *  put back in the water as the page loads lands quietly. */
 export function splash(): void {
-  if (muted || ambienceOff || ctx.state !== "running") return;
+  if (muted || ctx.state !== "running") return;
   sound("splash").then((buffer) => {
     const source = ctx.createBufferSource();
     source.buffer = buffer;
@@ -448,18 +427,13 @@ export function splash(): void {
   }).catch(() => undefined);
 }
 
-/** Start the ambience: the sea's waves, muffled as deep as `metres` says each tick, and the dive's bubbles, louder,
- *  quicker and brighter as fast as `speed` (0 to 1) says. */
-export function startAmbience(metres: () => number, speed: () => number): void {
+/** Start the dive's bubbles, silent until it moves: louder, quicker and brighter as fast as `speed` (0 to 1) says. */
+export function startBubbles(speed: () => number): void {
   sound("splash").catch(() => undefined);
-  void loop("crashing", volumes.waves);
   let bubbles: AudioBufferSourceNode | undefined;
   void loop("bubbles", volumes.bubbles).then((source) => (bubbles = source));
   const tick = (): void => {
     const now = ctx.currentTime;
-    // 0 at the surface, nearing 1 far down
-    const d = 1 - Math.exp(-Math.max(0, metres()) / MUFFLE_METRES);
-    for (const muffle of muffles) muffle.frequency.setTargetAtTime(8000 * (300 / 8000) ** d, now, 0.25);
     const v = Math.max(0, Math.min(1, speed()));
     diveGain.gain.setTargetAtTime(2 * v ** 1.3, now, 0.12);
     diveTone.frequency.setTargetAtTime(600 + 7000 * v ** 1.5, now, 0.12);

@@ -21,10 +21,9 @@ None of the following belongs to the author, and this notice grants and claims n
 - **Resonator icons** The emotes under `assets/peebs/` and `assets/peeb.png` belong to their original artists,
   chiefly @yumetheyumyum; a few are by artists unknown or whose accounts were deleted, as noted in the
   game. They are used without any claim of ownership.
-- **Recordings.** The ambience under `assets/sound/` (all but `convene.*`) is cut and edited from recordings
-  on Wikimedia Commons, under their own licenses and credited in the game: Oceanwavescrushing by Luftrum
-  (CC BY 3.0), Water bubbles chortling by stephan (public domain) and Jump into Water by Gravity Sound
-  (CC BY 4.0).
+- **Recordings.** The water sounds under `assets/sound/` (all but `convene.*`) are cut and edited from recordings
+  on Wikimedia Commons, under their own licenses and credited in the game: Water bubbles chortling by
+  stephan (public domain) and Jump into Water by Gravity Sound (CC BY 4.0).
 - **Fonts.** Lagu Sans, under `assets/fonts/lagu-sans/`, is by Alessio Laiso (Alessio Laiso Type) and is
   covered only by its own license, the Fontspring Desktop/Webfont EULA it is distributed under.
 

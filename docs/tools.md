@@ -10,7 +10,8 @@ if it was left open.
 - **Answers tab**: each group with its things.
 
 Clear data, beside it, deletes everything the site has saved in the browser (dives, history, peeb, sound, winter, 
-the dev menu and the embed editor's sliders) and reloads, as on a first visit. It does not ask first.
+the dev menu and the embed editor's sliders) and reloads without the link's seed, as on a first visit. It does not ask
+first.
 
 A click picks a box for Ctrl+C, and a double click opens what it names on the Answers tab. Folded sections are saved
 by name.
@@ -21,7 +22,7 @@ as an answer's is, with the same leeway; its number is never changed.
 
 ## Embed image editor (`embed.html`, `src/embed/`)
 
-`/embed.html` makes `assets/embed.png`, the picture link embeds' own is cut from. Its scene is the start screen as the
+`/embed.html` makes `assets/embed.png`, the start screen as a 1200×630 picture. Its scene is the start screen as the
 page lays it out in a window the size of the editor's own: the title and tagline in the night sky, and the default peeb afloat on
 the waves. The preview shows it through a camera at the image's shape. The scene sits in a frame (`embed.html?scene`),
 and the sliders under it hold every moving part at one moment:
@@ -43,10 +44,11 @@ stay sharp. It needs `tools/dev.py`, because a browser's own copy of the page (a
 the title's gradient now and then. Copy the saved file over `assets/embed.png` to use it. `assets/embed_christmas.png`
 is the same picture with the santa hat on.
 
-Link embeds show `assets/embed-small.png` or `assets/embed-small_christmas.png`, cut from those two at (60, 90) to
-(1120, 612) and scaled to 260×128: Discord shows a picture at its own size, up to 400 px wide, so a small file keeps
-the embed small. `og:image` in `index.html` links the one in use, now the Christmas one. `theme-color` is the bar
-beside it, the site's `--gold`.
+Link embeds show a smaller picture, `assets/embed-small.png` or `assets/embed-small_christmas.png`, 260×96: Discord
+shows a picture at its own size, up to 400 px wide, so a small file keeps the embed small. `python tools/embed_shot.py`
+draws both from the same scene (the dev server must be up), in a window short enough that the sea sits close under the
+title. `og:image` in `index.html` links the one in use, now the Christmas one; raise its `?v=` when the picture
+changes, as Discord keeps the old one by its address. `theme-color` is the bar beside it, the site's `--gold`.
 
 ## Dev server (`tools/dev.py`)
 
@@ -71,7 +73,7 @@ when the folder opens (once "Tasks: Manage Automatic Tasks" allows it), with no 
 | `tools/sky_assets.py` | `assets/skies/`, from convene backdrops and loading screens |
 | `tools/convene_assets.py` | `assets/convene/`, the reveal's textures |
 | `tools/sound_assets.py` | `assets/sound/convene.ogg`, repacked from the game's Wwise audio |
-| `tools/recording_assets.py` | The ambience loops in `assets/sound/` |
+| `tools/recording_assets.py` | The bubbles and splash in `assets/sound/` |
 | `tools/echo_assets.py` | `assets/echoes/`, dark full-body Echoes, from the game's models as wuwa_extract exports them; not used for now |
 | `tools/item_assets.py` | `assets/items/`, the items that drift by in the sea, from encore.moe's item icons |
 | `tools/snow_assets.py` | `assets/snow/`, the snow lying on each of the title's letters, by its place |

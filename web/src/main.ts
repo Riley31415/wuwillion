@@ -9,7 +9,7 @@ import { WINTER, winterToggle } from "./winter.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, dressPeeb, eraOf, peebNode, type Peeb } from "./sea/peebs.js";
 import { explain, type Question, type Rated } from "./data/model.js";
 import { QUESTIONS } from "./data/questions.js";
-import { conveneCue, ding, miss, preloadSound, promptCue, soundControls, splash, startAmbience, wrong } from "./fx/sound.js";
+import { conveneCue, ding, miss, preloadSound, promptCue, soundControls, splash, startBubbles, wrong } from "./fx/sound.js";
 import { spread } from "./game/spread.js";
 import { count as countEvent } from "./stats.js";
 import { Rarity, TIERS } from "./data/tiers.js";
@@ -124,8 +124,11 @@ const screen = box("screen");
 app.append(screen);
 const corner = soundControls();
 if (WINTER) corner.prepend(winterToggle());
-document.body.append(corner);
-startAmbience(() => ocean.metres, () => ocean.speed);
+// the corner across from it: End dive, there while the dive has a prompt left (show)
+const endButton = button("End dive", "end-dive", endDive);
+const leftCorner = box("left-corner", endButton);
+document.body.append(corner, leftCorner);
+startBubbles(() => ocean.speed);
 ocean.splashed = splash;
 
 // the peeb you dive as, picked from a grid of every emote under the start's Dive and kept between visits;
@@ -188,13 +191,15 @@ document.body.append(picker);
 if (DEV) {
   // the dev menu, built on its first opening, at once if it was left open
   const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
-  // everything saved, gone, as on a first visit: out of any phase first, or leaving would save the open dive again
+  // everything saved, gone, and the link's seed, as on a first visit: out of any phase first, or leaving would save
+  // the open dive again
   const clearData = (): void => {
     delete app.dataset.phase;
     localStorage.clear();
+    showLink();
     location.reload();
   };
-  document.body.append(box("dev-bar", button("Dev", "dev-open", openDev),
+  leftCorner.prepend(box("dev-bar", button("Dev", "dev-open", openDev),
     button("Clear data", "dev-open", clearData)));
   try {
     if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
@@ -210,9 +215,14 @@ function showPeeb(): void {
 }
 showPeeb();
 
+/** the open prompt's clock, stopped as another screen shows */
+let clock = 0;
+
 /** set the phase the sheet shows (intro, answering, feedback, done) and the HUD for prompt `at` */
 function show(phase: string, at: number, ...kids: Node[]): void {
+  clearInterval(clock);
   app.dataset.phase = phase;
+  endButton.hidden = !(phase === "answering" || phase === "feedback") || results.length === round.length;
   ocean.think(phase === "answering");
   ocean.grabbable = phase !== "done";
   dots.replaceChildren(...round.map((_, i) => {
@@ -390,7 +400,6 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
       return;
     }
     if (secret === RESET) {
-      clearInterval(timer);
       ocean.diveTo(0);
       saveDive(false);
       nextDive();
@@ -398,7 +407,6 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
     }
     const ending = END.exec(secret);
     if (ending) {
-      clearInterval(timer);
       results.push(...round.slice(results.length)
         .map((q) => q.answers.find((a) => TIERS[a.rarity].stars === Number(ending[1]))));
       keepAnswers();
@@ -410,7 +418,6 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
       const stars = forcing[1] === "miss" ? 0 : Number(forcing[1]);
       const forced = question.answers.find((a) => TIERS[a.rarity].stars === stars);
       if (forced || !stars) {
-        clearInterval(timer);
         return showResult(forced);
       }
       input.value = "";
@@ -420,7 +427,6 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
     }
     const match = findAnswer(text, question);
     if (final || match?.exact) {
-      clearInterval(timer);
       showResult(match?.answer, text);
     } else if (match) {
       input.value = match.name;
@@ -436,7 +442,7 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   };
 
   const endsAt = performance.now() + ms;
-  const timer = setInterval(() => {
+  clock = setInterval(() => {
     const ms = Math.max(0, endsAt - performance.now());
     const left = Math.ceil(ms / 1000);
     const second = digits.textContent !== String(left);
@@ -548,7 +554,7 @@ function showFeedback(reveal: boolean): void {
   const from = reveal ? depthOf() - TIERS[rarity].metres : depthOf();
   let counting = true;
   const tick = (): void => {
-    if (!counting) return;
+    if (!counting || !said.isConnected) return;
     const d = Math.min(TIERS[rarity].metres, Math.max(0, ocean.progress * (depthOf() - from)));
     metres.data = String(Math.round(d));
     said.style.setProperty("--tc", tintAt(d, rarity));
@@ -596,6 +602,13 @@ function showFeedback(reveal: boolean): void {
       over();
     });
   }
+}
+
+// leave the dive for the start screen, saved to be resumed there
+function endDive(): void {
+  if (asking()) saveDive();
+  ocean.diveTo(0);
+  showStart();
 }
 
 // the finished dive's results open at once, the peeb rising to the top behind them as the next dive starts

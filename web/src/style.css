@@ -158,15 +158,25 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .dots i.cur { background: var(--gold); box-shadow: 0 0 0 1px var(--ink), 0 0 10px var(--gold); animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
 
-/* ---- the corner's buttons, top right over everything but the convene reveal: winter (winter.ts), then music and mute
-   (sound.ts) ---- */
-.sound {
+/* ---- the corner's buttons, top right over everything but the convene reveal: winter (winter.ts), then mute (sound.ts);
+   top left, End dive ---- */
+.sound, .left-corner {
   --size: 40px;
-  position: fixed; top: calc(10px + var(--view-top, 0px)); right: 12px; z-index: 5; display: flex; gap: 6px;
+  position: fixed; top: calc(10px + var(--view-top, 0px)); z-index: 5; display: flex; gap: 6px;
 }
+.sound { right: 12px; }
+.left-corner { left: 12px; }
+.end-dive {
+  height: var(--size); min-height: 0; padding: 0 12px; background: var(--panel); font-size: 14px; white-space: nowrap;
+}
+.end-dive, .end-dive:hover { color: var(--danger); }
+.end-dive:hover { box-shadow: inset 0 0 0 1px var(--danger); }
 /* a small screen: small enough to fit over the prompt card and beside the HUD's diamonds (62px from the middle) */
 @media (max-width: 640px), (max-height: 500px) {
-  .sound { --size: min(36px, (50vw - 86px) / 3); right: 8px; gap: 4px; }
+  .sound, .left-corner { --size: 36px; gap: 4px; }
+  .sound { right: 8px; }
+  .left-corner { left: 8px; }
+  .end-dive { padding: 0 7px; font-size: 12px; letter-spacing: .04em; }
 }
 .icon-toggle {
   display: grid; place-items: center; width: var(--size); height: var(--size); min-height: 0; padding: 0;
@@ -176,8 +186,8 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   width: 20px; height: 20px;
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
-/* dev: top left, opening every question and its answers */
-.dev-bar { position: fixed; top: 10px; left: 12px; z-index: 5; display: flex; gap: 6px; }
+/* dev: before End dive, opening every question and its answers */
+.dev-bar { display: flex; gap: 6px; }
 .dev-open { height: 40px; min-height: 0; padding: 0 12px; background: var(--panel); color: var(--dim); font-size: 14px; }
 .picker.dev {
   width: min(61rem, calc(100vw - 24px)); height: min(720px, calc(100dvh - 40px)); max-height: none; overflow: hidden;
@@ -238,10 +248,12 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .dev-rarity { color: var(--tc); font-size: 13px; }
 .dev-rarity b { min-width: 0; margin-left: 6px; color: var(--tc); font-weight: 400; font-size: 11px; }
 /* a narrow screen's HUD reaches the dev bar: while it shows, the bar waits in the bottom corner */
-@media (max-width: 640px) {
-  #app:is([data-phase=answering], [data-phase=feedback]) ~ .dev-bar {
-    top: auto; bottom: calc(12px + env(safe-area-inset-bottom));
+@media (max-width: 840px) {
+  #app:is([data-phase=answering], [data-phase=feedback]) ~ .left-corner .dev-bar {
+    position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
   }
+}
+@media (max-width: 640px) {
   /* the end's total starts under the corner's buttons */
   #app .done { padding-top: 66px; }
 }
@@ -759,7 +771,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   .keyboard .feedback { top: calc(var(--answer-top) - 10px); transform: translate(-50%, -100%); }
   /* a phone on its side: only the prompt and the answer row fit */
   .short #app { --hud: 6px; }
-  .short :is(.hud, .gauge, .hint), .short .sound { display: none; }
+  .short :is(.hud, .gauge, .hint, .sound, .left-corner) { display: none; }
   .short .card { padding-block: 6px; }
   .short .prompt { margin: 0; }
 }

@@ -64,6 +64,8 @@ gives the lower scorer.
 
 Every dive begun and not finished is saved in localStorage: its seed and index, the answers so far, the time left and
 text typed on an open prompt, and when it was begun and last saved. The clock stops while the page is closed.
+End dive leaves one the same way for the start screen, which offers it as Resume Daily or Resume Endless. It is gone
+once the last prompt is answered.
 
 What comes up, on opening the page and after each dive, is the first of these:
 

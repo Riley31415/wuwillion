@@ -1,5 +1,5 @@
-"""Build the recorded water sounds in assets/sound/: the sea's waves and the dive's bubbles, each a seamless loop, and
-the splash of landing in the water, each in Ogg Opus with a WAV of it for a browser that cannot decode Opus (VS Code's
+"""Build the recorded water sounds in assets/sound/: the dive's bubbles, a seamless loop, and the splash of
+landing in the water, each in Ogg Opus with a WAV of it for a browser that cannot decode Opus (VS Code's
 built-in one).
 
     python -I tools/recording_assets.py <originals>
@@ -28,8 +28,6 @@ PEAK = -1
 # each sound, by its path under assets/sound: [original, seconds in, seconds long, seconds of a loop's crossfade (0 for a
 # one-shot, its last 0.3 s faded out instead), title, author, licence, its Commons page]
 RECORDINGS = {
-    "loops/crashing": ["Oceanwavescrushing.ogg", 3, 50, 2, "Oceanwavescrushing", "Luftrum", "CC BY 3.0",
-                       "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg"],
     "loops/bubbles": ["Water_bubbles_chortling.ogg", 17, 30, 2, "Water bubbles chortling", "stephan", "Public domain",
                       "https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg"],
     "splash": ["Jump_into_Water_(Gravity_Sound).mp3", 0.05, 3, 0, "Jump into Water", "Gravity Sound", "CC BY 4.0",
