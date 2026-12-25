@@ -49,11 +49,11 @@ export const Bundle = things(Group.Bundle, {
       "Beginner Pack", "Newbie Pack", { note: "a Radiant and a Lustrous Tide, for new players" }],
     ReturneesRadiantAid: ["Returnee's Radiant Aid", [Currency.RealMoney, Version.V2_3],
       { note: "returning-player Tide and Crystal Solvent pack" }],
-    TravelersEXPAid: ["Traveler's EXP Aid", [Currency.Lunite, Version.V1_0], "EXP Pack", { note: "weekly EXP pack" }],
     SagesEXPSupport: ["Sage's EXP Support", [Currency.Lunite, Version.V1_0], "Sage EXP",
       { note: "per-version EXP pack" }],
   }),
   ...rarity(Rarity.Elusive, {
+    TravelersEXPAid: ["Traveler's EXP Aid", [Currency.Lunite, Version.V1_0], "EXP Pack", { note: "weekly EXP pack" }],
     TARDEsMonthlyAid: ["TARD-E's Monthly Aid", [[Currency.RealMoney, undefined, "$19.99"], Version.V3_0],
       "TARD-E Monthly Aid", "TARD-E's Monthly Aid Protocol",
       { note: "monthly Tide pack" }],

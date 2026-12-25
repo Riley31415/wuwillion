@@ -1,5 +1,5 @@
 import { viewport } from "../viewport.js";
-import { PEEBS, dressPeeb, peebNode, picture, randomHat } from "./peebs.js";
+import { PEEBS, dressPeeb, itemNode, peebNode, randomHat } from "./peebs.js";
 import { seeded } from "../game/random.js";
 import { Shade } from "./shade.js";
 import { snowfall } from "./snowfall.js";
@@ -145,7 +145,7 @@ const SCHOOL_TOP = 160;
 const FISH_MIN = 11; // a school's peebs' smallest and largest width, px
 const FISH_MAX = 24;
 const SCHOOL_GAP = 190;
-const HATTED = 0.3; // the share of schools in hats, every peeb of one or none
+const HATTED = 0.3; // the share of schools and item groups in hats, all of one or none
 // what drifts by in place of a school, from these metres down to the next one's: its picture in assets/items
 const ITEMS: [number, string][] = [[100, "astrite"], [200, "lustrous-tide"], [300, "radiant-tide"],
   [400, "forging-tide"], [500, "lunite"]];
@@ -345,6 +345,12 @@ export class Ocean {
     for (const fish of this.world.querySelectorAll(`.shoal > .peeb[data-file="${file}"]:first-child`)) {
       fish.closest(".school")!.dispatchEvent(new Event("redress"));
     }
+  }
+
+  /** how far down the page the near waves' surface is at `x` across it, both in px */
+  surfaceAt(x: number): number {
+    const seconds = this.still ? 0 : Date.now() / 1000;
+    return viewport.top + this.worldTop + this.zero - this.surf.heightAt(x - viewport.width / 2, seconds);
   }
 
   /** Drop the peeb in from above the screen, splashing down at the waterline: at the start, and for a new emote. One
@@ -815,8 +821,7 @@ function course(node: HTMLElement, shoal: HTMLElement, random: () => number, spa
   shoal.style.animationDelay = `${(-((Date.now() / 1000 + random() * 2 * weave) % (2 * weave))).toFixed(2)}s`;
 }
 
-// a group 2 to 8 strong: `item`, never in hats and at times ten, or else peebs of one emote (never the diver's nor
-// the artist's)
+// a group 2 to 8 strong: `item`, at times ten, or else peebs of one emote (never the diver's nor the artist's)
 function swarm(
   node: HTMLElement, shoal: HTMLElement, random: () => number, diver: HTMLElement, item?: string,
 ): void {
@@ -840,9 +845,9 @@ function swarm(
   const wiggle = (0.6 + random() * 0.6) * (item ? 3 : 1);
   const hatted = random() < HATTED;
   for (let i = 0; i < n; i++) {
-    // each peeb its own hat, not the emote's usual one
-    const one = item ? picture(`./assets/items/${item}.webp`, "item", false)
-      : peebNode(file, false, hatted ? randomHat(random) : null);
+    // each its own hat, not the emote's usual one
+    const hat = hatted ? randomHat(random) : null;
+    const one = item ? itemNode(item, hat) : peebNode(file, false, hat);
     one.style.left = `${(i * gap + random() * size * 0.5).toFixed(0)}px`;
     one.style.top = `${((random() - 0.5) * spread).toFixed(0)}px`;
     one.style.width = `${(size * (0.8 + random() * 0.4)).toFixed(0)}px`;

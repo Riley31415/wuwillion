@@ -23,7 +23,7 @@ A Resonator names each region it is from or lives in. When the two differ, the l
 A Resonator whose origin and home are the same region has no note there.
 
 The nation questions ask for "a Resonator who lives in or originated from" one region or a pair of them. They all
-share one family, so a dive asks at most one. A Resonator you cannot play (Geshu Lin) counts too: an NPC whose type is
-Resonator NPC, from the regions it names.
+share one family, so a dive asks at most one. A Resonator you cannot play (Geshu Lin) counts too, from the regions it
+names (see [Questions](questions.md#npcs-who-are-resonators)).
 
 Countries are not things: a release region such as "CN and JP only" is a note.

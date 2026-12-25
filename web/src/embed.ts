@@ -1,6 +1,4 @@
-// embed.html: the embed image's editor, or, in the editor's frame (?scene), the scene it shows
-import { startEditor } from "./embed/editor.js";
+// embed.html: the scene the link embeds' GIFs are drawn from (tools/embed_shot.py)
 import { startScene } from "./embed/scene.js";
 
-if (new URLSearchParams(location.search).has("scene")) startScene();
-else startEditor();
+startScene();

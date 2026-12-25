@@ -17,7 +17,7 @@ The old 4★ Epic has been merged into Elusive and is left commented out in the 
 6★ again, and the 6★ convene reveal and cue (kept unused) play for a One in a Wuwillion.
 
 Each tier's `share` is a model of how often divers end on it, since there are no real scores yet. The end screen's
-curve uses it: an average dive is 240 m.
+curve uses it: an average dive is 250 m.
 
 ## Choosing rarities
 
@@ -32,7 +32,8 @@ Nightmare echo, and Mech Abomination, the launch boss whose echo no one equips.
 
 **Too Clever** is the answer everyone expects to be rare, so everyone gives it. Examples are the famous unused
 characters (Lingyang, Yuanwu, Jianxin) and trick answers (Aemeath as a tall model, for her Mech). An answer that is
-only somewhat less named than the commons is Rare, not Too Clever.
+only somewhat less named than the commons is Rare, not Too Clever. So a question usually has very few, and one made a
+little rarer or more common goes between Common and Rare.
 
 In a question of Resonators, short lists as they are, the One in a Wuwillion is usually a 4★ one (Danjin of the Swords,
 Taoqi of Havoc), unless none fits.
@@ -51,6 +52,9 @@ past Common:
 - the thing's base: how well known it is that it exists (Common when its line is in no `rarity()` block)
 - the rarity of the link the question asks it by: how well known it is that the thing belongs to that parent (Common
   when the link gives none)
+
+What only a Sequence gives is rarer. A 5★'s link is Elusive (Hiyuki heals only at S4), as is an attack, effect or form
+of its own; a 4★'s is Too Clever. A Rover's is Common: everyone has the Sequences, and plain "Rover" names them all.
 
 Groups carry no rarity: a group says what a thing is, which everyone knows.
 

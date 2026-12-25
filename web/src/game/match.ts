@@ -272,6 +272,11 @@ function read(input: string, question: Question): Read | undefined {
   return { answer: best.answer, name: best.text, exact: false, typo: true };
 }
 
+// whether a decoy one word from a guess counts against it: not when it has all of a fitting answer's name in it, as
+// "Projection: Peach Blossom" has Peach Blossom
+const against = (decoy: Name, fits: Name[]): boolean =>
+  !fits.some((n) => n.allWords.every((w) => decoy.allWords.includes(w)));
+
 // a guess one word from a name: a word too many ("Moonlit set") or one missing ("Formless" of Formless Sword), the
 // rest exact but in any order. The lowest scorer of several, unless a decoy is one word away too
 function wordApart(input: string, question: Question): Match | undefined {
@@ -284,7 +289,8 @@ function wordApart(input: string, question: Question): Match | undefined {
   const over = (n: Name): boolean => extra.some((k) => n.keys.has(k));
   const guess = keysOf(input);
   const under = (n: Name): boolean => guess.some((k) => n.less.has(k));
-  if (decoys.some((d) => d.whole === key || under(d) || over(d))) return undefined;
+  const fits = names.filter(under);
+  if (decoys.some((d) => d.whole === key || over(d) || (under(d) && against(d, fits)))) return undefined;
   const holders = names.filter(holds);
   let best: Named | undefined;
   let bestRank = [Infinity, 0];
@@ -298,8 +304,26 @@ function wordApart(input: string, question: Question): Match | undefined {
   return best && { answer: best.answer, name: best.text, exact: false };
 }
 
-// a guess whose last word is one too many, the rest a name cut short. Not for a guess near a decoy, or one whose
-// every word is in another name
+// the name nearest to a guess, of those that start with `left`, the guess without its last word, and are one word more
+function lastWrong(key: string, left: string, question: Question): Read | undefined {
+  const { names, decoys } = prepared(question);
+  // a qualifier alone names nothing ("Phantom: asdf")
+  if (names.some((n) => n.qualifier === left)) return undefined;
+  const under = (n: Name): boolean => n.less.has(left) && [n.whole, n.rest].some((t) => t.startsWith(left));
+  const fits = names.filter(under);
+  if (decoys.some((d) => under(d) && against(d, fits))) return undefined;
+  let best: Named | undefined;
+  let bestRank = [Infinity, 0, 0];
+  for (const n of fits) {
+    const apart = Math.min(...[n.whole, n.rest].map((t) => distance(key, t, key.length + t.length)));
+    const rank = [apart, TIERS[n.answer.rarity].metres, n.alias ? 1 : 0];
+    if (before(rank, bestRank)) [best, bestRank] = [n, rank];
+  }
+  return best && { answer: best.answer, name: best.text, exact: false };
+}
+
+// a guess whose last word is one too many or all wrong, the rest a name cut short, or one word from several: then the
+// nearest to the guess, then the lower scorer. Not for a guess near a decoy, or whose every word is in another name
 function cutBeforeLast(input: string, question: Question): Match | undefined {
   const parts = input.trim().split(/\s+/);
   const last = parts.pop()!;
@@ -310,7 +334,7 @@ function cutBeforeLast(input: string, question: Question): Match | undefined {
   if (decoys.some((d) => holds(d) || d.whole === normalize(left) || reach(key, d, Infinity) < Infinity)) {
     return undefined;
   }
-  const hit = read(left, question);
+  const hit = read(left, question) ?? lastWrong(key, normalize(left), question);
   if (!hit || hit.typo || names.some((n) => n.answer !== hit.answer && holds(n))) return undefined;
   return { answer: hit.answer, name: hit.name, exact: false };
 }

@@ -30,6 +30,8 @@ const TIER_PACE: Record<number, number> = { 4: 1.4, 5: 1, 6: 0.8 };
 const LINE_W = 800;
 const LINE_H = 250;
 const STAR_GAP = 67;
+/** the least of the video's width a narrow screen shows: the line and a little either side */
+const FIT_W = 880;
 
 const clamp = (x: number): number => Math.min(1, Math.max(0, x));
 /** 0 before `a`, 1 after `b`, straight between */
@@ -191,7 +193,7 @@ function painter(canvas: HTMLCanvasElement, stars: number, tex: Textures): (t: n
   };
 
   const draw = (t: number, w: number, h: number): void => {
-    const u = Math.min(w / 1280, h / 720);
+    const u = Math.min(w / FIT_W, h / 720);
     const cx = w / 2;
     const cy = h / 2;
     // the end: the line and its stars drawing in to the centre and going out

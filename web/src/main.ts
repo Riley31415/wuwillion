@@ -1,11 +1,11 @@
 import { conveneBurst, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
-import { ROUNDS, dailyAt, dailyDate, dailyNumber, dailySeed, diveAt, newSeed, today } from "./game/dives.js";
-import { addRun, runs, type Mode, type Run } from "./game/history.js";
+import { ROUNDS, dailyAt, dailyDate, dailyNumber, dailySeed, dailyStart, today } from "./game/dives.js";
+import { addRun, runs, type Run } from "./game/history.js";
 import { findAnswer, nearest } from "./game/match.js";
 import { Ocean, STEP_METRES } from "./sea/ocean.js";
 import { creditsButton } from "./credits.js";
 import { DEV_KEY, box, button, el, menu, outLink, tinted } from "./dom.js";
-import { titleBlock } from "./title.js";
+import { resnow, titleBlock } from "./title.js";
 import { WINTER, winterToggle } from "./winter.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, dressPeeb, eraOf, peebNode, type Peeb } from "./sea/peebs.js";
 import { explain, type Question, type Rated } from "./data/model.js";
@@ -26,7 +26,7 @@ const HOT_SECONDS = 5;
 /** on our dev server (tools/dev.py serves 127.0.0.2), never on a copy hosted anywhere: the only place with the dev
  *  menu and the commands below */
 const DEV = location.hostname === "127.0.0.2";
-/** typed as an answer, starts a new dive */
+/** typed as an answer, starts the dive over */
 const RESET = "-reset";
 /** typed as an answer (-end3, say), scores this and every prompt after it as an answer with that many stars (a miss
  *  where it has none, or with 0 or none given), and goes to the results from that depth: temporary, to test */
@@ -50,13 +50,11 @@ const metresOf = (hit: Rated | undefined): number => TIERS[rarityOf(hit)].metres
 /** the dive's score: how deep its answers so far take the peeb */
 const depthOf = (): number => results.reduce((sum, r) => sum + metresOf(r), 0);
 
-/** the dive in play, kept between visits: the daily is the same for everyone everywhere, an endless dive the same for
- *  everyone with its seed */
+/** the daily in play, kept between visits, the same for everyone everywhere */
 interface Dive {
-  mode: Mode;
-  /** with `index`, draws the prompts: the same seed and index, the same dive */
+  /** its day's seed: one saved before the day was given another is not that day's dive */
   seed: number;
-  /** the daily's day; 0 for an endless dive, whose seed is its own */
+  /** its number, from 1 */
   index: number;
   /** each prompt answered so far, by the answer's name, null where time ran out */
   answers: (string | null)[];
@@ -68,19 +66,18 @@ interface Dive {
   tried?: (string | null)[];
   /** when it was begun, in ms since 1970; missing from one begun before this was kept */
   started?: number;
-  /** when it was last saved, in ms since 1970: with a run's `finished`, tells which dive was played last */
-  saved?: number;
 }
-/** the begun dives not finished, the last played at the end */
+/** the begun dives not finished */
 const DIVES_KEY = "wuwillion.dive";
-const newDaily = (index = today()): Dive => ({ mode: "daily", seed: dailySeed(index), index, answers: [] });
+const newDaily = (index = today()): Dive => ({ seed: dailySeed(index), index, answers: [] });
 let dive = newDaily();
 /** what tells one dive, or the run it was scored as, from another */
-type DiveId = Pick<Dive, "mode" | "seed" | "index">;
-const sameDive = (a: DiveId, b: DiveId): boolean => a.mode === b.mode && a.seed === b.seed && a.index === b.index;
-/** save the dive in play as the last played; `keep` false throws it away */
+type DiveId = Pick<Dive, "seed" | "index">;
+const sameDive = (a: DiveId, b: DiveId): boolean => a.seed === b.seed && a.index === b.index;
+/** what the visit counts call it: a replay if begun after its day */
+const kindOf = (d: Dive): string => ((d.started ?? 0) < dailyStart(d.index + 1) ? "daily" : "replay");
+/** save the dive in play; `keep` false throws it away */
 function saveDive(keep = true): void {
-  dive.saved = Date.now();
   const others = loadDives().filter((d) => !sameDive(d, dive));
   localStorage.setItem(DIVES_KEY, JSON.stringify(keep ? [...others, dive] : others));
 }
@@ -88,26 +85,39 @@ function saveDive(keep = true): void {
 const asking = (): boolean => app.dataset.phase === "answering";
 addEventListener("pagehide", () => asking() && saveDive());
 document.addEventListener("visibilitychange", () => document.hidden && asking() && saveDive());
+// Back to the page as the browser froze it opens it anew, as what is saved may have changed since: out of any phase
+// first, or leaving would save the open dive again
+addEventListener("pageshow", (e) => {
+  if (!e.persisted) return;
+  delete app.dataset.phase;
+  location.reload();
+});
 
-/** the seed the page's link asked for (?seed=123): a friend's endless dive to play */
-const linked = linkedSeed();
-const isLinked = (d: DiveId): boolean => d.mode === "endless" && d.seed === linked;
-function linkedSeed(): number | undefined {
-  const seed = new URLSearchParams(location.search).get("seed") ?? "";
-  return /^\d+$/.test(seed) && Number(seed) < 2 ** 32 ? Number(seed) : undefined;
+/** the past day the page's link asks for (?day=3), unless it is finished */
+function linkedDay(): number | undefined {
+  const day = Number(new URLSearchParams(location.search).get("day"));
+  return Number.isInteger(day) && day > 0 && day < today() && !isPlayed(newDaily(day)) ? day : undefined;
 }
-/** what a link to `d` ends with: an endless dive's seed */
-const seedQuery = (d?: DiveId): string => (d?.mode === "endless" ? `?seed=${d.seed}` : "");
-/** put the dive on the screen in the page's address */
-const showLink = (d?: DiveId): void =>
-  history.replaceState(null, "", location.pathname + seedQuery(d));
+/** put `day` in the page's address if it is past, so a reload goes on with it, else take out the one there */
+const showDay = (day = today()): void =>
+  history.replaceState(null, "", location.pathname + (day < today() ? `?day=${day}` : ""));
+
+const isPlayed = (d: DiveId, scored = runs()): boolean => scored.some((run) => sameDive(run, d));
+/** the latest past daily not finished yet, if any */
+function dayToReplay(): number | undefined {
+  const scored = runs();
+  let day = today() - 1;
+  while (day > 0 && isPlayed(newDaily(day), scored)) day--;
+  return day > 0 ? day : undefined;
+}
 
 const isBegun = (d: Dive): boolean => d.left !== undefined || d.answers.length > 0;
 function loadDives(): Dive[] {
   try {
     return [JSON.parse(localStorage.getItem(DIVES_KEY) ?? "[]") as Dive | null].flat().filter((d): d is Dive =>
-      (d?.mode === "daily" || d?.mode === "endless") && Number.isInteger(d.seed) && Number.isInteger(d.index)
-      && Array.isArray(d.answers) && isBegun(d) && d.answers.length < ROUNDS);
+      // an index of 0 is an endless dive's, from before they were taken out
+      Number.isInteger(d?.seed) && Number.isInteger(d?.index) && d!.index > 0
+      && Array.isArray(d!.answers) && isBegun(d!) && d!.answers.length < ROUNDS);
   } catch {
     return []; // an unreadable save just means a new dive
   }
@@ -124,11 +134,9 @@ app.append(level, box("hud", box("hud-mid", dots, count)), box("gauge", ocean.de
 const screen = box("screen");
 app.append(screen);
 const corner = soundControls();
-if (WINTER) corner.prepend(winterToggle());
-// the corner across from it: the credits on the start, End dive while the dive has a prompt left (show)
-const credits = creditsButton();
-const endButton = button("End dive", "end-dive", endDive);
-const leftCorner = box("left-corner", credits, endButton);
+if (WINTER) corner.prepend(winterToggle(resnow));
+// the corner across from it: the credits, on every screen, closing the results before they open
+const leftCorner = box("left-corner", creditsButton(() => app.dataset.phase === "done" && closeResults()));
 document.body.append(corner, leftCorner);
 startBubbles(() => ocean.speed);
 ocean.splashed = splash;
@@ -177,15 +185,14 @@ document.body.append(picker);
 if (DEV) {
   // the dev menu, built on its first opening, at once if it was left open
   const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
-  // everything saved, gone, and the link's seed, as on a first visit: out of any phase first, or leaving would save
-  // the open dive again
+  // everything saved, gone, as on a first visit: out of any phase first, or leaving would save the open dive again
   const clearData = (): void => {
     delete app.dataset.phase;
     localStorage.clear();
-    showLink();
+    showDay();
     location.reload();
   };
-  leftCorner.prepend(box("dev-bar", button("Dev", "dev-open", openDev),
+  leftCorner.append(box("dev-bar", button("Dev", "dev-open", openDev),
     button("Clear data", "dev-open", clearData)));
   try {
     if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
@@ -201,15 +208,13 @@ function showPeeb(): void {
 }
 showPeeb();
 
-/** the open prompt's clock, stopped as another screen shows */
+/** the open prompt's clock, or the start's countdown, stopped as another screen shows */
 let clock = 0;
 
 /** set the phase the sheet shows (intro, answering, feedback, done) and the HUD for prompt `at` */
 function show(phase: string, at: number, ...kids: Node[]): void {
   clearInterval(clock);
   app.dataset.phase = phase;
-  credits.hidden = phase !== "intro";
-  endButton.hidden = !(phase === "answering" || phase === "feedback") || results.length === round.length;
   ocean.think(phase === "answering");
   ocean.grabbable = phase !== "done";
   dots.replaceChildren(...round.map((_, i) => {
@@ -258,10 +263,11 @@ function card(question: Question, ...rest: Node[]): HTMLElement {
   return box("card", box("prompt", question.prompt), ...rest);
 }
 
-// make a dive the one in play: its prompts drawn again from the seed, its answers looked up by name
+// make a dive the one in play: its prompts drawn again from its number, its answers looked up by name
 function take(saved: Dive): void {
   dive = saved;
-  round = saved.mode === "daily" ? dailyAt(saved.index) : diveAt(saved.seed, saved.index);
+  showDay(saved.index);
+  round = dailyAt(saved.index);
   results.length = 0;
   const answers = saved.answers.slice(0, round.length);
   results.push(...answers.map((name, i) => round[i]!.answers.find((a) => a.name === name)));
@@ -275,42 +281,38 @@ function resume(): void {
   else showFeedback(false);
 }
 
-/** the last dive played, if it is unfinished */
-function lastUnfinished(): Dive | undefined {
-  const last = loadDives().at(-1);
-  return last && (last.saved ?? Infinity) > (runs().at(-1)?.finished ?? 0) ? last : undefined;
-}
-
-// take up the endless dive of `seed`, else the last played if it is unfinished, else today's daily until it is
-// finished, else an endless dive on a new seed
-function nextDive(seed?: number): void {
-  const last = seed === undefined ? lastUnfinished() : undefined;
-  if (last) return take(last);
-  const daily = newDaily();
-  const next: Dive = seed === undefined && !runs().some((run) => sameDive(run, daily))
-    ? daily : { mode: "endless", seed: seed ?? newSeed(), index: 0, answers: [] };
-  take(loadDives().find((d) => sameDive(d, next)) ?? next);
+// take up past day `day`, the link's if it has one, else today's, finished or not
+function nextDive(day = linkedDay()): void {
+  const daily = newDaily(day);
+  take(loadDives().find((d) => sameDive(d, daily)) ?? daily);
 }
 
 function showStart(): void {
-  const daily = dive.mode === "daily";
-  // an endless dive linked to or begun shows its seed, in the address too; a new one only once begun
-  const seeded = !daily && (isLinked(dive) || isBegun(dive));
-  showLink(seeded ? dive : undefined);
-  const label = isBegun(dive)
-    ? `Resume ${daily ? `Daily ${dailyNumber(dive.index)}` : "Endless"}`
-    : daily ? `Daily Dive ${dailyNumber(dive.index)}` : "Endless Dive";
+  const played = isPlayed(dive);
+  const kind = dive.index < today() ? "Replay Dive" : isBegun(dive) ? "Resume Daily" : "Daily Dive";
+  const label = `${kind} ${dailyNumber(dive.index)}`;
   // one begun before goes on from its depth and its open prompt's clock
-  const start = button(label, "primary begin", () => {
-    // left open past the day's end, the start asks the new day's daily
-    if (dive.mode === "daily" && dive.index !== today() && !isBegun(dive)) nextDive();
+  const begin = (): void => {
     if (!isBegun(dive)) {
       dive.started = Date.now();
-      countEvent(`begin-${dive.mode}`);
+      countEvent(`begin-${kindOf(dive)}-${dive.index}`);
     }
     if (results.length) ocean.diveTo(depthOf());
     playRound(round[results.length]!, dive.left);
+  };
+  const start = button(label, "primary begin", () => {
+    // left open past the day's end, the start asks the new day's daily
+    if (dive.index !== today() && !isBegun(dive)) nextDive();
+    begin();
   });
+  // under the countdown, the latest past daily still to finish, going on if begun
+  const day = played ? dayToReplay() : undefined;
+  const replay = day && button(`Replay Dive ${dailyNumber(day)}`, "primary begin", () => {
+    nextDive(day);
+    begin();
+  });
+  // finished, it is grayed out, counting down to the next day's; pressed, it only knocks
+  const countdown = button("", "begin countdown", wrong);
   // opened on your own pick, so Enter keeps it rather than following the credit's link
   const peebTab = button("", "peeb-tab", () => {
     picker.showModal();
@@ -326,20 +328,39 @@ function showStart(): void {
   cardSize.disconnect();
   app.style.removeProperty("--card-h");
   show("intro", 0,
-    titleBlock(),
-    box("begin-wrap", start,
-      box("meta", `${round.length} questions`, el("span", "◆"), `${SECONDS} seconds each`,
-        ...(seeded ? [box("meta-seed", el("span", "◆"), `Seed ${dive.seed}`)] : []))),
+    titleBlock((x) => ocean.surfaceAt(x)),
+    box("begin-wrap", ...(played ? [box("begin-pair", countdown, ...(replay ? [replay] : []))]
+      : [start, box("meta", `${round.length} questions`, el("span", "◆"), `${SECONDS} seconds each`)])),
     box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab),
     box("disclaimer", "Not affiliated with or endorsed by Kuro Games"));
   // Safari scrolls late, to whatever has the focus by then: the end of the results, if they open over this
-  start.focus({ preventScroll: true });
+  (replay || start).focus({ preventScroll: true });
+  if (!played) return;
+  const tick = (): void => {
+    const left = dailyStart(dive.index + 1) - Date.now();
+    if (left > 0) {
+      countdown.textContent = `Dive ${dailyNumber(dive.index + 1)} in ${clockText(left)}`;
+    } else {
+      nextDive();
+      showStart();
+    }
+  };
+  clock = setInterval(tick, 100);
+  tick();
+}
+
+/** `ms` as hours, minutes and seconds: 5:07:09 */
+function clockText(ms: number): string {
+  const s = Math.ceil(ms / 1000);
+  const two = (n: number): string => String(n).padStart(2, "0");
+  return `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
 }
 
 /** ask `question`, with `ms` left on its clock (all of it, unless picked back up) */
 function playRound(question: Question, ms = SECONDS * 1000): void {
   const at = results.length;
-  showLink(dive);
+  // again on each prompt, as the dive's day may have ended since
+  showDay(dive.index);
   dive.left = ms;
   saveDive();
   const digits = box("digits", String(Math.ceil(ms / 1000)));
@@ -362,7 +383,9 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   send.addEventListener("mousedown", (e) => e.preventDefault());
   const form = el("form");
   form.className = "dock-inner";
-  form.append(timerRing, box("input-col", input), send);
+  // a miss at once, whatever is typed; not on a phone (style.css)
+  const skip = button("Skip", "skip", () => showResult(undefined));
+  form.append(timerRing, box("input-col", input), send, skip);
   const feedback = box("feedback");
   const dock = box("dock", form);
   const prompt = card(question, box("hint", "Rarer answers dive deeper!"));
@@ -374,7 +397,7 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   input.setSelectionRange(input.value.length, input.value.length);
 
   // Enter corrects a near miss into the box and submits an exact one; time running out does both at once.
-  // In DEV, RESET throws the dive away: back to the surface and a new one; END surfaces with the rest scored
+  // In DEV, RESET throws the dive away: back to the surface to begin again; END surfaces with the rest scored
   const submit = (final: boolean): void => {
     const text = input.value.trim();
     // a near miss of a command corrected into the box, as an answer's is
@@ -419,12 +442,13 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
       input.value = match.name;
       feedback.className = "feedback";
       feedback.textContent = "Corrected: Enter to lock it in";
-    } else if (text) {
+    } else {
+      wrong();
+      if (!text) return;
       // kept, to be put right, and selected, to be typed over
       input.select();
       feedback.className = "feedback reject";
       feedback.textContent = `Not accepted: ${text}`;
-      wrong();
     }
   };
 
@@ -485,13 +509,14 @@ function keepAnswers(): void {
   saveDive();
   if (results.length < round.length) return;
   addRun(runOf());
-  countEvent(`finish-${dive.mode}`);
+  showDay();
+  countEvent(`score-${kindOf(dive)}-${dive.index}-${depthOf()}`);
 }
 
 /** the dive in play as the history keeps it */
 function runOf(): Run {
   return {
-    mode: dive.mode, seed: dive.seed, index: dive.index, started: dive.started, finished: Date.now(),
+    mode: "daily", seed: dive.seed, index: dive.index, started: dive.started, finished: Date.now(),
     total: depthOf(),
     answers: round.map((q, i) => {
       const hit = results[i];
@@ -517,7 +542,6 @@ function tintAt(d: number, rarity: Rarity): string {
 /** the dive to the last answer's depth, its colour blending tier to tier on the way, then its rarity and Next; with
  *  `reveal`, dings on the way, a convene for 4★ or rarer and a spin on landing */
 function showFeedback(reveal: boolean): void {
-  showLink(dive);
   const hit = results[results.length - 1];
   const answer = hit?.name ?? dive.tried?.[results.length - 1];
   const rarity = rarityOf(hit);
@@ -591,18 +615,6 @@ function showFeedback(reveal: boolean): void {
   }
 }
 
-// leave the dive for the start screen, saved to be resumed there; an endless one with nothing answered is thrown away
-function endDive(): void {
-  if (dive.mode === "endless" && !results.length) {
-    saveDive(false);
-    nextDive();
-  } else if (asking()) {
-    saveDive();
-  }
-  ocean.diveTo(0);
-  showStart();
-}
-
 // the finished dive's results open at once, the peeb rising to the top behind them as the next dive starts
 function surface(): void {
   const run = runOf();
@@ -612,14 +624,15 @@ function surface(): void {
   showRun(run);
 }
 
+/** the start shown underneath (its title fading in), the results laid back over it fading out, then gone */
+function closeResults(): void {
+  linger(screen.querySelector(".done:not(.leaving)")!);
+  showStart();
+}
+
 /** a run's results, as scored, over the dimmed sea, with Close (back to the start) beside Copy and Share */
 function showRun(run: Run): void {
-  showLink(run);
-  // Close: the start shown underneath (its title fading in), the results laid back over it fading out, then gone
-  const main = button("Close", "primary begin", () => {
-    linger(done);
-    showStart();
-  });
+  const main = button("Close", "primary begin", closeResults);
   const rows = run.answers.map((a) => {
     const missed = a.rarity === Rarity.Miss;
     const row = box(missed ? "row miss" : "row",
@@ -687,7 +700,7 @@ function showRun(run: Run): void {
   }
   const when = run.mode === "daily"
     ? `Daily Dive ${dailyNumber(run.index)} · ${dailyDate(run.index)}`
-    : `Endless Dive · Seed ${run.seed}`;
+    : "Endless Dive";
   const done = box("done", box("done-inner",
     box("done-when", when),
     box("done-total", String(run.total), el("span", " m")),
@@ -703,12 +716,11 @@ function showRun(run: Run): void {
 
 function shareText(run: Run): string {
   const name = run.mode === "daily"
-    ? `Wuwillion ${dailyDate(run.index)}`
+    ? `Wuwillion ${dailyNumber(run.index)} ${dailyDate(run.index)}`
     : "Wuwillion Endless";
   const squares = run.answers.map((a) => TIERS[a.rarity].emoji).join("");
   const most = run.answers.length * TIERS[Rarity.Wuwillion].metres;
-  const link = SITE_URL + (seedQuery(run) && `/${seedQuery(run)}`);
-  return [name, squares, `${run.total}/${most} m deep`, link].map((line) => `🌊 ${line}`).join("\n");
+  return [name, squares, `${run.total}/${most} m deep`, SITE_URL].map((line) => `🌊 ${line}`).join("\n");
 }
 
 /** every answer to `q` by rarity, the rarest first, with yours (by name) marked */
@@ -731,20 +743,18 @@ preloadSound();
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Enter" || document.querySelector("dialog[open]") || e.target instanceof HTMLInputElement
     || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
-  e.preventDefault();
   const main = [...app.querySelectorAll<HTMLButtonElement>("button.primary")]
     .find((b) => !b.closest(".arriving, .leaving"));
-  if (!e.repeat) main?.click();
+  // with none (the countdown with nothing to replay), Enter presses whatever has the focus, as it would anyway
+  if (!main) return;
+  e.preventDefault();
+  if (!e.repeat) main.click();
 });
 
-// only the last dive played goes on at once, any other waits on the start; a link to a seed finished before opens on
-// its results
-const ran = runs().filter(isLinked).at(-1);
-nextDive(ran ? undefined : linked);
-const last = lastUnfinished();
-if (!ran && last && sameDive(dive, last)) {
+nextDive();
+// one begun goes on at once, as on a reload
+if (isBegun(dive)) {
   resume();
 } else {
   showStart();
-  if (ran) showRun(ran);
 }

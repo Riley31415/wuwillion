@@ -12,13 +12,10 @@ A seed's run deals its dives from one pool of questions and takes out each one a
 questions cannot fill a dive's next prompt, those of that difficulty asked before the dive go back in, and the other
 difficulty's are left alone. The pool never holds a question twice.
 
-- **Daily Dive**: the same for everyone. Each day has its own seed in `DAILY_SEEDS`, from #1 on, picked for a good set
-  that repeats none of the week's questions. Once the list ends, its last seed's run goes on, a dive a day, from a pool
-  without the questions the days before asked. #1 is the release day, Dec 25 2026 UTC, and the day changes for everyone
-  at once, at 00:00 UTC (6 PM US Central, 7 PM in summer).
-- **Endless Dive**: the first dive of a new random seed, never the dailies' own, so it can ask anything. Its link is
-  `?seed=` and the seed, in the page's address once it is begun and with its results, and in the text Copy and Share
-  send. A seed asks the same questions only while `questions.ts` and the answers it draws from stay the same.
+The only dive is the day's **Daily Dive**, the same for everyone. Each day has its own seed in `DAILY_SEEDS`, from #1
+on, picked for a good set that repeats none of the week's questions. Once the list ends, its last seed's run goes on, a
+dive a day, from a pool without the questions the days before asked. #1 is the release day, Dec 25 2026 UTC, and the day
+changes for everyone at once, at 00:00 UTC (6 PM US Central, 7 PM in summer).
 
 `src/game/random.ts` is the seeded generator (mulberry32).
 
@@ -42,8 +39,12 @@ Enter corrects the box, then submits. Tab only corrects it, and time running out
 
 A guess that matches nothing may be one word from a name: a word too many ("Moonlit set", "Cubie Derby event") or one
 missing ("Formless" of Projection: Formless Sword). The rest must be exact but may be in any order, and the word is
-never a number. If several answers fit, it gives the lower scorer; if a decoy is one word away too, nothing. With a word
-too many at its end, the rest may also be a name cut short, if that comes to one answer.
+never a number. If several answers fit, it gives the lower scorer; if a decoy is one word away too, nothing, unless the
+decoy has all of a fitting answer's name in it ("Projection: Peach Blossom" does not stop "Peach" being Peach Blossom).
+
+With a word too many at its end, the rest may also be a name cut short, if that comes to one answer. Or the last word
+may be all wrong, if the rest starts a name one word longer: of several, it gives the nearest to the whole guess, then
+the lower scorer ("Peach Peferete" is Peach Parfait, not Peach Blossom).
 
 No word is dropped from a guess near a decoy, or from one whose every word is in another name: "Crownless nightmare" is
 Nightmare: Crownless, not Crownless.
@@ -62,24 +63,21 @@ gives the lower scorer.
 
 ## Saving (`src/main.ts`)
 
-Every dive begun and not finished is saved in localStorage: its seed and index, the answers so far, the time left and
-text typed on an open prompt, and when it was begun and last saved. The clock stops while the page is closed.
-End dive leaves one the same way for the start screen, which offers it as Resume Daily or Resume Endless. An
-endless one with nothing answered is thrown away instead, its seed gone from the address, and what comes next (below)
-comes up. The button is gone once the last prompt is answered.
+Every dive begun and not finished is saved in localStorage: its seed and number, the answers so far, the time left and
+text typed on an open prompt, and when it was begun. The clock stops while the page is closed.
 
-What comes up, on opening the page and after each dive, is the first of these:
+A dive is kept until it is finished, and has no button to leave it: closing the page is enough. A page the browser froze
+and Back brings up again is reloaded, so it goes by what is saved now.
 
-1. The endless dive of the seed in the page's link (`?seed=`), going on if begun. If this browser has finished it, its
-   results open instead, over the next of these.
-2. The last dive played, if it is unfinished: the newest `saved`, later than the last run's `finished`. This is how a
-   daily can be finished after its day.
-3. The day's daily until it is finished, going on if begun.
-4. An endless dive on a new seed.
+What comes up, on opening the page and after each dive, is the past day in the page's link (`?day=`), else the day's
+daily, going on at once if begun. A link to a day that is finished, not past or not a day is ignored. Once the day's
+daily is finished, the start screen's button is a grayed out countdown to the next one, which takes its place at 00:00
+UTC without a reload.
 
-So an unfinished endless dive that another was played after comes up only by its own link. The page
-opens straight into the last dive played, if that is what comes up; any other begun one waits on the start screen, as
-Resume Daily or Resume Endless.
+**Replays**: under the countdown, a Replay button plays the latest past daily this browser has not finished, going on if
+begun. When it is finished, the button offers the one before, down to #1. `?day=` and its number are in the page's
+address while it is played, and gone once its last prompt is answered. An unfinished past daily comes up only by that
+link or the button. The day's own daily gets the link too if its day ends while it is played.
 
 ## History (`src/game/history.ts`)
 
@@ -87,15 +85,19 @@ Each finished dive is kept as a `Run`. It records the prompts, answers, rarities
 because wording and rarities can change later. A miss keeps what was left typed. It also has when the dive was begun
 (`started`, missing from older runs) and `finished`; a dive left and resumed counts the time away between them.
 
+There were once endless dives, on random seeds. Their runs are still kept (`mode`), and the last dive's results can be
+one's; an unfinished one is dropped.
+
 ## Visit counts (`src/stats.ts`)
 
-GoatCounter (https://wuwillion.goatcounter.com) counts visits, through its script in `index.html`. Every `?seed=`
-link counts as the one page, `/`. Its script skips the dev server, as it does any local address.
+GoatCounter (https://wuwillion.goatcounter.com) counts visits, through its script in `index.html`. Whatever
+a link ends with, it counts as the one page, `/`. Its script skips the dev server, as it does any local address.
 
 `count` adds an event each time one happens:
 
-- `begin-daily`, `begin-endless`: a dive is begun, not resumed
-- `finish-daily`, `finish-endless`: its last prompt is answered or runs out
+- `begin-daily-12`: daily #12 is begun, not resumed
+- `score-daily-12-250`: its last prompt is answered or runs out, at a depth of 250 m
+- `begin-replay-12`, `score-replay-12-250`: the same for a daily begun after its day
 - `share`: a result is copied or shared
 
 ## The end curve (`src/game/spread.ts`)

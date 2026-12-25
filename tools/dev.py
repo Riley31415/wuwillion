@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"  # the site
 ESBUILD = WEB / "node_modules" / "esbuild" / "bin" / "esbuild"
 DEFAULT_PORT = 8732  # phrololab's dev.py takes 8731
-# the game (dist/main.js) and the embed image's editor (dist/embed.js)
+# the game (dist/main.js) and the link embeds' scene (dist/embed.js)
 ESBUILD_ARGS = ["src/main.ts", "src/embed.ts", "--bundle", "--format=esm", "--minify", "--sourcemap",
                 "--outdir=dist", "--log-level=warning"]
 WATCH_EXTS = {".html", ".css", ".js"}
@@ -148,28 +148,7 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if self.path.startswith("/__embed.png?"):
-            self._embed_png()
-            return
         super().do_GET()
-
-    def _embed_png(self) -> None:
-        """the embed editor's Save PNG: its scene drawn by Chrome (embed_shot.py), at the state in the query"""
-        from urllib.parse import parse_qs, urlsplit
-
-        from embed_shot import shot  # Playwright, loaded only when asked for
-
-        state = parse_qs(urlsplit(self.path).query).get("state", ["{}"])[0]
-        host, port = self.server.server_address[:2]
-        try:
-            body, status, kind = shot(f"http://{host}:{port}/", state), 200, "image/png"
-        except Exception as e:  # the editor shows the message in its error box
-            body, status, kind = f"embed_shot failed: {e}".encode(), 500, "text/plain"
-        self.send_response(status)
-        self.send_header("Content-Type", kind)
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
 
     def log_message(self, fmt, *args):
         pass  # the livereload poll would flood the console

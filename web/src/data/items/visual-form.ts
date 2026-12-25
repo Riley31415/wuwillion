@@ -34,6 +34,10 @@ export const VisualForm = things(Group.VisualForm, {
     Yinghuo: ["Yinghuo", [Resonator.Jingran], { note: "white hair" }],
     InksplashOfMind: ["Inksplash of Mind", [Resonator.Qiuyuan, Version.V2_7],
       { note: "once his Swordster's Soliloquy is full" }],
+    // only at a Sequence
+    DigitalGhost2D: ["2D Digital Ghost", [Resonator.Aemeath], "Digital Ghost",
+      { note: "S5: for 5 seconds after a fatal blow" }],
+    EternalHypostasis: ["Eternal Hypostasis", [Resonator.Galbrena], { note: "S6: what Demon Hypostasis becomes" }],
   }),
   ...rarity(Rarity.Wuwillion, {
     AntlerAndMask: ["Antler & Mask", [Resonator.Sigrika, Version.V3_2], "Antlers", "Antler and Mask",

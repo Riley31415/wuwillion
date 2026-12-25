@@ -3,7 +3,9 @@
 ## Enemies and echoes
 
 Every enemy is in `enemy.ts`: the 1 and 3 Cost echoes, the 4 Cost bosses, and the bosses without an echo. An enemy
-that is also an NPC or Resonator is a thing in each group.
+that is also an NPC or Resonator is a thing in each group. One that is an NPC's or Resonator's form under another name
+has theirs as an alias (Muyu of Calamity Effigy, Cartethyia of Fleurdelys), and so does Suhsin, Hsin's likeness; a
+summon or creation does not.
 
 Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
 

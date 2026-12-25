@@ -29,6 +29,21 @@ In `any`, `all` and `none`, a group means being in it. In `count` and `owns`, a 
 a list: a group its things, a thing its children. `any`, `all`, `none` and `count` ask for an answer's parents; `owns`
 asks for its children.
 
+## NPCs who are Resonators
+
+A question about who a Resonator is (nation, age, model size, main quests) also takes the NPCs whose type is Resonator
+NPC, and refuses every other NPC: `resonatorsAndNpcs()`. One about combat, kits, banners or another game mechanic takes
+the Resonators you can play alone. The NPCs are rated by their Resonator NPC link, which is Elusive, so they are far
+rarer there than in the NPC question. The age question asks by the age link instead, so that its note is told: also
+Elusive, but the Grand Architect's, its One in a Wuwillion.
+
+## Sequences
+
+A question about what a kit does (heals, shields, Coordinated Attacks, attacks, Outro effects, debuffs, forms) counts
+every Resonator's Sequences, limited ones included. What only a Sequence gives is rarer (see [Rarity](rarity.md)), and
+its note starts with which ("S4: ..."). The 500% Motion Value question alone takes a limited 5★ at Sequence 0; a Rover,
+4★ or standard 5★, whose Sequences come easily, is at S6 there too.
+
 ## Refusals and decoys
 
 A question refuses every other thing of its clauses' groups. It also refuses what `refuse` names: a group's things, or
@@ -53,8 +68,8 @@ adds back the ingredients that are an Ascension or Medicinal Material too. See [
 
 ## Helpers
 
-`questions.ts` has small helpers for common clauses: `resonators()`, `weapons()`, `enemies()`, `cosmetic(type)`. It
-also builds every pair of elements or weapon types with `pairs()` and `turns()`.
+`questions.ts` has small helpers for common clauses: `resonators()`, `resonatorsAndNpcs()`, `weapons()`, `enemies()`,
+`cosmetic(type)`. It also builds every pair of elements or weapon types with `pairs()` and `turns()`.
 
 ## The One in a Wuwillion check
 

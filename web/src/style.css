@@ -65,8 +65,9 @@ button {
 }
 button:hover { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-hi); }
 button:active { transform: translateY(1px); }
-/* an input shows its focus in its own border, not a second one round it */
-button:focus-visible, select:focus-visible { outline: 1px solid var(--gold-hi); outline-offset: 3px; }
+/* focus shows in the button's own edge, not a ring round it; the gold ones, focused as they come up, show none */
+button:focus-visible, select:focus-visible { outline: none; }
+button:focus-visible:not(.primary), select:focus-visible { box-shadow: inset 0 0 0 1px var(--gold-hi); }
 .primary {
   background: linear-gradient(var(--gold-hi), var(--gold));
   color: var(--ink);
@@ -74,6 +75,11 @@ button:focus-visible, select:focus-visible { outline: 1px solid var(--gold-hi); 
 }
 .primary:hover { color: var(--ink); filter: brightness(1.08); box-shadow: 0 0 16px rgba(217, 180, 106, .3); }
 .begin { min-width: 220px; padding: 13px 34px 12px; font-size: 22px; }
+/* the countdown to the next daily: grayed out, hovered or not */
+.begin.countdown {
+  background: var(--panel); color: var(--dim); box-shadow: inset 0 0 0 1px var(--line);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
 
 input, textarea {
   width: 100%;
@@ -159,35 +165,30 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 @keyframes pulse { 50% { opacity: .45; } }
 
 /* ---- the corner's buttons, top right over everything but the convene reveal: winter (winter.ts), then mute (sound.ts);
-   top left, the credits (credits.ts), and End dive ---- */
+   top left, the credits (credits.ts) ---- */
 .sound, .left-corner {
   --size: 40px;
   position: fixed; top: calc(10px + var(--view-top, 0px)); z-index: 5; display: flex; gap: 6px;
 }
 .sound { right: 12px; }
 .left-corner { left: 12px; }
-.end-dive {
-  height: var(--size); min-height: 0; padding: 0 12px; background: var(--panel); font-size: 14px; white-space: nowrap;
-}
-.end-dive, .end-dive:hover { color: var(--danger); }
-.end-dive:hover { box-shadow: inset 0 0 0 1px var(--danger); }
+.skip, .skip:hover { color: var(--danger); }
+.skip:hover { box-shadow: inset 0 0 0 1px var(--danger); }
 /* a small screen: small enough to fit over the prompt card and beside the HUD's diamonds (62px from the middle) */
 @media (max-width: 640px), (max-height: 500px) {
   .sound, .left-corner { --size: 36px; gap: 4px; }
   .sound { right: 8px; }
   .left-corner { left: 8px; }
-  .end-dive { padding: 0 7px; font-size: 12px; letter-spacing: .04em; }
 }
 .icon-toggle {
   display: grid; place-items: center; width: var(--size); height: var(--size); min-height: 0; padding: 0;
   background: var(--panel); color: var(--dim);
 }
-.icon-toggle[hidden] { display: none; }
 .icon-toggle svg {
   width: 20px; height: 20px;
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
-/* dev: before End dive, opening every question and its answers */
+/* dev: after the credits, opening every question and its answers */
 .dev-bar { display: flex; gap: 6px; }
 .dev-open { height: 40px; min-height: 0; padding: 0 12px; background: var(--panel); color: var(--dim); font-size: 14px; }
 .picker.dev {
@@ -284,9 +285,12 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 /* ---- the answer dock at the bottom: timer, answer box, Dive ---- */
 /* one spot under the peeb for every press: Dive, the answer box, and Next with where the answer landed under it */
 .dock, .next-wrap { position: absolute; top: var(--answer-top); left: 0; right: 0; z-index: 2; padding: 0 12px; }
-.dock-inner { display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 0 auto; }
+.dock-inner { position: relative; display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 0 auto; }
 .input-col { flex: 1; min-width: 0; }
 .dock-inner > button { flex: none; padding: 13px 20px 12px; font-size: 18px; }
+/* beside the row, not in it, so the row sits as it would without; none on a phone, or in a window with no room there */
+.skip { position: absolute; left: calc(100% + 12px); }
+@media (pointer: coarse), (max-width: 860px) { .skip { display: none; } }
 
 /* the timer: a dark dial in a crisp rim, the seconds glowing in
    the middle; a thin arc on the rim runs down with the time, all red in the last few */
@@ -384,14 +388,31 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   /* the bob and the tilt each swing back and forth, eased once a swing so neither stops short, the tilt a quarter
      behind: the same wave, smooth; their own layer, so only it moves */
   animation:
-    bob 1.2s ease-in-out calc(var(--i) * .16s - 2.4s) infinite alternate,
-    tilt 1.2s ease-in-out calc(var(--i) * .16s - 2.7s) infinite alternate;
+    bob 2.4s ease-in-out calc(var(--i) * .32s - 4.8s) infinite alternate,
+    tilt 2.4s ease-in-out calc(var(--i) * .32s - 5.4s) infinite alternate,
+    var(--shake, none);
   will-change: translate, rotate;
 }
 /* the snow on a letter, moving with it: a picture of the letter with room round it (tools/snow_assets.py), hung from
    a point on the letter's baseline, as how high a line sets its text differs by device */
 .snow-cap { position: relative; display: inline-block; width: 0; height: 0; }
 .snow-cap img { position: absolute; left: -.2em; bottom: -.254em; height: 1.35em; user-select: none; }
+/* a letter with snow on it can be clicked to knock it off: the letter shakes as the snow falls */
+:root:not(.no-winter) .title-block h1 span:not(.bare):has(.snow-cap) {
+  pointer-events: auto; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+/* only as it is clicked: a bare letter shown again keeps still */
+.title-block h1 .shaken { --shake: shake .55s ease-in-out; }
+@keyframes shake {
+  15% { transform: translateX(-.05em) rotate(-4deg); }
+  35% { transform: translateX(.045em) rotate(3.5deg); }
+  55% { transform: translateX(-.03em) rotate(-2.5deg); }
+  75% { transform: translateX(.02em) rotate(1.5deg); }
+}
+.snow-cap { pointer-events: none; }
+.bare .snow-cap { display: none; }
+/* the snow falling off it (fx/crumble.ts) */
+.crumbs { position: absolute; pointer-events: none; }
 @keyframes bob { from { translate: 0 .04em; } to { translate: 0 -.06em; } }
 @keyframes tilt { from { rotate: 2deg; } to { rotate: -3deg; } }
 /* the title's gradient, whiter: white at the top to a pale gold at the foot, glowing as it does, under faint
@@ -409,6 +430,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
     repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .1) 2px 3px),
     linear-gradient(#ffffff 15%, #fff6dc 55%, #f3d48c);
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  pointer-events: auto; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .tagline .glitch::before, .tagline .glitch::after {
   content: attr(data-text);
@@ -440,9 +462,14 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   position: absolute; top: var(--answer-top); left: 0; right: 0; z-index: 2;
   display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
-.begin-wrap .begin { padding-inline: 20px; }
-/* a linked dive's seed goes on a second line where there is no room */
-.meta-seed { display: flex; gap: 10px; }
+/* Dive, or the countdown and Replay in its place, all one size */
+.begin-wrap .begin { min-width: 260px; padding: 17px 12px 15px; font-size: 18px; }
+/* the countdown and Replay under it, as wide as each other; lower on a short screen, to clear the tabs */
+.begin-pair { display: grid; gap: 12px; }
+@media (max-height: 640px) {
+  .begin-pair { gap: 8px; }
+  .begin-pair .begin:not(:only-child) { padding-block: 11px 9px; }
+}
 .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; color: var(--text); opacity: .8; text-shadow: 0 1px 6px #000; }
 .meta span { color: var(--gold); font-size: .8em; }
 
@@ -457,21 +484,20 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   position: absolute; left: 0; right: 0; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 3;
   color: var(--dim); font-size: 11px; line-height: 14px; text-align: center; text-shadow: 0 1px 4px #000;
 }
-/* the two the same height, each its label then a 40px picture or the depth */
+/* the two the same height, each its label then a 42px picture or the depth */
 .peeb-tab, .last-tab {
   display: flex; align-items: center; gap: 10px;
   padding: 6px 16px 6px 8px; background: var(--panel); color: var(--text); box-shadow: inset 0 0 0 1px var(--line);
-  outline: 1px solid var(--gold-hi); outline-offset: 3px;
   font-size: 12px; letter-spacing: .22em;
 }
 /* no picture: the label in from the edge as far as the other's text, the same height */
-.last-tab { min-height: 52px; padding-left: 16px; }
+.last-tab { min-height: 60px; padding-left: 16px; }
 .last-tab b { margin-left: auto; padding-left: 12px; color: var(--gold-hi); font: 600 14px var(--display); letter-spacing: .08em; }
 :is(.peeb-tab, .last-tab):hover { color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold); }
 :is(.peeb-tab, .last-tab):active { transform: translateY(1px); }
-/* four peebs, two by two, at the tab's right end after its label */
-.peeb-tab { padding: 6px 8px 6px 16px; }
-.peeb-quad { flex: none; margin-left: auto; display: grid; grid-template-columns: 18px 18px; gap: 4px; width: 40px; height: 40px; }
+/* four peebs, two by two, at the tab's right end after its label, with room over and beside them for their hats */
+.peeb-tab { padding: 11px 10px 7px 16px; }
+.peeb-quad { flex: none; margin-left: auto; display: grid; grid-template-columns: 18px 18px; gap: 6px; width: 42px; height: 42px; }
 .peeb-quad .peeb { width: 18px; }
 
 /* a small phone: the two in closer, to fit side by side */
@@ -499,15 +525,26 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   .disclaimer { left: auto; right: 12px; max-width: 150px; text-align: right; }
 }
 
-/* a peeb (peebs.ts), square, as wide as its place makes it; its hat, drawn for a 128px peeb, reaches out past it,
-   flipped, turned and scaled about its brim's middle (peebs.ts's Hat) */
-.peeb { position: relative; aspect-ratio: 1; user-select: none; }
-.peeb img { display: block; width: 100%; height: 100%; }
-.peeb .peeb-hat {
-  position: absolute; left: calc((var(--x, 0) - 2) / 128 * 100%); top: calc((var(--y, 0) - 22) / 128 * 100%);
+/* a peeb or an item (peebs.ts), square, as wide as its place makes it; its hat, drawn for a 128px peeb, reaches out
+   past it, flipped, turned and scaled about its brim's middle (peebs.ts's Hat) */
+:is(.peeb, .item) { position: relative; aspect-ratio: 1; user-select: none; }
+:is(.peeb, .item) img { display: block; width: 100%; height: 100%; }
+:is(.peeb, .item) .peeb-hat {
+  position: absolute; left: calc(var(--x, 0) / 128 * 100%); top: calc((var(--y, 0) - 22) / 128 * 100%);
   width: calc(158 / 128 * 100%); height: calc(87 / 128 * 100%); transform-origin: calc(64 / 158 * 100%) calc(62 / 87 * 100%);
   rotate: calc(var(--turn, 0) * 1deg); scale: calc(var(--scale, 1) * var(--flip, 1)) var(--scale, 1);
 }
+/* the picture under a hat: nothing of it above the line through the brim's middle, so no hair or ears show behind it */
+:root:not(.no-winter) .peeb-hatted {
+  --slope: tan(var(--turn, 0) * 1deg);
+  clip-path: polygon(
+    0 calc((40 + var(--y, 0) - (64 + var(--x, 0)) * var(--slope)) / 128 * 100%),
+    100% calc((40 + var(--y, 0) + (64 - var(--x, 0)) * var(--slope)) / 128 * 100%),
+    100% 100%, 0 100%);
+}
+/* a peeb's own Christmas picture, in place of its emote while the event is on */
+.peeb .peeb-christmas { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; }
+:root:not(.no-winter) .peeb:has(.peeb-christmas) > :first-child { visibility: hidden; }
 
 /* the peeb picker: a grid of every emote over the dimmed page */
 /* a menu: a gold line across its top and bottom; the whole box scrolls, its scrollbar along its side, but only
@@ -725,8 +762,6 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .done-send button { padding-inline: 8px; font-size: 16px; letter-spacing: .1em; gap: 7px; }
 /* Close: the gold dimmed and its glow softened, beside Share */
 .done-actions .primary { filter: brightness(.8) saturate(.85); box-shadow: 0 0 8px rgba(217, 180, 106, .15); }
-/* Close, focused on opening so Enter closes, with no focus ring round it */
-.done-actions .primary:focus-visible { outline: none; }
 .done-actions .primary:hover { filter: brightness(.9) saturate(.9); box-shadow: 0 0 14px rgba(217, 180, 106, .28); }
 .share { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .share svg {
@@ -809,7 +844,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   background: url("../assets/skies/night.webp") center / 100% 100% no-repeat; transform: translateX(-50%);
 }
 /* the Christmas event switched off (winter.ts) */
-.no-winter :is(.snowfall, .snow-cap, .peeb-hat) { display: none; }
+.no-winter :is(.snowfall, .snow-cap, .crumbs, .peeb-hat, .peeb-christmas) { display: none; }
 /* snow falling to the sea (snowfall.ts), out of sight behind the waves: each sheet a tile of flakes repeated, falling a
    tile and starting over, swaying as it goes; the nearer, the larger and faster. Off while the sky is out of view */
 .snowfall { position: absolute; inset: 0; }
@@ -890,9 +925,10 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 /* the surface's two canvases (surface.ts), redrawn as they move: behind the peeb and in front of it */
 .surface { position: absolute; left: 0; width: 100%; height: 90px; pointer-events: none; }
 
+/* a depth mark: its line in from the edge, only as wide as its label, as the readout's is (.gauge) */
 .mark {
-  position: absolute; left: 0; right: 0;
-  padding: 3px 0 0 14px;
+  position: absolute; left: 0;
+  padding: 3px 14px 0;
   border-top: 1px dashed rgba(255, 255, 255, .08);
   color: rgba(255, 255, 255, .35); font: 600 11px var(--display); letter-spacing: .12em; text-align: left;
 }

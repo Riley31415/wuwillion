@@ -918,6 +918,13 @@ export const Action = things(Group.Action, {
       DamageType.SpectroDMG, ActionType.ResonanceSkill]],
     AdditiveColor: ["Additive Color", [Resonator.Lynae, DamageType.ResonanceSkillDamageType, DamageType.SpectroDMG,
       ActionType.ResonanceSkill]],
+    // only at a Sequence
+    StrawCapeInDrizzlyRain: ["Straw Cape in Drizzly Rain", [Resonator.Qiuyuan, DamageType.EchoSkillDamageType,
+      DamageType.AeroDMG, ActionType.ResonanceSkill], { note: "S3" }],
+    Perennial: ["Perennial", [Resonator.Camellya, DamageType.BasicAttackDamageType, DamageType.HavocDMG,
+      ActionType.ResonanceSkill, ActionType.ForteCircuit], { note: "S6: a second Ephemeral" }],
+    RealityRecreation: ["Reality Recreation", [Resonator.Roccia, DamageType.HeavyAttackDamageType,
+      DamageType.HavocDMG, ActionType.BasicAttack], { note: "S6: after Real Fantasy Stage 3" }],
     ThroughTheGroves: ["Through the Groves", [Resonator.Qiuyuan, DamageType.AeroDMG, DamageType.EchoSkillDamageType,
       ActionType.ResonanceSkill]],
     UndauntedWayfarer: ["Undaunted Wayfarer", [Resonator.Qiuyuan, DamageType.EchoSkillDamageType, DamageType.AeroDMG,

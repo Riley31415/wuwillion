@@ -10,6 +10,8 @@ export const Food = things(Group.Food, {
   JinzhouSkewers: ["Jinzhou Skewers", [Version.V1_0], { note: "+100 ATK" }],
   Wuthercake: ["Wuthercake", [Version.V1_0], { note: "+30% ATK" }],
   PizzaClassica: ["Pizza Classica", [Version.V2_0], "Pizza", { note: "+40% Basic Attack DMG" }],
+  SweetAndSourPork: ["Sweet & Sour Pork", [Version.V1_0], "Sweet and Sour Pork", "Pork",
+    { note: "+50% Echo drop rate" }],
   ...rarity(Rarity.Uncommon, {
     JinzhouMaocai: ["Jinzhou Maocai", [Version.V1_0], { note: "+28% Crit. Rate" }],
     PoachedChicken: ["Poached Chicken", [Version.V1_0], "Chicken", { note: "cuts Grapple cooldown by 15%" }],
@@ -20,8 +22,6 @@ export const Food = things(Group.Food, {
     YesterdayInJinzhou: ["Yesterday in Jinzhou", [Version.V1_0],
       { note: "Jiyan's special dish, +10% ATK and +8% Crit. Rate" }],
     ChampionHotpot: ["Champion Hotpot", [Version.V1_0], { note: "Chixia's special dish, +30% Crit. Rate" }],
-    SweetAndSourPork: ["Sweet & Sour Pork", [Version.V1_0], "Sweet and Sour Pork", "Pork",
-      { note: "+50% Echo drop rate" }],
     LiondanceCompanion: ["Liondance Companion", [Version.V1_0], { note: "Lingyang's special dish, +120 ATK" }],
   }),
   ...rarity(Rarity.Rare, {
@@ -58,6 +58,8 @@ export const Food = things(Group.Food, {
       { note: "Yinlin's special dish, cuts wall dash and swimming stamina use by 24%" }],
     LotusSeedSoup: ["Lotus Seed Soup", [Version.V1_0], { note: "Jianxin's special dish, +33% Max HP" }],
     MistyTea: ["Misty Tea", [Version.V1_0], { note: "Aalto's special dish, +14% DEF and +12% Max HP" }],
+    LemonScentedSukiyaki: ["Lemon-Scented Sukiyaki", [Version.V2_8],
+      { note: "Chisa's special dish, +22% Echo drop rate" }],
     LemonBraisedPork: ["Lemon-Braised Pork", [Version.V1_0], "Lemon Pork", { note: "+20% Echo drop rate" }],
   }),
   ...rarity(Rarity.Elusive, {
@@ -157,8 +159,6 @@ export const Food = things(Group.Food, {
       { note: "Changli's special dish, +24% Energy Regen" }],
     IcedGrapeTea: ["Iced Grape Tea", [Version.V1_4],
       { note: "Camellya's special dish, +28% Shell Credits from overworld enemies" }],
-    LemonScentedSukiyaki: ["Lemon-Scented Sukiyaki", [Version.V2_8],
-      { note: "Chisa's special dish, +22% Echo drop rate" }],
     VegeOmelette: ["Vege Omelette", [Version.V1_2], "Omelette", "Vegetable Omelette",
       { note: "Xiangli Yao's special dish, +8% ATK and +12% Energy Regen" }],
     CreamyClouds: ["Creamy Clouds", [Version.V1_3],

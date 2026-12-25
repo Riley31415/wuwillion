@@ -656,6 +656,8 @@ export const Material = things(Group.Material, {
     Tofu: ["Tofu", [ItemType.ProcessedItem, ItemType.Ingredient, Version.V1_0]],
     HotpotBroth: ["Hotpot Broth", [ItemType.ProcessedItem, ItemType.Ingredient, Version.V1_0], "Hot Pot Broth",
       "Hot Pot Base", "Broth"],
+    SweetAndSourSauce: ["Sweet & Sour Sauce", [ItemType.ProcessedItem, ItemType.Ingredient, Version.V1_0],
+      "Sweet and Sour Sauce"],
     BellCrab: ["Bell Crab", [ItemType.Ingredient, ExplorationType.Collectable, Version.V2_0], "Crab"],
   }),
   ...rarity(Rarity.Elusive, {
@@ -697,7 +699,5 @@ export const Material = things(Group.Material, {
       { note: "a fragrant seasoning, for Sweet & Sour Pork" }],
     Bouillon: ["Bouillon", [ItemType.ProcessedItem, ItemType.Ingredient, Version.V1_0], "Clear Soup"],
     MasterStock: ["Master Stock", [ItemType.ProcessedItem, ItemType.Ingredient, Version.V1_0], "Braising Sauce"],
-    SweetAndSourSauce: ["Sweet & Sour Sauce", [ItemType.ProcessedItem, ItemType.Ingredient, Version.V1_0],
-      "Sweet and Sour Sauce"],
   }),
 });

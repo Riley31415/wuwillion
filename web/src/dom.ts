@@ -34,7 +34,8 @@ export function outLink(text: string, href: string): HTMLAnchorElement {
   return a;
 }
 
-/** a menu over the dimmed page: its title, what else its head holds, a × and `body`; a click outside closes it too */
+/** a menu over the dimmed page: its title, what else its head holds, a × and `body`; a click outside closes it too,
+ *  and presses a corner button it lands on, but for the one that opened it (`cls`-open) */
 export function menu(cls: string, title: string, inHead: Node[], ...body: Node[]): HTMLDialogElement {
   const dialog = el("dialog");
   dialog.className = `picker ${cls}`;
@@ -43,7 +44,10 @@ export function menu(cls: string, title: string, inHead: Node[], ...body: Node[]
   dialog.append(box("picker-head", box("picker-title", title), ...inHead, close), ...body);
   // a click on the backdrop, outside the panel
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) dialog.close();
+    if (e.target !== dialog) return;
+    dialog.close();
+    const under = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>(".icon-toggle");
+    if (!under?.matches(`.${cls}-open`)) under?.click();
   });
   return dialog;
 }
@@ -60,6 +64,8 @@ export function iconToggle(
     b.title = label();
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${draw()}</svg>`;
   };
+  // pressed, it leaves the focus where it was: the answer box, during a question
+  b.addEventListener("mousedown", (e) => e.preventDefault());
   b.addEventListener("click", () => {
     click();
     show();

@@ -33,6 +33,7 @@ an item comes from: what drops it, what makes it, or the overworld. Ingredient i
 Cooking takes, raw or processed, so the cooking question asks by it beside the Food group, which holds the dishes
 alone. The Community Type group does the same for the community: Content Creator, Theorycrafter, Speedrunner, Kuro
 Employee and Tool Site are each a parent of everyone known for it, Maygi of both Theorycrafter and Content Creator.
+Every Speedrunner is also a Content Creator.
 
 A few groups hold tags that are never answers themselves, such as "1C echo", "Overlord Class" or
 "500%+ Motion Value".
@@ -63,7 +64,8 @@ written once, by the narrower thing:
 
 - a place, quest or person names its region
 - a boss names its seasons
-- a Resonator names the main quests it is in, and its Companion Story
+- a Resonator names the main quests it is in, and its Companion Story; an NPC who is one names its main quests too, and
+  its body model where known
 - a signature weapon, Action, skin, outfit, form or companion names its Resonator
 - a passive names its weapon, and a Resonator its banners
 - an item names its types (see [Type patterns](types.md))

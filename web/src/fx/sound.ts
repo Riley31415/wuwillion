@@ -80,8 +80,19 @@ const load = (file: string): Promise<AudioBuffer> => fetch(`./assets/sound/${fil
   if (!r.ok) throw new Error(`${file}: ${r.status}`);
   return r.arrayBuffer();
 }).then((b) => ctx.decodeAudioData(b));
-// a sound's Ogg (Opus), else its WAV where Opus will not decode (VS Code's built-in browser decodes no Opus at all)
-const decode = (name: string): Promise<AudioBuffer> => load(`${name}.ogg`).catch(() => load(`${name}.wav`));
+/** a moment of silence in Ogg Opus, to see if the browser decodes it (VS Code's built-in one decodes no Opus at all) */
+const OPUS = "T2dnUwACAAAAAAAAAAAuZ5AcAAAAAOOvOAABE09wdXNIZWFkAQE4AYC7AAAAAABPZ2dTAAAAAAAAAAAAAC5nkBwBAAAAhbF2dQEuT3B1"
+  + "c1RhZ3MGAAAAZmZtcGVnAQAAABQAAABlbmNvZGVyPUxhdmMgbGlib3B1c09nZ1MABPgEAAAAAAAALmeQHAIAAADrjHFLAgcGCAvmOyOrYAgIrLMO"
+  + "xg==";
+/** the sounds' format here: their WAVs, far larger, only where Opus will not decode */
+const format = ctx.decodeAudioData(Uint8Array.from(atob(OPUS), (c) => c.charCodeAt(0)).buffer)
+  .then(() => "ogg", () => "wav");
+let unmuted = (): void => undefined;
+/** settled once the page is first not muted: no sound is fetched before */
+const wanted = new Promise<void>((resolve) => (unmuted = resolve));
+if (!muted) unmuted();
+const decode = (name: string): Promise<AudioBuffer> =>
+  wanted.then(() => format).then((type) => load(`${name}.${type}`));
 const sounds = new Map<string, Promise<AudioBuffer>>();
 // a one-shot sound, fetched and decoded once, when first wanted; a load that fails is tried again the next time
 function sound(name: string): Promise<AudioBuffer> {
@@ -106,7 +117,7 @@ document.addEventListener("visibilitychange", () => (document.hidden ? void ctx.
 // loaded in a tab behind another, it waits for that tab to be opened
 if (document.hidden) void ctx.suspend();
 
-/** Fetch and decode the convene cue now, so the first reveal has it at once. */
+/** Fetch and decode the convene cue now, or once unmuted, so the first reveal has it at once. */
 export function preloadSound(): void {
   sound("convene").catch(() => undefined);
 }
@@ -405,7 +416,10 @@ export function soundControls(): HTMLElement {
     localStorage.setItem(MUTED_KEY, muted ? "1" : "0");
     out.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.05);
     if (muted) setTimeout(() => muted && void ctx.suspend(), 300);
-    else wake();
+    else {
+      unmuted();
+      wake();
+    }
   });
   controls.append(mute);
   return controls;

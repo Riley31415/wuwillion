@@ -69,6 +69,11 @@ export const Debuff = things(Group.Debuff, {
     InterferedMarker: ["Interfered Marker", [Resonator.Mornye], { note: "more team DMG taken while Interfered" }],
     HazyDream: ["Hazy Dream", [Resonator.Cantarella], { note: "slows, then deals Havoc DMG when Cantarella hits it" }],
     Dispersion: ["Dispersion", [Resonator.Carlotta], { note: "immobilizes for 1.5 seconds" }],
+    // only at a Sequence
+    Scattering: ["Scattering", [Resonator.Carlotta],
+      { note: "S6: her Liberation Death Knell immobilizes for 1.5 seconds" }],
+    UnseenSnareFinality: ["Unseen Snare - Finality", [Resonator.Chisa],
+      { note: "S6: its target takes more DMG from Chisa and Negative Statuses" }],
     IncineratingWill: ["Incinerating Will", [Resonator.Danjin], { note: "Danjin deals 20% more DMG to its target" }],
     FusionTrail: ["Fusion Trail", [Resonator.Aemeath], { note: "removed by Seraphic Duet to hit harder" }],
     RupturousTrail: ["Rupturous Trail", [Resonator.Aemeath], { note: "removed by Seraphic Duet for Tune Rupture DMG" }],

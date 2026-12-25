@@ -1,5 +1,6 @@
 import { Rarity } from "../data/tiers.js";
 
+/** every dive is a daily now; runs of the endless dives there once were are still kept */
 export type Mode = "daily" | "endless";
 
 /** one prompt of a scored dive as it stood then: its wording, and an answer's rarity and metres, can change later */
@@ -16,7 +17,7 @@ export interface RunAnswer {
 /** a dive as scored on its last answer */
 export interface Run {
   mode: Mode;
-  /** with `index`, the dive's prompts: an endless dive's seed is its own, the daily's is its day's */
+  /** with `index`, the dive's prompts: the daily's seed is its day's, an endless dive's was its own */
   seed: number;
   /** the daily's number, from 1; 0 for an endless dive */
   index: number;

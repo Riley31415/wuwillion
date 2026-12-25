@@ -15,10 +15,13 @@ is from the live 4.0.8 build (Dec 22 2026). A price that no source gives is left
 | Banners | The fandom wiki's Convene list, and Kuro's Version Preview for 4.0's |
 | Companion Stories, factions, dishes, ingredients, supply packs, exploration challenges | The wiki's page for each |
 | Where Resonators are from and live | The fandom wiki's resonator list and encore.moe's profiles |
-| Game modes | prydwen's, bluestacks' and game8's guides |
+| Game modes | prydwen's, bluestacks' and game8's guides; which events are one, the wiki's event pages and event guides |
 | Collaborations | Announcements, news coverage and the Huiji wiki's collab list (联动列表); the fandom wiki's Collaboration Events for Twitch and pixiv |
 | Exploration | wuthering.gg's map markers and the wiki's Exploration page |
-| Model bodies | The datamine's asset paths (FemaleS, FemaleMS, FemaleM, FemaleXL and the male ones) |
+| Speedrunners and content creators | Everyone on WuWaFlex's boards (its public leaderboard files) and speedrun.com, named as they write it; YouTube and Bilibili searches, and CreatorDB's and SponsorRadar's lists of sponsored creators; creators' rarities start from their YouTube subscribers (the tiers are in `community-member.ts`) |
+| Dataminers and leakers | Who r/WutheringWavesLeaks' post titles credit ("via ..."), three posts or more, rqx from its comments, and the owners of the game's data and key repositories on GitHub |
+| Model bodies | The datamine's asset paths (FemaleS, FemaleMS, FemaleM, FemaleXL and the male ones); an NPC's from its model, cutscene animation or level entity, none where these name no body (Satoris, Muyu) |
+| NPC Resonators' main quests and ages | The 4.0.8 build's dialogue, by the quest that plays each scene (one no quest file names, by the scenes around it), and its quest summaries |
 | Music | The official label's releases on MusicBrainz, checked against Apple Music; the in-game radio's tracks and albums from the datamine's Phonograph tables |
 | Purchases | Names from encore.moe's items and the datamine's paid goods; prices from the PS Store, the wiki's Bundles page and top-up guides |
 

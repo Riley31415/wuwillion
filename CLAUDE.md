@@ -8,6 +8,7 @@ Read the doc in `docs/` for an area before working in it, and update it when wha
 - Do not read TODO.md
 - DO NOT stage changes, commit changes, or push changes to git
 - always ask before changing the core system or model
+- no memories: never save any. What is worth keeping goes in `docs/`, or here if it is how to work
 - keep systems general and simple: no workarounds, one-off fixes or special cases unless I specifically ask for one
 
 # code

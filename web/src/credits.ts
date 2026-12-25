@@ -25,16 +25,18 @@ const CREDITS: [string, (string | Node)[][]][] = [
     [box("credits-pics", ...peebs(...BY_YUME)), `+ ${MORE} more...`],
     ["Artist unknown or account deleted: ", box("credits-pics",
       ...peebs(...PEEBS.filter((p) => p.artist).map((p) => p.name)),
-      pictured(picture("./assets/santa-hat.png", "", true), "Santa hat"))],
+      pictured(picture("./assets/peebs/webp/santa-hat.webp", "", true), "Santa hat"))],
+    [box("credits-pics", pictured(picture("./assets/peebs/webp/lupa_christmas.webp", "", true), "Christmas Lopa")),
+      "Christmas Lopa by ChemX32"],
   ]],
-  ["Sound", [
+  ["Assets", [
     [outLink("Water bubbles chortling", `${COMMONS}Water_bubbles_chortling.ogg`), " by stephan (public domain)"],
     [outLink("Jump into Water", `${COMMONS}Jump_into_Water_(Gravity_Sound).mp3`), " by Gravity Sound (",
       outLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), "), shortened"],
+    [outLink("Lagu Sans", "https://alessiolaiso.com/lagu-sans"), " font by Alessio Laiso"],
   ]],
-  ["Font", [[outLink("Lagu Sans", "https://alessiolaiso.com/lagu-sans"), " by Alessio Laiso"]]],
   ["Inspired by", [
-    [outLink("Krillion", "https://krillion.io/")], [outLink("Minellion", "https://minellion.io/")],
+    [outLink("Krillion", "https://krillion.io/"), ", ", outLink("Minellion", "https://minellion.io/")],
   ]],
   ["Bugs and suggestions", [
     [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new")],
@@ -45,10 +47,13 @@ const CREDITS: [string, (string | Node)[][]][] = [
 // an i in a circle
 const ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>';
 
-/** The button that opens the credits: the page places it. */
-export function creditsButton(): HTMLButtonElement {
+/** The button that opens the credits, once `before` has closed what they should not open over: the page places it. */
+export function creditsButton(before: () => void): HTMLButtonElement {
   const credits = menu("credits", "Credits", [], box("credits-list", ...CREDITS.flatMap(([title, lines]) =>
     [box("era", el("span", title)), ...lines.map((line) => box("credits-line", ...line))])));
   document.body.append(credits);
-  return iconToggle("credits-open", () => "Credits", () => ICON, () => credits.showModal());
+  return iconToggle("credits-open", () => "Credits", () => ICON, () => {
+    before();
+    credits.showModal();
+  });
 }

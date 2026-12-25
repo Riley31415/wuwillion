@@ -60,6 +60,12 @@ import { Rarity, TIERS } from "./tiers.js";
 const RESONATOR = [Group.Resonator];
 /** a clause of the Resonators */
 const resonators = (c: Omit<Clause, "group">): Clause[] => RESONATOR.map((group) => ({ group, ...c }));
+/** clauses of the Resonators and of the NPCs who are Resonators, every other NPC refused: an NPC is rated by how well
+ * known it is that they are one */
+const resonatorsAndNpcs = ({ any, all = [], ...c }: Omit<Clause, "group">): Clause[] => [
+  ...resonators({ any, all, ...c }),
+  { group: Group.Npc, all: [NpcType.ResonatorNpc, ...any ? [any] : [], ...all], ...c },
+];
 const WEAPON = [Group.Weapon];
 const weapons = (c: Omit<Clause, "group">): Clause[] => WEAPON.map((group) => ({ group, ...c }));
 const ENEMY = [Group.Enemy];
@@ -169,8 +175,8 @@ const SPECS: QuestionSpec[] = [
     from: [{ group: Group.Action, any: [ActionType.ForteCircuit] }],
     difficulty: Difficulty.Hard,
   },
-  // at least 500% DMG Multiplier at skill Lv 10, every hit of one press summed (phrololab's kits), the sub-move that
-  // carries it as the answer; a kit's own multiplier buffs count, Sequences as for heals, teammates don't
+  // at skill Lv 10, every hit of one press summed (phrololab's kits), its sub-move the answer; a kit's own
+  // buffs count, teammates' don't; here alone a limited 5★ is at Sequence 0 (Rovers, 4★ and standard 5★ at S6)
   {
     prompt: "Name an attack with at least 500% total Motion Value", family: Family.Attack, difficulty: Difficulty.Hard,
     from: [{ group: Group.Action, any: [MotionValue.Over500] }],
@@ -283,7 +289,7 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a limited 5★ Resonator whose banner ran four or more times", family: Family.ResonatorFact,
     from: resonators({ count: [[Group.Version, 4]] }), difficulty: Difficulty.Hard,
   },
-  // a limited 5★ at Sequence 0; a Rover, 4★ or standard 5★ (Sequences come easily) to S6, its note saying which
+  // every Resonator to S6: what only a Sequence gives is rarer through its link, its note saying which (rarity.md)
   {
     prompt: "Name a Resonator who heals", from: resonators({ any: [ResonatorArchetype.Healing] }),
     family: Family.ResonatorFact,
@@ -307,17 +313,19 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name a Resonator's companion or summon", family: Family.ResonatorFact,
     from: [{ any: [NpcType.Companion] }], refuse: [Group.VisualForm, ...RESONATOR],
   },
-  // by the game's own word, in a profile or the main story's text (encore.moe), as its note tells
+  // by the game's own word, in a profile or the main story's text (encore.moe), as its note tells: an NPC is asked by
+  // that link, for its note
   {
     prompt: "Name a Resonator who is at least 100 years old", family: Family.ResonatorFact, difficulty: Difficulty.Hard,
-    from: resonators({ any: [ResonatorType.Centenarian] }),
+    from: [...resonators({ any: [ResonatorType.Centenarian] }),
+      { group: Group.Npc, any: [ResonatorType.Centenarian], all: [NpcType.ResonatorNpc] }],
   },
   // a Resonator who speaks in the quest (encore.moe's story text; aza.gg's for Thaw of Eons' parts); an act's parts
   // count as the act
   {
     prompt: "Name a Resonator who has appeared in 3 or more main quests", family: Family.ResonatorFact,
     difficulty: Difficulty.Hard,
-    from: resonators({ count: [[QuestType.MainQuest, 3]] }),
+    from: resonatorsAndNpcs({ count: [[QuestType.MainQuest, 3]] }),
   },
   // the wiki's Companion Story list: Zani's (2.3) is the last
   {
@@ -347,6 +355,7 @@ const SPECS: QuestionSpec[] = [
   {
     prompt: "Name a glider skin or vehicle cosmetic", family: Family.Cosmetic, difficulty: Difficulty.Hard,
     from: [CosmeticType.GliderSkin, ...VEHICLE].map(cosmetic),
+    refuse: [Group.CosmeticType],
   },
   // what real money buys, Lunite's top-ups and paid liveries too; a free skin (Perpetual Spark), a free livery, a
   // currency or the money itself is a wrong answer
@@ -354,7 +363,7 @@ const SPECS: QuestionSpec[] = [
     prompt: "Name an item or bundle sold for real money 🐋",
     from: [{ any: [Currency.RealMoney] }],
     difficulty: Difficulty.Hard, family: Family.Purchase,
-    refuse: [Group.Bundle, Group.Cosmetic, Group.Currency],
+    refuse: [Group.Bundle, Group.Cosmetic, Group.CosmeticType, Group.Currency],
   },
   // an outfit or bundle the shop sells for Lunite, or Astrite; an outfit it never sold, another currency or real
   // money is a wrong answer
@@ -428,7 +437,7 @@ const SPECS: QuestionSpec[] = [
     from: [{ any: [ItemSource.Synthesizable, ItemSource.Forgeable] }], refuse: [Group.Food, ItemType.Ingredient],
   },
   {
-    prompt: "Name a Supply Pack", family: Family.Item, from: [{ group: Group.SupplyPack }],
+    prompt: "Name a supply pack or redeemable box item", family: Family.Item, from: [{ group: Group.SupplyPack }],
   },
   {
     prompt: "Name a company or IP Wuthering Waves has collabed with", from: [{ group: Group.Collaboration }],
@@ -481,7 +490,7 @@ const SPECS: QuestionSpec[] = [
     ["tall", [ResonatorType.FemaleXL, ResonatorType.MaleXL, ResonatorType.FemaleZ, ResonatorType.FemaleZ2]],
   ] as const).map(([size, bodies]): QuestionSpec => ({
     prompt: `Name a Resonator with a ${size} model`, family: Family.ResonatorModel,
-    from: [...RESONATOR, Group.VisualForm].map((group) => ({ group, any: [...bodies] })),
+    from: [...resonatorsAndNpcs({ any: [...bodies] }), { group: Group.VisualForm, any: [...bodies] }],
   })),
   // an event's own quests are not story ones
   {
@@ -496,7 +505,6 @@ const SPECS: QuestionSpec[] = [
         QuestType.CompanionQuest, QuestType.ExplorationQuest],
     }],
   },
-  // NPCs who are Resonators count too; every other NPC is refused
   ...([
     ["Huanglong or Mengzhou", [MapRegion.Huanglong, MapRegion.Mengzhou]],
     ["the Black Shores", [MapRegion.TheBlackShores]],
@@ -505,7 +513,7 @@ const SPECS: QuestionSpec[] = [
     ["the New Federation", [MapRegion.TheNewFederation]],
   ] as const).map(([nation, tags]): QuestionSpec => ({
     prompt: `Name a Resonator who lives in or originated from ${nation}`,
-    from: [...resonators({ any: [...tags] }), { group: Group.Npc, all: [NpcType.ResonatorNpc, [...tags]] }],
+    from: resonatorsAndNpcs({ any: [...tags] }),
     family: Family.ResonatorNation,
   })),
 ];

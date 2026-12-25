@@ -10,8 +10,8 @@ const flake = (off: boolean): string => [0, 60, 120, 180, 240, 300].map((turn) =
   `<path transform="rotate(${turn} 12 12)" d="${ARM}"/>`).join("") + (off ? '<path d="M3 3l18 18"/>' : "");
 
 /** The event's button, its choice kept between visits: off, the page is .no-winter (style.css hides the snow and
- *  hats) and its icons are the plain ones. */
-export function winterToggle(): HTMLButtonElement {
+ *  hats) and its icons are the plain ones. `changed` runs on each press. */
+export function winterToggle(changed: () => void): HTMLButtonElement {
   let off = localStorage.getItem(OFF_KEY) === "1";
   const icons = [...document.querySelectorAll<HTMLLinkElement>("link[rel=icon], link[rel=apple-touch-icon]")]
     .map((link) => ({ link, winter: link.href, plain: link.href.replace("_christmas", "") }));
@@ -24,5 +24,6 @@ export function winterToggle(): HTMLButtonElement {
     off = !off;
     localStorage.setItem(OFF_KEY, off ? "1" : "0");
     apply();
+    changed();
   });
 }

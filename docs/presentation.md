@@ -6,12 +6,18 @@ The layout follows Krillion's:
 
 - a diamond per prompt, centred at the top
 - the depth (the score) on the left, level with the peeb
-- top left, the credits on the start screen alone, and while diving End dive, in red: back to the start screen, the
-  dive saved to be resumed
-- the prompt card above the peeb, and the answer row below it (timer ring, answer box, Dive)
+- top left, the credits, on every screen: over the results, pressing it closes them first, and a question's clock
+  runs on while they are open
+- the prompt card above the peeb, and the answer row below it (timer ring, answer box, Dive), and beside it
+  Skip in red, a miss at once; no Skip on phones or in a window under 860 px
 
 Once answered, the peeb dives, after any convene reveal. The result then takes the card's place, and Next takes the
 answer row's. The end screen shows over the dimmed sea until Surface brings back the start screen.
+
+Once the day's dive is finished, the start screen's button is a grayed out countdown to the next one, with no line
+under it but a Replay button of the same size, while a past daily is left to finish.
+
+On the start screen's slogan, a random word but "the" glitches now and then, and a clicked one at once.
 
 At the foot of the start screen are the last dive's results and the resonator chooser, with a small grey disclaimer
 under them that Kuro Games has no part in it.
@@ -45,6 +51,9 @@ hides them and swaps the tab's icon for the plain one. The choice is kept in loc
 
 Snow lies on the title's letters, each letter's a picture of its own (`assets/snow/`, by its place in the title) that
 moves with it, so no two are alike. It hangs from the letter's baseline, as devices set the font at different heights.
+A click on a letter shakes it and knocks its snow off, till the page is loaded again or the event
+hidden and shown: its picture is taken apart into grains, flung off by the letter's own shaking, that fall in clumps
+and powder, fading, and are gone at the waves (`src/fx/crumble.ts`). A small letter gives fewer grains, to keep phones smooth.
 Flakes fall across the whole sky to the sea: three sheets of them in CSS alone, off while the sky is out of view.
 
 ## The sea (`src/sea/`)
@@ -66,26 +75,33 @@ at the same moment.
 
 ## Peebs (`src/sea/peebs.ts`)
 
-The peeb emotes in `assets/peebs/` are by @yumetheyumyum, copied from phrololab. Those with an `artist` note are by
-someone else. The start screen's picker sets the peeb you dive as and keeps it in localStorage.
+The peeb emotes in `assets/peebs/` are by @yumetheyumyum, copied from phrololab and named by who they show
+(`xiangli-yao`). A new one goes in `png/`, and `tools/peeb_assets.py` packs it into `webp/`, which the site loads. Those
+with an `artist` note are by someone else. The start screen's picker sets the peeb you dive as and keeps it in
+localStorage.
 
-Everywhere a peeb shows, `peebNode` draws it: the emote, and over it the Santa hat (`assets/santa-hat.png`, artist
-unknown) while `WINTER` is on. Each peeb's hat is flipped, tilted and shifted a little, drawn from its file name
-(`hatOf`), so it is always the same. A peeb with its own `hat` uses that instead: Phoebe's is the usual place, and
-Lupa's is scaled and turned for her head.
+Everywhere a peeb shows, `peebNode` draws it: the emote, and over it the Santa hat (`assets/peebs/webp/santa-hat.webp`,
+artist unknown) while `WINTER` is on. Each peeb's hat is flipped, tilted and shifted a little, drawn from its file name
+(`hatOf`), so it is always the same, and tilts down away from its pompom. A peeb with its own `hat` uses that instead:
+Phoebe's is level, and Anna's covers the hat she is drawn in. The emote under a hat is cut off along the brim
+(`.peeb-hatted`), so no hair or ears show behind it.
 
-In the sea, about 30% of schools wear hats (`HATTED` in `ocean.ts`), every peeb of one or none. Each peeb there gets a
-hat of its own at random (`randomHat`), not its emote's usual one.
+A peeb marked `christmas` has a picture drawn in a hat, shown for its emote wherever it would wear one: Lupa's is
+`lupa_christmas.webp`, by ChemX32. The picture is 1.5 times the emote's size about its middle, to fit the hat, the peeb
+in it the size and place it has in the emote.
+
+In the sea, about 30% of schools and item groups wear hats (`HATTED` in `ocean.ts`), all of one or none. Each peeb or
+item there gets a hat of its own at random (`randomHat`), not its emote's usual one; an item's is smaller (`itemNode`).
 
 Deeper down, items cross in place of some schools (`dress` in `ocean.ts`):
 
 - **Items**, 20% of groups from 100 m: `ITEMS` gives the depth each starts at (Astrite 100 m, Lustrous Tide 200, Radiant
   Tide 300, Forging Tide 400, Lunite 500), and each is seen only down to the next one's. 30% of item groups are a full
-  ten, bunched up. They never wear hats. The pictures are in `assets/items/`.
+  ten, bunched up. The pictures are in `assets/items/`.
 The emotes are all drawn facing left, so a school swimming right is mirrored: a new one must face left too.
 
-The site's icon is Phoebe without the hat (`assets/peebs/1506.png`): `favicon.ico` at 16, 32 and 48 px, cropped in a
-little so she reads larger on a tab, and `assets/touch-icon.png` on a night blue for phone home screens.
+The site's icon is Phoebe without the hat (`assets/peebs/webp/phoebe.webp`): `favicon.ico` at 16, 32 and 48 px, cropped
+in a little so she reads larger on a tab, and `assets/touch-icon.png` on a night blue for phone home screens.
 `favicon_christmas.ico` and `assets/touch-icon_christmas.png` are the same in the hat; `index.html` and `embed.html`
 link the ones in use, now the Christmas ones.
 
@@ -93,6 +109,9 @@ link the ones in use, now the Christmas ones.
 
 A 4★ or 5★ hit plays a convene reveal before its dive. Its stars land on the game's traced gold line, then flare one
 by one. A click skips it. The textures are built by `tools/convene_assets.py` into `assets/convene/`.
+
+It is drawn over everything, the depth marker too, as tall as the window; on one too narrow for that, a phone's, the
+line runs nearly edge to edge (`FIT_W`).
 
 As the page loads, `preloadConvene` draws the reveal's moments (`WARM`) off screen. A browser prepares its GPU for each
 kind of drawing the first time it meets it, which would otherwise freeze the first reveal, most of all at its burst. A
@@ -103,11 +122,13 @@ new kind of drawing in the reveal needs a moment there that shows it.
 One mute button covers all sound, and its state is kept in localStorage. It and winter's stay top right on every
 screen, smaller on a small one so they fit beside the question diamonds and over the prompt card.
 
-- **Effects**: the game's 5★ convene cue, glass bells for each tier, and a soft knock for an answer not accepted.
+- **Effects**: the game's 5★ convene cue, glass bells for each tier, and a soft knock for an answer not accepted
+  or left empty, and for the countdown pressed, which does nothing else.
 - **Dings**: a bubble and a short chirp, Krillion's, as each 5 m step of a dive ends, climbing the pentatonic scale from
   C4 as Minellion's do.
 - **Water**: bubbles while the peeb moves, and a splash as it lands or surfaces: Wikimedia Commons recordings, named in
   the credits.
 
-A hidden tab makes no sound. Each sound has a WAV fallback for browsers without an Opus decoder. The asset scripts are
-`tools/sound_assets.py` and `tools/recording_assets.py`.
+A hidden tab makes no sound, and a muted page fetches none until it is first unmuted. Each sound is an Ogg (Opus) and a
+WAV: a browser fetches only the one it can play, found by decoding a tiny Opus clip kept in the script. The asset
+scripts are `tools/sound_assets.py` and `tools/recording_assets.py`.

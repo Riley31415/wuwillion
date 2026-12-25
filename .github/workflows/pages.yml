@@ -35,7 +35,7 @@ jobs:
         working-directory: web
       # assets/, and everything in web/ but what only the build needs
       - run: >-
-          rsync -a --exclude=node_modules --exclude='*.ts' --exclude='*.map'
+          rsync -a --exclude=node_modules --exclude='*.ts' --exclude='*.map' --exclude=/assets/peebs/png
           --exclude='package*.json' --exclude=tsconfig.json web/ assets _site/
       - uses: actions/upload-pages-artifact@v5
         with:

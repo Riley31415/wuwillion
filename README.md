@@ -24,12 +24,13 @@ npm run build            # one-off build of web/dist/
 ## Publishing
 
 A push to `main` publishes the site: `.github/workflows/pages.yml` builds `web/` and deploys it with `assets/` to GitHub
-Pages, without the TypeScript, source maps and npm files. `web/dist/` is not committed. The domain is set in the repo's
-Pages settings.
+Pages, without the TypeScript, source maps, npm files and the peebs' PNGs. `web/dist/` is not committed. The domain is
+set in the repo's Pages settings.
 
 ## Docs
 
-In the docs, `src/` and the HTML pages are those in `web/`.
+What is worth knowing about the project is kept here, and how to work on it in [CLAUDE.md](CLAUDE.md). In the docs,
+`src/` and the HTML pages are those in `web/`.
 
 | Doc | What it covers |
 |-----|----------------|
@@ -48,5 +49,5 @@ In the docs, `src/` and the HTML pages are those in `web/`.
 ## License
 
 All rights reserved: the code is here to read, not to use, copy, modify or publish (see [LICENSE.md](LICENSE.md)).
-Wuthering Waves content belongs to Kuro Games, the resonator icons to their respective artists, and the recordings to their authors;
-none of it is licensed here.
+Wuthering Waves content belongs to Kuro Games, the resonator icons to their respective artists, the recordings to their
+authors and the font to its designer; none of it is licensed here.
