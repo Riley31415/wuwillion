@@ -333,7 +333,8 @@ function showStart(): void {
       box("meta", `${round.length - results.length} questions`, el("span", "◆"), `${SECONDS} seconds each`,
         ...(seeded ? [box("meta-seed", el("span", "◆"), `Seed ${dive.seed}`)] : []))),
     box("start-tabs", ...(lastTab ? [lastTab] : []), peebTab));
-  start.focus();
+  // Safari scrolls late, to whatever has the focus by then: the end of the results, if they open over this
+  start.focus({ preventScroll: true });
 }
 
 /** ask `question`, with `ms` left on its clock (all of it, unless picked back up) */
@@ -357,8 +358,9 @@ function playRound(question: Question, ms = SECONDS * 1000): void {
   input.value = dive.typed ?? "";
   const send = el("button", "Dive");
   send.className = "primary";
-  // pressed, it leaves the focus in the answer box, so a phone's keyboard stays up and the dock holds still
-  send.addEventListener("pointerdown", (e) => e.preventDefault());
+  // pressed, it leaves the focus in the answer box, so a phone's keyboard stays up and the dock holds still; not by
+  // pointerdown, which in Safari takes the click with it
+  send.addEventListener("mousedown", (e) => e.preventDefault());
   const form = el("form");
   form.className = "dock-inner";
   form.append(timerRing, box("input-col", input), send);

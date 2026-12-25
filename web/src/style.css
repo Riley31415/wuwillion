@@ -305,7 +305,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 /* a correction or a refusal, just under the answer box */
 .feedback {
   position: absolute; left: 50%; top: calc(var(--answer-top) + 68px); z-index: 2;
-  transform: translateX(-50%); max-width: calc(100vw - 24px);
+  transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px);
   padding: 7px 14px 6px; background: var(--panel); color: var(--text); letter-spacing: .12em;
 }
 .feedback:empty { display: none; }
@@ -467,6 +467,17 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   .dock-inner { gap: 8px; }
   .dock-inner > button { padding-inline: 14px; }
   textarea { padding-inline: 10px; }
+}
+
+/* the narrowest, an iPad's Slide Over too: the hint still whole */
+@media (max-width: 340px) {
+  .dock { padding-inline: 8px; }
+  textarea::placeholder { font-size: 14px; }
+}
+/* a phone on its side: the start's two tabs stacked in the corner, clear of Dive */
+@media (max-height: 400px) and (min-width: 560px) {
+  .start-tabs { left: 12px; transform: none; flex-direction: column; }
+  .begin-wrap .meta { max-width: calc(100vw - 390px); }
 }
 
 /* a peeb (peebs.ts), square, as wide as its place makes it; its hat, drawn for a 128px peeb, reaches out past it,
@@ -698,6 +709,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   .done-actions button { font-size: 17px; }
   .done-send button { font-size: 13px; }
 }
+@media (max-width: 340px) { .done-send button { padding-inline: 4px; gap: 4px; letter-spacing: .04em; } }
 
 /* a screen too short to leave the rows any room: the whole end scrolls, not the rows alone */
 @media (max-height: 600px) {
@@ -733,11 +745,17 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   /* a keyboard up (viewport.ts): the prompt card at the top, the answer row (70px with its gap) just over the keyboard,
      the peeb midway between them, and a refusal over the row */
   .keyboard #app {
+    --hud: 50px;
     --card-top: var(--hud);
     --gap: calc((100 * var(--vh) - 70px - var(--card-top) - var(--card-h, 90px)) / 2);
     --waterline: calc(var(--card-top) + var(--card-h, 90px) + var(--gap) + 13px);
   }
   .keyboard .feedback { top: calc(var(--answer-top) - 10px); transform: translate(-50%, -100%); }
+  /* a phone on its side: only the prompt and the answer row fit */
+  .short #app { --hud: 6px; }
+  .short :is(.hud, .gauge, .hint), .short .sound { display: none; }
+  .short .card { padding-block: 6px; }
+  .short .prompt { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   #app * { animation: none !important; transition: none !important; }

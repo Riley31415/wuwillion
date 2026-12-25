@@ -21,7 +21,8 @@ Small screens keep the same layout, with these differences:
   (`interactive-widget` in `index.html`); an iPhone lays it over the page, and may move the view (`--view-top`).
 - With the keyboard up, the answer row sits just over it, a refused answer's message over the row, and the peeb and its
   depth midway between the prompt card and the row. The keyboard is up when the view is well short of the tallest it
-  has been at its width. The sea follows `--waterline`, wherever `style.css` puts it.
+  has been at its width. On a phone on its side that leaves room for the prompt and the row alone. The sea follows
+  `--waterline`, wherever `style.css` puts it.
 - The answer box is a one-line `textarea`: over an input's keyboard, Chrome on Android shows a bar of passwords,
   cards and addresses.
 - A result's row too narrow for its question beside its answer puts the answer under it.
