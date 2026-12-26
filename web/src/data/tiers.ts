@@ -21,18 +21,18 @@ export interface TierInfo {
   /** the square a shared result shows for a hit at this rarity */
   emoji: string;
   /** of the prompts divers meet, the share that ends at this rarity: a model (there are no real scores yet), for the
-   * end's curve; a 250 m average dive */
+   * end's curve; a 270 m average dive */
   share: number;
 }
 
 // 1★ is what everyone says, the top one answer per question; colours follow the game's 1★ to 5★
 const INFO: Record<Rarity, Omit<TierInfo, "stars">> = {
-  [Rarity.Miss]: { label: "Miss", metres: 0, color: "#8f95a3", emoji: "⬛", share: 0.10 },
-  [Rarity.Common]: { label: "Common", metres: 10, color: "#a3a9b4", emoji: "⬜", share: 0.28 },
+  [Rarity.Miss]: { label: "Miss", metres: 0, color: "#8f95a3", emoji: "⬛", share: 0.09 },
+  [Rarity.Common]: { label: "Common", metres: 10, color: "#a3a9b4", emoji: "⬜", share: 0.24 },
   [Rarity.Uncommon]: { label: "Too Clever", metres: 30, color: "#6fc795", emoji: "🟩", share: 0.21 },
-  [Rarity.Rare]: { label: "Rare", metres: 50, color: "#62a4ee", emoji: "🟦", share: 0.23 },
+  [Rarity.Rare]: { label: "Rare", metres: 50, color: "#62a4ee", emoji: "🟦", share: 0.25 },
   // [Rarity.Epic]: { label: "Epic", metres: 60, color: "#b98cf0", emoji: "🟪", share: 0.18 },
-  [Rarity.Elusive]: { label: "Elusive", metres: 80, color: "#b98cf0", emoji: "🟪", share: 0.15 },
+  [Rarity.Elusive]: { label: "Elusive", metres: 80, color: "#b98cf0", emoji: "🟪", share: 0.18 },
   [Rarity.Wuwillion]: { label: "One in a Wuwillion", metres: 100, color: "#ecbd55", emoji: "🟨", share: 0.03 },
 };
 

@@ -103,4 +103,5 @@ a link ends with, it counts as the one page, `/`. Its script skips the dev serve
 ## The end curve (`src/game/spread.ts`)
 
 The end screen shows how a dive's total would spread if each answer fell by the tiers' shares, with your total marked.
-Its axis ends at 600+, where any deeper total sits.
+Its axis ends at 600+, where any deeper total sits. The line under it, "Deeper than 45% of divers", is in the shared
+result too (`deeperThan`).

@@ -11,7 +11,7 @@ import { DEFAULT_PEEBS, PEEBS, SECTIONS, dressPeeb, eraOf, peebNode, type Peeb }
 import { explain, type Question, type Rated } from "./data/model.js";
 import { QUESTIONS } from "./data/questions.js";
 import { conveneCue, ding, miss, preloadSound, promptCue, soundControls, splash, startBubbles, wrong } from "./fx/sound.js";
-import { spread } from "./game/spread.js";
+import { deeperThan, spread } from "./game/spread.js";
 import { count as countEvent } from "./stats.js";
 import { Rarity, TIERS } from "./data/tiers.js";
 
@@ -670,8 +670,8 @@ function showRun(run: Run): void {
       if (open >= 0) panel.replaceChildren(back, answerList(question, run.answers[i]!.answer));
     });
   });
-  // the dive as a line of squares, one per prompt by its rarity, with the depth and the site: Copy puts it on the
-  // clipboard; Share, only where the device has a share sheet, hands it to that
+  // the dive as a line of squares, one per prompt by its rarity, with the depth, its % and the site: Copy puts it on
+  // the clipboard; Share, only where the device has a share sheet, hands it to that
   const text = shareText(run);
   const copyLabel = el("span", "Copy");
   const copy = button("", "begin share", () => {
@@ -716,11 +716,12 @@ function showRun(run: Run): void {
 
 function shareText(run: Run): string {
   const name = run.mode === "daily"
-    ? `Wuwillion ${dailyNumber(run.index)} ${dailyDate(run.index)}`
+    ? `Wuwillion Daily ${dailyNumber(run.index)}`
     : "Wuwillion Endless";
   const squares = run.answers.map((a) => TIERS[a.rarity].emoji).join("");
   const most = run.answers.length * TIERS[Rarity.Wuwillion].metres;
-  return [name, squares, `${run.total}/${most} m deep`, SITE_URL].map((line) => `🌊 ${line}`).join("\n");
+  const deeper = deeperThan(run.total, run.answers.length);
+  return [name, squares, `${run.total} / ${most} m deep`, deeper, SITE_URL].map((line) => `🌊 ${line}`).join("\n");
 }
 
 /** every answer to `q` by rarity, the rarest first, with yours (by name) marked */

@@ -108,7 +108,7 @@ link the ones in use, now the Christmas ones.
 
 ## Convene reveal (`src/fx/convene.ts`)
 
-A 4★ or 5★ hit plays a convene reveal before its dive. Its stars land on the game's traced gold line, then flare one
+A 4★ or 5★ hit plays a convene reveal during its dive. Its stars land on the game's traced gold line, then flare one
 by one. A click skips it. The textures are built by `tools/convene_assets.py` into `assets/convene/`.
 
 It is drawn over everything, the depth marker too, as tall as the window; on one too narrow for that, a phone's, the

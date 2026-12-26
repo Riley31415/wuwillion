@@ -17,7 +17,7 @@ The old 4★ Epic has been merged into Elusive and is left commented out in the 
 6★ again, and the 6★ convene reveal and cue (kept unused) play for a One in a Wuwillion.
 
 Each tier's `share` is a model of how often divers end on it, since there are no real scores yet. The end screen's
-curve uses it: an average dive is 250 m.
+curve uses it: an average dive is 270 m.
 
 ## Choosing rarities
 

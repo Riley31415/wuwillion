@@ -28,6 +28,14 @@ function totals(rounds: number): number[] {
   return odds;
 }
 
+/** the share of dives, spread by `odds`, a total goes deeper than, half of those that tie it */
+const deeperAt = (odds: number[], total: number): number =>
+  odds.slice(0, total).reduce((sum, p) => sum + p, 0) + odds[total]! / 2;
+const words = (share: number): string => `Deeper than ${Math.floor(share * 100)}% of divers`;
+
+/** How a dive of `rounds` prompts did against the rest, in the end curve's words. */
+export const deeperThan = (total: number, rounds: number): string => words(deeperAt(totals(rounds), total));
+
 function svg<K extends keyof SVGElementTagNameMap>(
   tag: K, attrs: Record<string, string | number>,
 ): SVGElementTagNameMap[K] {
@@ -44,10 +52,6 @@ export function spread(total: number, rounds: number): HTMLElement {
   const smooth = odds.map((_, x) => odds.reduce((sum, p, t) => sum + p * blur[Math.abs(x - t)]!, 0));
   const peak = Math.max(...smooth);
   const height = (x: number): number => smooth[Math.round(x)]! / peak;
-  // the share of dives a total goes deeper than, half of those that tie it
-  let sum = 0;
-  const below = odds.map((p) => (sum += p) - p);
-  const deeperAt = (t: number): number => below[t]! + odds[t]! / 2;
   const end = Math.min(total, LAST);
   const ticks = Array.from({ length: LAST / TICK + 1 }, (_, i) => i * TICK);
   const id = `spread-${made++}`;
@@ -83,7 +87,7 @@ export function spread(total: number, rounds: number): HTMLElement {
   const at = (x: number): string => `${((x / LAST) * 100).toFixed(2)}%`;
   const dot = document.createElement("div");
   // below the median the label sits up-left, toward the empty shallows, and at the axis's end, to stay on the page
-  dot.className = deeperAt(total) < 0.5 || end > LAST * 0.85 ? "spread-you left" : "spread-you";
+  dot.className = deeperAt(odds, total) < 0.5 || end > LAST * 0.85 ? "spread-you left" : "spread-you";
   const area = document.createElement("div");
   area.className = "spread-plot";
   area.append(plot, dot);
@@ -109,8 +113,8 @@ export function spread(total: number, rounds: number): HTMLElement {
     dot.style.top = `${y}%`;
     passed.setAttribute("width", x.toFixed(2));
     for (const [k, v] of [["x1", x], ["x2", x], ["y2", y]] as const) mark.setAttribute(k, v.toFixed(2));
-    const words = `Deeper than ${Math.floor(deeperAt(x < end ? Math.round(x) : total) * 100)}% of divers`;
-    if (said.textContent !== words) said.textContent = words;
+    const now = words(deeperAt(odds, x < end ? Math.round(x) : total));
+    if (said.textContent !== now) said.textContent = now;
   };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     place(end);
