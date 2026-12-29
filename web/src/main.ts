@@ -4,12 +4,14 @@ import { addRun, runs, type Run } from "./game/history.js";
 import { findAnswer, nearest } from "./game/match.js";
 import { Ocean, STEP_METRES } from "./sea/ocean.js";
 import { creditsButton } from "./credits.js";
-import { DEV_KEY, box, button, el, menu, outLink, tinted } from "./dom.js";
+import { DEV, clearSaves, devSave } from "./dev-save.js";
+import { box, button, el, menu, outLink, tinted } from "./dom.js";
 import { resnow, titleBlock } from "./title.js";
-import { WINTER, winterToggle } from "./winter.js";
+import { eventOn, eventPicker, eventToggle } from "./events.js";
 import { DEFAULT_PEEBS, PEEBS, SECTIONS, dressPeeb, eraOf, peebNode, type Peeb } from "./sea/peebs.js";
 import { explain, type Question, type Rated } from "./data/model.js";
 import { QUESTIONS } from "./data/questions.js";
+import { playFireworks, readyFireworks, stopFireworks } from "./fx/fireworks.js";
 import { conveneCue, ding, miss, preloadSound, promptCue, soundControls, splash, startBubbles, wrong } from "./fx/sound.js";
 import { deeperThan, spread } from "./game/spread.js";
 import { count as countEvent } from "./stats.js";
@@ -23,10 +25,7 @@ const COPIED_MS = 2000;
 const FADE_MS = 500;
 /** the last seconds, when the timer and the dock turn hot */
 const HOT_SECONDS = 5;
-/** on our dev server (tools/dev.py serves 127.0.0.2), never on a copy hosted anywhere: the only place with the dev
- *  menu and the commands below */
-const DEV = location.hostname === "127.0.0.2";
-/** typed as an answer, starts the dive over */
+/** typed as an answer on the dev server, as are the two below, starts the dive over */
 const RESET = "-reset";
 /** typed as an answer (-end3, say), scores this and every prompt after it as an answer with that many stars (a miss
  *  where it has none, or with 0 or none given), and goes to the results from that depth: temporary, to test */
@@ -134,7 +133,10 @@ app.append(level, box("hud", box("hud-mid", dots, count)), box("gauge", ocean.de
 const screen = box("screen");
 app.append(screen);
 const corner = soundControls();
-if (WINTER) corner.prepend(winterToggle(resnow));
+corner.prepend(eventToggle(() => {
+  resnow();
+  stopFireworks();
+}));
 // the corner across from it: the credits, on every screen, closing the results before they open
 const leftCorner = box("left-corner", creditsButton(() => app.dataset.phase === "done" && closeResults()));
 document.body.append(corner, leftCorner);
@@ -185,20 +187,17 @@ document.body.append(picker);
 if (DEV) {
   // the dev menu, built on its first opening, at once if it was left open
   const openDev = (): void => void import("./dev.js").then((d) => d.openDev());
-  // everything saved, gone, as on a first visit: out of any phase first, or leaving would save the open dive again
+  // everything saved but the event picked, gone, as on a first visit: out of any phase first, or leaving would save
+  // the open dive again
   const clearData = (): void => {
     delete app.dataset.phase;
-    localStorage.clear();
+    clearSaves();
     showDay();
     location.reload();
   };
   leftCorner.append(box("dev-bar", button("Dev", "dev-open", openDev),
-    button("Clear data", "dev-open", clearData)));
-  try {
-    if ((JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as { open?: boolean }).open) openDev();
-  } catch {
-    // an unreadable save just means the menu starts closed
-  }
+    button("Clear data", "dev-open", clearData), eventPicker()));
+  if (devSave.open) openDev();
 }
 
 function showPeeb(): void {
@@ -615,10 +614,16 @@ function showFeedback(reveal: boolean): void {
   }
 }
 
+function letOff(): void {
+  playFireworks(ocean.air, ocean.waterline, (x) => ocean.wavesAt(x));
+}
 // the finished dive's results open at once, the peeb rising to the top behind them as the next dive starts
 function surface(): void {
   const run = runOf();
-  ocean.diveTo(0);
+  // New Year's fireworks as it gets there, fetched by now unless the event has only just begun
+  const festive = eventOn("new years");
+  if (festive) readyFireworks();
+  ocean.diveTo(0, () => festive && letOff());
   nextDive();
   showStart();
   showRun(run);
@@ -738,12 +743,13 @@ function answerList(q: Question, yours: string | null | undefined): HTMLElement 
 
 void preloadConvene();
 preloadSound();
+if (eventOn("new years")) readyFireworks();
 
 // Enter anywhere presses the screen's main button (Dive, Next, Surface, Close), never one fading in or out; the
 // answer box and an open dialog keep their own Enter
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "Enter" || document.querySelector("dialog[open]") || e.target instanceof HTMLInputElement
-    || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement) return;
+  if (e.key !== "Enter" || document.querySelector("dialog[open]")
+    || (e.target as Element).closest("input, textarea, .dropdown")) return;
   const main = [...app.querySelectorAll<HTMLButtonElement>("button.primary")]
     .find((b) => !b.closest(".arriving, .leaving"));
   // with none (the countdown with nothing to replay), Enter presses whatever has the focus, as it would anyway

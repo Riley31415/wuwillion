@@ -10,6 +10,7 @@ Read the doc in `docs/` for an area before working in it, and update it when wha
 - always ask before changing the core system or model
 - no memories: never save any. What is worth keeping goes in `docs/`, or here if it is how to work
 - keep systems general and simple: no workarounds, one-off fixes or special cases unless I specifically ask for one
+- orchestrators and fable: use opus agents on medium for coding and parallelization unless directed otherwise.
 
 # code
 - LF newlines, not CRLF

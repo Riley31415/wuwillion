@@ -3,15 +3,20 @@
 ## Dev menu (`src/dev.ts`)
 
 The Dev button opens a menu of every question and every answer. It and the commands below work only on the dev server
-(`DEV` in `src/main.ts`: the page is at 127.0.0.2). It is loaded only on its first opening, or at once
+(`DEV` in `src/dev-save.ts`: the page is at 127.0.0.2). It is loaded only on its first opening, or at once
 if it was left open.
 
 - **Questions tab**: each prompt with its clauses and its answers by rarity.
 - **Answers tab**: each group with its things.
 
-Clear data, beside it, deletes everything the site has saved in the browser (dives, history, peeb, sound, winter and the
-dev menu) and reloads, as on a first visit. It does not ask first. It is also the way to play the day's dive again once
-it is finished.
+Clear data, beside it, deletes everything the site has saved in the browser (dives, history, peeb, sound, the hidden
+events and the dev menu) but the event picked, and reloads, as on a first visit. It does not ask first. It is also the
+way to play the day's dive again once it is finished.
+
+Then comes the **Event** dropdown (`dropdown` in `src/dom.ts`): `none`, `winter` or `new years`, showing the real one
+until another is picked, which is kept in the dev menu's save (`src/dev-save.ts`). Picking reloads the page, and picking
+the real one clears the pick, so the page follows the date again. Any other dropdown, there for a while to choose
+between looks, goes to its right.
 
 A click picks a box for Ctrl+C, and a double click opens what it names on the Answers tab. Folded sections are saved
 by name.
@@ -55,11 +60,14 @@ when the folder opens (once "Tasks: Manage Automatic Tasks" allows it), with no 
 |--------|--------|
 | `tools/sky_assets.py` | `assets/skies/`, from convene backdrops and loading screens |
 | `tools/convene_assets.py` | `assets/convene/`, the reveal's textures |
-| `tools/sound_assets.py` | `assets/sound/convene.ogg`, repacked from the game's Wwise audio |
+| `tools/sound_assets.py` | The convene cue and fireworks in `assets/sound/`, repacked from the game's Wwise audio |
 | `tools/recording_assets.py` | The bubbles and splash in `assets/sound/` |
 | `tools/echo_assets.py` | `assets/echoes/`, dark full-body Echoes, from the game's models as wuwa_extract exports them; not used for now |
 | `tools/item_assets.py` | `assets/items/`, the items that drift by in the sea, from encore.moe's item icons |
 | `tools/peeb_assets.py` | `assets/peebs/webp/`, which the site loads, from the PNGs in `assets/peebs/png/`, with the same pixels |
+| `tools/horn_assets.py` | `assets/peebs/webp/dragon-horns.webp`, from the horns' model as wuwa_extract exports it; not used for now |
+| `tools/lantern_assets.py` | `assets/new-year/lantern.webp`, the New Year's lantern, from the game's picture as wuwa_extract exports it |
+| `tools/firework_assets.py` | the other pictures in `assets/new-year/`, the fireworks' textures, from the game's as wuwa_extract exports them |
 | `tools/snow_assets.py` | `assets/snow/`, the snow lying on each of the title's letters, by its place |
 
 ## Browse tool (`tools/browse.py`)

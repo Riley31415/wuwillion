@@ -1,5 +1,5 @@
 import { box } from "../dom.js";
-import { WINTER } from "../winter.js";
+import { WINTER } from "../events.js";
 
 /** the snow falling down the sky: three sheets of flakes (style.css), far to near, so only three layers ever move */
 export const snowfall = (): HTMLElement =>

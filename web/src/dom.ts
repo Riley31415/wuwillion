@@ -21,6 +21,38 @@ export function button(text: string, cls: string, onClick: () => void): HTMLButt
   return b;
 }
 
+/** A dropdown that looks as the buttons do: `label` and what is picked, opening the options under it. A click outside
+ * or Escape closes it. Picking the same again counts too. */
+export function dropdown<T extends string>(
+  label: string, options: readonly T[], value: T, pick: (option: T) => void,
+): HTMLElement {
+  const head = button("", "dropdown-head", () => open(!node.classList.contains("open")));
+  const items = options.map((option) => button(option, "", () => {
+    open(false);
+    value = option;
+    show();
+    pick(option);
+  }));
+  const node = box("dropdown", head, box("dropdown-list", ...items));
+  const show = (): void => {
+    head.replaceChildren(label, el("b", value));
+    items.forEach((item, i) => item.setAttribute("aria-pressed", String(options[i] === value)));
+  };
+  const open = (on: boolean): void => {
+    node.classList.toggle("open", on);
+    head.setAttribute("aria-expanded", String(on));
+  };
+  // pressed, it leaves the focus where it was, as the corner buttons do
+  node.addEventListener("mousedown", (e) => e.preventDefault());
+  document.addEventListener("pointerdown", (e) => node.contains(e.target as Node) || open(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") open(false);
+  });
+  show();
+  open(false);
+  return node;
+}
+
 /** a link to another site, opening in a new tab, with the mark for it after */
 export function outLink(text: string, href: string): HTMLAnchorElement {
   const a = el("a", text);
@@ -80,6 +112,3 @@ export function tinted<T extends HTMLElement>(node: T, rarity: Rarity): T {
   node.style.setProperty("--tc", TIERS[rarity].color);
   return node;
 }
-
-/** where the dev menu keeps its state, read at startup to reopen it if it was left open */
-export const DEV_KEY = "wuwillion.dev";

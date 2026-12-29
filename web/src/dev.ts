@@ -3,7 +3,8 @@ import { Difficulty, Family, baseOf, childrenOf, explain, groupsOf, nameOf, pare
 import { POOL, QUESTIONS } from "./data/questions.js";
 import { Rarity, starText, TIERS } from "./data/tiers.js";
 import { difficultyOf } from "./game/dives.js";
-import { DEV_KEY, box, button, el, tinted } from "./dom.js";
+import { devSave, saveDev as keep } from "./dev-save.js";
+import { box, button, el, tinted } from "./dom.js";
 
 // the dev menu, loaded by main.ts on its first opening: none of it is built until then
 
@@ -277,21 +278,17 @@ interface DevState {
   query: string;
   folded: string[];
 }
-let devState: DevState =
+const CLOSED: DevState =
   { open: false, tab: "Questions", rows: 0, answers: 0, listed: 0, detail: 0, query: "", folded: [] };
-try {
-  devState = { ...devState, ...(JSON.parse(localStorage.getItem(DEV_KEY) ?? "{}") as Partial<DevState>) };
-} catch {
-  // an unreadable save just means the menu starts closed
-}
+const devState: DevState = { ...CLOSED, ...devSave };
 // only the shown tab has scroll to read: a closed menu, or the hidden tab, keeps its last
 function saveDev(): void {
   const scrolled = !dev.open ? {}
     : devState.tab === "Questions" ? { rows: devList.scrollTop, answers: devPanel.scrollTop }
     : { listed: itemRows.scrollTop, detail: itemPanel.scrollTop };
   const query = search.value;
-  devState = { ...devState, ...scrolled, open: dev.open, prompt: devOpen?.prompt, answer: devEntry, query };
-  localStorage.setItem(DEV_KEY, JSON.stringify(devState));
+  Object.assign(devState, scrolled, { open: dev.open, prompt: devOpen?.prompt, answer: devEntry, query });
+  keep(devState);
 }
 function showTab(tab: DevTab): void {
   devState.tab = tab;

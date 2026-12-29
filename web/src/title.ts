@@ -1,7 +1,7 @@
 import { box, el } from "./dom.js";
 import { crumble } from "./fx/crumble.js";
 import { glitchy } from "./fx/glitch.js";
-import { WINTER } from "./winter.js";
+import { WINTER } from "./events.js";
 
 /** the start screen's title and tagline, as the page and the link embeds' scene (src/embed/scene.ts) show them */
 export const TAGLINE = "Name the rarest answers";

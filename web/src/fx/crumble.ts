@@ -81,9 +81,15 @@ function grainsOf(picture: HTMLImageElement, w: number, h: number, spacing: numb
 }
 
 /** how far something let go `t` ago has fallen, drag holding it to `most` */
-function fallen(t: number, most: number): number {
+export function fallen(t: number, most: number): number {
   const lag = most / GRAVITY;
   return most * (t - lag * (1 - Math.exp(-t / lag)));
+}
+
+/** how far something thrown gets in `t` for each unit of its speed, as drag takes that off it */
+export function flung(t: number, most: number): number {
+  const lag = most / GRAVITY;
+  return lag * (1 - Math.exp(-t / lag));
 }
 
 /** where a letter's middle is, and how far it is turned, in radians, by its bob, tilt and shake */
@@ -160,10 +166,9 @@ export function crumble(
       // whole as it lets go, then down to its own size, then thinning out
       const loose = Math.min(1, t / .3);
       // the throw is spent as drag takes the letter's speed off it
-      const lag = g.fall / GRAVITY;
-      const flung = lag * (1 - Math.exp(-t / lag));
-      const x = g.from.x + g.thrown.x * flung + g.vx * t / (1 + t) + Math.sin(g.phase + t * 6) * g.sway * loose;
-      const y = g.from.y + g.thrown.y * flung + fallen(t, g.fall);
+      const thrown = flung(t, g.fall);
+      const x = g.from.x + g.thrown.x * thrown + g.vx * t / (1 + t) + Math.sin(g.phase + t * 6) * g.sway * loose;
+      const y = g.from.y + g.thrown.y * thrown + fallen(t, g.fall);
       // in the water, it is gone; the waves are looked up only for a grain among them
       const down = top + y * em;
       if (down > sea - WAVES_PX && down > water(left + x * em)) {

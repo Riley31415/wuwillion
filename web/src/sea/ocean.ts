@@ -1,6 +1,7 @@
 import { viewport } from "../viewport.js";
 import { PEEBS, dressPeeb, itemNode, peebNode, randomHat } from "./peebs.js";
 import { seeded } from "../game/random.js";
+import { flyLanterns, lanterns } from "./lanterns.js";
 import { Shade } from "./shade.js";
 import { snowfall } from "./snowfall.js";
 import { BELOW as SURFACE_BELOW, Surface } from "./surface.js";
@@ -173,6 +174,8 @@ export class Ocean {
   private readonly sky = div("sky");
   private readonly skyArt = div("sky-art");
   private readonly snow = snowfall();
+  /** the sky's layer before the lanterns and behind the peeb, going with them: for the fireworks (fx/fireworks.ts) */
+  readonly air = div("air");
   private readonly water = div("water");
   private readonly sinker = div("sinker");
   /** the peeb diving, as the emote the page gives wear() */
@@ -284,8 +287,8 @@ export class Ocean {
 
     this.water.style.background = waterBackground(maxMetres);
     this.sky.append(this.skyArt);
-    // the snow falling between the far waves and the near one
-    this.world.append(this.sky, this.water, this.surf.back, this.snow, this.lanesEnd);
+    // the lanterns behind every wave, the snow falling between the far ones and the near one
+    this.world.append(this.sky, lanterns(), this.water, this.surf.back, this.snow, this.air, this.lanesEnd);
     // none when motion is reduced: a school that cannot swim would only hang there; each lane's height and pace
     // come from its number, so every visit has the same lanes
     for (let lane = 0, y = this.zero + SCHOOL_TOP; !this.still && y < this.height - 40; lane++) {
@@ -348,10 +351,15 @@ export class Ocean {
     }
   }
 
-  /** how far down the page the near waves' surface is at `x` across it, both in px */
-  surfaceAt(x: number): number {
+  /** how far down the sky (its layer `air`) the near waves' surface is at `x` across it, both in px */
+  wavesAt(x: number): number {
     const seconds = this.still ? 0 : Date.now() / 1000;
-    return viewport.top + this.worldTop + this.zero - this.surf.heightAt(x - viewport.width / 2, seconds);
+    return this.zero + this.shift - this.surf.heightAt(x - viewport.width / 2, seconds);
+  }
+
+  /** how far down the page that is */
+  surfaceAt(x: number): number {
+    return viewport.top + this.worldTop - this.shift + this.wavesAt(x);
   }
 
   /** Drop the peeb in from above the screen, splashing down at the waterline: at the start, and for a new emote. One
@@ -688,6 +696,7 @@ export class Ocean {
       this.surf.draw(seconds);
     }
     this.snow.classList.toggle("off", !onScreen);
+    flyLanterns(onScreen);
     const afloat = Math.max(0, 1 - Math.abs(this.y - this.zero) / 40);
     const ride = afloat && onScreen ? afloat * this.float * this.surf.heightAt(this.x, seconds) : 0;
     const drift = SURFACE_DRIFT * Math.exp(-Math.max(0, this.y - this.zero) / PX_PER_METRE / DRIFT_METRES);

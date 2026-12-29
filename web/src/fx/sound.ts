@@ -59,6 +59,7 @@ const volumes = {
   splash: volume(0.048, out),
   convene: volume(0.276, out),
   wrong: volume(0.353, out),
+  firework: volume(0.15, out),
 };
 
 let hallIn: DelayNode | undefined;
@@ -434,6 +435,35 @@ export function splash(): void {
     source.buffer = buffer;
     source.connect(volumes.splash);
     source.start();
+  }).catch(() => undefined);
+}
+
+/** Fetch and decode the fireworks' sounds now, so the first has its own at once. */
+export function preloadFireworks(): void {
+  for (const part of ["launch", "burst"]) sound(`firework-${part}`).catch(() => undefined);
+}
+
+/** where in each firework sound its bang is, s (a launch is heard from its start), and the gain bringing both to one
+ *  loudness */
+const FIREWORK = { launch: { bang: 0, gain: 1.7 }, burst: { bang: 0.5, gain: 1.67 } };
+
+/** A firework's sound as it goes up, or as it bursts, its bang in `wait` seconds: Basic Attacks 1 and 2 of Jinhsi's
+ *  forte form in her Peach Blossom outfit. `pan` is from the left (-1) to the right (1). */
+export function firework(part: "launch" | "burst", pan: number, wait = 0): void {
+  if (muted || ctx.state !== "running") return;
+  const due = ctx.currentTime + wait;
+  sound(`firework-${part}`).then((buffer) => {
+    const { bang, gain } = FIREWORK[part];
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    const rate = 0.95 + Math.random() * 0.1;
+    source.playbackRate.value = rate;
+    const side = ctx.createStereoPanner();
+    side.pan.value = pan * 0.7;
+    const level = ctx.createGain();
+    level.gain.value = gain;
+    source.connect(side).connect(level).connect(volumes.firework);
+    source.start(Math.max(ctx.currentTime, due - bang / rate));
   }).catch(() => undefined);
 }
 

@@ -13,6 +13,7 @@ The layout follows Krillion's:
 
 Once answered, the peeb dives, after any convene reveal. The result then takes the card's place, and Next takes the
 answer row's. The end screen shows over the dimmed sea until Surface brings back the start screen.
+Its depth, graph and the lines round them are left aligned, as Krillion's are.
 
 Once the day's dive is finished, the start screen's button is a grayed out countdown to the next one, with no line
 under it but a Replay button of the same size, while a past daily is left to finish.
@@ -44,18 +45,49 @@ Small screens keep the same layout, with these differences:
 - On a screen too short to leave the rows room, the whole end screen scrolls, not the rows alone.
 - An explanation too long for the room over the peeb lifts the result above it.
 
-## The Christmas event (`src/winter.ts`)
+## Events (`src/events.ts`)
 
-`WINTER` puts the event on the site: the snow, the peebs' Santa hats, and a snowflake button left of the mute button that
-hides them and swaps the tab's icon for the plain one. The choice is kept in localStorage; the embed image ignores it.
+One event is on at a time: `winter` until 00:00 UTC on Jan 1 2027, `new years` until 00:00 UTC on Jan 8, then `none`
+(`ENDS`). A page already open changes with them. The dev server can show another (the dropdown in
+[tools.md](tools.md)).
+
+A button left of the mute button hides the event that is on: a snowflake for Christmas, a firework rocket for New
+Year's. The choice is kept in localStorage as `wuwillion.winterOff`, named for the first event but the same for all, so
+an event starts hidden for whoever hid the one before. An event hidden or not on has its class (`no-winter`,
+`no-new-years`) on the page, for `style.css` to hide it by.
+
+### Christmas
+
+`WINTER` builds the page with the snow and the peebs' Santa hats, and the tab's icon wears one too. The link embeds'
+picture does not change by itself: `og:image` in `index.html` is changed by hand.
 
 Snow lies on the title's letters, each letter's a picture of its own (`assets/snow/`, by its place in the title) that
-moves with it, so no two are alike. It hangs from the letter's baseline, as devices set the font at different heights.
-A click on a letter shakes it and knocks its snow off, till the page is loaded again or the event
-hidden and shown: its picture is taken apart into grains, flung off by the letter's own shaking, that fall in clumps
-and powder, fading, and are gone at the waves (`src/fx/crumble.ts`). A small letter gives fewer grains, to keep phones smooth.
-Flakes fall across the whole sky to the sea: three sheets of them in CSS alone, off while the sky is out of view.
-Both snows fall in front of the far waves and are gone at the near one, for depth.
+moves with it, so no two are alike. It hangs from the letter's baseline, as devices set the font at different heights. A
+click on a letter shakes it and knocks its snow off, till the page is loaded again or the event hidden and shown: its
+picture is taken apart into grains, flung off by the letter's own shaking, that fall in clumps and powder, fading, and
+are gone at the waves (`src/fx/crumble.ts`). A small letter gives fewer grains, to keep phones smooth. Flakes fall
+across the whole sky to the sea: three sheets of them in CSS alone, off while the sky is out of view. Both snows fall in
+front of the far waves and are gone at the near one, for depth.
+
+### New Year's (`src/fx/fireworks.ts`)
+
+Lanterns float across the sky (`src/sea/lanterns.ts`), in lanes of groups of 4 to 7 on the wall clock as the schools of
+peebs are, but slower, upright and always rising, the nearer the larger, faster and brighter. They are on the page only
+while the sky is in view, dimmed while a question is asked, and never with motion reduced. The lantern
+(`assets/new-year/lantern.webp`) is Xiangli Yao's in the game, its glow drawn by `tools/lantern_assets.py`.
+
+Fireworks go off as the peeb surfaces after a dive: eight, the last three together, in the sky (`Ocean.air`) before the
+lanterns but behind the peeb, the results and the title, at random across it but never all in one place. Their pictures
+and sounds are fetched as the page opens, while the event is on. A browser set to reduce motion neither plays nor
+fetches them. On the dev server, `-end3` is the quick way there.
+
+They are redrawn on a canvas from the firework of Jinhsi's Peach Blossom outfit, the Niagara system
+`NS_Fx_Jinxi_R1s_04_Firework`. The outfit's dragon lets it off twice at the end of forte Basic Attack 4 (the notifies of
+its `Skill_Attack04`, in `EJinxiLongMd20011/BaseAnim`), and in `AirSkill03`. The game's are its flare, streak and specks
+(`assets/new-year/`), without its rainbow ring, and its colours, from cream through violet or peach to pink, deepened,
+as they are added as light. The number, size, timing and movement are ours. The sparks move as the snow knocked off the
+title does (`fallen` and `flung` in `crumble.ts`): thrown, stopped by drag, falling at their own speeds, fading on the
+way down, and gone at the near waves, along which the canvas is cut off.
 
 ## The sea (`src/sea/`)
 
@@ -67,8 +99,7 @@ Both snows fall in front of the far waves and are gone at the near one, for dept
 - In the water the peeb's own colours turn the near wave's blue (`turnBlue` in `ocean.ts`), the same at every depth. It
   is never dimmed, and only the near wave is drawn over it: a layer of water would make it look see-through, as
   would the specks and the grain, so both are drawn behind it.
-- `shade.ts`: the dark closing in as the peeb dives, with a pool of light round it; how its edge and the dark are
-  drawn are picked in two dropdowns beside Dev, and kept between visits.
+- `shade.ts`: the dark closing in as the peeb dives, with a pool of light round it.
 - The sky is one picture, `assets/skies/night.webp`, set as a background in `src/style.css`.
 
 The sea runs on the wall clock, and each school is drawn from its crossing's number. Every visitor sees the same sea
@@ -84,8 +115,8 @@ localStorage.
 Everywhere a peeb shows, `peebNode` draws it: the emote, and over it the Santa hat (`assets/peebs/webp/santa-hat.webp`,
 artist unknown) while `WINTER` is on. Each peeb's hat is flipped, tilted and shifted a little, drawn from its file name
 (`hatOf`), so it is always the same, and tilts down away from its pompom. A peeb with its own `hat` uses that instead:
-Phoebe's is level, and Anna's covers the hat she is drawn in. The emote under a hat is cut off along the brim
-(`.peeb-hatted`), so no hair or ears show behind it.
+Phoebe's is level, and Anna's and Yuanwu's cover the hats they are drawn in. The emote under a hat is
+cut off along the brim (`.peeb-hatted`), so no hair or ears show behind it.
 
 A peeb marked `christmas` has a picture drawn in a hat, shown for its emote wherever it would wear one: Lupa's is
 `lupa_christmas.webp`, by ChemX32. The picture is 1.5 times the emote's size about its middle, to fit the hat, the peeb
@@ -103,8 +134,8 @@ The emotes are all drawn facing left, so a school swimming right is mirrored: a 
 
 The site's icon is Phoebe without the hat (`assets/peebs/webp/phoebe.webp`): `favicon.ico` at 16, 32 and 48 px, cropped
 in a little so she reads larger on a tab, and `assets/touch-icon.png` on a night blue for phone home screens.
-`favicon_christmas.ico` and `assets/touch-icon_christmas.png` are the same in the hat; `index.html` and `embed.html`
-link the ones in use, now the Christmas ones.
+`favicon_christmas.ico` and `assets/touch-icon_christmas.png` are the same in the hat; the pages link the
+plain ones, and `src/events.ts` turns them to these while the event is on.
 
 ## Convene reveal (`src/fx/convene.ts`)
 
@@ -120,13 +151,16 @@ new kind of drawing in the reveal needs a moment there that shows it.
 
 ## Sound (`src/fx/sound.ts`)
 
-One mute button covers all sound, and its state is kept in localStorage. It and winter's stay top right on every
+One mute button covers all sound, and its state is kept in localStorage. It and the event's stay top right on every
 screen, smaller on a small one so they fit beside the question diamonds and over the prompt card.
 
 - **Effects**: the game's 5★ convene cue, glass bells for each tier, and a soft knock for an answer not accepted
   or left empty, and for the countdown pressed, which does nothing else.
 - **Dings**: a bubble and a short chirp, Krillion's, as each 5 m step of a dive ends, climbing the pentatonic scale from
   C4 as Minellion's do.
+- **Fireworks**: Jinhsi's forte form's Basic Attacks 1 and 2 in her Peach Blossom outfit, the first as each firework
+  goes up and the second for its burst, started half a second early (`FIREWORK`), so its bang, after a whoosh, lands as
+  the firework bursts.
 - **Water**: bubbles while the peeb moves, and a splash as it lands or surfaces: Wikimedia Commons recordings, named in
   the credits.
 

@@ -1,9 +1,9 @@
-"""Build assets/sound/: the game's convene sounds, repacked from Wwise Opus into Ogg Opus that browsers decode.
+"""Build assets/sound/: the game's convene and firework sounds, repacked from Wwise Opus into Ogg Opus that browsers decode.
 
-    python -I tools/sound_assets.py ../wuwa_extract/out/sound
+    python -I tools/sound_assets.py <folder>
 
-The .wem media are exported by wuwa_extract's WwTool from pakchunk41 (Client/Content/Aki/WwiseAudio_Generated/Media,
-named by Wwise media id); each event's AkAudioEvent JSON names the media it plays. No re-encoding: the Opus packets
+The .wem media are exported to <folder> by wuwa_extract's `unpak raw`, with the regex `WwiseAudio_Generated/Media/`
+and the ids below (named by Wwise media id); each event's AkAudioEvent JSON names the media it plays. No re-encoding: the Opus packets
 are copied as they are into Ogg pages. A WAV of each, decoded from that Ogg by playwright's Chromium, is the fallback
 for a browser that cannot decode Ogg Opus.
 """
@@ -16,6 +16,9 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "sound"
 # the event each sound plays in game, and its media (ssr_chouka_ui_popup326.wav, streamed)
 SOUNDS = {
     "convene": ("play_ssr_chouka_ui_popup", 146836439),
+    # the forte form's Basic Attacks 1 and 2 in Jinhsi's Peach Blossom outfit (R2T1JinxiMd20011)
+    "firework-launch": ("play_role_jinxi_skill_airattack_01_md20011", 223793066),
+    "firework-burst": ("play_role_jinxi_skill_airattack_02_md20011", 751403783),
 }
 
 

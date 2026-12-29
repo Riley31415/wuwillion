@@ -102,6 +102,10 @@ a link ends with, it counts as the one page, `/`. Its script skips the dev serve
 
 ## The end curve (`src/game/spread.ts`)
 
-The end screen shows how a dive's total would spread if each answer fell by the tiers' shares, with your total marked.
-Its axis ends at 600+, where any deeper total sits. The line under it, "Deeper than 45% of divers", is in the shared
+The end screen shows how dives spread by total, with your total marked. It is a smooth curve with one peak (a beta
+distribution), not the scores themselves, which are too few and would be lumpy. `MEAN` and `SPREAD` fit it to the average
+and standard deviation of the `score-` events: 242 m and 110 m, from 107 dives, replays included, to Dec 29 2026. To
+refit it, work both out again from a new GoatCounter export.
+
+Its axis ends at the deepest total there is, 700 m. The line under it, "Deeper than 45% of divers", is in the shared
 result too (`deeperThan`).

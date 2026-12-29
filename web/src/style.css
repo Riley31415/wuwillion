@@ -164,7 +164,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .dots i.cur { background: var(--gold); box-shadow: 0 0 0 1px var(--ink), 0 0 10px var(--gold); animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .45; } }
 
-/* ---- the corner's buttons, top right over everything but the convene reveal: winter (winter.ts), then mute (sound.ts);
+/* ---- the corner's buttons, top right over everything but the convene reveal: the event (events.ts), then mute (sound.ts);
    top left, the credits (credits.ts) ---- */
 .sound, .left-corner {
   --size: 40px;
@@ -188,9 +188,25 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   width: 20px; height: 20px;
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
-/* dev: after the credits, opening every question and its answers */
-.dev-bar { display: flex; gap: 6px; }
-.dev-open { height: 40px; min-height: 0; padding: 0 12px; background: var(--panel); color: var(--dim); font-size: 14px; }
+/* dev: after the credits, the dev menu, clearing the saves, then the event dropdown */
+.dev-bar { display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100vw - 160px); }
+.dev-open, .dropdown button {
+  height: 40px; min-height: 0; padding: 0 12px; background: var(--panel); color: var(--dim); font-size: 14px;
+}
+:is(.dev-open, .dropdown button):hover { color: var(--gold-hi); }
+/* a dropdown (dom.ts): a button of its label, its pick and an arrow, its options hung under it as wide or wider */
+.dropdown { position: relative; }
+.dropdown-head { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.dropdown-head b { color: var(--gold-hi); font-weight: inherit; }
+.dropdown-head::after {
+  content: ""; width: 6px; height: 6px; margin-top: -4px; rotate: 45deg;
+  border: solid currentColor; border-width: 0 1.8px 1.8px 0; transition: rotate .15s, margin .15s;
+}
+.open > .dropdown-head::after { margin-top: 4px; rotate: 225deg; }
+.dropdown-list { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; display: none; }
+.open > .dropdown-list { display: grid; }
+.dropdown .dropdown-list button { background: var(--panel-hi); text-align: left; white-space: nowrap; }
+.dropdown-list button[aria-pressed=true] { color: var(--gold-hi); }
 .picker.dev {
   width: min(61rem, calc(100vw - 24px)); height: min(720px, calc(100dvh - 40px)); max-height: none; overflow: hidden;
 }
@@ -250,9 +266,12 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .dev-rarity { color: var(--tc); font-size: 13px; }
 .dev-rarity b { min-width: 0; margin-left: 6px; color: var(--tc); font-weight: 400; font-size: 11px; }
 /* a narrow screen's HUD reaches the dev bar: while it shows, the bar waits in the bottom corner */
-@media (max-width: 840px) {
+@media (max-width: 1100px) {
   #app:is([data-phase=answering], [data-phase=feedback]) ~ .left-corner .dev-bar {
     position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  #app:is([data-phase=answering], [data-phase=feedback]) ~ .left-corner .dropdown-list {
+    top: auto; bottom: calc(100% + 4px);
   }
 }
 @media (max-width: 640px) {
@@ -639,7 +658,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 /* a screen tall, never more: the depth and its graph at its top, the rows stacked on Close at its bottom; short of
    room, the rows alone scroll */
 .done-inner {
-  display: flex; flex-direction: column; height: 100%; max-width: 30rem; margin: 0 auto; text-align: center;
+  display: flex; flex-direction: column; height: 100%; max-width: 30rem; margin: 0 auto; text-align: left;
 }
 .done-when { margin-bottom: 10px; color: var(--dim); font: 600 13px var(--display); letter-spacing: .2em; text-transform: uppercase; }
 .done-total { color: var(--gold-hi); font: 600 64px/1 var(--display); text-shadow: 0 0 24px rgba(217, 180, 106, .45); }
@@ -825,7 +844,11 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 }
 
 /* ---- the sea (ocean.ts) ---- */
-.ocean { position: fixed; inset: var(--view-top, 0px) 0 0; z-index: 0; overflow: hidden; background: #05070c; }
+/* nothing in it can be selected: a double click on the page's words can reach into it */
+.ocean {
+  position: fixed; inset: var(--view-top, 0px) 0 0; z-index: 0; overflow: hidden; background: #05070c;
+  -webkit-user-select: none; user-select: none;
+}
 /* the dark round the peeb, its light, closing in with depth (shade.ts draws it) */
 .shade { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
 .shade canvas { position: absolute; top: 0; left: 0; display: block; }
@@ -835,8 +858,8 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 /* holds the peeb's filter (ocean.ts), nothing to see: not display: none, which can switch its filters off */
 .filters { position: absolute; width: 0; height: 0; }
 /* --sky-top: how far the sky starts under the world's top, to meet the screen's (ocean.ts) */
-.sky, .snowfall { position: absolute; top: var(--sky-top, 0px); left: 0; right: 0; overflow: hidden; }
-.sky { height: calc(var(--surface) - var(--sky-top, 0px)); }
+.sky, .snowfall, .lanterns { position: absolute; top: var(--sky-top, 0px); left: 0; right: 0; overflow: hidden; }
+.sky, .lanterns { height: calc(var(--surface) - var(--sky-top, 0px)); }
 /* the night sky (assets/skies, tools/sky_assets.py; index.html preloads it), sized by the sky's height, its top at the
    screen's (its bottom cut under the sea) and centred, so a resize only shows more or less of its sides; it is 6
    times as wide as high */
@@ -845,7 +868,10 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
   position: absolute; left: 50%; top: 0; height: max(130%, calc(100vw / 6)); aspect-ratio: 6;
   background: url("../assets/skies/night.webp") center / 100% 100% no-repeat; transform: translateX(-50%);
 }
-/* the Christmas event switched off (winter.ts) */
+/* New Year's fireworks (fx/fireworks.ts), in the sky: behind the page's words and the peeb, before the lanterns */
+.air { position: absolute; top: var(--sky-top, 0px); left: 0; right: 0; pointer-events: none; }
+.fireworks { position: absolute; top: 0; left: 0; width: 100%; }
+/* an event switched off, or not the current one (events.ts) */
 .no-winter :is(.snowfall, .snow-cap, .crumbs, .peeb-hat, .peeb-christmas) { display: none; }
 /* snow falling to the sea (snowfall.ts), before the far waves and out of sight behind the near one, cut off under its
    lowest trough: each sheet a tile of flakes repeated, falling a tile and starting over, swaying as it goes; the nearer,
@@ -912,6 +938,15 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .shoal { position: relative; animation: weave ease-in-out infinite alternate; }
 /* a crossing may be items (assets/items) instead of peebs */
 .school :is(.peeb, .item) { position: absolute; animation: wiggle ease-in-out infinite alternate; }
+/* New Year's lanterns (lanterns.ts) cross the sky so too, but upright */
+.lantern { position: absolute; animation: rock ease-in-out infinite alternate; }
+/* dimmed behind a question, so its words stay easy to read */
+.lanterns { transition: opacity 1s; }
+body:has(#app[data-phase=answering]) .lanterns { opacity: .4; }
+@keyframes rock {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
 @keyframes swim {
   from { transform: translate(calc(-1 * var(--span)), 0); }
   to { transform: translate(calc(100vw + 20px), var(--rise)); }

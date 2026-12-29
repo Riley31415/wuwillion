@@ -1,6 +1,6 @@
 import { box, el } from "../dom.js";
 import { seeded } from "../game/random.js";
-import { WINTER } from "../winter.js";
+import { WINTER } from "../events.js";
 
 /** How a hat sits: its brim's middle off its usual place (px on a 128px peeb), its scale, its turn clockwise
  *  (degrees), and its flip (-1 for the pompom on the left). */
@@ -55,7 +55,8 @@ export const PEEBS: Peeb[] = [
   { file: "anna", name: "Anna", release: 4.0, hat: { flip: -1, turn: 12, scale: 1.1, x: 5, y: 2 } },
   { file: "calcharo", name: "Calcharo", release: 1.0, section: "Standard" },
   { file: "yinlin", name: "Yinlin", release: 1.05 },
-  { file: "yuanwu", name: "Yuanwu", release: 1.0, section: "Standard" },
+  { file: "yuanwu", name: "Yuanwu", release: 1.0, section: "Standard",
+    hat: { flip: -1, turn: 12, scale: 1.1, x: 5, y: 2 } },
   { file: "jinhsi", name: "Jinhsi", release: 1.1 },
   { file: "xiangli-yao", name: "Xiangli Yao", release: 1.25 },
   { file: "augusta", name: "Augusta", release: 2.6 },
@@ -73,8 +74,9 @@ export const PEEBS: Peeb[] = [
   { file: "qiuyuan", name: "Qiuyuan", release: 2.75 },
   { file: "sigrika", name: "Sigrika", release: 3.2, artist: "artist account deleted" },
   { file: "qingxiao", name: "Qingxiao", release: 3.6 },
-  // the Rovers share one picture: listed once
-  { file: "rover", name: "Rover", release: 1.0 },
+  { file: "rover", name: "Rover (M)", release: 1.0 },
+  { file: "frover", name: "Rover (F)", release: 1.0 },
+  { file: "scar", name: "Scar", release: 1.0 },
   { file: "verina", name: "Verina", release: 1.0, section: "Standard" },
   { file: "lumi", name: "Lumi", release: 1.4, section: "Standard" },
   { file: "shorekeeper", name: "Shorekeeper", release: 1.3 },

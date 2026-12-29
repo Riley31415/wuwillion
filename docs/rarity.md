@@ -1,6 +1,6 @@
 # Rarity
 
-`src/data/tiers.ts` holds the `Rarity` enum and each tier's stars, label, depth, colour and share.
+`src/data/tiers.ts` holds the `Rarity` enum and each tier's stars, label, depth and colour.
 
 | Rarity | Name               | Points |
 |--------|--------------------|-------:|
@@ -15,9 +15,6 @@ A tier's stars are its place in the enum, so the colours follow the game's 1★ 
 
 The old 4★ Epic has been merged into Elusive and is left commented out in the enum. If it comes back, the scale is
 6★ again, and the 6★ convene reveal and cue (kept unused) play for a One in a Wuwillion.
-
-Each tier's `share` is a model of how often divers end on it, since there are no real scores yet. The end screen's
-curve uses it: an average dive is 270 m.
 
 ## Choosing rarities
 
