@@ -11,7 +11,7 @@ node_modules every 0.4 s, a steady slice of a core); off Windows it scans, prune
 The server is a child of this script (--child, same terminal), started again when dev.py is saved or its
 process ends: to restart it, end the process on the port. 127.0.0.2, not localhost: Windows
 tries the IPv6 loopback first and stalls ~200ms per connection before falling back. .2, as browsers keep zoom per
-host (not port): phrololab is 127.0.0.1, wuwa_extract 127.0.0.3.
+host (not port): phrololab is 127.0.0.1, the data export's pages 127.0.0.3.
 """
 import ctypes
 import os

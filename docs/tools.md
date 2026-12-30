@@ -66,12 +66,12 @@ when the folder opens (once "Tasks: Manage Automatic Tasks" allows it), with no 
 | `tools/convene_assets.py` | `assets/convene/`, the reveal's textures |
 | `tools/sound_assets.py` | The convene cue and fireworks in `assets/sound/`, repacked from the game's Wwise audio |
 | `tools/recording_assets.py` | The bubbles and splash in `assets/sound/` |
-| `tools/echo_assets.py` | `assets/echoes/`, dark full-body Echoes, from the game's models as wuwa_extract exports them; not used for now |
+| `tools/echo_assets.py` | `assets/echoes/`, dark full-body Echoes, from the game's models as the data export has them; not used for now |
 | `tools/item_assets.py` | `assets/items/`, the items that drift by in the sea, from encore.moe's item icons |
 | `tools/peeb_assets.py` | `assets/peebs/webp/`, which the site loads, from the PNGs in `assets/peebs/png/`, with the same pixels |
-| `tools/horn_assets.py` | `assets/peebs/webp/dragon-horns.webp`, from the horns' model as wuwa_extract exports it; not used for now |
-| `tools/lantern_assets.py` | `assets/new-year/lantern.webp`, the New Year's lantern, from the game's picture as wuwa_extract exports it |
-| `tools/firework_assets.py` | the other pictures in `assets/new-year/`, the fireworks' textures, from the game's as wuwa_extract exports them |
+| `tools/horn_assets.py` | `assets/peebs/webp/dragon-horns.webp`, from the horns' model as the data export has it; not used for now |
+| `tools/lantern_assets.py` | `assets/new-year/lantern.webp`, the New Year's lantern, from the game's picture as the data export has it |
+| `tools/firework_assets.py` | the other pictures in `assets/new-year/`, the fireworks' textures, from the game's as the data export has them |
 | `tools/snow_assets.py` | `assets/snow/`, the snow lying on each of the title's letters, by its place |
 
 ## Browse tool (`tools/browse.py`)

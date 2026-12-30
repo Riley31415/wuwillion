@@ -3,7 +3,7 @@ shows them for now.
 
     python -I tools/echo_assets.py <models>
 
-<models> is where wuwa_extract's unpak put ECHOES' meshes and stances, run from its root:
+<models> is where the data export's unpak put ECHOES' meshes and stances, run from its root:
 
     src/unpak/bin/unpak.exe export client/<live build>/Client <models> "Character/Monster/.*/(<ECHOES' folders>)/
         (.*/)?(Model/(SP1/)?M[LBEP]1[A-Za-z]+Md[0-9]+(_Body)?|Stand(0?[12])?)\\.uasset$"

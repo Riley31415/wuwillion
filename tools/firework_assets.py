@@ -2,7 +2,7 @@
 
     python -I tools/firework_assets.py <folder>
 
-<folder> holds wuwa_extract's `unpak export` of the live build with the regex
+<folder> holds the data export's `unpak export` of the live build with the regex
 `T_Flare_30056|T_Spark_30064|T_Wenli_40012|T_Mask_300155`. They are painted on black, to be added as light:
 kept as light over nothing, for a canvas over the page.
 """

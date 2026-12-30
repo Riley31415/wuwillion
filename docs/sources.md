@@ -6,7 +6,7 @@ is from the live 4.0.8 build (Dec 22 2026). A price that no source gives is left
 | Data | Source |
 |------|--------|
 | Game tables (quests, items, regions, events, crafting, dialogue, 4.0's weapons and echoes, and the effects and descriptions noted on dishes, consumables, weapons, statuses, enemies, regions and factions) | The public datamine at github Arikatsu/WutheringWaves_Data, a branch for each version |
-| Enemies' elements | The live build's `MonsterInfo` table and its text, by wuwa_extract (see [Enemies](enemies.md)) |
+| Enemies' elements | The live build's `MonsterInfo` table and its text, by the data export (see [Enemies](enemies.md)) |
 | Tower, Matrix and Wastes seasons | The same datamine's floor, wave and token tables |
 | Weapons, sonata sets, bosses, echoes | encore.moe's weapon, echo and monster lists, checked against nanoka |
 | Skills, Outros, movement kits | encore.moe's and nanoka's character text |

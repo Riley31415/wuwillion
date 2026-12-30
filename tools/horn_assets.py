@@ -2,7 +2,7 @@
 
     python -I tools/horn_assets.py <folder>
 
-<folder> holds wuwa_extract's `unpak export` of the live build with the regex `JinxiDragonHornMd20011/Model/`.
+<folder> holds the data export's `unpak export` of the live build with the regex `JinxiDragonHornMd20011/Model/`.
 """
 import json
 import sys

@@ -2,9 +2,9 @@
 backdrop (T_LuckdrawBgMoNing_R) and the convene scene's starfield (T_Star), and the rest from BACKDROPS, other
 backdrops of the game's, and LOADING, its loading screens, each cut at its horizon, its sides carried out (`carried`).
 
-    python -I tools/sky_assets.py ../wuwa_extract/live/out/convene/raw \
-        ../wuwa_extract/live/out/convene/convene <loading>
+    python -I tools/sky_assets.py <raw> <convene> <loading>
 
+<raw> and <convene> are folders of those names in the data export's convene output, of the live build.
 <loading> holds LOADING's screens as encore.moe serves them, from
 https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/BgCg/Loading/<name>.webp (1920x1080;
 the local extract lacks them).

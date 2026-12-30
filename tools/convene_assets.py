@@ -1,9 +1,9 @@
 """Build assets/convene/: the 5★ reveal's textures, light on black, for drawing additively (canvas "lighter").
 
-    python -I tools/convene_assets.py ../wuwa_extract/out/convene <frames>
+    python -I tools/convene_assets.py <convene> <frames>
 
-Glow, flare, halo and smoke come from wuwa_extract's convene export. The gold line is not among the exported
-textures, so it is traced from the reference video (youtube.com/watch?v=UrqecIDREIU, 720p): <frames> holds
+Glow, flare, halo and smoke come from <convene>, the data export's convene folder. The gold line is not among the
+exported textures, so it is traced from the reference video (youtube.com/watch?v=UrqecIDREIU, 720p): <frames> holds
 f_001.png... at 30 fps from 19.8 s (ffmpeg -ss 19.8 -t 4.2 -i video.mp4 -vf fps=30 f_%03d.png), and the line is the
 median of the still frames f_046-f_055, so the motes drifting over it drop out; it is the 5★'s tacet mark. The 4★'s
 and 6★'s are that same line stretched, its central spike kept as it is: the 4★'s squashed to a thin spindle, so the

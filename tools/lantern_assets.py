@@ -2,7 +2,7 @@
 
     python -I tools/lantern_assets.py <folder>
 
-<folder> holds wuwa_extract's `unpak export` of the live build with the regex `Xiangliyao01_LanternA\\.`.
+<folder> holds the data export's `unpak export` of the live build with the regex `Xiangliyao01_LanternA\\.`.
 """
 import sys
 from pathlib import Path

@@ -2,7 +2,7 @@
 
     python -I tools/sound_assets.py <folder>
 
-The .wem media are exported to <folder> by wuwa_extract's `unpak raw`, with the regex `WwiseAudio_Generated/Media/`
+The .wem media are exported to <folder> by the data export's `unpak raw`, with the regex `WwiseAudio_Generated/Media/`
 and the ids below (named by Wwise media id); each event's AkAudioEvent JSON names the media it plays. No re-encoding: the Opus packets
 are copied as they are into Ogg pages. A WAV of each, decoded from that Ogg by playwright's Chromium, is the fallback
 for a browser that cannot decode Ogg Opus.
