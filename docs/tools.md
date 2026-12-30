@@ -52,7 +52,8 @@ python tools/dev.py --serve-only  # the server alone, no esbuild
 
 It restarts itself in its own terminal when `dev.py` is saved or the process on its port ends.
 
-It serves `web/`, and `assets/` as its `/assets/`: `esbuild --watch` and a no-cache static server with hot reload. It
+It serves `web/`, and `assets/` as its `/assets/`: a static server with hot reload, and esbuild run once for each change.
+With nothing changing it sleeps, and a page seen before is sent only what changed. It
 uses 127.0.0.2 rather than localhost to avoid a slow IPv6 fallback on Windows. phrololab's server takes port 8731.
 
 In VS Code it runs as the task `dev server` (`.vscode/tasks.json`): a terminal tab of its own in the panel, started

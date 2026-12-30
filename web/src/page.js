@@ -28,19 +28,19 @@
   addEventListener("unhandledrejection", (e) => show(e.reason));
 })();
 
-// hot reload: poll dev.py's /__livereload, reload on change; a 404 means another host, so stop
+// hot reload: dev.py's /__reload tells of a change while the tab is seen; a 404 means another host, and ends it
 (function () {
-  let last = null;
-  const timer = setInterval(async () => {
-    try {
-      const res = await fetch("/__livereload", { cache: "no-store" });
-      if (res.status === 404) {
-        clearInterval(timer);
-        return;
-      }
-      const stamp = await res.text();
-      if (last !== null && stamp !== last) location.reload();
-      last = stamp;
-    } catch (e) { /* server restarting */ }
-  }, 500);
+  let last = null, events = null;
+  const listen = () => {
+    events?.close();
+    events = null;
+    if (document.hidden) return;
+    events = new EventSource("/__reload");
+    events.onmessage = ({ data }) => {
+      last ??= data;
+      if (data !== last) location.reload();
+    };
+  };
+  document.addEventListener("visibilitychange", listen);
+  listen();
 })();
