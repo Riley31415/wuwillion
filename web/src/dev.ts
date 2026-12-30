@@ -42,7 +42,8 @@ function clauseBoxes(c: Clause): HTMLElement {
     ...part("count", (c.count ?? []).flatMap(([of, least]) =>
       [el("span", `${least}+ of`), ...[of].flat().map(tagChip)])),
     ...part("owns", (c.owns ?? []).flatMap(([of, least]) =>
-      [el("span", `${least}+ of`), ...[of].flat().map(tagChip)])));
+      [el("span", `${least}+ of`), ...[of].flat().map(tagChip)])),
+    ...(c.ease ? [el("span", `${c.ease} tiers commoner`)] : []));
 }
 /** boxes under a header for each rarity, the common first, those of none first of all in grey */
 function raritySections(
@@ -64,13 +65,20 @@ function raritySections(
 const detailLine = (label: string, ...value: (string | Node)[]): HTMLElement =>
   box("dev-detail-line", el("b", label), ...value);
 
-// dev: every question on the left by family (those of none last), each family by difficulty, a row (its prompt and
-// answer count) opening on the right its answers and the clauses it answers from as boxes
+// dev: every question on the left by family (those of none last), then the deprecated by version, each section by
+// difficulty, a row (its prompt and answer count) opening on the right its answers and its clauses as boxes
 const DIFFICULTIES = Object.values(Difficulty);
-const devSections = [...Object.values(Family), undefined].map((family) => ({
-  title: family ?? "No family",
-  questions: QUESTIONS.filter((q) => q.family === family)
-    .sort((a, b) => DIFFICULTIES.indexOf(difficultyOf(a)) - DIFFICULTIES.indexOf(difficultyOf(b))),
+const retired = [...new Set(QUESTIONS.flatMap((q) => q.deprecated ?? []))];
+const devSections = [
+  ...[...Object.values(Family), undefined].map((family) => ({
+    title: family ?? "No family", questions: QUESTIONS.filter((q) => q.family === family && !q.deprecated),
+  })),
+  ...retired.map((version) => ({
+    title: `Deprecated from daily #${version}`, questions: QUESTIONS.filter((q) => q.deprecated === version),
+  })),
+].map(({ title, questions }) => ({
+  title,
+  questions: questions.sort((a, b) => DIFFICULTIES.indexOf(difficultyOf(a)) - DIFFICULTIES.indexOf(difficultyOf(b))),
 })).filter((section) => section.questions.length);
 const devOrder = devSections.flatMap((section) => section.questions);
 const devRows = devOrder.map((q) => box("row dev-q", box("row-prompt", q.prompt),

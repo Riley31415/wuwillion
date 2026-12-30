@@ -13,6 +13,12 @@ Each enemy names its Enemy Types (`enemy-type.ts`), as many as fit:
   those two classes are not things.
 - A boss's class: Overlord Class or Calamity Class.
 
+It names its elements too (`element.ts`, the Resonators' own): those its data bank text says it has a higher RES to, or,
+where the text names none, those of its `ElementIdArray` (`MonsterInfo`; both are in `monsters.tsv`, exported by
+wuwa_extract's `export/content/content.py`). The text goes first because the list has mistakes: Nightmare: Feilian
+Beringal's says Electro, against its Aero text and echo. One that resists no other element is Physical, which no Resonator is and no question
+asks for. The Matrix's Mimic and Swarm have no row: Physical is our own choice for them.
+
 It also names what its Echo Skill does (transforms, summons or buffs the team), and "Nightmare Echo" marks a Nightmare
 form, which is a thing of its own. Phantom echoes are cosmetics (see [Type patterns](types.md)): each names the event or
 quest it is from, and its note says any other way it is got and the version that added it.

@@ -2,7 +2,7 @@
 
 A Wuthering Waves rare-answer trivia game in the style of Krillion, at https://wuwillion.com/.
 
-A dive asks seven questions, five easy and two hard, with 25 seconds for each. The rarer the answer you name, the deeper
+A dive asks seven questions, four or five easy and the rest hard, with 25 seconds for each. The rarer the answer you name, the deeper
 the peeb dives: 10 m to 100 m a question, 700 m at most. The depth is your score.
 
 Only released or officially announced content is used, never beta.

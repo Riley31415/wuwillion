@@ -100,12 +100,15 @@ export interface Clause {
   /** at least so many of each list among its own children: [[ActionType.ResonanceLiberation, 2]] owns 2 or more
    *  Liberations */
   owns?: Least[];
+  /** how many tiers commoner its answers are than their links make them, for the kind the question names first */
+  ease?: number;
 }
 type Least = [of: Thing | Group | (Thing | Group)[], least: number];
 
 /** a question's family (the element pairs, say): a dive asks at most one of a family */
 export enum Family {
   ResonatorPair = "resonator pair",
+  Element = "element",
   ResonatorNation = "resonator nation",
   ResonatorModel = "resonator model",
   Echoes = "echoes",
@@ -130,6 +133,17 @@ export enum Difficulty {
   Hard = "hard",
 }
 
+/** the question pools, each its first daily's number: a daily is dealt from the pool of its own time, so past ones stay
+ * as they were. Before adding one, name the last in every question that names none (docs/questions.md) */
+export enum QuestionVersion {
+  Launch = 1,
+  /** out: the pairs of elements and of weapon types. In: one element or weapon type each, three hard questions in half
+   *  the dives, forte resources and marketing material */
+  Day7 = 7,
+}
+export const QUESTION_VERSIONS = Object.values(QuestionVersion).filter((v): v is QuestionVersion =>
+  typeof v === "number");
+
 /** A question as written: its prompt, the groups it answers from, and what it refuses past their other things. */
 export interface QuestionSpec {
   prompt: string;
@@ -145,6 +159,10 @@ export interface QuestionSpec {
   decoys?: string[];
   /** the family it belongs to: a dive asks at most one of a family */
   family?: Family;
+  /** the first pool it is in, the latest unless set */
+  added?: QuestionVersion;
+  /** no daily from this one on asks it; it stays for those before */
+  deprecated?: QuestionVersion;
 }
 
 /** A question as played: its answers at their rarities here, and the names that are wrong here. */
@@ -155,6 +173,8 @@ export interface Question {
   /** real names that are wrong here: a guess nearer one of these is not accepted */
   decoys: string[];
   family?: Family;
+  added: QuestionVersion;
+  deprecated?: QuestionVersion;
   /** the clauses it answers from, as written (the dev menu shows them) */
   from?: readonly Clause[];
   tell?: readonly (Thing | Group)[];
@@ -221,6 +241,7 @@ export function through(base: Rarity, link = Rarity.Common): Rarity {
   const sum = TIERS[Math.min(TIERS.length - 1, TIERS.indexOf(base) + TIERS.indexOf(link))]!;
   return sum === Rarity.Wuwillion && base !== sum && link !== sum ? Rarity.Elusive : sum;
 }
+const eased = (rarity: Rarity, by = 0): Rarity => TIERS[Math.max(0, TIERS.indexOf(rarity) - by)]!;
 
 /** what questions ask of the pool: a thing's link to a parent, or its place in a group, as a member */
 function asker(pool: Pool) {
@@ -261,7 +282,7 @@ function rate(
     const by = askedBy(clause).find((x) => has(e.thing, x));
     const own = by ? undefined : ix.children.get(e.thing)!.find(([m]) => ownedBy(clause).includes(m));
     const link = by ? via(e.thing, by) : own;
-    const rarity = through(baseOf(e), link?.[1]);
+    const rarity = eased(through(baseOf(e), link?.[1]), clause.ease);
     const asked = by ?? own?.[0];
     // its place in the link's list, then in its group's (or the pool's)
     const place = [
@@ -336,6 +357,6 @@ export function ask(pool: Pool, spec: QuestionSpec): Question {
   const decoys = [...new Set([...refused.flatMap(namesOf), ...(spec.decoys ?? [])])].filter((n) => !own.has(n));
   return {
     prompt: spec.prompt, difficulty: spec.difficulty, answers, decoys, family: spec.family, from: spec.from,
-    tell: spec.tell,
+    tell: spec.tell, added: spec.added ?? Math.max(...QUESTION_VERSIONS), deprecated: spec.deprecated,
   };
 }

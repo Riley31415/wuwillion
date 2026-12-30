@@ -1,6 +1,7 @@
 import { Group } from "../group.js";
 import { rarity, things } from "../model.js";
 import { Rarity } from "../tiers.js";
+import { Element } from "./element.js";
 import { ExplorationType } from "./exploration-type.js";
 import { ItemType } from "./item-type.js";
 import { MapRegion } from "./map-region.js";
@@ -219,6 +220,9 @@ export const Exploration = things(Group.Exploration, {
   // 4.0's free mech, unlocked in Rustbone's Plaint
   StriderMechsuit: ["Strider Mechsuit", [ExplorationType.Utility, MapRegion.TheNewFederation, Version.V4_0],
     "Mechsuit", "Mech", { note: "a mech for land, sea and air" }],
+  // the same mech as a fighter, with an Electro kit of its own: an answer by its element alone
+  StriderMechsuitFighter: ["Strider Mechsuit", [[Element.Electro, Rarity.Wuwillion], MapRegion.TheNewFederation,
+    Version.V4_0], "Waybreaker", "Mechsuit", { note: "Rover's wearable mech, with a kit of its own" }],
   HoverdroidShooter: ["Hoverdroid: Shooter", [ExplorationType.Utility], "Drone",
     { note: "a drone that fires shockwaves" }],
   Flight: ["Flight", [ExplorationType.Utility, MapRegion.Huanglong, MapRegion.TheBlackShores, MapRegion.Rinascita,

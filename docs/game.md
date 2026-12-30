@@ -2,20 +2,29 @@
 
 ## Dives (`src/game/dives.ts`)
 
-A dive is seven questions: easy, easy, easy, hard, easy, easy, hard. At 100 m for a One in a Wuwillion, it goes down
-700 m at most.
+A dive is seven questions, two of them hard (easy, easy, easy, hard, easy, easy, hard) or three (easy, easy, hard, easy,
+hard, easy, hard), each as likely and drawn by the seed. Before `QuestionVersion.Day7` it was always two. Always three
+needs more hard questions first: with too few, the same ones come back within the week. At 100 m for a One in a
+Wuwillion, it goes down 700 m at most.
 
-Each prompt draws a family evenly from those with a question of its difficulty left, then one of that family's
-questions. A dive asks at most one question of a family, and the questions with no family count as one family together.
-
-A seed's run deals its dives from one pool of questions and takes out each one asked. When its easy or its hard
-questions cannot fill a dive's next prompt, those of that difficulty asked before the dive go back in, and the other
-difficulty's are left alone. The pool never holds a question twice.
+A dive asks at most one question of a family, and the questions with no family count as one family together.
 
 The only dive is the day's **Daily Dive**, the same for everyone. Each day has its own seed in `DAILY_SEEDS`, from #1
-on, picked for a good set that repeats none of the week's questions. Once the list ends, its last seed's run goes on, a
-dive a day, from a pool without the questions the days before asked. #1 is the release day, Dec 25 2026 UTC, and the day
-changes for everyone at once, at 00:00 UTC (6 PM US Central, 7 PM in summer).
+on, picked for a good set that repeats none of the week's questions. Each prompt of such a day draws a family evenly,
+then one of its questions.
+
+Once the list ends, its last seed's run goes on, a dive a day. Each prompt is any question of its difficulty not asked
+in the last `HELD_DAYS` days, each as likely. So a question may come back any day after those, on no regular beat. A
+pool that is used up and refilled, as it was before, brought questions back the next day and dealt them in rounds.
+Drawing by family here would bring back the questions of small families far more often. Rarely the hard questions not
+held back are all of families the dive already has: then a day less is held back at a time, until one is left.
+
+A daily is dealt only from the questions of its own time: those added by its day and not yet deprecated ([Changing the
+pool](questions.md#changing-the-pool)). At a new `QuestionVersion` the run goes on with the new pool. A seed picked
+by hand for a day at or past a new version was picked on the old pool, so take it off the list or pick it again.
+
+#1 is the release day, Dec 25 2026 UTC, and the day changes for everyone at once, at 00:00 UTC (6 PM US Central, 7 PM in
+summer).
 
 `src/game/random.ts` is the seeded generator (mulberry32).
 

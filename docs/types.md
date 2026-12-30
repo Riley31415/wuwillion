@@ -12,8 +12,9 @@ question can then ask for "an item of type X" (a clause on the item group with `
 | Quest | Quest Type: Main, Main Quest Part (a part of an act: the act is the Main Quest), Side, Companion, Daily, Exploration, Event, Tutorial, Tales, Episodic | `quest-type.ts` |
 | Activity (events, game modes, domains) | Activity Type: Permanent, Limited, Game Mode (endgame's, and any event played in its own stages or by its own rules: a combat challenge, minigame or puzzle, but not a Resonator trial, open-world tasks, a story or a login), Endgame, Domain, and what an event has you do | `activity-type.ts` |
 | Action | Action Type: Basic Attack, Heavy Attack, Resonance Skill, Liberation and the rest | `action-type.ts` |
-| Resonator | Resonator Type: element, stars, body model, and traits such as an exploration mechanic | `resonator-type.ts` |
+| Resonator | Resonator Type: stars, body model, and traits such as an exploration mechanic | `resonator-type.ts` |
 | Resonator | Resonator Archetype: Healing, Shielding, Coordinated Attack and team statuses, each link noted with why; Hypercarry, Quickswap and Dual DPS are names alone, with no Resonators | `resonator-archetype.ts` |
+| Resonator, Enemy | Element: the six, and Physical for enemies alone; an enemy may be of several (see [Enemies](enemies.md)) | `element.ts` |
 | Weapon | Weapon Type: weapon type (with its users), stars | `weapon-type.ts` |
 | NPC | NPC Type: Companion (a being or machine that acts for a Resonator, by itself or at their command, never a mere projectile, field, prop or form; Soliskins, a collectable, count too), Resonator NPC (a Resonator you cannot play) | `npc-type.ts` |
 | Exploration | Exploration Type: Collectable, Puzzle, Minigame (won by skill), Combat Challenge (won by defeating enemies), Obstacle, Scenic Spot, Utility (flowers and ores from Material count as collectables, Fishing as a minigame) | `exploration-type.ts` |

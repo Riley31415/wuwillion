@@ -1,6 +1,6 @@
 import { conveneBurst, playConvene, preloadConvene, REVEAL_STARS } from "./fx/convene.js";
 import { ROUNDS, dailyAt, dailyDate, dailyNumber, dailySeed, dailyStart, today } from "./game/dives.js";
-import { addRun, runs, type Run } from "./game/history.js";
+import { addRun, dropRuns, runs, type Run } from "./game/history.js";
 import { findAnswer, nearest } from "./game/match.js";
 import { Ocean, STEP_METRES } from "./sea/ocean.js";
 import { creditsButton } from "./credits.js";
@@ -92,14 +92,16 @@ addEventListener("pageshow", (e) => {
   location.reload();
 });
 
-/** the past day the page's link asks for (?day=3), unless it is finished */
+/** whether a link may ask for `day`: a past one, never one to come but in dev */
+const linkable = (day: number): boolean => day < today() || (DEV && day > today());
+/** the day the page's link asks for (?day=3), unless it is finished; in dev, finished too */
 function linkedDay(): number | undefined {
   const day = Number(new URLSearchParams(location.search).get("day"));
-  return Number.isInteger(day) && day > 0 && day < today() && !isPlayed(newDaily(day)) ? day : undefined;
+  return Number.isInteger(day) && day > 0 && linkable(day) && (DEV || !isPlayed(newDaily(day))) ? day : undefined;
 }
-/** put `day` in the page's address if it is past, so a reload goes on with it, else take out the one there */
+/** put `day` in the page's address if it may be linked, so a reload goes on with it, else take out the one there */
 const showDay = (day = today()): void =>
-  history.replaceState(null, "", location.pathname + (day < today() ? `?day=${day}` : ""));
+  history.replaceState(null, "", location.pathname + (linkable(day) ? `?day=${day}` : ""));
 
 const isPlayed = (d: DiveId, scored = runs()): boolean => scored.some((run) => sameDive(run, d));
 /** the latest past daily not finished yet, if any */
@@ -195,8 +197,29 @@ if (DEV) {
     showDay();
     location.reload();
   };
+  // any daily by its number, those to come too: picking one opens it as it was left, Enter begins it anew
+  const day = el("input");
+  day.type = "number";
+  day.min = "1";
+  day.value = String(linkedDay() ?? today());
+  const goToDay = (anew: boolean): void => {
+    if (!day.value || !day.reportValidity()) return;
+    if (asking()) saveDive();
+    delete app.dataset.phase;
+    if (anew) {
+      dropRuns(day.valueAsNumber);
+      localStorage.setItem(DIVES_KEY, JSON.stringify(loadDives().filter((d) => d.index !== day.valueAsNumber)));
+    }
+    showDay(day.valueAsNumber);
+    location.reload();
+  };
+  day.addEventListener("change", () => goToDay(false));
+  day.addEventListener("keydown", (e) => e.key === "Enter" && goToDay(true));
+  const dayBox = el("label", "Day");
+  dayBox.className = "dev-open dev-day";
+  dayBox.append(day);
   leftCorner.append(box("dev-bar", button("Dev", "dev-open", openDev),
-    button("Clear data", "dev-open", clearData), eventPicker()));
+    button("Clear data", "dev-open", clearData), eventPicker(), dayBox));
   if (devSave.open) openDev();
 }
 
@@ -262,14 +285,16 @@ function card(question: Question, ...rest: Node[]): HTMLElement {
   return box("card", box("prompt", question.prompt), ...rest);
 }
 
-// make a dive the one in play: its prompts drawn again from its number, its answers looked up by name
+// make a dive the one in play: its prompts drawn again from its number, its answers looked up by name, or by an alias
+// where the name was another when it was saved
 function take(saved: Dive): void {
   dive = saved;
   showDay(saved.index);
   round = dailyAt(saved.index);
   results.length = 0;
   const answers = saved.answers.slice(0, round.length);
-  results.push(...answers.map((name, i) => round[i]!.answers.find((a) => a.name === name)));
+  results.push(...answers.map((name, i) => round[i]!.answers.find((a) => a.name === name)
+    ?? round[i]!.answers.find((a) => name !== null && a.aliases?.includes(name))));
 }
 
 // pick the dive in play, already begun, back up on the screen it was on
@@ -287,7 +312,7 @@ function nextDive(day = linkedDay()): void {
 }
 
 function showStart(): void {
-  const played = isPlayed(dive);
+  const played = isPlayed(dive) && linkedDay() !== dive.index;
   const kind = dive.index < today() ? "Replay Dive" : isBegun(dive) ? "Resume Daily" : "Daily Dive";
   const label = `${kind} ${dailyNumber(dive.index)}`;
   // one begun before goes on from its depth and its open prompt's clock

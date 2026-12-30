@@ -10,13 +10,17 @@ if it was left open.
 - **Answers tab**: each group with its things.
 
 Clear data, beside it, deletes everything the site has saved in the browser (dives, history, peeb, sound, the hidden
-events and the dev menu) but the event picked, and reloads, as on a first visit. It does not ask first. It is also the
-way to play the day's dive again once it is finished.
+events and the dev menu) but the event picked, and reloads, as on a first visit. It does not ask first. To
+play one day's dive again, use the Day box.
 
 Then comes the **Event** dropdown (`dropdown` in `src/dom.ts`): `none`, `winter` or `new years`, showing the real one
 until another is picked, which is kept in the dev menu's save (`src/dev-save.ts`). Picking reloads the page, and picking
 the real one clears the pick, so the page follows the date again. Any other dropdown, there for a while to choose
 between looks, goes to its right.
+
+The **Day** box opens any daily by its number, those to come included, as it was left: on its arrows, or on leaving the
+box. Enter begins the day anew, even if it was finished or half done. `?day=` in the address does the same as the arrows,
+for any day but today's. Off the dev server it opens unfinished past days only: see [Saving](game.md#saving-srcmaints).
 
 A click picks a box for Ctrl+C, and a double click opens what it names on the Answers tab. Folded sections are saved
 by name.

@@ -38,6 +38,11 @@ Taoqi of Havoc), unless none fits.
 The size of the list matters. A long one (regions, songs, materials) is mostly Elusive. A short one has less room for
 rare answers, because the category itself is better known: an Elusive there needs a real reason.
 
+Few echoes are Common: the launch and main slot bosses, and a handful of 1 and 3 Cost ones everyone remembers. The
+other small ones start at Rare, launch ones too (players farm them without learning their names), bar a Too Clever or
+two. A Nightmare form that shares a short name with its base ("Violet Heron") keeps its base's rarity, or that name
+would be ambiguous.
+
 Judge what an answer accepts, not only its full name. When a plain word alone gives it ("bread", "4-3"), it is not
 Elusive.
 
@@ -74,6 +79,11 @@ is:
 So each element and weapon type has one Resonator its link rates One in a Wuwillion, and a pair's is that of the one it
 names first (Youhu in "Glacio or Aero"). `turns()` in `src/data/questions.ts` shares out who is first: each weapon type
 twice, each element twice or three times.
+
+A clause's `ease` is the one thing that makes answers commoner, by so many tiers. It is for a question that mixes kinds:
+in "a Glacio Resonator or Tacet Discord", as in "a Sword Resonator or weapon", the Resonators are what comes to mind
+first, so none is past Rare and the One in a Wuwillion is an enemy or weapon, or the Strider Mechsuit of Electro. A
+link to an element can rate its thing for that question alone.
 
 So a question asked by one link, such as the Resonators who heal, keeps a link-rated One in a Wuwillion over the base
 ones, and among base ones the least linked.

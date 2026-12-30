@@ -44,6 +44,11 @@ export function runs(): Run[] {
   }
 }
 
+/** dev: forget daily `index` was ever finished */
+export function dropRuns(index: number): void {
+  localStorage.setItem(KEY, JSON.stringify(runs().filter((run) => run.index !== index)));
+}
+
 export function addRun(run: Run): void {
   localStorage.setItem(KEY, JSON.stringify([...runs(), run]));
 }

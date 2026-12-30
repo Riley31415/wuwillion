@@ -1,11 +1,12 @@
-import { Difficulty, type Question } from "../data/model.js";
+import { Difficulty, QuestionVersion, type Question } from "../data/model.js";
 import { QUESTIONS } from "../data/questions.js";
 import { seeded } from "./random.js";
 
 /** a dive: its prompts' difficulties, in order */
 const { Easy, Hard } = Difficulty;
-const ORDER: Difficulty[] = [Easy, Easy, Easy, Hard, Easy, Easy, Hard];
-export const ROUNDS = ORDER.length;
+const TWO_HARD: Difficulty[] = [Easy, Easy, Easy, Hard, Easy, Easy, Hard];
+const THREE_HARD: Difficulty[] = [Easy, Easy, Hard, Easy, Hard, Easy, Hard];
+export const ROUNDS = TWO_HARD.length;
 
 /** a family is asked at most once a dive; the questions with none are one more family together */
 const keyOf = (q: Question): string => q.family ?? "";
@@ -23,45 +24,61 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
 
 const pick = <T>(items: readonly T[], random: () => number): T => items[Math.floor(random() * items.length)]!;
 
-// one dive out of `pool`: each prompt draws a family evenly from those left, then one of its questions, a family once a
-// dive. A difficulty that runs out gets back those asked before this dive, so the pool never holds a question twice
-function deal(pool: Question[], random: () => number): Question[] {
+/** the questions daily `index` is dealt from: those added by its day and not yet deprecated */
+const poolOf = (index: number): Question[] =>
+  QUESTIONS.filter((q) => q.added <= index && index < (q.deprecated ?? Infinity));
+/** the orders daily `index` may take, each as likely */
+const ordersOf = (index: number): Difficulty[][] =>
+  (index < QuestionVersion.Day7 ? [TWO_HARD] : [TWO_HARD, THREE_HARD]);
+
+// a dive of its seed's own, in one of the `orders`: each prompt draws a family evenly from the shuffled pool, once a
+// dive, then one of its questions
+function deal(all: readonly Question[], orders: Difficulty[][], random: () => number): Question[] {
+  const pool = shuffled(all, random);
   const dive: Question[] = [];
-  for (const difficulty of ORDER) {
-    const fits = (from: readonly Question[]): Question[] =>
-      from.filter((q) => difficultyOf(q) === difficulty && !dive.some((d) => keyOf(d) === keyOf(q)));
-    if (!fits(pool).length) {
-      const asked = QUESTIONS.filter((q) => difficultyOf(q) === difficulty && !pool.includes(q) && !dive.includes(q));
-      pool.push(...shuffled(asked, random));
-    }
-    const left = fits(pool);
-    if (!left.length) throw new Error("the questions cannot fill a dive");
+  // one order alone draws nothing: a draw would change what the seeds before the second ask
+  for (const difficulty of orders.length > 1 ? pick(orders, random) : orders[0]!) {
+    const left = pool.filter((q) => fits(q, difficulty, dive));
     const family = pick([...new Set(left.map(keyOf))], random);
-    const question = pick(left.filter((q) => keyOf(q) === family), random);
-    dive.push(question);
-    pool.splice(pool.indexOf(question), 1);
+    dive.push(pick(left.filter((q) => keyOf(q) === family), random));
+  }
+  return dive;
+}
+const fits = (q: Question, difficulty: Difficulty, dive: Question[]): boolean =>
+  difficultyOf(q) === difficulty && !dive.some((d) => keyOf(d) === keyOf(q));
+
+// the dive after the `past` ones: each prompt is any question the last HELD_DAYS of them did not ask, each as likely,
+// so none comes back on a beat. With none left, a day less is held back at a time
+const HELD_DAYS = 6;
+function dealNext(
+  past: Question[][], all: readonly Question[], orders: Difficulty[][], random: () => number,
+): Question[] {
+  const dive: Question[] = [];
+  for (const difficulty of pick(orders, random)) {
+    let left: Question[] = [];
+    for (let days = HELD_DAYS; !left.length && days >= 0; days--) {
+      const asked = past.slice(past.length - days).flat();
+      left = all.filter((q) => fits(q, difficulty, dive) && !asked.includes(q));
+    }
+    dive.push(pick(left, random));
   }
   return dive;
 }
 
-/** the `index`th dive of `seed`'s run, dealt from every question not `asked` before it: easy and hard ones come back as
- *  each runs out */
-function diveAt(seed: number, index: number, asked: readonly Question[] = []): Question[] {
-  const random = seeded(seed);
-  const pool = shuffled(QUESTIONS.filter((q) => !asked.includes(q)), random);
-  for (let n = 0; n < index; n++) deal(pool, random);
-  return deal(pool, random);
-}
-
-/** the dailies' seeds, from #1: each day the first dive of its own, and past the end the last one's run. The questions'
- *  order decides what a seed asks: set a day's seed before that day */
-const DAILY_SEEDS = [49157, 1982647, 4298892, 750127, 1824006, 4130831, 1558595];
+/** the dailies' seeds, from #1: each day a dive of its own, and past the end the last one's run, a dive a day. The pool
+ *  and its order decide what a seed asks: set a day's seed before that day */
+const DAILY_SEEDS = [49157, 1982647, 4298892, 750127, 1824006, 4130831, 14253607];
 export const dailySeed = (index: number): number => DAILY_SEEDS[Math.min(index, DAILY_SEEDS.length) - 1]!;
-/** the prompts of daily `index`: past the seeds' own days, none asked on a day before it while there are others left */
+const dailies: Question[][] = [];
+const run = seeded(dailySeed(Infinity));
+/** the prompts of daily `index`, dealt after every one before it */
 export function dailyAt(index: number): Question[] {
-  const past = index - DAILY_SEEDS.length - 1;
-  return past < 0 ? diveAt(dailySeed(index), 0)
-    : diveAt(dailySeed(index), past, DAILY_SEEDS.flatMap((seed) => diveAt(seed, 0)));
+  while (dailies.length < index) {
+    const day = dailies.length + 1;
+    dailies.push(day <= DAILY_SEEDS.length ? deal(poolOf(day), ordersOf(day), seeded(dailySeed(day)))
+      : dealNext(dailies, poolOf(day), ordersOf(day), run));
+  }
+  return dailies[index - 1]!;
 }
 // when Daily Dive #1 began, the release day; each daily starts at its time of day, 00:00 UTC
 const FIRST_DAY = Date.UTC(2026, 11, 25);

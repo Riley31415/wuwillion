@@ -16,6 +16,8 @@ export enum Group {
   Version = "Version",
   DamageType = "Damage Type",
   Debuff = "Debuff",
+  /** the gauges and counts a Resonator builds up and spends */
+  ForteResource = "Forte Resource",
   ResonatorStat = "Resonator Stat",
   EnemyStat = "Enemy Stat",
   /** the events, game modes and domains; which it is, its Activity Type parent */
@@ -41,6 +43,8 @@ export enum Group {
   /** the people and sites around the game: theorycrafters, speedrunners, content creators, Kuro's staff, tool sites;
    *  what each is known for is a Community Type parent */
   CommunityMember = "Community Member",
+  /** the kinds of trailer, post, art and campaign that promote the game */
+  MarketingMaterial = "Marketing Material",
   /** a box opened from the backpack: echo boxes, material boxes, weapon chests */
   SupplyPack = "Supply Pack",
   Material = "Material",
@@ -51,8 +55,10 @@ export enum Group {
   Passive = "Weapon Passive",
   VersionTitle = "Version Title",
 
-  /** what a Resonator is, each a parent of its Resonators: its element, stars, body model and traits */
+  /** what a Resonator is, each a parent of its Resonators: its stars, body model and traits */
   ResonatorType = "Resonator Type",
+  /** each a parent of its Resonators and enemies */
+  Element = "Element",
   /** what a weapon is, each a parent of its weapons: its type (with the Resonators who use it), stars and banner */
   WeaponType = "Weapon Type",
 
@@ -88,6 +94,7 @@ export const OWNERS: Partial<Record<Group, Group[]>> = {
   [Group.Weapon]: [Group.Resonator],
   [Group.Action]: [Group.Resonator],
   [Group.Debuff]: [Group.Resonator],
+  [Group.ForteResource]: [Group.Resonator],
   [Group.OutroEffect]: [Group.Resonator],
   [Group.VisualForm]: [Group.Resonator],
   [Group.Cosmetic]: [Group.Resonator, Group.Enemy, Group.WeaponType, Group.Collaboration, Group.Quest, Group.Activity,
