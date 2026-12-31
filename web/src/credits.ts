@@ -41,7 +41,7 @@ const CREDITS: [string, (string | Node)[][]][] = [
     ["Found a bug or have a suggestion?"],
     [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new"), " or message ",
       el("b", "@rileyy._."), " on Discord"],
-    ["Support me: ", KOFI],
+    ["Enjoy the site? ", KOFI],
   ]],
 ];
 
