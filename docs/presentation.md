@@ -7,7 +7,7 @@ The layout follows Krillion's:
 - a diamond per prompt, centred at the top
 - the depth (the score) on the left, level with the peeb
 - top left, the credits, on every screen: over the results, pressing it closes them first, and a question's clock
-  runs on while they are open
+  runs on while they are open. Right of it, Ko-fi's cup, a link to the Ko-fi page
 - the prompt card above the peeb, and the answer row below it (timer ring, answer box, Dive), and beside it
   Skip in red, a miss at once; no Skip on phones or in a window under 860 px
 

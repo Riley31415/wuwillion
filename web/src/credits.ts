@@ -34,6 +34,7 @@ const CREDITS: [string, (string | Node)[][]][] = [
     [outLink("Jump into Water", `${COMMONS}Jump_into_Water_(Gravity_Sound).mp3`), " by Gravity Sound (",
       outLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), "), shortened"],
     [outLink("Lagu Sans", "https://alessiolaiso.com/lagu-sans"), " font by Alessio Laiso"],
+    [outLink("Ko-fi", "https://ko-fi.com/"), "'s cup, on the support button"],
   ]],
   ["Inspired by", [
     [outLink("Krillion", "https://krillion.io/"), ", ", outLink("Minellion", "https://minellion.io/")],
@@ -46,6 +47,19 @@ const CREDITS: [string, (string | Node)[][]][] = [
 
 // an i in a circle
 const ICON = '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/>';
+
+/** the link to the Ko-fi page, a corner button of its cup alone */
+export function kofiLink(): HTMLAnchorElement {
+  const a = el("a");
+  a.className = "icon-toggle kofi";
+  a.href = "https://ko-fi.com/H0R72DHK2A";
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.title = "Support Me";
+  a.setAttribute("aria-label", "Support Me on Ko-fi (opens in a new tab)");
+  a.append(picture("./assets/ko-fi.png", "", true));
+  return a;
+}
 
 /** The button that opens the credits, once `before` has closed what they should not open over: the page places it. */
 export function creditsButton(before: () => void): HTMLButtonElement {
