@@ -38,9 +38,10 @@ const CREDITS: [string, (string | Node)[][]][] = [
     ["Inspired by ", outLink("Krillion", "https://krillion.io/"), ", ", outLink("Minellion", "https://minellion.io/")],
   ]],
   ["Development", [
-    [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new")],
-    ["Or message ", el("b", "@rileyy._."), " on Discord"],
-    [KOFI],
+    ["Found a bug or have a suggestion?"],
+    [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new"), " or message ",
+      el("b", "@rileyy._."), " on Discord"],
+    ["Support me: ", KOFI],
   ]],
 ];
 

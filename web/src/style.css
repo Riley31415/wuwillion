@@ -634,7 +634,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .credits-pics { display: inline-flex; align-items: center; gap: 3px; margin-right: 8px; vertical-align: middle; }
 .credits-pics > * { width: 18px; }
 /* Ko-fi's button, over its own styles, most of them !important */
-.kofi { width: max-content; min-height: 26px; margin-top: 4px; }
+.kofi { display: inline-block; min-height: 26px; margin-left: 4px; vertical-align: middle; }
 .kofi .btn-container { display: block !important; min-width: 0; }
 .kofi a.kofi-button {
   display: block !important; min-width: 0; padding: 0 9px !important; border-radius: 6px;
