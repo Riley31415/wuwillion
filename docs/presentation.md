@@ -7,7 +7,7 @@ The layout follows Krillion's:
 - a diamond per prompt, centred at the top
 - the depth (the score) on the left, level with the peeb
 - top left, the credits, on every screen: over the results, pressing it closes them first, and a question's clock
-  runs on while they are open. Right of it, Ko-fi's cup, a link to the Ko-fi page
+  runs on while they are open
 - the prompt card above the peeb, and the answer row below it (timer ring, answer box, Dive), and beside it
   Skip in red, a miss at once; no Skip on phones or in a window under 860 px
 
@@ -27,7 +27,8 @@ under them that Kuro Games has no part in it.
 colours. `src/dom.ts` holds the small element helpers.
 
 `src/credits.ts` is the credits' list: first that Wuwillion is based on Wuthering Waves, which is Kuro Games', then
-who made the icons, sounds and font, and last where to report a bug and the Ko-fi link. The peebs with an `artist` note are listed by it,
+who made the icons, sounds and font, and last where to report a bug and Ko-fi's own
+button, whose script is fetched from Ko-fi once the credits are opened. The peebs with an `artist` note are listed by it,
 with their pictures. Anything new that someone else made goes in it, and in `LICENSE.md`.
 
 Small screens keep the same layout, with these differences:

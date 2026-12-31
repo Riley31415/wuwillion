@@ -3,7 +3,7 @@ import { ROUNDS, dailyAt, dailyDate, dailyNumber, dailySeed, dailyStart, today }
 import { addRun, dropRuns, runs, type Run } from "./game/history.js";
 import { findAnswer, nearest } from "./game/match.js";
 import { Ocean, STEP_METRES } from "./sea/ocean.js";
-import { creditsButton, kofiLink } from "./credits.js";
+import { creditsButton } from "./credits.js";
 import { DEV, clearSaves, devSave } from "./dev-save.js";
 import { box, button, el, menu, outLink, tinted } from "./dom.js";
 import { resnow, titleBlock } from "./title.js";
@@ -139,8 +139,8 @@ corner.prepend(eventToggle(() => {
   resnow();
   stopFireworks();
 }));
-// the corner across from it, on every screen: the credits, closing the results before they open, and the Ko-fi link
-const leftCorner = box("left-corner", creditsButton(() => app.dataset.phase === "done" && closeResults()), kofiLink());
+// the corner across from it: the credits, on every screen, closing the results before they open
+const leftCorner = box("left-corner", creditsButton(() => app.dataset.phase === "done" && closeResults()));
 document.body.append(corner, leftCorner);
 startBubbles(() => ocean.speed);
 ocean.splashed = splash;
