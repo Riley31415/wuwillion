@@ -192,6 +192,7 @@ textarea { display: block; resize: none; overflow: hidden; white-space: pre; }
 .kofi { box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s; }
 .kofi:is(:hover, :focus-visible) { outline: none; box-shadow: inset 0 0 0 1px var(--gold); }
 .kofi img { width: 26px; height: auto; }
+.credits-line .kofi { --size: 36px; display: inline-grid; margin-left: 4px; vertical-align: middle; }
 /* dev: after those, the dev menu, clearing the saves, the event dropdown, then the day to go to */
 .dev-bar { display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100vw - 206px); }
 .dev-open, .dropdown button {

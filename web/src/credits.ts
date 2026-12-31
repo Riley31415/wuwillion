@@ -35,13 +35,12 @@ const CREDITS: [string, (string | Node)[][]][] = [
       outLink("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), "), shortened"],
     [outLink("Lagu Sans", "https://alessiolaiso.com/lagu-sans"), " font by Alessio Laiso"],
     [outLink("Ko-fi", "https://ko-fi.com/"), "'s cup, on the support button"],
+    ["Inspired by ", outLink("Krillion", "https://krillion.io/"), ", ", outLink("Minellion", "https://minellion.io/")],
   ]],
-  ["Inspired by", [
-    [outLink("Krillion", "https://krillion.io/"), ", ", outLink("Minellion", "https://minellion.io/")],
-  ]],
-  ["Bugs and suggestions", [
+  ["Development", [
     [outLink("Open an issue on GitHub", "https://github.com/Riley31415/wuwillion/issues/new")],
     ["Or message ", el("b", "@rileyy._."), " on Discord"],
+    ["Support me: ", kofiLink()],
   ]],
 ];
 
