@@ -28,11 +28,11 @@ export const ActionType = things(Group.ActionType, {
     MidAirAttack: ["Mid-air Attack", [], "Mid-air", "Aerial Attack", "Aerial", "Plunging Attack",
       "Plunging", "Plunge", "Jump Attack"],
     GlideActionType: ["Glide", [], "Gliding", "Glider"],
-    UtilityActionType: ["Utility", [], "Utilities", { note: "Roccia's Magic Box" }],
   }),
   ...rarity(Rarity.Elusive, {
     // the Pistols' aiming state, a heading of its own in Ciaccona's kit
     AimedAttack: ["Aimed Attack", [], "Aimed Shot", "Aimed", "Aim", "Aiming", "Aiming Mode"],
+    UtilityActionType: ["Utility", [], "Utilities", { note: "Roccia's Magic Box" }],
   }),
   ...rarity(Rarity.Wuwillion, {
     GrappleActionType: ["Grapple", [], "Grappling", "Grappling Hook", "Grapple Hook"],
