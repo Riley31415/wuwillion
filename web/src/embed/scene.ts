@@ -17,7 +17,7 @@ import { TAGLINE, titleBlock } from "../title.js";
 /** s the GIF loops in: one swing of the title's bob, as embed_shot.py's FRAMES / FPS */
 const LOOP = 4.8;
 /** New Year's shells: when each goes up, s into the loop, and how far across the sky it bursts (0 to 1) */
-const SHELLS: [number, number][] = [[3.65, .42], [4.61, .64], [.77, .3], [1.73, .22], [2.69, .76]];
+const SHELLS: [number, number][] = [[3.65, .42], [1.25, .74]];
 /** New Year's lanterns, each in its place: px across and down the window, and px across */
 const LANTERNS: [number, number, number][] = [
   [205, 285, 72], [295, 255, 36], [360, 322, 40], [735, 318, 44], [795, 245, 32], [835, 275, 76],
