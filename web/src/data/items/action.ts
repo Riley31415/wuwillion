@@ -420,7 +420,7 @@ export const Action = things(Group.Action, {
       ActionType.ResonanceLiberation]],
     Rekindle: ["Rekindle", [Resonator.Zani, DamageType.ResonanceLiberationDamageType, DamageType.SpectroDMG,
       ActionType.ResonanceLiberation]],
-    Netrunner: ["Netrunner", [Resonator.Lucy, DamageType.HeavyAttackDamageType, DamageType.SpectroDMG,
+    Netrunner: ["Netrunner", [[Resonator.Lucy, Rarity.Rare], DamageType.HeavyAttackDamageType, DamageType.SpectroDMG,
       ActionType.ResonanceLiberation]],
     LivingCanvas: ["Living Canvas", [Resonator.Zhezhi, DamageType.ResonanceLiberationDamageType, DamageType.GlacioDMG,
       ActionType.ResonanceLiberation]],

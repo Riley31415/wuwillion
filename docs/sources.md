@@ -15,6 +15,7 @@ is from the live 4.0.8 build (Dec 22 2026). A price that no source gives is left
 | Phantom echoes | The datamine's item access paths, then the wiki's event and store pages and Game8's phantom list |
 | Skins and accessories | encore.moe's character and item data, and gamewith's accessory list |
 | Banners | The fandom wiki's Convene list, and Kuro's Version Preview for 4.0's |
+| How well known limited 5★ Resonators are | WuWa Tracker's page for each banner, by `tools/pull_stats.py` (see [Rarity](rarity.md#limited-5-resonators)) |
 | Companion Stories, factions, dishes, ingredients, supply packs, exploration challenges | The wiki's page for each |
 | Where Resonators are from and live | The fandom wiki's resonator list and encore.moe's profiles |
 | Game modes | prydwen's, bluestacks' and game8's guides; which events are one, the wiki's event pages and event guides |

@@ -46,6 +46,24 @@ would be ambiguous.
 Judge what an answer accepts, not only its full name. When a plain word alone gives it ("bread", "4-3"), it is not
 Elusive.
 
+## Limited 5★ Resonators
+
+Their base comes from how much they are pulled, by WuWa Tracker's public page for each banner
+(`python tools/pull_stats.py` prints the figures and ranks). What was found:
+
+- A debut's demand foretells its reruns', though loosely. A rerun gives a small part of the debut's copies, and how
+  long ago the debut was does not change it. So how many runs someone had says little: the debut says most, and how
+  long ago each run was says the rest.
+- Copies are counted against the players active then, not those who pulled on that banner: few turning up for a banner
+  is itself a sign.
+- How fast an old run should fade is a guess, so the tool ranks by three half-lives. A Resonator is Common in the top
+  30 or so and Rare under it, and is moved only when all three agree; one they disagree on stays as it is.
+- None is Elusive by this: even the least pulled is a name players know, as well as they know each other.
+
+What the figures cannot say is set by hand: Xiangli Yao and Rebecca were given away, so hardly pulled; Jiyan ranks as
+Rare but is Common as the launch banner's; and the newest banners are not all recorded yet. Run it again after a
+version's banners, and rate anew what has crossed.
+
 ## Rarity through a link
 
 `through(base, link)` in `src/data/model.ts` gives a thing's rarity in a question. It adds how far each of the two is

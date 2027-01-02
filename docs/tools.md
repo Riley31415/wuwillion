@@ -79,6 +79,11 @@ when the folder opens (once "Tasks: Manage Automatic Tasks" allows it), with no 
 | `tools/firework_assets.py` | the other pictures in `assets/new-year/`, the fireworks' textures, from the game's as wuwa_extract exports them |
 | `tools/snow_assets.py` | `assets/snow/`, the snow lying on each of the title's letters, by its place |
 
+## Pull figures (`tools/pull_stats.py`)
+
+It reads how much each limited Resonator was pulled from WuWa Tracker, for [their rarities](rarity.md#limited-5-resonators).
+What it has fetched is kept outside the repo, so a later run asks only for the new banners and those still running.
+
 ## Browse tool (`tools/browse.py`)
 
 ```
