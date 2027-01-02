@@ -15,6 +15,7 @@ export const ActionType = things(Group.ActionType, {
   Swap: ["Swap", [], "Switch", "Quick Swap", "Swapping", "Switching"],
   DodgeCounter: ["Dodge Counter", [], "Counter", "Dodge Counterattack", "DC"],
   PerfectDodge: ["Perfect Dodge", [], "Dodge", "Dodging", "Evade", "Evasion"],
+  Jump: ["Jump", [], "Jumping"],
   ...rarity(Rarity.Uncommon, {
     Parry: ["Parry", [], "Counterattack", "Parries", "Parrying", "Deflect"],
     // an attack a Resonator's kit makes on its own, beside the active one's (the Coordinated Attack damage type is
@@ -26,12 +27,13 @@ export const ActionType = things(Group.ActionType, {
     Dash: ["Dash", [], "Dashing", "Running", "Sprint", "Sprinting"],
     MidAirAttack: ["Mid-air Attack", [], "Mid-air", "Aerial Attack", "Aerial", "Plunging Attack",
       "Plunging", "Plunge", "Jump Attack"],
+    GlideActionType: ["Glide", [], "Gliding", "Glider"],
   }),
   ...rarity(Rarity.Elusive, {
     // the Pistols' aiming state, a heading of its own in Ciaccona's kit
     AimedAttack: ["Aimed Attack", [], "Aimed Shot", "Aimed", "Aim", "Aiming", "Aiming Mode"],
   }),
   ...rarity(Rarity.Wuwillion, {
-    Jump: ["Jump", [], "Jumping"],
+    GrappleActionType: ["Grapple", [], "Grappling", "Grappling Hook", "Grapple Hook"],
   }),
 });
