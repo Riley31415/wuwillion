@@ -72,7 +72,7 @@ export const Resonator = things(Group.Resonator, {
     "in Resonance Mode - Tune Concord, inflicts Shifting and responds to Interfered"],
     [ResonatorArchetype.TuneRupture, undefined,
     "in Resonance Mode - Tune Rupture, inflicts Shifting and responds to Interfered"],
-    [ResonatorArchetype.Healing, undefined, "self: her Liberation and Pyre of Desire, by her Inherent Skill"]]],
+    [ResonatorArchetype.Healing, Rarity.Rare, "self: her Liberation and Pyre of Desire, by her Inherent Skill"]]],
   Lupa: ["Lupa", [Element.Fusion, ResonatorType.FiveStarResonator, ResonatorType.FemaleM,
     [ResonatorType.ExplorationMechanic, undefined, "breaks into a Sprint after 2.5s of dashing"], WeaponType.Broadblade,
     Quest.ShadowOfGlory, Quest.FlamesOfHeart, Quest.Ch2Act11DawnBreaksOnDarkTides, Banner.RoarOfTriumph,
