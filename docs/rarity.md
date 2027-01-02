@@ -60,9 +60,9 @@ Their base comes from how much they are pulled, by WuWa Tracker's public page fo
   30 or so and Rare under it, and is moved only when all three agree; one they disagree on stays as it is.
 - None is Elusive by this: even the least pulled is a name players know, as well as they know each other.
 
-What the figures cannot say is set by hand: Xiangli Yao and Rebecca were given away, so hardly pulled; Jiyan ranks as
-Rare but is Common as the launch banner's; and the newest banners are not all recorded yet. Run it again after a
-version's banners, and rate anew what has crossed.
+What the figures cannot say is set by hand: Xiangli Yao and Rebecca were given away, so hardly pulled,
+and the newest banners (Anna's, Lily's) are not all recorded yet. Run it again after a version's banners, and rate
+anew what has crossed.
 
 ## Rarity through a link
 
