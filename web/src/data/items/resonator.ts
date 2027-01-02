@@ -339,6 +339,13 @@ export const Resonator = things(Group.Resonator, {
     Faction.MidnightRangers, Faction.MinistryOfWar, Faction.XuanfangWardens, [MapRegion.Huanglong,
     undefined, "from Jinzhou; stayed to help at Xuanfang Hold"], MapRegion.Mengzhou],
     "Yangyang: Xuanling", "Xuanling", "Aero Yangyang", "Havoc Yangyang"],
+  // Common where her region is asked: Elusive on each link another question asks by
+  Zhezhi: ["Zhezhi", [[Element.Glacio, Rarity.Elusive], ResonatorType.FiveStarResonator,
+    [ResonatorType.FemaleM, Rarity.Elusive],
+    [ResonatorArchetype.HasCoordinatedAttack, Rarity.Elusive, "Inklit Spirits from her Liberation Living Canvas"],
+    [WeaponType.Rectifier, Rarity.Elusive], Quest.TheWindBeforeTheStorm, [Quest.TrueColors, Rarity.Wuwillion],
+    Banner.ChromaticProse, Banner.StarpathReverbs, Banner.NewVoyageCompanionsI, MapRegion.Huanglong,
+    [Version.V1_2, Rarity.Elusive], Version.V2_0, Version.V2_3, Version.V3_5], "ZZ"],
   ...rarity(Rarity.Uncommon, {
     Calcharo: ["Calcharo", [Element.Electro, ResonatorType.FiveStarResonator,
       ResonatorType.StandardFiveStarResonator, ResonatorType.MaleXL,
@@ -456,11 +463,6 @@ export const Resonator = things(Group.Resonator, {
       [ResonatorArchetype.NegativeStatus, undefined, "inflicts Glacio Chafe"]]],
   }),
   ...rarity(Rarity.Elusive, {
-    Zhezhi: ["Zhezhi", [Element.Glacio, ResonatorType.FiveStarResonator, ResonatorType.FemaleM,
-      [ResonatorArchetype.HasCoordinatedAttack, undefined, "Inklit Spirits from her Liberation Living Canvas"],
-      WeaponType.Rectifier, Quest.TheWindBeforeTheStorm, [Quest.TrueColors, Rarity.Wuwillion], Banner.ChromaticProse,
-      Banner.StarpathReverbs, Banner.NewVoyageCompanionsI, MapRegion.Huanglong, Version.V1_2, Version.V2_0,
-      Version.V2_3, Version.V3_5], "ZZ"],
     Jingran: ["Jingran", [Element.Fusion, ResonatorType.FiveStarResonator, ResonatorType.MaleM,
       [ResonatorType.ExplorationMechanic, undefined, "Unique Dodge"], WeaponType.Broadblade, Quest.SongOfTheHeartSword,
       Quest.TheNethermancersRequiem, Faction.Nethermancers, Faction.ZhuojunAtelier, Banner.WhereSantuBeckons,
