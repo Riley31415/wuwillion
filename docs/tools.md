@@ -34,12 +34,17 @@ as an answer's is, with the same leeway; its number is never changed.
 `/embed.html` is the scene it is drawn from: the start screen as the page lays it out, with the title and tagline in the
 night sky and the default peeb afloat on the waves, every moving part held at the moment the script asks for.
 
-Link embeds show a small looping GIF, `assets/embed-small.gif` or `assets/embed-small_christmas.gif`, 260×136: Discord
-shows a picture at its own size, up to 400 px wide, so a small file keeps the embed small. `python tools/embed_shot.py`
-draws both (it needs ffmpeg, and the dev server up), in a window short enough that the sea sits
-close under the title. The loop is 4.8 s, one swing of the title's bob; its last 0.8 s fades into the moments before
-its first, as the waves and the snow never come round. Where only a still is shown, it is the first frame.
-`og:image` in `index.html` links the one in use, now the Christmas one. `theme-color` is the bar beside it, the site's
+Link embeds show a small looping GIF, 260×136: Discord shows a picture at its own size, up to 400 px wide, so a small
+file keeps the embed small. There is one for each event: `assets/embed-small.gif`, `embed-small_christmas.gif` and
+`embed-small_new-years.gif`. `python tools/embed_shot.py` draws them all (it needs ffmpeg, and the dev server up), each
+in its event whatever the date, in a window short enough that the sea sits close under the title. The loop is 4.8 s, one
+swing of the title's bob; its last 0.8 s fades into the moments before its first, as the waves and the snow never come
+round. Where only a still is shown, it is the first frame.
+
+The New Year's one places its own lanterns and shells (`src/embed/scene.ts`), as the page's lanterns cross too slowly
+and its fireworks are over too soon to loop: these rise and rock, and go up, once a loop.
+
+`og:image` in `index.html` links the one in use, now the New Year's one. `theme-color` is the bar beside it, the site's
 `--gold`.
 
 ## Dev server (`tools/dev.py`)

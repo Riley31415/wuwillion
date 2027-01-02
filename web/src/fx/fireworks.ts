@@ -48,27 +48,30 @@ interface Shell {
   sparks: Spark[][]; powder: Spark[];
 }
 
-const between = (a: number, b: number): number => a + Math.random() * (b - a);
+const between = (a: number, b: number, random = Math.random): number => a + random() * (b - a);
 
 /** `count` sparks thrown to all sides, the farthest `reach` units, `hollow` of the ball's middle left empty */
-function ball(count: number, reach: number, hollow: number, fall: [number, number], life: [number, number]): Spark[] {
+function ball(count: number, reach: number, hollow: number, fall: [number, number], life: [number, number],
+  random: () => number): Spark[] {
+  const from = (a: number, b: number): number => between(a, b, random);
   return Array.from({ length: count }, () => {
     // a way out in space, seen from the side
-    const [turn, up] = [between(0, Math.PI * 2), between(-1, 1)];
-    const far = reach * between(hollow, 1);
-    return { x: Math.cos(turn) * Math.sqrt(1 - up * up) * far, y: up * far, fall: between(...fall),
-      life: between(...life), width: between(.7, 1.15), sway: between(.02, .07), phase: between(0, 7) };
+    const [turn, up] = [from(0, Math.PI * 2), from(-1, 1)];
+    const far = reach * from(hollow, 1);
+    return { x: Math.cos(turn) * Math.sqrt(1 - up * up) * far, y: up * far, fall: from(...fall),
+      life: from(...life), width: from(.7, 1.15), sway: from(.02, .07), phase: from(0, 7) };
   });
 }
 
 /** a shell bursting `across` (0 to 1) the sky */
-function shellAt(at: number, across: number, width: number, sky: number): Shell {
-  const size = between(2.5, 3.4);
+export function shellAt(at: number, across: number, width: number, sky: number, random = Math.random): Shell {
+  const size = between(2.5, 3.4, random);
   return {
-    at, x: width * (.08 + .84 * across), y: sky * between(.24, .5), size, turn: between(0, 7),
-    kind: Math.floor(Math.random() * KINDS.length), heard: false,
-    sparks: [ball(96, size, .86, [2.6, 3.7], [1.6, 2.6]), ball(36, size * .6, .5, [2.2, 3], [1, 1.7])],
-    powder: ball(80, size * 1.05, .3, [1.1, 2.2], [1.6, LIFE]),
+    at, x: width * (.08 + .84 * across), y: sky * between(.24, .5, random), size, turn: between(0, 7, random),
+    kind: Math.floor(random() * KINDS.length), heard: false,
+    sparks: [ball(96, size, .86, [2.6, 3.7], [1.6, 2.6], random),
+      ball(36, size * .6, .5, [2.2, 3], [1, 1.7], random)],
+    powder: ball(80, size * 1.05, .3, [1.1, 2.2], [1.6, LIFE], random),
   };
 }
 
@@ -78,7 +81,7 @@ type Art = Record<(typeof NAMES)[number], HTMLImageElement> & {
   streaks: HTMLCanvasElement[][][];
 };
 let art: Promise<Art> | undefined;
-async function loadArt(): Promise<Art> {
+export async function loadArt(): Promise<Art> {
   const images = await Promise.all(NAMES.map(async (name) => {
     const img = new Image();
     img.src = `./assets/new-year/${name}.webp`;
@@ -119,12 +122,9 @@ export function readyFireworks(): void {
 /** Take down any still going. */
 export const stopFireworks = (): void => document.querySelector(".fireworks")?.remove();
 
-/** Let the fireworks off in `layer`, the sky's, from the water `sky` px down it, its surface `water(x)` px down it at
- *  x: gone in the water as the snow is. */
-export function playFireworks(layer: HTMLElement, sky: number, water: (x: number) => number): void {
-  if (still) return;
-  stopFireworks();
-  readyFireworks();
+/** `shells` on a new canvas in `layer`, the sky's, from the water `sky` px down it, its surface `water(x)` px down it
+ *  at x: gone in the water as the snow is. `draw` draws them `t` s in, each going up again every `every` s. */
+export function fireworkShow(layer: HTMLElement, sky: number, water: (x: number) => number, shells: Shell[]) {
   const canvas = document.createElement("canvas");
   canvas.className = "fireworks";
   const scale = Math.min(devicePixelRatio, 1.5);
@@ -135,9 +135,6 @@ export function playFireworks(layer: HTMLElement, sky: number, water: (x: number
   layer.append(canvas);
   const ctx = canvas.getContext("2d")!;
   const unit = sky / UNITS;
-  // anywhere across, each about a golden step on from the last, so they are never all in one place
-  const first = Math.random();
-  const shells = LAUNCHES.map((at, i) => shellAt(at, (first + i * .618 + between(0, .15)) % 1, width, sky));
 
   /** where a spark is `t` after the burst, in px from it */
   const place = (s: Spark, t: number): [number, number] => {
@@ -228,13 +225,7 @@ export function playFireworks(layer: HTMLElement, sky: number, water: (x: number
     }
   };
 
-  let drawn: Art | undefined;
-  void art!.then((loaded) => (drawn = loaded)).catch(() => (art = undefined));
-  let start: number | undefined;
-  const frame = (now: number): void => {
-    if (!canvas.isConnected) return;
-    start ??= now;
-    const t = (now - start) / 1000;
+  const draw = (t: number, loaded: Art, every = Infinity): void => {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -247,21 +238,45 @@ export function playFireworks(layer: HTMLElement, sky: number, water: (x: number
     ctx.clip();
     ctx.globalCompositeOperation = "lighter";
     for (const s of shells) {
+      const up = every === Infinity ? t - s.at : (((t - s.at) % every) + every) % every;
+      const since = up - RISE;
+      if (since >= 0 && since < LIFE) burst(s, since, loaded);
+      else if (since < 0 && since > -RISE) rising(s, up, loaded);
+    }
+    ctx.restore();
+  };
+  return { canvas, draw };
+}
+
+/** Let the fireworks off in `layer`, as fireworkShow draws them, with their sounds. */
+export function playFireworks(layer: HTMLElement, sky: number, water: (x: number) => number): void {
+  if (still) return;
+  stopFireworks();
+  readyFireworks();
+  // anywhere across, each about a golden step on from the last, so they are never all in one place
+  const first = Math.random();
+  const shells = LAUNCHES.map((at, i) => shellAt(at, (first + i * .618 + between(0, .15)) % 1, innerWidth, sky));
+  const { canvas, draw } = fireworkShow(layer, sky, water, shells);
+  let drawn: Art | undefined;
+  void art!.then((loaded) => (drawn = loaded)).catch(() => (art = undefined));
+  let start: number | undefined;
+  const frame = (now: number): void => {
+    if (!canvas.isConnected) return;
+    start ??= now;
+    const t = (now - start) / 1000;
+    for (const s of shells) {
       const since = t - s.at - RISE;
       if (since >= -RISE && !s.heard) {
         s.heard = true;
         // not one that burst while the tab was hidden
         if (since < 0) {
-          const pan = (s.x / width) * 2 - 1;
+          const pan = (s.x / innerWidth) * 2 - 1;
           firework("launch", pan);
           firework("burst", pan, -since);
         }
       }
-      if (!drawn) continue;
-      if (since >= 0 && since < LIFE) burst(s, since, drawn);
-      else if (since < 0 && since > -RISE) rising(s, since + RISE, drawn);
     }
-    ctx.restore();
+    if (drawn) draw(t, drawn);
     if (t < LAUNCHES.at(-1)! + RISE + LIFE) requestAnimationFrame(frame);
     else canvas.remove();
   };

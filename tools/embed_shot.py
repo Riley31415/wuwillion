@@ -1,7 +1,9 @@
-"""Draws the small GIFs link embeds show, from embed.html's scene in the installed Chrome: assets/embed-small.gif, and
-embed-small_christmas.gif in the hat and snow. It needs the dev server up, and ffmpeg.
+"""Draws the small GIFs link embeds show, from embed.html's scene in the installed Chrome: assets/embed-small.gif,
+embed-small_christmas.gif in the hat and snow, and embed-small_new-years.gif with lanterns and fireworks. It needs the
+dev server up, and ffmpeg.
 """
 import io
+import json
 import subprocess
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -14,6 +16,8 @@ from playwright.sync_api import sync_playwright
 SMALL_SIZE = (260, 136)
 SMALL_WINDOW = {"width": 1100, "height": 780}
 SMALL_PART = {"x": 185, "y": 70, "width": 730, "height": 382}
+# each GIF and the event (src/events.ts) its scene is built in, whatever the date
+GIFS = {"embed-small": "none", "embed-small_christmas": "winter", "embed-small_new-years": "new years"}
 # their loop: one swing of the title's bob (4.8 s), its last FADE frames fading into the ones before its first,
 # as the waves and the snow never come round; the peeb glides from the one's place to the other's, not drawn twice
 FPS = 20
@@ -44,7 +48,7 @@ PLACE = """([x, y, z, turn]) => {
 def moment(frame: int) -> dict:
     """the scene's state at a frame of the loop; those before its first are negative"""
     t = frame / FPS
-    return {"waves": WAVES_AT + t, "title": TITLE_AT + t * 1000, "float": 0.8,
+    return {"loop": t, "waves": WAVES_AT + t, "title": TITLE_AT + t * 1000, "float": 0.8,
             "glitch": [0 if at is None else max(0, (t - at) * 1000) for at in GLITCH_AT]}
 
 
@@ -63,14 +67,17 @@ def save_gif(frames: list[Image.Image], path: Path) -> None:
                     "-loop", "0", str(path)], input=b"".join(f.tobytes() for f in frames), check=True)
 
 
-def small(base: str, plain: bool) -> list[Image.Image]:
-    """a small GIF's frames, plain or in winter dress"""
+def small(base: str, event: str) -> list[Image.Image]:
+    """a small GIF's frames, in an event's dress"""
     with sync_playwright() as pw:
         browser = pw.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page(viewport=SMALL_WINDOW)
+        # picked as the dev menu's dropdown picks it, before the scene is built
+        save = json.dumps(json.dumps({"event": event}))
+        page.add_init_script(f"localStorage.setItem('wuwillion.dev', {save})")
         page.goto(f"{base}embed.html")
         page.wait_for_function("window.scene !== undefined")
-        page.evaluate("(plain) => document.documentElement.classList.toggle('no-winter', plain)", plain)
+        page.evaluate("scene.ready")
         shots = []
         for frame in range(-FADE, FRAMES):
             into = frame if frame < 0 else frame - FRAMES  # frames to the loop's start: from -FADE, it is fading
@@ -88,10 +95,9 @@ def small(base: str, plain: bool) -> list[Image.Image]:
 
 
 if __name__ == "__main__":
-    dress = {"embed-small": True, "embed-small_christmas": False}
-    # each drawn in a process of its own at once, and saved only when both are: a new file in assets/ has the dev server
+    # each drawn in a process of its own at once, and saved only when all are: a new file in assets/ has the dev server
     # reload the page
     with ProcessPoolExecutor() as pool:
-        loops = list(pool.map(small, ["http://127.0.0.2:8732/"] * len(dress), dress.values()))
-    for name, frames in zip(dress, loops):
+        loops = list(pool.map(small, ["http://127.0.0.2:8732/"] * len(GIFS), GIFS.values()))
+    for name, frames in zip(GIFS, loops):
         save_gif(frames, Path(__file__).resolve().parent.parent / "assets" / f"{name}.gif")
